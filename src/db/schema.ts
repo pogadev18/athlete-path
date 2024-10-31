@@ -18,7 +18,6 @@ export const accounts = pgTable(
       .notNull()
       .references(() => users.id, { onDelete: 'cascade' }),
     accountType: accountTypeEnum('accountType').notNull(),
-    githubId: text('githubId').unique(),
     googleId: text('googleId').unique(),
     password: text('password'),
     salt: text('salt')

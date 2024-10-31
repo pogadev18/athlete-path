@@ -17,7 +17,6 @@ async function main() {
     .insert(accounts)
     .values({
       accountType: 'email',
-      githubId: undefined,
       googleId: undefined,
       password:
         '39a491e82a8c8b7d85294ce9dde7d91c62895c87e78b289dabb2e55ae5e317ee9285738a2ff5deac5de0c8182592674b28f96882527cb6d90f988fef2b96d9c2',

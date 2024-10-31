@@ -3,7 +3,7 @@ import { accounts } from '@/db/schema'
 import { UserId } from '@/use-cases/types'
 import { and, eq } from 'drizzle-orm'
 import crypto from 'crypto'
- 
+
 const ITERATIONS = 10000
 
 async function hashPassword(plainTextPassword: string, salt: string) {
@@ -28,18 +28,6 @@ export async function createAccount(userId: UserId, password: string) {
     })
     .returning()
   return account
-}
-
-export async function createAccountViaGithub(userId: UserId, githubId: string) {
-  await database
-    .insert(accounts)
-    .values({
-      userId: userId,
-      accountType: 'github',
-      githubId
-    })
-    .onConflictDoNothing()
-    .returning()
 }
 
 export async function createAccountViaGoogle(userId: UserId, googleId: string) {
@@ -77,11 +65,5 @@ export async function updatePassword(userId: UserId, password: string, trx = dat
 export async function getAccountByGoogleId(googleId: string) {
   return await database.query.accounts.findFirst({
     where: eq(accounts.googleId, googleId)
-  })
-}
-
-export async function getAccountByGithubId(githubId: string) {
-  return await database.query.accounts.findFirst({
-    where: eq(accounts.githubId, githubId)
   })
 }
