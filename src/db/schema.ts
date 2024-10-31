@@ -138,9 +138,9 @@ export const following = pgTable(
 
 /**
  * newsletters - although the emails for the newsletter are tracked in Resend, it's beneficial to also track
- * sign ups in your own database in case you decide to move to another email provider.
- * The last thing you'd want is for your email list to get lost due to a
- * third party provider shutting down or dropping your data.
+ * sign ups in my own database in case I decide to move to another email provider.
+ * The last thing I'd want is for my email list to get lost due to a
+ * third party provider shutting down or dropping my data.
  */
 export const newsletters = pgTable('gf_newsletter', {
   id: serial('id').primaryKey(),

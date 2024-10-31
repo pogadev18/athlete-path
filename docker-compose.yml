@@ -1,8 +1,8 @@
 services:
-  wdc-saas-starter-kit:
+  athlete-path:
     image: postgres
     restart: always
-    container_name: wdc-saas-starter-kit
+    container_name: athlete-path
     ports:
       - 5432:5432
     environment:

@@ -3,7 +3,7 @@ import { accounts } from '@/db/schema'
 import { UserId } from '@/use-cases/types'
 import { and, eq } from 'drizzle-orm'
 import crypto from 'crypto'
-
+ 
 const ITERATIONS = 10000
 
 async function hashPassword(plainTextPassword: string, salt: string) {
