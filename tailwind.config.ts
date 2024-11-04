@@ -22,7 +22,7 @@ const config = {
         screens: {
           s: '100%',
           l: '100%',
-          xl: '1200px'
+          xl: '1300px'
         }
       },
       colors: {

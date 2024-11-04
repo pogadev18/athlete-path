@@ -32,7 +32,6 @@ export default async function Home() {
     return (
       <div>
         <HeroSection />
-        <PricingSection hasSubscription={hasSubscription} />
       </div>
     )
   }
