@@ -13,18 +13,19 @@ import { ComingSoonFooter } from '@/app/(coming-soon)/footer'
 import { Header } from '@/app/_header/header'
 
 import { Archivo } from 'next/font/google'
-import { Libre_Franklin } from 'next/font/google'
+import { Oswald, Roboto_Condensed } from 'next/font/google'
 import { BreakpointOverlay } from '@/components/breakpoint-overlay'
 
-const archivo = Archivo({
+const oswalad = Oswald({
   subsets: ['latin'],
   display: 'swap',
-  variable: '--font-archivo'
+  variable: '--font-oswald'
 })
-const libre_franklin = Libre_Franklin({
+
+const roboto = Roboto_Condensed({
   subsets: ['latin'],
   display: 'swap',
-  variable: '--font-libre_franklin'
+  variable: '--font-roboto'
 })
 
 const { mode } = appConfig
@@ -33,9 +34,8 @@ export const metadata: Metadata = {
   title: applicationName,
   icons: [{ rel: 'icon', type: 'image/png', sizes: '48x48', url: '/favicon.ico' }],
   keywords:
-    'next.js, starter kit, saas, ecommerce, digital products, saas code kit, indie hacking, indie hacker kit, micro saas, entrepreneurship, Code Starter Kit, SaaS Product Launch, Code Documentation Tutorial, Beginner Coding Kit, Start-up SaaS Kit, Coding Guides and Resources, Video Tutorials for Coding, Beginner SaaS Guide, Launch your First SaaS, Step-by-step Coding Kit, SaaS Launch Kit, Software as a Service Starter, Easy Code Launch Kit, Coding Skills for SaaS, Starter Kit for SaaS, Code, Document, Launch, Comprehensive Coding Starter Kit, Master SaaS Product Launch, SaaS Documentation Tutorial, First-Time Coders Kit, SaaS coding course, Initiate SaaS Journey, Seamless SaaS Launch Guide, First SaaS Product Guidance, Bootstrap SaaS Tutorial, Ultimate SaaS Starter Pack, Learning Guide for SaaS, DIY SaaS Kit, Code your SaaS Product, All-in-one Coding Starter Kit',
-  description:
-    'The code kit to help you quickly setup an online store and sell your digital assets without a middleman skipping off the top of your profits.',
+    'athletes, sports, fans, community, social media, sports media, sports community, sports fans, sports athletes, sports social media, sports social network, sports social community, sports social platform, sports social network, sports social media platform, sports social media network',
+  description: 'Connecting athletes and fans like never before.',
   openGraph:
     mode === 'comingSoon'
       ? {
@@ -64,8 +64,8 @@ export default async function RootLayout({
   children: ReactNode
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <body className={cn('min-h-screen bg-background antialiased', archivo.variable + ' ' + libre_franklin.variable)}>
+    <html lang="en" suppressHydrationWarning className={`${oswalad.variable} ${roboto.variable} !scroll-smooth`}>
+      <body className={cn('min-h-screen bg-background antialiased')}>
         <Providers>
           <Suspense>
             <PostHogPageView />

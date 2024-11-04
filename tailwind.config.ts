@@ -1,26 +1,29 @@
 import type { Config } from 'tailwindcss'
-const { fontFamily } = require('tailwindcss/defaultTheme')
+import plugin from 'tailwindcss/plugin'
+import type { PluginAPI } from 'tailwindcss/types/config'
 
 const config = {
   darkMode: ['class'],
   content: ['./pages/**/*.{ts,tsx}', './components/**/*.{ts,tsx}', './app/**/*.{ts,tsx}', './src/**/*.{ts,tsx}'],
   prefix: '',
   theme: {
-    container: {
-      center: true,
-      padding: '2rem',
-      screens: {
-        '2xl': '1400px'
-      }
-    },
     extend: {
-      backgroundImage: {
-        paper: "url('/so-white.png')",
-        space: "url('/so-black.png')",
-        plus: "url('/plus.svg')"
+      screens: {
+        s: '360px',
+        '2s': '600px',
+        m: '768px',
+        l: '1024px',
+        xl: '1440px',
+        xxl: '1920px'
       },
-      fontFamily: {
-        sans: ['var(--font-sans)', ...fontFamily.sans]
+      container: {
+        center: true,
+        padding: '1.5rem',
+        screens: {
+          s: '100%',
+          l: '100%',
+          xl: '1200px'
+        }
       },
       colors: {
         border: 'hsl(var(--border))',
@@ -32,13 +35,12 @@ const config = {
           DEFAULT: 'hsl(var(--primary))',
           foreground: 'hsl(var(--primary-foreground))'
         },
+        primaryDark: {
+          DEFAULT: 'hsl(var(--primary-dark))'
+        },
         secondary: {
           DEFAULT: 'hsl(var(--secondary))',
           foreground: 'hsl(var(--secondary-foreground))'
-        },
-        success: {
-          DEFAULT: 'hsl(var(--success))',
-          foreground: 'hsl(var(--success-foreground))'
         },
         destructive: {
           DEFAULT: 'hsl(var(--destructive))',
@@ -51,6 +53,12 @@ const config = {
         accent: {
           DEFAULT: 'hsl(var(--accent))',
           foreground: 'hsl(var(--accent-foreground))'
+        },
+        navy: {
+          DEFAULT: 'hsl(var(--navy))'
+        },
+        subtleBlack: {
+          DEFAULT: 'hsl(var(--subtleBlack))'
         },
         popover: {
           DEFAULT: 'hsl(var(--popover))',
@@ -79,10 +87,30 @@ const config = {
       animation: {
         'accordion-down': 'accordion-down 0.2s ease-out',
         'accordion-up': 'accordion-up 0.2s ease-out'
+      },
+      fontSize: {
+        base: '18px'
+      },
+      fontFamily: {
+        sans: ['var(--font-roboto)', 'sans-serif'], // Set default font to Roboto
+        oswald: ['var(--font-oswald)'],
+        roboto: ['var(--font-roboto)']
       }
     }
   },
-  plugins: [require('tailwindcss-animate'), require('@tailwindcss/typography')]
-}
+  plugins: [
+    require('tailwindcss-animate'),
+    function addBase({ addBase, theme }: PluginAPI) {
+      addBase({
+        body: {
+          fontFamily: theme('fontFamily.sans'),
+          fontSize: theme('fontSize.base'),
+          color: theme('colors.gray.700')
+        },
+        'h1, h2, h3, h4, h5, h6': { fontFamily: theme('fontFamily.oswald') }
+      })
+    }
+  ]
+} satisfies Config
 
 export default config

@@ -1,49 +1,65 @@
-import { SignedIn } from '@/components/auth'
-import { SignedOut } from '@/components/auth'
-import Container from '@/components/container'
-import { Badge } from '@/components/ui/badge'
+import React from 'react'
 import { Button } from '@/components/ui/button'
-import Image from 'next/image'
 import Link from 'next/link'
+import Image from 'next/image'
+import { Tv2Icon } from 'lucide-react'
 
-export function HeroSection() {
+export const HeroSection = () => {
   return (
-    <>
-      <Container>
-        <div className="flex flex-col md:flex-row gap-y-14 w-full justify-between">
-          <div className="">
-            <Badge className="text-sm md:text-base">Discover like-minded individuals</Badge>
-            <h1 className="text-5xl md:text-7xl max-w-3xl mt-10 leading-[1.2] font-semibold">
-              Create and Discover New Hobby Groups
-            </h1>
-            <p className="mt-5 text-gray-500 text-lg max-w-[600px]">
-              Our online service makes it easy to connect with others who share your interests, whether it's hiking,
-              painting, or playing soccer. Create or join a group, schedule meetups, and enjoy pursuing your passions
-              with new friends by your side. Start building your community today!
-            </p>
-            <div className="space-y-4 sm:flex sm:space-y-0 sm:space-x-4 mt-10">
-              <SignedIn>
-                <Button asChild>
-                  <Link href={'/dashboard'}>View Dashboard</Link>
+    <section
+      className="relative hero h-screen flex justify-center items-center bg-[url('/hero_mobile_2.jpg')] l:bg-[url('/hero_desktop_2.jpg')] bg-center l:bg-right bg-cover bg-no-repeat"
+      id="hero"
+    >
+      <div className="container">
+        <div className="h-full text-center z-10 text-black">
+          <div className="content relative flex flex-col l:flex-row items-center justify-center">
+            <Image
+              className="hidden l:block absolute l:top-[-160px] l:right-[230px] l:rotate-[130deg] z-10"
+              src="/hero_arrow.svg"
+              alt="Logo Image"
+              width={200}
+              height={100}
+              priority
+            />
+            <div className="hero-text text-center l:text-left">
+              <h1 className="text-3xl m:text-5xl font-bold l:!leading-[60px]">
+                Champion Dreams: From Rookie to <span className="relative text-primary font-bold">Pro Star</span>
+              </h1>
+              <h2 className="text-2xl m:text-4xl mt-5 mb-10 l:!leading-[45px]">
+                Susține tineri sportivi. <br className="hidden l:block" />
+                Alimentează-le succesul. <br className="hidden l:block" />
+                Împărtășește faima.
+              </h2>
+              <div className="buttons flex flex-col l:flex-row justify-center l:justify-start items-center gap-4">
+                <Button className="bg-primary hover:bg-orange-600 w-[200px] inline-flex items-center" asChild>
+                  <Link href="/join">Alătură-te acum</Link>
                 </Button>
-              </SignedIn>
-
-              <SignedOut>
-                <Button asChild>
-                  <Link href={'/sign-in'}>Create an Account</Link>
+                <Button variant="outline" className="bg-transparent border-black w-[200px] inline-flex items-center">
+                  <Tv2Icon className="mr-2" /> Vezi Intro
                 </Button>
-              </SignedOut>
+              </div>
+            </div>
+            <div className="hero-graphic mt-5 l:mt-0">
+              <Image
+                className="relative tranistion-all rounded-t-md hidden l:block"
+                src="/hero_graphic.svg"
+                alt="Logo Image"
+                width={1000}
+                height={100}
+                priority
+              />
+              <Image
+                className="relative rounded-t-md block l:hidden"
+                src="/hero_graphic_mobile.svg"
+                alt="Logo Image"
+                width={1400}
+                height={100}
+                priority
+              />
             </div>
           </div>
-          <Image
-            className="rounded-xl w-[400px] h-[400px]"
-            width="200"
-            height="200"
-            src="/group.jpeg"
-            alt="hero image"
-          />
         </div>
-      </Container>
-    </>
+      </div>
+    </section>
   )
 }
