@@ -104,8 +104,7 @@ const config = {
       addBase({
         body: {
           fontFamily: theme('fontFamily.sans'),
-          fontSize: theme('fontSize.base'),
-          color: theme('colors.gray.700')
+          fontSize: theme('fontSize.base')
         },
         'h1, h2, h3, h4, h5, h6': { fontFamily: theme('fontFamily.oswald') }
       })
