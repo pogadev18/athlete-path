@@ -11,6 +11,7 @@ import { TheProblemSection } from '@/app/(landing)/_sections/the-problem'
 import { appConfig } from '@/app-config'
 import { getUserPlanUseCase } from '@/use-cases/subscriptions'
 import { getCurrentUser } from '@/lib/session'
+import { Maintenance } from '../maintenance'
 
 export default async function Home() {
   if (appConfig.mode === 'comingSoon') {
@@ -18,11 +19,7 @@ export default async function Home() {
   }
 
   if (appConfig.mode === 'maintenance') {
-    return (
-      <div>
-        <h1>Maintenance</h1>
-      </div>
-    )
+    return <Maintenance />
   }
 
   if (appConfig.mode === 'live') {
