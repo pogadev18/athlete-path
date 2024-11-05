@@ -72,9 +72,9 @@ export default async function RootLayout({
           </Suspense>
           <NextTopLoader />
           <div className="flex flex-col w-full">
-            {appConfig.mode === 'live' && <Header />}
+            {/* {appConfig.mode === 'live' && <Header />} */}
             <div>{children}</div>
-            {appConfig.mode === 'comingSoon' ? <ComingSoonFooter /> : <Footer />}
+            {/* {appConfig.mode === 'comingSoon' ? <ComingSoonFooter /> : <Footer />} */}
           </div>
         </Providers>
         <Toaster />
