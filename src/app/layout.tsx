@@ -64,7 +64,7 @@ export default async function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning className={`${oswalad.variable} ${roboto.variable} !scroll-smooth`}>
-      <body className={cn('min-h-screen bg-background antialiased')}>
+      <body className={cn('min-h-screen antialiased')}>
         <Providers>
           <Suspense>
             <PostHogPageView />
