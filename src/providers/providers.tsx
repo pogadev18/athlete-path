@@ -3,7 +3,6 @@
 import posthog from 'posthog-js'
 import { PostHogProvider } from 'posthog-js/react'
 import { ReactNode } from 'react'
-import { ThemeProvider } from './theme-provider'
 import { env } from '@/env'
 import { RootProvider } from 'fumadocs-ui/provider'
 
@@ -17,9 +16,7 @@ if (typeof window !== 'undefined') {
 export function Providers({ children }: { children: ReactNode }) {
   return (
     <RootProvider>
-      <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
-        <PostHogProvider client={posthog}>{children}</PostHogProvider>
-      </ThemeProvider>
+      <PostHogProvider client={posthog}>{children}</PostHogProvider>
     </RootProvider>
   )
 }
