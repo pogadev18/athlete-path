@@ -2,7 +2,8 @@ import React from 'react'
 import { Button } from '@/components/ui/button'
 import Link from 'next/link'
 import Image from 'next/image'
-import { Tv2Icon, ChevronRight, Users, Star, Heart, Quote } from 'lucide-react'
+import { Tv2Icon, ChevronRight, Users, Star, Heart, Quote, InfoIcon } from 'lucide-react'
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip'
 
 const ExpenseList = () => {
   const expenses = [
@@ -34,12 +35,12 @@ const ExpenseList = () => {
       {/* Expenses List */}
       <div className="space-y-4">
         {expenses.map((expense, index) => (
-          <div key={index} className="grid grid-cols-[auto,1fr,auto] gap-2 items-start">
+          <div key={index} className="grid grid-cols-[auto,1fr,auto] items-center">
             <span className="text-orange-700">
               <ChevronRight />
             </span>
-            <span className="text-gray-800 leading-tight text-left l:text-xl">{expense.title}</span>
-            <span className="text-gray-800 whitespace-nowrap">{expense.amount} €</span>
+            <p className="leading-tight text-left l:text-xl">{expense.title}</p>
+            <p className="whitespace-nowrap">{expense.amount} €</p>
           </div>
         ))}
       </div>
@@ -57,8 +58,8 @@ const ExpenseList = () => {
 
       {/* Progress Section */}
       <div className="bg-orange-50/50 rounded-lg p-3 sm:p-4">
-        <div className="flex justify-between mb-2 font-bold">
-          <span className="text-gray-700">Progres</span>
+        <div className="flex justify-between mb-2">
+          <p>Progres</p>
           <span className="text-orange-700">{progressPercentage.toFixed(0)}%</span>
         </div>
         <div className="h-2 bg-gray-300 rounded-full mb-2">
@@ -67,7 +68,7 @@ const ExpenseList = () => {
             style={{ width: `${progressPercentage}%` }}
           />
         </div>
-        <div className="flex justify-between text-sm text-gray-600 font-bold">
+        <div className="flex justify-between text-sm">
           <span>{amountRaised} € strânși</span>
           <span className="whitespace-nowrap">din {totalNeeded.toLocaleString()} €</span>
         </div>
@@ -80,11 +81,19 @@ const SocialProof = () => {
   return (
     <div className="pt-2">
       {/* Stats Bar with Icons */}
-      <div className="flex flex-col l:flex-row l:items-center justify-center gap-3 l:gap-6 text-sm text-gray-600 mb-8 bg-white/50 py-3 px-3 l:px-0 rounded-lg">
-        <div className="flex items-center gap-2">
-          <Star size={16} className="text-orange-700" />
-          <span>Early Access Program</span>
-        </div>
+      <div className="flex flex-col l:flex-row l:items-center justify-center gap-3 l:gap-6 text-sm mb-8 bg-white/50 py-3 px-3 l:px-0 rounded-lg">
+        <TooltipProvider>
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <div className="flex items-center gap-2 underline">
+                <InfoIcon size={16} className="text-orange-700" />
+                <span className="font-medium">Program Fondator </span>
+              </div>
+            </TooltipTrigger>
+            <TooltipContent>Primii 20 de sportivi și susținători beneficiază de avantaje exclusive.</TooltipContent>
+          </Tooltip>
+        </TooltipProvider>
+
         <div className="flex items-center gap-2">
           <Users size={16} className="text-orange-700" />
           <span>3 Atleți</span>
@@ -100,11 +109,11 @@ const SocialProof = () => {
         {/* Testimonial 1 */}
         <div className="bg-white/50 p-4 rounded-lg relative">
           <Quote size={16} className="absolute text-orange-700/20 top-2 left-2" />
-          <blockquote className="text-sm text-gray-700 pt-3">
+          <blockquote className="text-sm pt-3">
             <p className="mb-3">
               "Sunt mândru să pot susține următoarea generație de campioni. Fiecare contribuție contează."
             </p>
-            <footer className="text-gray-500 text-xs flex items-center gap-2">
+            <footer className="text-sm flex items-center gap-2">
               <div className="w-6 h-6 rounded-full bg-orange-700/10 flex items-center justify-center">
                 <span className="text-orange-700 font-medium">A</span>
               </div>
@@ -116,11 +125,11 @@ const SocialProof = () => {
         {/* Testimonial 2 */}
         <div className="bg-white/50 p-4 rounded-lg relative">
           <Quote size={16} className="absolute text-orange-700/20 top-2 left-2" />
-          <blockquote className="text-sm text-gray-700 pt-3">
+          <blockquote className="text-sm pt-3">
             <p className="mb-3">
               "Am văzut determinarea acestor atleți și știu că investiția în ei va aduce rezultate."
             </p>
-            <footer className="text-gray-500 text-xs flex items-center gap-2">
+            <footer className="text-sm flex items-center gap-2">
               <div className="w-6 h-6 rounded-full bg-orange-700/10 flex items-center justify-center">
                 <span className="text-orange-700 font-medium">M</span>
               </div>
@@ -158,8 +167,8 @@ export const HeroSection = () => {
             />
             <div className="hero-text text-center l:text-left">
               <h1 className="text-3xl m:text-5xl font-bold l:!leading-[60px]">
-                De la Pasiune la Glorie: Costruim Următoarea Generație de
-                <span className="relative text-primary font-bold">&nbsp;Campioni</span>
+                De la pasiune la glorie: construim următoarea generație de
+                <span className="relative text-orange-700 font-bold">&nbsp;campioni</span>
               </h1>
               <h2 className="text-2xl m:text-4xl mt-5 mb-10 l:!leading-[50px]">
                 Susține viitorii campioni. <br className="hidden l:block" />
@@ -171,7 +180,7 @@ export const HeroSection = () => {
                   className="bg-primary hover:bg-orange-600 w-[290px] l:w-[200px] inline-flex items-center"
                   asChild
                 >
-                  <Link href="/join">Susține un atlet</Link>
+                  <Link href="/#athletes">Susține un atlet</Link>
                 </Button>
                 <Button variant="outline" className="bg-transparent border-black w-[290px] inline-flex items-center">
                   <Tv2Icon className="mr-2" /> Vezi cum funcționează în 60 de secunde

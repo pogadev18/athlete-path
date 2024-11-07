@@ -25,6 +25,14 @@ const nextConfig = {
         pathname: '**'
       },
       {
+        hostname: 'images.unsplash.com',
+        protocol: 'https'
+      },
+      {
+        hostname: 'plus.unsplash.com',
+        protocol: 'https'
+      },
+      {
         protocol: 'https',
         hostname: 'avatars.githubusercontent.com',
         port: '',

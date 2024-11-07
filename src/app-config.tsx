@@ -1,7 +1,7 @@
 export const appConfig: {
   mode: 'comingSoon' | 'maintenance' | 'live'
 } = {
-  mode: 'maintenance'
+  mode: 'live'
 }
 
 export const protectedRoutes = ['/purchases', '/dashboard']
