@@ -90,23 +90,22 @@ const SocialProof = () => {
                 <span className="font-medium">Program Fondator </span>
               </div>
             </TooltipTrigger>
-            <TooltipContent>Primii 20 de sportivi și susținători beneficiază de avantaje exclusive.</TooltipContent>
+            <TooltipContent>Primii 15 sportivi și susținători beneficiază de avantaje exclusive.</TooltipContent>
           </Tooltip>
         </TooltipProvider>
 
         <div className="flex items-center gap-2">
           <Users size={16} className="text-orange-700" />
-          <span>3 Atleți</span>
+          <span>3 / 15 Atleți</span>
         </div>
         <div className="flex items-center gap-2">
           <Heart size={16} className="text-orange-700" />
-          <span>5 Susținători</span>
+          <span>5 / 15 Susținători</span>
         </div>
       </div>
 
       {/* Testimonials with Enhanced Visual Elements */}
-      <div className="grid grid-cols-2 gap-4">
-        {/* Testimonial 1 */}
+      {/* <div className="grid grid-cols-2 gap-4">
         <div className="bg-white/50 p-4 rounded-lg relative">
           <Quote size={16} className="absolute text-orange-700/20 top-2 left-2" />
           <blockquote className="text-sm pt-3">
@@ -122,7 +121,6 @@ const SocialProof = () => {
           </blockquote>
         </div>
 
-        {/* Testimonial 2 */}
         <div className="bg-white/50 p-4 rounded-lg relative">
           <Quote size={16} className="absolute text-orange-700/20 top-2 left-2" />
           <blockquote className="text-sm pt-3">
@@ -137,7 +135,7 @@ const SocialProof = () => {
             </footer>
           </blockquote>
         </div>
-      </div>
+      </div> */}
 
       {/* Optional Trust Indicators */}
       {/* <div className="flex items-center justify-center gap-2 mt-6 text-xs text-gray-500">
@@ -151,7 +149,7 @@ const SocialProof = () => {
 export const HeroSection = () => {
   return (
     <section
-      className="relative py-10 l:py-0 hero l:h-screen flex justify-center items-center bg-[url('/hero_mobile_2.jpg')] l:bg-[url('/hero_desktop_2.jpg')] bg-center l:bg-right bg-cover bg-no-repeat"
+      className="relative py-10 l:py-0 hero l:h-screen flex justify-center items-center bg-gradient-to-r from-slate-50 to-slate-200"
       id="hero"
     >
       <div className="container">
