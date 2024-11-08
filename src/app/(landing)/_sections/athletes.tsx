@@ -5,8 +5,7 @@ import { AthleteCard } from '@/components/athlete-card'
 const athletes = [
   {
     name: 'Maria Popescu',
-    imageSrc:
-      'https://images.unsplash.com/photo-1583155778358-9da4eb5e0c1d?q=80&w=2344&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
+    imageSrc: '',
     imageAlt: 'Maria Popescu',
     age: '12',
     sport: 'Gimnastică Artistică',
@@ -21,8 +20,7 @@ const athletes = [
   },
   {
     name: 'Alex Mureșan',
-    imageSrc:
-      'https://images.unsplash.com/photo-1461897104016-0b3b00cc81ee?q=80&w=2340&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
+    imageSrc: '',
     imageAlt: 'Alex Mureșan',
     age: '16',
     sport: 'Atletism',
@@ -38,8 +36,7 @@ const athletes = [
   },
   {
     name: 'Vlad Dumitriu',
-    imageSrc:
-      'https://plus.unsplash.com/premium_photo-1701030722930-2d2182df09a7?q=80&w=2342&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
+    imageSrc: '',
     imageAlt: 'Vlad Dumitriu',
     age: '15',
     sport: 'Înot',
@@ -71,6 +68,7 @@ export type Athlete = {
 export const AthletesSection = () => {
   return (
     <SectionWrapper
+      fullHeightOnDesktop
       id="athletes"
       title="Descoperă sportivii care scriu istorie"
       subtitle="Fiecare dintre ei are un vis. Tu poți face diferența."

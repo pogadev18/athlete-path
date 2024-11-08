@@ -8,6 +8,7 @@ import { getUserPlanUseCase } from '@/use-cases/subscriptions'
 import { getCurrentUser } from '@/lib/session'
 import { Maintenance } from '../maintenance'
 import { AthletesSection } from './_sections/athletes'
+import { HowItWorksSection } from './_sections/how-it-works'
 
 export default async function Home() {
   if (appConfig.mode === 'comingSoon') {
@@ -26,6 +27,7 @@ export default async function Home() {
       <div>
         <HeroSection />
         <AthletesSection />
+        <HowItWorksSection />
       </div>
     )
   }

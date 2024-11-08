@@ -1,7 +1,6 @@
 import React, { FC } from 'react'
 import { User, ChevronRight } from 'lucide-react'
 import { Button } from './ui/button'
-import Image from 'next/image'
 
 import type { Athlete } from '@/app/(landing)/_sections/athletes'
 
@@ -23,13 +22,7 @@ export const AthleteCard: FC<AthleteCardProps> = ({
   <div className="bg-white rounded-xl shadow-md overflow-hidden">
     {/* Image placeholder */}
     <div className="relative h-0 pb-[66.67%] overflow-hidden">
-      <Image
-        src={imageSrc}
-        width={400}
-        height={300}
-        alt={imageAlt}
-        className="absolute inset-0 w-full h-full object-cover object-center hover:scale-105 transition-transform"
-      />
+      <User className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-16 h-16 text-gray-300" />
     </div>
 
     {/* Content */}
