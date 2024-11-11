@@ -74,67 +74,109 @@ export const PaymentMethod = ({ athlete, supportDetails, onBack, onContinue }: P
   }
 
   return (
-    <div className="max-w-2xl mx-auto">
-      {/* Top Bar */}
-      <div className="flex items-center justify-between mb-6">
-        <button onClick={onBack} className="flex items-center text-gray-600 hover:text-gray-800 transition-colors">
-          <ChevronLeft className="w-5 h-5 mr-1" />
-          Înapoi
-        </button>
-        <span className="text-sm text-gray-500">Pasul 2 din 3</span>
-      </div>
+    <div className="flex flex-col h-full">
+      {/* Fixed Header */}
+      <div className="sticky top-0 bg-white -mt-2 -mx-6 px-6 py-10 border-b">
+        <div className="flex items-center justify-between">
+          <button onClick={onBack} className="flex items-center text-gray-600">
+            <ChevronLeft className="w-5 h-5" />
+            <span>Înapoi</span>
+          </button>
+          <span className="text-sm text-gray-500">Pasul 2 din 3</span>
+        </div>
 
-      {/* Summary Box */}
-      <div className="bg-orange-50 rounded-xl p-6 mb-8">
-        <div className="flex items-center gap-4 mb-4">
-          <div className="w-12 h-12 bg-white rounded-full flex items-center justify-center">
-            <User className="w-6 h-6 text-gray-400" />
+        {/* Athlete Mini Profile */}
+        <div className="mt-6 flex items-center gap-3">
+          <div className="w-10 h-10 bg-gray-100 rounded-full flex items-center justify-center">
+            <User className="w-5 h-5 text-gray-400" />
           </div>
           <div>
-            <h3 className="font-medium">
-              {athlete.name} | {athlete.sport}
-            </h3>
-            <p className="text-gray-600 text-left mt-1">
-              Suma aleasă: <span className="font-medium">{supportDetails.amount.toLocaleString()}€</span>
-            </p>
+            <h3 className="font-medium">{athlete.name}</h3>
+            <p className="text-sm text-gray-600">{athlete.sport}</p>
           </div>
+        </div>
+
+        <p className="text-gray-600 mt-5">
+          Suma aleasă: <span className="font-medium">{supportDetails.amount}€</span>
+        </p>
+      </div>
+
+      {/* Scrollable Content */}
+      <div className="flex-1 overflow-y-auto py-6">
+        <h2 className="text-xl font-semibold mb-6">Alege metoda de plată:</h2>
+
+        {/* Payment Options */}
+        <div className="space-y-4">
+          {/* Card Payment Option */}
+          <button
+            onClick={() => setSelectedMethod('card')}
+            className={`
+              w-full p-4 rounded-xl border-2 flex items-center gap-4
+              transition-all duration-200
+              ${
+                selectedMethod === 'card' ? 'border-orange-500 bg-orange-50' : 'border-gray-200 hover:border-orange-200'
+              }
+            `}
+          >
+            <CreditCard className="w-6 h-6 text-gray-600" />
+            <div className="flex-1 text-left">
+              <p className="font-medium">Card Bancar</p>
+              <p className="text-sm text-gray-500">Plată sigură prin Stripe</p>
+            </div>
+            <div
+              className={`
+              w-5 h-5 rounded-full border-2
+              transition-all duration-200
+              ${selectedMethod === 'card' ? 'border-orange-500 bg-orange-500' : 'border-gray-300'}
+            `}
+            >
+              {selectedMethod === 'card' && <div className="w-full h-full rounded-full bg-white scale-[0.4]" />}
+            </div>
+          </button>
+
+          {/* PayPal Option */}
+          <button
+            onClick={() => setSelectedMethod('paypal')}
+            className={`
+              w-full p-4 rounded-xl border-2 flex items-center gap-4
+              transition-all duration-200
+              ${
+                selectedMethod === 'paypal'
+                  ? 'border-orange-500 bg-orange-50'
+                  : 'border-gray-200 hover:border-orange-200'
+              }
+            `}
+          >
+            <div className="w-6 h-6 flex items-center justify-center">
+              <CreditCard className="w-5 h-5 text-[#00457C]" />
+            </div>
+            <div className="flex-1 text-left">
+              <p className="font-medium">PayPal</p>
+              <p className="text-sm text-gray-500">Conectare cu contul PayPal</p>
+            </div>
+            <div
+              className={`
+              w-5 h-5 rounded-full border-2
+              transition-all duration-200
+              ${selectedMethod === 'paypal' ? 'border-orange-500 bg-orange-500' : 'border-gray-300'}
+            `}
+            >
+              {selectedMethod === 'paypal' && <div className="w-full h-full rounded-full bg-white scale-[0.4]" />}
+            </div>
+          </button>
         </div>
       </div>
 
-      {/* Payment Methods */}
-      <div className="space-y-6">
-        <h2 className="text-xl font-semibold">Alege metoda de plată:</h2>
-
-        <PaymentMethodCard
-          type="card"
-          isSelected={selectedMethod === 'card'}
-          onSelect={() => setSelectedMethod('card')}
-        />
-
-        <PaymentMethodCard
-          type="paypal"
-          isSelected={selectedMethod === 'paypal'}
-          onSelect={() => setSelectedMethod('paypal')}
-        />
-      </div>
-
-      {/* Continue Button */}
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{
-          opacity: selectedMethod ? 1 : 0,
-          y: selectedMethod ? 0 : 20
-        }}
-        className="mt-8"
-      >
+      {/* Fixed Footer */}
+      <div className="sticky bottom-0 -mx-6 px-6 py-4 bg-white border-t">
         <Button
-          onClick={handleContinue}
+          onClick={() => selectedMethod && onContinue(selectedMethod)}
           disabled={!selectedMethod}
-          className="w-full bg-orange-500 hover:bg-orange-600 text-white py-3 rounded-lg font-medium"
+          className="w-full bg-orange-500 hover:bg-orange-600 text-white"
         >
-          {selectedMethod === 'card' ? 'Continuă cu card bancar' : 'Continuă cu PayPal'}
+          {selectedMethod === 'card' ? 'Continuă cu plata' : 'Continuă cu PayPal'}
         </Button>
-      </motion.div>
+      </div>
     </div>
   )
 }

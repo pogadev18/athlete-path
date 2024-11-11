@@ -16,7 +16,7 @@ type SupportOptionCardProps = {
 export const SupportOptionCard = ({ option, isSelected, onSelect }: SupportOptionCardProps) => {
   return (
     <motion.div
-      whileHover={{ scale: 1.02 }}
+      whileHover={{ scale: 1.0 }}
       whileTap={{ scale: 0.98 }}
       onClick={() => onSelect(option)}
       className={`

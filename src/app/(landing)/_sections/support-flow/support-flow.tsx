@@ -1,7 +1,7 @@
 'use client'
 
 import { AnimatePresence, motion } from 'framer-motion'
-
+import { Sheet, SheetContent, SheetHeader, SheetTitle } from '@/components/ui/sheet'
 import { useState } from 'react'
 
 import type { Athlete } from './steps/athletes-grid'
@@ -45,90 +45,62 @@ const pageTransition = {
 
 export const SupportFlowSection = () => {
   const [selectedAthlete, setSelectedAthlete] = useState<SelectedAthlete | null>(null)
-  const [direction, setDirection] = useState(0)
 
-  const handleAthleteSelect = (athlete: Athlete) => {
-    setDirection(1) // Moving forward
-    setSelectedAthlete({ athlete, step: 1 })
-  }
+  const renderContent = () => {
+    if (!selectedAthlete) return null
 
-  const handleSupportSelect = (option: SupportOption | null, amount: number) => {
-    setDirection(1)
-    setSelectedAthlete((prev) => (prev ? { ...prev, step: 2, selectedSupport: { option, amount } } : null))
-  }
-
-  const handlePaymentSelect = (method: 'card' | 'paypal') => {
-    setDirection(1)
-    setSelectedAthlete((prev) => (prev ? { ...prev, step: 3, paymentMethod: method } : null))
-  }
-
-  const handleBack = () => {
-    setDirection(-1)
-    if (selectedAthlete?.step === 2) {
-      setSelectedAthlete((prev) => (prev ? { ...prev, step: 1 } : null))
-    } else {
-      setSelectedAthlete(null)
+    switch (selectedAthlete.step) {
+      case 1:
+        return (
+          <SupportSelection
+            athlete={selectedAthlete.athlete}
+            onBack={() => setSelectedAthlete(null)}
+            onContinue={(option, amount) =>
+              setSelectedAthlete((prev) => (prev ? { ...prev, step: 2, selectedSupport: { option, amount } } : null))
+            }
+          />
+        )
+      case 2:
+        return (
+          <PaymentMethod
+            athlete={selectedAthlete.athlete}
+            supportDetails={selectedAthlete.selectedSupport!}
+            onBack={() => setSelectedAthlete((prev) => (prev ? { ...prev, step: 1 } : null))}
+            onContinue={(method) =>
+              setSelectedAthlete((prev) => (prev ? { ...prev, step: 3, paymentMethod: method } : null))
+            }
+          />
+        )
+      case 3:
+        return (
+          <EarlyAccess
+            athlete={selectedAthlete.athlete}
+            supportDetails={selectedAthlete.selectedSupport!}
+            onReset={() => setSelectedAthlete(null)}
+          />
+        )
     }
   }
 
   return (
-    <div className="relative">
-      <AnimatePresence mode="wait" custom={direction}>
-        {!selectedAthlete ? (
-          <motion.div
-            key="athletes-grid"
-            custom={direction}
-            variants={pageVariants}
-            initial="initial"
-            animate="animate"
-            exit="exit"
-            transition={pageTransition}
-          >
-            <AthletesGrid onAthleteSelect={handleAthleteSelect} />
-          </motion.div>
-        ) : selectedAthlete.step === 1 ? (
-          <motion.div
-            key="support-selection"
-            custom={direction}
-            variants={pageVariants}
-            initial="initial"
-            animate="animate"
-            exit="exit"
-            transition={pageTransition}
-          >
-            <SupportSelection athlete={selectedAthlete.athlete} onBack={handleBack} onContinue={handleSupportSelect} />
-          </motion.div>
-        ) : selectedAthlete.step === 2 ? (
-          <motion.div
-            key="payment-method"
-            custom={direction}
-            variants={pageVariants}
-            initial="initial"
-            animate="animate"
-            exit="exit"
-            transition={pageTransition}
-          >
-            <PaymentMethod
-              athlete={selectedAthlete.athlete}
-              supportDetails={selectedAthlete.selectedSupport!}
-              onBack={handleBack}
-              onContinue={handlePaymentSelect}
-            />
-          </motion.div>
-        ) : (
-          <motion.div
-            key="early-access"
-            custom={direction}
-            variants={pageVariants}
-            initial="initial"
-            animate="animate"
-            exit="exit"
-            transition={pageTransition}
-          >
-            <EarlyAccess athlete={selectedAthlete.athlete} supportDetails={selectedAthlete.selectedSupport!} />
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </div>
+    <>
+      {/* Grid is always visible in background */}
+      <AthletesGrid onAthleteSelect={(athlete) => setSelectedAthlete({ athlete, step: 1 })} />
+
+      {/* Sheet for the flow */}
+      <Sheet
+        open={!!selectedAthlete}
+        onOpenChange={(open) => {
+          if (!open) setSelectedAthlete(null)
+        }}
+      >
+        <SheetContent
+          side="bottom"
+          className="h-[90dvh] overflow-y-auto m:h-[90vh] m:max-w-3xl m:mx-auto m:rounded-t-[20px]"
+        >
+          {renderContent()}
+        </SheetContent>
+      </Sheet>
+    </>
   )
 }

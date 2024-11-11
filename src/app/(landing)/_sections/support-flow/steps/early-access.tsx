@@ -1,8 +1,10 @@
 import { motion, AnimatePresence } from 'framer-motion'
-import { Check, PartyPopper, User } from 'lucide-react'
+import { Check, PartyPopper, User, ArrowLeft } from 'lucide-react'
 import type { Athlete } from './athletes-grid'
+
 import type { SupportOption } from '../components/support-option-card'
 import { NewsletterForm } from '@/app/(coming-soon)/newsletter-form'
+import { Button } from '@/components/ui/button'
 
 type EarlyAccessProps = {
   athlete: Athlete
@@ -10,6 +12,7 @@ type EarlyAccessProps = {
     option: SupportOption | null
     amount: number
   }
+  onReset: () => void
 }
 
 const successVariants = {
@@ -25,7 +28,7 @@ const successVariants = {
   }
 }
 
-export const EarlyAccess = ({ athlete, supportDetails }: EarlyAccessProps) => {
+export const EarlyAccess = ({ athlete, supportDetails, onReset }: EarlyAccessProps) => {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()
     if (email) {
@@ -78,6 +81,16 @@ export const EarlyAccess = ({ athlete, supportDetails }: EarlyAccessProps) => {
               <span>{text}</span>
             </div>
           ))}
+        </div>
+        <div>
+          <Button
+            onClick={onReset}
+            variant="ghost"
+            className="mt-4 text-gray-600 hover:text-gray-800 flex items-center gap-2"
+          >
+            <ArrowLeft className="w-4 h-4" />
+            Vezi și alți sportivi
+          </Button>
         </div>
       </div>
     </div>
