@@ -12,6 +12,7 @@ type PaymentMethodProps = {
     amount: number
   }
   onBack: () => void
+  onContinue: (method: 'card' | 'paypal') => void
 }
 
 type PaymentType = 'card' | 'paypal'
@@ -63,13 +64,12 @@ const PaymentMethodCard = ({
   </motion.div>
 )
 
-export const PaymentMethod = ({ athlete, supportDetails, onBack }: PaymentMethodProps) => {
+export const PaymentMethod = ({ athlete, supportDetails, onBack, onContinue }: PaymentMethodProps) => {
   const [selectedMethod, setSelectedMethod] = useState<PaymentType | null>(null)
 
   const handleContinue = () => {
     if (selectedMethod) {
-      // Handle payment initiation
-      console.log('Processing payment with:', selectedMethod)
+      onContinue(selectedMethod)
     }
   }
 
@@ -95,7 +95,7 @@ export const PaymentMethod = ({ athlete, supportDetails, onBack }: PaymentMethod
               {athlete.name} | {athlete.sport}
             </h3>
             <p className="text-gray-600 text-left mt-1">
-              Suma aleasă: <span className="font-medium">{supportDetails.amount}€</span>
+              Suma aleasă: <span className="font-medium">{supportDetails.amount.toLocaleString()}€</span>
             </p>
           </div>
         </div>

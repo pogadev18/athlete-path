@@ -45,7 +45,7 @@ export const SupportSelection = ({ athlete, onBack, onContinue }: SupportSelecti
 
   const isValidAmount = (amount: string) => {
     const num = Number(amount)
-    return !isNaN(num) && num > 0 && num <= 1000 // adjust the max amount as needed
+    return !isNaN(num) && num > 0 && num <= 10000 // adjust the max amount as needed
   }
 
   return (
@@ -77,7 +77,8 @@ export const SupportSelection = ({ athlete, onBack, onContinue }: SupportSelecti
         <div className="flex justify-between text-sm mb-1">
           <span>Progres</span>
           <span className="text-orange-700">
-            {athlete.progress}% din {athlete.needs.reduce((acc, need) => acc + need.amount, 0).toLocaleString()}€ strânși
+            {athlete.progress}% din {athlete.needs.reduce((acc, need) => acc + need.amount, 0).toLocaleString()}€
+            strânși
           </span>
         </div>
         <div className="h-2 bg-gray-200 rounded-full">
@@ -104,16 +105,17 @@ export const SupportSelection = ({ athlete, onBack, onContinue }: SupportSelecti
 
         {/* Custom Amount Section */}
         <div className="text-center">
-          <p className="text-gray-500 mb-4">SAU</p>
+          <p className="text-gray-500 mb-4 font-bold">SAU INTRODU SUMA DORITĂ</p>
           <div className="max-w-xs mx-auto">
             <div className="relative">
-              <label htmlFor="custom-amount" className="text-center block text-sm mb-1">
-                Altă sumă
+              <label htmlFor="custom-amount" className="text-left block text-sm mb-1">
+                Vreau să susțin cu
               </label>
               <input
                 id="custom-amount"
                 type="number"
                 value={customAmount}
+                placeholder='ex: "12"'
                 onChange={(e) => {
                   setSelectedOption(null)
                   setCustomAmount(e.target.value)
@@ -140,7 +142,7 @@ export const SupportSelection = ({ athlete, onBack, onContinue }: SupportSelecti
             disabled={!selectedOption && !isValidAmount(customAmount)}
             className="w-full max-w-xs mx-auto bg-orange-500 hover:bg-orange-600 text-white py-3 rounded-lg font-medium"
           >
-            Continuă cu {selectedOption?.amount || customAmount}€
+            Continuă cu {selectedOption?.amount.toLocaleString() || Number(customAmount).toLocaleString()}€
           </Button>
         </motion.div>
       </div>

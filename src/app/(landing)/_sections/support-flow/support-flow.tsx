@@ -8,9 +8,10 @@ import type { Athlete } from './steps/athletes-grid'
 import type { SupportOption } from './components/support-option-card'
 
 // steps
-import { AthletesGrid } from './steps/athletes-grid' // step 0
+import { AthletesGrid } from './steps/athletes-grid' // step 0 (initial view)
 import { SupportSelection } from './steps/support-selection' // step 1
 import { PaymentMethod } from './steps/payment-method' // step 2
+import { EarlyAccess } from './steps/early-access' // step 3
 
 export type SelectedAthlete = {
   athlete: Athlete
@@ -19,6 +20,7 @@ export type SelectedAthlete = {
     option: SupportOption | null
     amount: number
   }
+  paymentMethod?: 'card' | 'paypal'
 }
 
 // Animation variants for smoother transitions
@@ -53,6 +55,11 @@ export const SupportFlowSection = () => {
   const handleSupportSelect = (option: SupportOption | null, amount: number) => {
     setDirection(1)
     setSelectedAthlete((prev) => (prev ? { ...prev, step: 2, selectedSupport: { option, amount } } : null))
+  }
+
+  const handlePaymentSelect = (method: 'card' | 'paypal') => {
+    setDirection(1)
+    setSelectedAthlete((prev) => (prev ? { ...prev, step: 3, paymentMethod: method } : null))
   }
 
   const handleBack = () => {
@@ -91,7 +98,7 @@ export const SupportFlowSection = () => {
           >
             <SupportSelection athlete={selectedAthlete.athlete} onBack={handleBack} onContinue={handleSupportSelect} />
           </motion.div>
-        ) : (
+        ) : selectedAthlete.step === 2 ? (
           <motion.div
             key="payment-method"
             custom={direction}
@@ -105,7 +112,20 @@ export const SupportFlowSection = () => {
               athlete={selectedAthlete.athlete}
               supportDetails={selectedAthlete.selectedSupport!}
               onBack={handleBack}
+              onContinue={handlePaymentSelect}
             />
+          </motion.div>
+        ) : (
+          <motion.div
+            key="early-access"
+            custom={direction}
+            variants={pageVariants}
+            initial="initial"
+            animate="animate"
+            exit="exit"
+            transition={pageTransition}
+          >
+            <EarlyAccess athlete={selectedAthlete.athlete} supportDetails={selectedAthlete.selectedSupport!} />
           </motion.div>
         )}
       </AnimatePresence>

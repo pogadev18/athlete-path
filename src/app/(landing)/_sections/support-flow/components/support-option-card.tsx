@@ -20,7 +20,7 @@ export const SupportOptionCard = ({ option, isSelected, onSelect }: SupportOptio
       whileTap={{ scale: 0.98 }}
       onClick={() => onSelect(option)}
       className={`
-        cursor-pointer rounded-xl p-4
+        cursor-pointer rounded-xl p-4 py-10
         transition-all duration-75 ease-in-out
         ${
           isSelected
@@ -30,15 +30,12 @@ export const SupportOptionCard = ({ option, isSelected, onSelect }: SupportOptio
       `}
     >
       {/* Title */}
-      <h3 className="text-2xl font-bold mb-2">{option.title}</h3>
+      <h3 className="text-2xl font-bold">{option.title}</h3>
 
       {/* Amount */}
-      <div className="mb-2">
+      <div className="my-5">
         <span className="text-4xl font-bold text-orange-600">{option.amount}€</span>
       </div>
-
-      {/* Benefit preview */}
-      <p className="text-sm font-medium text-gray-500 mb-8">{option.benefits[0]}</p>
 
       {/* Benefits */}
       <ul className="space-y-4">
