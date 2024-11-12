@@ -2,14 +2,14 @@ import React, { FC } from 'react'
 import { User, ChevronRight } from 'lucide-react'
 import { Button } from './ui/button'
 
-import type { Athlete } from '@/app/(landing)/_sections/athletes'
+import type { Athlete } from '@/app/(landing)/_sections/support-flow/steps/athletes-grid'
 
-type AthleteCardProps = Athlete
+type AthleteCardProps = {
+  onSelect: () => void
+} & Athlete
 
 export const AthleteCard: FC<AthleteCardProps> = ({
   name,
-  imageSrc,
-  imageAlt,
   age,
   sport,
   specialty = null,
@@ -17,7 +17,8 @@ export const AthleteCard: FC<AthleteCardProps> = ({
   objective,
   needs,
   progress,
-  buttonText
+  buttonText,
+  onSelect
 }) => (
   <div className="bg-white rounded-xl shadow-md overflow-hidden">
     {/* Image placeholder */}
@@ -80,7 +81,10 @@ export const AthleteCard: FC<AthleteCardProps> = ({
       </div>
 
       {/* Button */}
-      <Button className="w-full bg-primary text-white rounded-lg hover:bg-orange-600 transition-colors font-medium">
+      <Button
+        onClick={onSelect}
+        className="w-full bg-primary text-white rounded-lg hover:bg-orange-600 transition-colors font-medium"
+      >
         {buttonText}
       </Button>
     </div>
