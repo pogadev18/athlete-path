@@ -70,7 +70,7 @@ export const EarlyAccess = ({ athlete, supportDetails, onReset }: EarlyAccessPro
   return (
     <div className="flex flex-col h-full">
       {/* Fixed Header */}
-      <div className="sticky top-0 bg-white py-5 border-b">
+      <div className="sticky top-0 bg-white py-0 m:py-5 border-b">
         {/* Success Icon */}
         <motion.div
           initial={{ scale: 0.8, opacity: 0 }}
@@ -78,11 +78,14 @@ export const EarlyAccess = ({ athlete, supportDetails, onReset }: EarlyAccessPro
           transition={{ type: 'spring', stiffness: 300, damping: 20 }}
           className="mb-8"
         >
-          <div className="w-20 h-20 mx-auto bg-orange-100 rounded-full flex items-center justify-center">
+          <div className="hidden m:flex w-20 h-20 mx-auto bg-orange-100 rounded-full items-center justify-center">
             <PartyPopper className="w-10 h-10 text-orange-500" />
           </div>
-          <p className="text-center text-gray-600 mt-4 font-medium">
+          <p className="hidden m:block text-center text-gray-600 mt-4 font-medium">
             Felicitări! Ești printre pionierii care modelează viitorul sportului românesc!
+          </p>
+          <p className="block m:hidden text-center text-gray-600 mt-4 font-medium">
+            Felicitări! Ești printre pionierii care modelează viitorul sportului românesc! 🎉
           </p>
         </motion.div>
       </div>
@@ -159,7 +162,8 @@ export const EarlyAccess = ({ athlete, supportDetails, onReset }: EarlyAccessPro
           </ul>
         </div>
       </div>
-      <div className="sticky bottom-0 px-6 py-5 bg-white border-t border-gray-300">
+
+      <div className="sticky bottom-0 px-6 pt-5 pb-2 m:py-5 bg-white border-t border-gray-300">
         <AnimatePresence mode="wait">
           <motion.div initial={{ opacity: 1 }} exit={{ opacity: 0 }} className="space-y-6">
             <NewsletterForm />
