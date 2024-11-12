@@ -75,7 +75,7 @@ export const SupportFlowSection = () => {
       >
         <SheetContent
           side="bottom"
-          className="h-[90dvh] overflow-y-auto m:h-[90vh] m:max-w-3xl m:mx-auto m:rounded-t-[20px] py-0 pt-10"
+          className="h-[90dvh] overflow-y-auto m:h-[95vh] m:max-w-3xl m:mx-auto m:rounded-t-[20px] py-0 pt-10"
         >
           {renderContent()}
         </SheetContent>

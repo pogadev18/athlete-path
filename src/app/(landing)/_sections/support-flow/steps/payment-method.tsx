@@ -48,7 +48,7 @@ const PaymentMethodCard = ({
     )}
     <div className="flex-1">
       <h3 className="font-medium">{type === 'card' ? 'Card Bancar' : 'PayPal'}</h3>
-      <p className="text-sm text-gray-500">
+      <p className="text-sm text-gray-600">
         {type === 'card' ? 'Plată sigură prin Stripe' : 'Conectare cu contul PayPal'}
       </p>
     </div>
@@ -82,7 +82,7 @@ export const PaymentMethod = ({ athlete, supportDetails, onBack, onContinue }: P
             <ChevronLeft className="w-5 h-5" />
             <span>Înapoi</span>
           </button>
-          <span className="text-sm text-gray-500">Pasul 2 din 3</span>
+          <span className="text-sm text-gray-600">Pasul 2 din 3</span>
         </div>
 
         {/* Athlete Mini Profile */}
@@ -117,7 +117,7 @@ export const PaymentMethod = ({ athlete, supportDetails, onBack, onContinue }: P
             <CreditCard className="w-6 h-6 text-gray-600" />
             <div className="flex-1 text-left">
               <p className="font-medium">Card Bancar</p>
-              <p className="text-sm text-gray-500">Plată sigură prin Stripe</p>
+              <p className="text-sm text-gray-600">Plată sigură prin Stripe</p>
             </div>
             <div
               className={`
@@ -148,7 +148,7 @@ export const PaymentMethod = ({ athlete, supportDetails, onBack, onContinue }: P
             </div>
             <div className="flex-1 text-left">
               <p className="font-medium">PayPal</p>
-              <p className="text-sm text-gray-500">Conectare cu contul PayPal</p>
+              <p className="text-sm text-gray-600">Conectare cu contul PayPal</p>
             </div>
             <div
               className={`

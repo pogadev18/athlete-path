@@ -15,31 +15,62 @@ type EarlyAccessProps = {
   onReset: () => void
 }
 
-const successVariants = {
-  hidden: { scale: 0.8, opacity: 0 },
-  visible: {
-    scale: 1,
-    opacity: 1,
-    transition: {
-      type: 'spring',
-      stiffness: 300,
-      damping: 20
-    }
-  }
-}
+const TRUST_POINTS = [
+  'Vei primi notificare exclusivă la lansare',
+  'Beneficiile selectate rămân garantate',
+  'Zero obligații financiare până la lansare',
+  'Email-ul tău este în siguranță'
+]
+
+const EARLY_ACCESS_BENEFITS = [
+  'Acces prioritar la platformă ',
+  'Badge special "Founding Supporter"',
+  'Beneficii exclusive permanente'
+]
 
 export const EarlyAccess = ({ athlete, supportDetails, onReset }: EarlyAccessProps) => {
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault()
-    if (email) {
-      setSubmitted(true)
-      console.log('Submitting email:', email)
+  const findBenefitsBasedOnAmount = (amount: number) => {
+    // amount is between 10 and 29
+    if (amount >= 10 && amount < 30) {
+      return ['Certificat digital de suporter', 'Updates despre progresul atletului', 'Mulțumiri pe social media']
+    }
+
+    // amount is between 30 and 49
+    if (amount >= 30 && amount < 50) {
+      return [
+        'Certificat digital de suporter',
+        'Updates despre progresul atletului',
+        'Mulțumiri pe social media',
+        'Video personalizat de mulțumire',
+        'Invitație la următoarea competiție'
+      ]
+    }
+
+    // amount is 50 or above
+    if (amount >= 50) {
+      return [
+        'Certificat digital de suporter',
+        'Updates despre progresul atletului',
+        'Mulțumiri pe social media',
+        'Video personalizat de mulțumire',
+        'Invitație la următoarea competiție',
+        'Meet & Greet cu atletul',
+        'Tricou / echipament oficial semnat'
+      ]
+    }
+
+    // amount is below 10
+    if (amount < 10) {
+      return ['Certificat digital de suporter']
     }
   }
+
+  const benefitsToDisplay = findBenefitsBasedOnAmount(supportDetails.amount)
 
   return (
     <div className="flex flex-col h-full">
-      <div className="flex-1 overflow-y-auto py-6">
+      {/* Fixed Header */}
+      <div className="sticky top-0 bg-white py-5 border-b">
         {/* Success Icon */}
         <motion.div
           initial={{ scale: 0.8, opacity: 0 }}
@@ -50,98 +81,90 @@ export const EarlyAccess = ({ athlete, supportDetails, onReset }: EarlyAccessPro
           <div className="w-20 h-20 mx-auto bg-orange-100 rounded-full flex items-center justify-center">
             <PartyPopper className="w-10 h-10 text-orange-500" />
           </div>
+          <p className="text-center text-gray-600 mt-4 font-medium">
+            Felicitări! Ești printre pionierii care modelează viitorul sportului românesc!
+          </p>
         </motion.div>
+      </div>
 
-        {/* Main Content */}
-        <div className="bg-white rounded-xl p-8 shadow-md">
-          <h2 className="text-2xl font-bold mb-2">Ești printre primii susținători!</h2>
-
-          {/* Athlete Info */}
-          <div className="flex items-center justify-center gap-4 mb-6">
+      {/* Scrollable Content */}
+      <div className="flex-1 overflow-y-auto py-6">
+        {/* Athlete Info */}
+        <div className="athlete-box mb-5 py-10 px-2 w-full m:w-[450px] m-auto border flex justify-center flex-col gap-5 items-center rounded-md shadow-md">
+          <div className="flex items-center gap-4 mb-6">
             <div className="w-12 h-12 bg-gray-100 rounded-full flex items-center justify-center">
               <User className="w-6 h-6 text-gray-400" />
             </div>
             <div className="text-left">
-              <p className="font-medium">{athlete.name}</p>
-              <p className="text-sm text-gray-600">Suma aleasă: {supportDetails.amount}€</p>
+              <p className="font-bold">{athlete.name}</p>
+              <p className="text-gray-600">Suma aleasă: {supportDetails.amount}€</p>
             </div>
           </div>
 
-          <AnimatePresence mode="wait">
-            <motion.div initial={{ opacity: 1 }} exit={{ opacity: 0 }} onSubmit={handleSubmit} className="space-y-6">
-              <NewsletterForm />
-            </motion.div>
-          </AnimatePresence>
-
-          {/* Trust Indicators */}
-          <div className="mt-8 space-y-2">
-            {['Notificare la lansare', 'Beneficii garantate', 'Zero obligații'].map((text, index) => (
-              <div key={index} className="flex items-center justify-center gap-2 text-sm text-gray-600">
-                <Check className="w-4 h-4 text-orange-500" />
-                <span>{text}</span>
-              </div>
-            ))}
+          <div>
+            <p className="text-gray-600 font-medium mb-3">Beneficii viitoare</p>
+            <ul className="flex flex-col gap-2">
+              {benefitsToDisplay &&
+                benefitsToDisplay.map((benefit, index) => (
+                  <li key={index} className="flex items-center gap-2">
+                    <div className="rounded-full bg-orange-100 p-1">
+                      <Check className="w-4 h-4 text-orange-600" />
+                    </div>
+                    <span className="text-sm block text-left">{benefit}</span>
+                  </li>
+                ))}
+            </ul>
           </div>
+        </div>
+
+        {/* We launch soon */}
+        <div className="mb-5 px-2 text-center w-full m:w-[450px] m-auto flex justify-center flex-col gap-3 items-center">
+          <p className="text-gray-600 mt-4 font-medium text-2xl">Lansăm în curând!</p>
+          <p>
+            Suntem în etapa finală de dezvoltare și implementare a sistemului de plăți pentru a asigura tranzacții
+            sigure.
+          </p>
+        </div>
+
+        {/* Email Collection */}
+        <div className="mb-5 px-2 text-center w-full m:w-[450px] m-auto flex justify-center flex-col gap-3 items-center">
+          <p className="text-gray-600 mt-4 font-medium text-2xl">Vrei să fii primul care află când lansăm?</p>
+          <p>
+            Tot ce trebuie să faci este să îți lași adresa de email și vei fi notificat imediat ce platforma este live.
+          </p>
+          <ul className="flex flex-col gap-2">
+            {TRUST_POINTS.map((point, index) => (
+              <li key={index} className="flex items-center gap-2">
+                <div className="rounded-full bg-orange-100 p-1">
+                  <Check className="w-4 h-4 text-orange-600" />
+                </div>
+                <span className="text-sm block text-left">{point}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        {/* Program Fondator */}
+        <div className="px-2 text-center w-full m:w-[450px] m-auto flex justify-center flex-col gap-3 items-center">
+          <p className="text-gray-600 mt-4 font-medium text-2xl">Vei fi înscris în programul fondator</p>
+          <ul className="flex flex-col gap-2">
+            {EARLY_ACCESS_BENEFITS.map((point, index) => (
+              <li key={index} className="flex items-center gap-2">
+                <div className="rounded-full bg-orange-100 p-1">
+                  <Check className="w-4 h-4 text-orange-600" />
+                </div>
+                <span className="text-sm block text-left">{point}</span>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
-    </div>
-  )
-
-  return (
-    <div className="max-w-xl mx-auto text-center">
-      {/* Success Animation */}
-      <motion.div initial="hidden" animate="visible" variants={successVariants} className="mb-8">
-        <div className="w-20 h-20 mx-auto bg-orange-100 rounded-full flex items-center justify-center">
-          <PartyPopper className="w-10 h-10 text-orange-500" />
-        </div>
-      </motion.div>
-
-      {/* Main Content */}
-      <div className="bg-white rounded-xl p-8 shadow-md">
-        <h2 className="text-2xl font-bold mb-2">Ești printre primii susținători!</h2>
-
-        {/* Athlete Info */}
-        <div className="flex items-center justify-center gap-4 mb-6">
-          <div className="w-12 h-12 bg-gray-100 rounded-full flex items-center justify-center">
-            <User className="w-6 h-6 text-gray-400" />
-          </div>
-          <div className="text-left">
-            <p className="font-medium">{athlete.name}</p>
-            <p className="text-sm text-gray-600">Suma aleasă: {supportDetails.amount}€</p>
-          </div>
-        </div>
-
+      <div className="sticky bottom-0 px-6 py-5 bg-white border-t border-gray-300">
         <AnimatePresence mode="wait">
-          <motion.form
-            key="email-form"
-            initial={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onSubmit={handleSubmit}
-            className="space-y-6"
-          >
+          <motion.div initial={{ opacity: 1 }} exit={{ opacity: 0 }} className="space-y-6">
             <NewsletterForm />
-          </motion.form>
+          </motion.div>
         </AnimatePresence>
-
-        {/* Trust Indicators */}
-        <div className="mt-8 space-y-2">
-          {['Notificare la lansare', 'Beneficii garantate', 'Zero obligații'].map((text, index) => (
-            <div key={index} className="flex items-center justify-center gap-2 text-sm text-gray-600">
-              <Check className="w-4 h-4 text-orange-500" />
-              <span>{text}</span>
-            </div>
-          ))}
-        </div>
-        <div>
-          <Button
-            onClick={onReset}
-            variant="ghost"
-            className="mt-4 text-gray-600 hover:text-gray-800 flex items-center gap-2"
-          >
-            <ArrowLeft className="w-4 h-4" />
-            Vezi și alți sportivi
-          </Button>
-        </div>
       </div>
     </div>
   )

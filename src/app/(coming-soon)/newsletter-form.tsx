@@ -6,7 +6,7 @@ import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { useToast } from '@/components/ui/use-toast'
-import { Terminal } from 'lucide-react'
+import { BadgeAlertIcon, InboxIcon } from 'lucide-react'
 import { useRef } from 'react'
 import { useServerAction } from 'zsa-react'
 
@@ -18,8 +18,8 @@ export function NewsletterForm() {
     onSuccess() {
       ref.current?.reset()
       toast({
-        title: 'Success',
-        description: 'You have been subscribed to our newsletter.'
+        title: 'Succes',
+        description: 'Am primit adresa ta de email. Vei fi notificat cu următoarele detalii.'
       })
     },
     onError({ err }) {
@@ -31,7 +31,7 @@ export function NewsletterForm() {
     <>
       <form
         ref={ref}
-        className="flex gap-2"
+        className="flex flex-col m:flex-row justify-center gap-2"
         onSubmit={async (event) => {
           event.preventDefault()
           const form = event.target as HTMLFormElement
@@ -45,26 +45,26 @@ export function NewsletterForm() {
           required
           type="email"
           name="email"
-          className="text max-w-[320px] dark:bg-slate-100 dark:text-slate-900 dark:placeholder-slate-600"
+          className="text w-full m:max-w-[320px]"
           id="email"
-          placeholder="Enter your email address"
+          placeholder="Introdu adresa ta de email"
         />
 
-        <LoaderButton isLoading={status === 'pending'}>Subscribe</LoaderButton>
+        <LoaderButton isLoading={status === 'pending'}>Vreau acces prioritar la lansare</LoaderButton>
       </form>
 
       <div className="mt-4">
         {status === 'success' && (
-          <Alert variant="success">
-            <Terminal className="h-4 w-4" />
-            <AlertTitle>Successfully subscribed</AlertTitle>
-            <AlertDescription>We&apos;ll let you know when this starter kit is ready!</AlertDescription>
+          <Alert variant="success" className="m-auto">
+            <InboxIcon className="h-4 w-4" />
+            <AlertTitle>Te-ai abonat cu succes!</AlertTitle>
+            <AlertDescription>Mulțumim! Vom reveni cu un e-mail către tine.</AlertDescription>
           </Alert>
         )}
 
         {isError && (
           <Alert variant="destructive">
-            <Terminal className="h-4 w-4" />
+            <BadgeAlertIcon className="h-4 w-4" />
             <AlertTitle>Something went wrong</AlertTitle>
             <AlertDescription>{error.message}</AlertDescription>
           </Alert>

@@ -8,7 +8,7 @@ import { SupportOptionCard, type SupportOption } from '../components/support-opt
 import type { Athlete } from './athletes-grid'
 import { Input } from '@/components/ui/input'
 
-const supportOptions: SupportOption[] = [
+export const supportOptions: SupportOption[] = [
   {
     title: 'Suporter',
     amount: 10,
@@ -142,7 +142,7 @@ export const SupportSelection = ({ athlete, onBack, onContinue }: SupportSelecti
             <ChevronLeft className="w-5 h-5" />
             <span>Înapoi</span>
           </button>
-          <span className="text-sm text-gray-500">Pasul 1 din 3</span>
+          <span className="text-sm text-gray-600">Pasul 1 din 3</span>
         </div>
 
         {/* Athlete Mini Profile */}
@@ -211,7 +211,7 @@ export const SupportSelection = ({ athlete, onBack, onContinue }: SupportSelecti
 
           {/* Custom Amount Section */}
           <div className="text-center">
-            <p className="text-gray-500 mb-4 font-bold">SAU INTRODU SUMA DORITĂ</p>
+            <p className="text-gray-600 mb-4 font-bold">SAU INTRODU SUMA DORITĂ</p>
             <div className="max-w-xs mx-auto">
               <div className="relative">
                 <label htmlFor="custom-amount" className="text-center block text-sm mb-1">
