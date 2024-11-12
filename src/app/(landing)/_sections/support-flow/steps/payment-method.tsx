@@ -163,7 +163,7 @@ export const PaymentMethod = ({ athlete, supportDetails, onBack, onContinue }: P
         </div>
 
         <p className="text-gray-600 mt-5 text-2xl font-medium">
-          Suma aleasă: <span className="text-orange-700">{supportDetails.amount}€</span>
+          Suma aleasă: <span className="text-orange-700">{supportDetails.amount.toLocaleString()}€</span>
         </p>
       </div>
 

@@ -133,6 +133,23 @@ export const SupportSelection = ({ athlete, onBack, onContinue }: SupportSelecti
 
   const progressDifference = previewProgress - athlete.progress
 
+  const calculateProgressInfo = () => {
+    const totalNeeded = athlete.needs.reduce((acc, need) => acc + need.amount, 0)
+    const currentAmount = (athlete.progress / 100) * totalNeeded
+    const contributionAmount = selectedOption?.amount || Number(customAmount) || 0
+    const newAmount = currentAmount + contributionAmount
+    const newProgressPercent = Math.round((newAmount / totalNeeded) * 100)
+    const difference = newProgressPercent - athlete.progress
+    const overflowAmount = newAmount - totalNeeded
+
+    return {
+      newProgressPercent,
+      difference,
+      overflowAmount: overflowAmount > 0 ? Math.round(overflowAmount) : 0,
+      isOverflow: newProgressPercent > 100
+    }
+  }
+
   return (
     <div className="flex flex-col h-full">
       {/* Fixed Header */}
@@ -158,10 +175,17 @@ export const SupportSelection = ({ athlete, onBack, onContinue }: SupportSelecti
 
         {/* Progress Bar */}
         <div className="mt-8">
-          <div className="flex justify-between text-sm mb-1">
+          <div className="flex justify-between mb-1">
             <span>Progres</span>
             <span className="text-orange-700">
-              {previewProgress}% din {athlete.needs.reduce((acc, need) => acc + need.amount, 0).toLocaleString()}€
+              {(() => {
+                const { isOverflow } = calculateProgressInfo()
+                if (isOverflow) {
+                  return 'Mai mult de 100%'
+                }
+                return `${previewProgress}%`
+              })()}{' '}
+              din {athlete.needs.reduce((acc, need) => acc + need.amount, 0).toLocaleString()}€
             </span>
           </div>
 
@@ -184,9 +208,15 @@ export const SupportSelection = ({ athlete, onBack, onContinue }: SupportSelecti
           </div>
 
           {/* Progress preview message */}
-          {progressDifference > 0 && (
-            <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="text-sm text-orange-600 mt-2">
-              +{progressDifference}% cu susținerea ta
+          {progressDifference > 0 && validationError?.type !== 'error' && (
+            <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="text-orange-700 mt-2">
+              {(() => {
+                const { isOverflow, overflowAmount } = calculateProgressInfo()
+                if (isOverflow) {
+                  return `Cu susținerea ta se atinge target-ul + încă ${overflowAmount.toLocaleString()}€ peste.`
+                }
+                return `+${progressDifference}% cu susținerea ta.`
+              })()}
             </motion.p>
           )}
         </div>
