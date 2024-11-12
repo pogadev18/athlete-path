@@ -1,6 +1,5 @@
 'use client'
 
-import { AnimatePresence, motion } from 'framer-motion'
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from '@/components/ui/sheet'
 import { useState } from 'react'
 
@@ -21,26 +20,6 @@ export type SelectedAthlete = {
     amount: number
   }
   paymentMethod?: 'card' | 'paypal'
-}
-
-// Animation variants for smoother transitions
-const pageVariants = {
-  initial: (direction: number) => ({
-    opacity: 0,
-    x: direction > 0 ? 100 : -100
-  }),
-  animate: {
-    opacity: 1,
-    x: 0
-  },
-  exit: (direction: number) => ({
-    opacity: 0,
-    x: direction > 0 ? -100 : 100
-  })
-}
-
-const pageTransition = {
-  duration: 0.3
 }
 
 export const SupportFlowSection = () => {
@@ -96,7 +75,7 @@ export const SupportFlowSection = () => {
       >
         <SheetContent
           side="bottom"
-          className="h-[90dvh] overflow-y-auto m:h-[90vh] m:max-w-3xl m:mx-auto m:rounded-t-[20px]"
+          className="h-[90dvh] overflow-y-auto m:h-[90vh] m:max-w-3xl m:mx-auto m:rounded-t-[20px] py-0 pt-10"
         >
           {renderContent()}
         </SheetContent>

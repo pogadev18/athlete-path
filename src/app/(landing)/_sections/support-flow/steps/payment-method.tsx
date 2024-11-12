@@ -76,7 +76,7 @@ export const PaymentMethod = ({ athlete, supportDetails, onBack, onContinue }: P
   return (
     <div className="flex flex-col h-full">
       {/* Fixed Header */}
-      <div className="sticky top-0 bg-white -mt-2 -mx-6 px-6 py-10 border-b">
+      <div className="sticky top-0 bg-white py-5 border-b">
         <div className="flex items-center justify-between">
           <button onClick={onBack} className="flex items-center text-gray-600">
             <ChevronLeft className="w-5 h-5" />
@@ -95,10 +95,6 @@ export const PaymentMethod = ({ athlete, supportDetails, onBack, onContinue }: P
             <p className="text-sm text-gray-600">{athlete.sport}</p>
           </div>
         </div>
-
-        <p className="text-gray-600 mt-5">
-          Suma aleasă: <span className="font-medium">{supportDetails.amount}€</span>
-        </p>
       </div>
 
       {/* Scrollable Content */}
@@ -165,16 +161,20 @@ export const PaymentMethod = ({ athlete, supportDetails, onBack, onContinue }: P
             </div>
           </button>
         </div>
+
+        <p className="text-gray-600 mt-5 text-2xl font-medium">
+          Suma aleasă: <span className="text-orange-700">{supportDetails.amount}€</span>
+        </p>
       </div>
 
       {/* Fixed Footer */}
-      <div className="sticky bottom-0 -mx-6 px-6 py-4 bg-white border-t">
+      <div className="sticky bottom-0 px-6 py-5 bg-white border-t border-gray-300">
         <Button
           onClick={() => selectedMethod && onContinue(selectedMethod)}
           disabled={!selectedMethod}
           className="w-full bg-orange-500 hover:bg-orange-600 text-white"
         >
-          {selectedMethod === 'card' ? 'Continuă cu plata' : 'Continuă cu PayPal'}
+          {selectedMethod === 'card' ? 'Continuă cu Card Bancar' : 'Continuă cu PayPal'}
         </Button>
       </div>
     </div>
