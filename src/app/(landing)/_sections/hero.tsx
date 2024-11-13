@@ -85,7 +85,7 @@ const SocialProof = () => {
         <TooltipProvider>
           <Tooltip>
             <TooltipTrigger asChild>
-              <div className="flex items-center gap-2 underline">
+              <div className="flex items-center gap-2">
                 <InfoIcon size={16} className="text-orange-700" />
                 <span className="font-medium">Program Fondator </span>
               </div>
