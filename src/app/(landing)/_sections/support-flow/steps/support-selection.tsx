@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import { motion } from 'framer-motion'
-import { ChevronLeft, User, AlertCircle } from 'lucide-react'
+import { User, AlertCircle } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { SupportOptionCard, type SupportOption } from '../components/support-option-card'
 import type { Athlete } from './athletes-grid'
@@ -94,6 +94,7 @@ export const SupportSelection = ({ athlete, onBack, onContinue }: SupportSelecti
 
     // Check if amount matches a package
     const matchingPackage = getPackageForAmount(numValue)
+
     if (matchingPackage) {
       setSelectedOption(matchingPackage)
       setCustomAmount(matchingPackage.amount.toString())
@@ -145,11 +146,7 @@ export const SupportSelection = ({ athlete, onBack, onContinue }: SupportSelecti
     <div className="flex flex-col h-full">
       {/* Fixed Header */}
       <div className="sticky top-0 bg-white py-5 border-b">
-        <div className="flex items-center justify-between">
-          <button onClick={onBack} className="flex items-center text-gray-600">
-            <ChevronLeft className="w-5 h-5" />
-            <span>Înapoi</span>
-          </button>
+        <div className="w-full text-right">
           <span className="text-sm text-gray-600">Pasul 1 din 3</span>
         </div>
 
@@ -202,6 +199,14 @@ export const SupportSelection = ({ athlete, onBack, onContinue }: SupportSelecti
             )}
           </div>
 
+          {/* Amount details */}
+          <div className="flex justify-between mt-2 text-gray-600">
+            <span>{athlete.amountRaised.toLocaleString()} € strânși</span>
+            <span className="whitespace-nowrap">
+              din {athlete.needs.reduce((acc, need) => acc + need.amount, 0).toLocaleString()} €
+            </span>
+          </div>
+
           {/* Progress preview message */}
           {calculateProgressInfo().difference > 0 && validationError?.type !== 'error' && (
             <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="text-orange-700 mt-2">
@@ -214,14 +219,6 @@ export const SupportSelection = ({ athlete, onBack, onContinue }: SupportSelecti
               })()}
             </motion.p>
           )}
-
-          {/* Amount details */}
-          <div className="flex justify-between text-sm mt-2 text-gray-600">
-            <span>{athlete.amountRaised.toLocaleString()} € strânși</span>
-            <span className="whitespace-nowrap">
-              din {athlete.needs.reduce((acc, need) => acc + need.amount, 0).toLocaleString()} €
-            </span>
-          </div>
         </div>
       </div>
 
@@ -254,7 +251,7 @@ export const SupportSelection = ({ athlete, onBack, onContinue }: SupportSelecti
                   id="custom-amount"
                   type="number"
                   value={customAmount}
-                  placeholder='ex: "12"'
+                  placeholder='ex: "12€"'
                   onChange={handleCustomAmountChange}
                   onKeyDown={(e) => {
                     // Prevent minus sign
@@ -264,7 +261,7 @@ export const SupportSelection = ({ athlete, onBack, onContinue }: SupportSelecti
                   }}
                   min="1"
                   max="10000"
-                  className={validationError?.type === 'error' ? 'border-red-500' : ''}
+                  className="w-[300px] m-auto"
                 />
 
                 {/* Validation Message */}
@@ -273,7 +270,7 @@ export const SupportSelection = ({ athlete, onBack, onContinue }: SupportSelecti
                     initial={{ opacity: 0, y: -10 }}
                     animate={{ opacity: 1, y: 0 }}
                     className={`
-                    relative pl-5 mt-4 text-sm bg-red-500 text-white rounded-md py-[6px]
+                    relative pl-5 mt-4 text-sm bg-slate-500 leading-5 text-white rounded-md py-[6px]
                   `}
                   >
                     <AlertCircle className="w-4 h-4 absolute left-2 top-2" />

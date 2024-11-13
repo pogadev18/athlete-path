@@ -11,8 +11,8 @@ const athletes = [
     dream: 'Visez să reprezint România la Olimpiada 2028 și să inspir alte generații!',
     objective: 'Pregătire pentru Campionatul European',
     needs: [
-      { title: 'Echipament specializat', amount: 800 },
-      { title: 'Cantonament intensiv', amount: 1200 }
+      { title: 'Echipament specializat', amount: 300 },
+      { title: 'Cantonament intensiv', amount: 700 }
     ],
     amountRaised: 758,
     buttonText: 'Susține performanța Mariei'

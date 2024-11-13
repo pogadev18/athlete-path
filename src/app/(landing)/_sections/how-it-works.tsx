@@ -134,7 +134,7 @@ export const HowItWorksSection = () => {
       bgGradient
       id="howItWorks"
       title="Cum funcționează Athlete Path?"
-      subtitle="Simplu, transparent și cu impact direct în dezvoltarea sportivilor prin doar doi pași."
+      subtitle="Simplu, transparent și cu impact direct în dezvoltarea sportivilor în doar doi pași."
     >
       <div className="flex flex-col m:flex-row justify-center gap-8 relative">
         {/* Supporters Card */}
@@ -156,7 +156,7 @@ export const HowItWorksSection = () => {
         />
       </div>
       <div className="mt-14">
-        <h3 className="text-2xl mb-6">Program Fondator pentru Athlete Path - locuri limitate</h3>
+        <h3 className="text-2xl mb-6">Program Fondator - Locuri Limitate</h3>
         <div className="flex justify-center">
           {/* Benefits Card */}
           <BenefitsCard

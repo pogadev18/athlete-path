@@ -83,7 +83,7 @@ export const AthleteCard: FC<AthleteCardProps> = ({
             />
           </div>
           <div className="flex justify-between text-sm">
-            <span>{amountRaised} € strânși</span>
+            <span>{amountRaised.toLocaleString()} € strânși</span>
             <span className="whitespace-nowrap">din {totalNeeded.toLocaleString()} €</span>
           </div>
         </div>

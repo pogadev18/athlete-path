@@ -31,7 +31,7 @@ export function NewsletterForm() {
     <>
       <form
         ref={ref}
-        className="flex flex-col m:flex-row justify-center gap-2"
+        className="flex flex-col justify-center gap-2"
         onSubmit={async (event) => {
           event.preventDefault()
           const form = event.target as HTMLFormElement
@@ -45,12 +45,14 @@ export function NewsletterForm() {
           required
           type="email"
           name="email"
-          className="text w-full m:max-w-[320px]"
+          className="text w-full m:w-[320px] m-auto"
           id="email"
           placeholder="Introdu adresa ta de email"
         />
 
-        <LoaderButton isLoading={status === 'pending'}>Vreau acces prioritar la lansare</LoaderButton>
+        <LoaderButton className="w-full m:w-[320px] m-auto" isLoading={status === 'pending'}>
+          Vreau acces prioritar la lansare
+        </LoaderButton>
       </form>
 
       <div className="mt-4">
