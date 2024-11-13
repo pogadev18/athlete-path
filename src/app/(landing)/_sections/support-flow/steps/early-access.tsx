@@ -100,7 +100,7 @@ export const EarlyAccess = ({ athlete, supportDetails, onReset }: EarlyAccessPro
             </div>
             <div className="text-left">
               <p className="font-bold">{athlete.name}</p>
-              <p className="text-gray-600">Suma aleasă: {supportDetails.amount}€</p>
+              <p className="text-gray-600">Suma aleasă: {supportDetails.amount.toLocaleString()}€</p>
             </div>
           </div>
 

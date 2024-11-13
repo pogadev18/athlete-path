@@ -1,6 +1,7 @@
 'use client'
 
-import { Sheet, SheetContent, SheetHeader, SheetTitle } from '@/components/ui/sheet'
+import { Sheet, SheetContent } from '@/components/ui/sheet'
+
 import { useState } from 'react'
 
 import type { Athlete } from './steps/athletes-grid'
@@ -68,14 +69,15 @@ export const SupportFlowSection = () => {
 
       {/* Sheet for the flow */}
       <Sheet
+        modal
         open={!!selectedAthlete}
         onOpenChange={(open) => {
           if (!open) setSelectedAthlete(null)
         }}
       >
         <SheetContent
-          side="bottom"
-          className="h-[90dvh] overflow-y-auto m:h-[95vh] m:max-w-3xl m:mx-auto m:rounded-t-[20px] py-0 pt-5 m:pt-10"
+          side="left"
+          className="h-[100dvh] overflow-y-auto m:h-[100vh] w-[90%] m:max-w-3xl m:mx-auto py-0 pt-5 m:pt-10"
         >
           {renderContent()}
         </SheetContent>

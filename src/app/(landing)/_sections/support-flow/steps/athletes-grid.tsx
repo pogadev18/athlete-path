@@ -11,10 +11,10 @@ const athletes = [
     dream: 'Visez să reprezint România la Olimpiada 2028 și să inspir alte generații!',
     objective: 'Pregătire pentru Campionatul European',
     needs: [
-      { title: 'Echipament specializat', amount: 800 },
-      { title: 'Cantonament intensiv', amount: 1200 }
+      { title: 'Echipament specializat', amount: 300 },
+      { title: 'Cantonament intensiv', amount: 700 }
     ],
-    progress: 45,
+    amountRaised: 758,
     buttonText: 'Susține performanța Mariei'
   },
   {
@@ -30,7 +30,7 @@ const athletes = [
       { title: 'Pregătire specializată', amount: 900 },
       { title: 'Echipament performanță', amount: 700 }
     ],
-    progress: 60,
+    amountRaised: 500,
     buttonText: 'Susține performanța lui Alex'
   },
   {
@@ -45,7 +45,7 @@ const athletes = [
       { title: 'Stagiu de pregătire', amount: 1000 },
       { title: 'Deplasare și cazare', amount: 500 }
     ],
-    progress: 35,
+    amountRaised: 1050,
     buttonText: 'Susține performanța lui Vlad'
   }
 ]
@@ -60,7 +60,7 @@ export type Athlete = {
   dream: string
   objective: string
   needs: { title: string; amount: number }[]
-  progress: number
+  amountRaised: number
   buttonText: string
 }
 

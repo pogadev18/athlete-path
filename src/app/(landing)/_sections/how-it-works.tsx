@@ -52,7 +52,7 @@ type BenefitsCardProps = {
 const StepCard: FC<StepCardProps> = ({ number, title, steps, buttonText, iconSrc }) => (
   <div className="bg-white rounded-xl shadow-md p-8 hover:shadow-md transition-shadow relative overflow-hidden group">
     {/* Background Number */}
-    <div className="absolute -right-3 -top-4 text-[120px] font-bold text-gray-200 select-none">{number}</div>
+    <div className="absolute -right-5 -top-4 text-[120px] font-bold text-gray-200 select-none">{number}</div>
 
     {/* Icon and Title */}
     <div className="relative">
@@ -89,7 +89,7 @@ const StepCard: FC<StepCardProps> = ({ number, title, steps, buttonText, iconSrc
 )
 
 const BenefitsCard: FC<BenefitsCardProps> = ({ title, groups, buttonText, iconSrc }) => (
-  <div className="bg-white rounded-xl shadow-md p-8 hover:shadow-md transition-shadow relative overflow-hidden group">
+  <div className="bg-white rounded-xl w-full m:w-[368px] shadow-md p-8 hover:shadow-md transition-shadow relative overflow-hidden group">
     {/* Icon and Title */}
     <div className="relative">
       <div className="inline-flex items-center justify-center mb-6">
@@ -132,20 +132,11 @@ export const HowItWorksSection = () => {
   return (
     <SectionWrapper
       bgGradient
-      fullHeightOnDesktop
       id="howItWorks"
       title="Cum funcționează Athlete Path?"
-      subtitle="Simplu, transparent și cu impact direct în dezvoltarea sportivilor"
+      subtitle="Simplu, transparent și cu impact direct în dezvoltarea sportivilor în doar doi pași."
     >
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 relative">
-        {/* Connecting Arrows for Desktop */}
-        <div className="hidden lg:block absolute top-1/2 left-1/3 w-1/6 h-0.5 bg-gray-200">
-          <ArrowRight className="absolute right-0 top-1/2 -translate-y-1/2 text-gray-300 w-6 h-6" />
-        </div>
-        <div className="hidden lg:block absolute top-1/2 right-1/3 w-1/6 h-0.5 bg-gray-200">
-          <ArrowRight className="absolute right-0 top-1/2 -translate-y-1/2 text-gray-300 w-6 h-6" />
-        </div>
-
+      <div className="flex flex-col m:flex-row justify-center gap-8 relative">
         {/* Supporters Card */}
         <StepCard
           number="1"
@@ -163,23 +154,31 @@ export const HowItWorksSection = () => {
           steps={ATHLETES_STEPS}
           buttonText="Alătură-te ca sportiv"
         />
-
-        {/* Benefits Card */}
-        <BenefitsCard
-          iconSrc="https://athletepath.pro/benefits.svg"
-          title="Beneficii program fondator"
-          groups={[
-            {
-              title: 'Susținători:',
-              benefits: ['Acces prioritar la evenimente', 'Badge special Founding Supporter', 'Beneficii exclusive']
-            },
-            {
-              title: 'Sportivi:',
-              benefits: ['Expunere către primii susținători', 'Suport în crearea profilului', 'Promovare preferențială']
-            }
-          ]}
-          buttonText="Află mai multe"
-        />
+      </div>
+      <div className="mt-14">
+        <h3 className="text-2xl mb-6">Program Fondator - Locuri Limitate</h3>
+        <div className="flex justify-center">
+          {/* Benefits Card */}
+          <BenefitsCard
+            iconSrc="https://athletepath.pro/benefits.svg"
+            title="Beneficii program fondator"
+            groups={[
+              {
+                title: 'Susținători (5/15):',
+                benefits: ['Acces prioritar la evenimente', 'Badge special Founding Supporter', 'Beneficii exclusive']
+              },
+              {
+                title: 'Sportivi (3/15):',
+                benefits: [
+                  'Expunere către primii susținători',
+                  'Suport în crearea profilului',
+                  'Promovare preferențială'
+                ]
+              }
+            ]}
+            buttonText="Află mai multe"
+          />
+        </div>
       </div>
     </SectionWrapper>
   )

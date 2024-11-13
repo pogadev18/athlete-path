@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import { motion } from 'framer-motion'
-import { ChevronLeft, User, AlertCircle } from 'lucide-react'
+import { User, AlertCircle } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { SupportOptionCard, type SupportOption } from '../components/support-option-card'
 import type { Athlete } from './athletes-grid'
@@ -44,8 +44,7 @@ export const SupportSelection = ({ athlete, onBack, onContinue }: SupportSelecti
 
   const calculateNewProgress = (amount: number) => {
     const totalNeeded = athlete.needs.reduce((acc, need) => acc + need.amount, 0)
-    const currentAmount = (athlete.progress / 100) * totalNeeded
-    const newAmount = currentAmount + amount
+    const newAmount = athlete.amountRaised + amount
     return Math.min(Math.round((newAmount / totalNeeded) * 100), 100)
   }
 
@@ -95,6 +94,7 @@ export const SupportSelection = ({ athlete, onBack, onContinue }: SupportSelecti
 
     // Check if amount matches a package
     const matchingPackage = getPackageForAmount(numValue)
+
     if (matchingPackage) {
       setSelectedOption(matchingPackage)
       setCustomAmount(matchingPackage.amount.toString())
@@ -124,29 +124,21 @@ export const SupportSelection = ({ athlete, onBack, onContinue }: SupportSelecti
     return '0'
   }
 
-  // Calculate the preview progress
-  const previewProgress = selectedOption
-    ? calculateNewProgress(selectedOption.amount)
-    : customAmount
-      ? calculateNewProgress(Number(customAmount))
-      : athlete.progress
-
-  const progressDifference = previewProgress - athlete.progress
-
   const calculateProgressInfo = () => {
     const totalNeeded = athlete.needs.reduce((acc, need) => acc + need.amount, 0)
-    const currentAmount = (athlete.progress / 100) * totalNeeded
     const contributionAmount = selectedOption?.amount || Number(customAmount) || 0
-    const newAmount = currentAmount + contributionAmount
+    const newAmount = athlete.amountRaised + contributionAmount
+    const currentProgressPercent = Math.round((athlete.amountRaised / totalNeeded) * 100)
     const newProgressPercent = Math.round((newAmount / totalNeeded) * 100)
-    const difference = newProgressPercent - athlete.progress
+    const difference = newProgressPercent - currentProgressPercent
     const overflowAmount = newAmount - totalNeeded
 
     return {
       newProgressPercent,
+      currentProgressPercent,
       difference,
       overflowAmount: overflowAmount > 0 ? Math.round(overflowAmount) : 0,
-      isOverflow: newProgressPercent > 100
+      isOverflow: newAmount > totalNeeded
     }
   }
 
@@ -154,11 +146,7 @@ export const SupportSelection = ({ athlete, onBack, onContinue }: SupportSelecti
     <div className="flex flex-col h-full">
       {/* Fixed Header */}
       <div className="sticky top-0 bg-white py-5 border-b">
-        <div className="flex items-center justify-between">
-          <button onClick={onBack} className="flex items-center text-gray-600">
-            <ChevronLeft className="w-5 h-5" />
-            <span>Înapoi</span>
-          </button>
+        <div className="w-full text-right">
           <span className="text-sm text-gray-600">Pasul 1 din 3</span>
         </div>
 
@@ -179,11 +167,11 @@ export const SupportSelection = ({ athlete, onBack, onContinue }: SupportSelecti
             <span>Progres</span>
             <span className="text-orange-700">
               {(() => {
-                const { isOverflow } = calculateProgressInfo()
+                const { isOverflow, newProgressPercent } = calculateProgressInfo()
                 if (isOverflow) {
                   return 'Mai mult de 100%'
                 }
-                return `${previewProgress}%`
+                return `${newProgressPercent}%`
               })()}{' '}
               din {athlete.needs.reduce((acc, need) => acc + need.amount, 0).toLocaleString()}€
             </span>
@@ -193,29 +181,41 @@ export const SupportSelection = ({ athlete, onBack, onContinue }: SupportSelecti
             {/* Original progress */}
             <div
               className="h-full bg-orange-700 transition-all duration-500"
-              style={{ width: `${athlete.progress}%` }}
+              style={{
+                width: `${Math.round((athlete.amountRaised / athlete.needs.reduce((acc, need) => acc + need.amount, 0)) * 100)}%`
+              }}
             />
             {/* Preview progress */}
-            {progressDifference > 0 && (
+            {calculateProgressInfo().difference > 0 && validationError?.type !== 'error' && (
               <motion.div
                 initial={{ width: 0 }}
-                animate={{ width: `${progressDifference}%` }}
+                animate={{ width: `${calculateProgressInfo().difference}%` }}
                 transition={{ duration: 0.5 }}
                 className="h-full bg-orange-400 -mt-2"
-                style={{ marginLeft: `${athlete.progress}%` }}
+                style={{
+                  marginLeft: `${Math.round((athlete.amountRaised / athlete.needs.reduce((acc, need) => acc + need.amount, 0)) * 100)}%`
+                }}
               />
             )}
           </div>
 
+          {/* Amount details */}
+          <div className="flex justify-between mt-2 text-gray-600">
+            <span>{athlete.amountRaised.toLocaleString()} € strânși</span>
+            <span className="whitespace-nowrap">
+              din {athlete.needs.reduce((acc, need) => acc + need.amount, 0).toLocaleString()} €
+            </span>
+          </div>
+
           {/* Progress preview message */}
-          {progressDifference > 0 && validationError?.type !== 'error' && (
+          {calculateProgressInfo().difference > 0 && validationError?.type !== 'error' && (
             <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="text-orange-700 mt-2">
               {(() => {
-                const { isOverflow, overflowAmount } = calculateProgressInfo()
+                const { isOverflow, overflowAmount, difference } = calculateProgressInfo()
                 if (isOverflow) {
                   return `Cu susținerea ta se atinge target-ul + încă ${overflowAmount.toLocaleString()}€ peste.`
                 }
-                return `+${progressDifference}% cu susținerea ta.`
+                return `+${difference}% cu susținerea ta.`
               })()}
             </motion.p>
           )}
@@ -251,7 +251,7 @@ export const SupportSelection = ({ athlete, onBack, onContinue }: SupportSelecti
                   id="custom-amount"
                   type="number"
                   value={customAmount}
-                  placeholder='ex: "12"'
+                  placeholder='ex: "12€"'
                   onChange={handleCustomAmountChange}
                   onKeyDown={(e) => {
                     // Prevent minus sign
@@ -261,7 +261,7 @@ export const SupportSelection = ({ athlete, onBack, onContinue }: SupportSelecti
                   }}
                   min="1"
                   max="10000"
-                  className={validationError?.type === 'error' ? 'border-red-500' : ''}
+                  className="w-[300px] m-auto"
                 />
 
                 {/* Validation Message */}
@@ -270,7 +270,7 @@ export const SupportSelection = ({ athlete, onBack, onContinue }: SupportSelecti
                     initial={{ opacity: 0, y: -10 }}
                     animate={{ opacity: 1, y: 0 }}
                     className={`
-                    relative pl-5 mt-4 text-sm bg-red-500 text-white rounded-md py-[6px]
+                    relative pl-5 mt-4 text-sm bg-slate-500 leading-5 text-white rounded-md py-[6px]
                   `}
                   >
                     <AlertCircle className="w-4 h-4 absolute left-2 top-2" />
