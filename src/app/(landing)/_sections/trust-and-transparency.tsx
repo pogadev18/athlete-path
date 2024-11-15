@@ -1,0 +1,69 @@
+import type { FC } from 'react'
+import { ShieldCheck } from 'lucide-react'
+import Image from 'next/image'
+
+import { SectionWrapper } from './section-wrapper'
+
+type TrustPointProps = {
+  iconSrc: string
+  title: string
+  description: string
+}
+
+const TrustPoint: React.FC<TrustPointProps> = ({ iconSrc, title, description }) => (
+  <div className="flex flex-col items-center text-center p-6 rounded-xl  hover:shadow-md transition-all">
+    <div className="mb-4">
+      <Image src={iconSrc} alt={title} width={100} height={100} className="transition-all" />
+    </div>
+    <p className="text-xl font-bold text-gray-900 mb-2">{title}</p>
+    <p className="text-gray-600">{description}</p>
+  </div>
+)
+
+export const TrustAndTransparency: FC = () => {
+  const trustPoints = [
+    {
+      iconSrc: 'https://athletepath.pro/percentage.svg',
+      title: '80% din fonduri direct către sportiv',
+      description:
+        'Majoritatea fondurilor strânse sunt direcționate către dezvoltarea sportivului, asigurând un impact maxim.'
+    },
+    {
+      iconSrc: 'https://athletepath.pro/updates.svg',
+      title: 'Actualizări regulate despre progres',
+      description: 'Urmărește evoluția sportivilor și vezi cum contribuția ta face diferența în timp real.'
+    },
+    {
+      iconSrc: 'https://athletepath.pro/secured.svg',
+      title: 'Sistem de plăți securizat',
+      description: 'Toate tranzacțiile sunt protejate și procesate în siguranță prin platforma Stripe.'
+    }
+  ]
+
+  return (
+    <SectionWrapper id="trust" title="Transparență totală în sprijinul sportivilor">
+      {/* Trust points grid */}
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+        {trustPoints.map((point, index) => (
+          <TrustPoint key={index} iconSrc={point.iconSrc} title={point.title} description={point.description} />
+        ))}
+      </div>
+
+      {/* Additional trust indicators */}
+      <div className="flex flex-wrap justify-center items-center gap-8 pt-8 border-t border-gray-200">
+        <div className="flex items-center gap-2">
+          <ShieldCheck className="w-5 h-5 text-orange-700" />
+          <span className="text-sm text-gray-600">Verified by Stripe</span>
+        </div>
+        <div className="flex items-center gap-2">
+          <ShieldCheck className="w-5 h-5 text-orange-700" />
+          <span className="text-sm text-gray-600">SSL Secure Payment</span>
+        </div>
+        <div className="flex items-center gap-2">
+          <ShieldCheck className="w-5 h-5 text-orange-700" />
+          <span className="text-sm text-gray-600">GDPR Compliant</span>
+        </div>
+      </div>
+    </SectionWrapper>
+  )
+}

@@ -9,6 +9,7 @@ import { getCurrentUser } from '@/lib/session'
 import { Maintenance } from '../maintenance'
 import { AthletesSection } from './_sections/athletes'
 import { HowItWorksSection } from './_sections/how-it-works'
+import { TrustAndTransparency } from './_sections/trust-and-transparency'
 
 export default async function Home() {
   if (appConfig.mode === 'comingSoon') {
@@ -28,6 +29,7 @@ export default async function Home() {
         <HeroSection />
         <AthletesSection />
         <HowItWorksSection />
+        <TrustAndTransparency />
       </div>
     )
   }
