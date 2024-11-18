@@ -17,7 +17,7 @@ const faqsMVP = {
   general: [
     {
       question: 'Cum sunt folosiți banii donați?',
-      answer: `80% din contribuție merge direct către sportiv indiferent dacă este afiliat cu un club sau o organizație, procentul rămâne la fel. 10% către platformă pentru dezvoltare și operare, 5% către clubul partener (dacă există), și 5% pentru inițiative dedicate comunității de susținători.`
+      answer: `80% din contribuție merge direct către sportiv indiferent dacă este afiliat cu un club sau o organizație. 10% către platformă pentru dezvoltare și operare, 5% către clubul partener (dacă există), și 5% pentru inițiative dedicate comunității de susținători.`
     },
     {
       question: 'Care este suma minimă cu care pot susține un sportiv?',
@@ -26,10 +26,10 @@ const faqsMVP = {
     {
       question: 'Ce beneficii primesc ca susținător?',
       answer: `Ca membru al Programului Fondator, vei primi:
-      • Beneficiezi de fondul comun strâns special pentru activitățiile fanilor
-      • Badge special "Founding Supporter"
-      • Update-uri exclusive de la sportivii susținuți
-      • Beneficii permanente pe platformă`
+      • Beneficiezi de fondul comun (5%) strâns special pentru inițiative dedicate comunității.
+      • Badge special "Founding Supporter".
+      • Update-uri exclusive de la sportivii susținuți.
+      • Beneficii permanente pe platformă.`
     },
     {
       question: 'Când se lansează platforma?',
@@ -50,10 +50,10 @@ const faqsMVP = {
     {
       question: 'Care sunt beneficiile pentru cluburi?',
       answer: `Cluburile partenere primesc:
-      • 5% din contribuțiile făcute către sportivii lor
-      • Vizibilitate crescută
-      • Acces la statistici și analize
-      • Suport prioritar pentru sportivi`
+      • 5% din contribuțiile făcute către sportivii lor.
+      • Vizibilitate crescută.
+      • Acces la statistici și analize.
+      • Suport prioritar pentru sportivi.`
     }
   ]
 }
