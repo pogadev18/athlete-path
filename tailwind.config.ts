@@ -16,7 +16,7 @@ const config = {
         xl: '1440px',
         xxl: '1920px'
       },
-      container: {
+      container: { 
         center: true,
         padding: '1.5rem',
         screens: {
@@ -76,12 +76,20 @@ const config = {
       },
       keyframes: {
         'accordion-down': {
-          from: { height: '0' },
-          to: { height: 'var(--radix-accordion-content-height)' }
+          from: {
+            height: '0'
+          },
+          to: {
+            height: 'var(--radix-accordion-content-height)'
+          }
         },
         'accordion-up': {
-          from: { height: 'var(--radix-accordion-content-height)' },
-          to: { height: '0' }
+          from: {
+            height: 'var(--radix-accordion-content-height)'
+          },
+          to: {
+            height: '0'
+          }
         }
       },
       animation: {
@@ -92,7 +100,7 @@ const config = {
         base: '18px'
       },
       fontFamily: {
-        sans: ['var(--font-roboto)', 'sans-serif'], // Set default font to Roboto
+        sans: ['var(--font-roboto)', 'sans-serif'],
         oswald: ['var(--font-oswald)'],
         roboto: ['var(--font-roboto)']
       }

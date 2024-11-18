@@ -10,6 +10,8 @@ import { Maintenance } from '../maintenance'
 import { AthletesSection } from './_sections/athletes'
 import { HowItWorksSection } from './_sections/how-it-works'
 import { TrustAndTransparency } from './_sections/trust-and-transparency'
+import { FaqSection } from './_sections/faq'
+import { RevenueModel } from './_sections/revenue-model'
 
 export default async function Home() {
   if (appConfig.mode === 'comingSoon') {
@@ -30,6 +32,8 @@ export default async function Home() {
         <AthletesSection />
         <HowItWorksSection />
         <TrustAndTransparency />
+        <RevenueModel />
+        <FaqSection />
       </div>
     )
   }
