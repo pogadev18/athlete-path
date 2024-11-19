@@ -12,6 +12,7 @@ import { HowItWorksSection } from './_sections/how-it-works'
 import { TrustAndTransparency } from './_sections/trust-and-transparency'
 import { FaqSection } from './_sections/faq'
 import { RevenueModel } from './_sections/revenue-model'
+import { RoadMap } from './_sections/roadmap'
 
 export default async function Home() {
   if (appConfig.mode === 'comingSoon') {
@@ -33,6 +34,7 @@ export default async function Home() {
         <HowItWorksSection />
         <TrustAndTransparency />
         <RevenueModel />
+        <RoadMap />
         <FaqSection />
       </div>
     )

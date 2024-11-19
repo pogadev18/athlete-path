@@ -1,7 +1,6 @@
 import { SectionWrapper } from './section-wrapper'
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion'
-import { Users, UserCircle, Building2 } from 'lucide-react'
-import Link from 'next/link'
+import { Button } from '@/components/ui/button'
 
 interface FAQ {
   question: string
@@ -98,7 +97,6 @@ export const FaqSection = () => {
   return (
     <SectionWrapper
       id="faq"
-      bgGradient
       title="Întrebări frecvente"
       subtitle="Cele mai frecvente întrebări pe care le-am primit până acum."
     >
@@ -111,13 +109,41 @@ export const FaqSection = () => {
       {/* Optional: Contact CTA */}
       <div className="mt-12 text-center">
         <p className="text-gray-600 mb-4">Nu ai găsit răspunsul căutat?</p>
-        <Link
-          href="/contact"
-          className="inline-flex items-center justify-center px-6 py-3 bg-primary text-white rounded-lg hover:bg-orange-700 transition-colors"
-        >
+        <Button className="inline-flex items-center justify-center bg-primary rounded-lg hover:bg-orange-700 transition-colors">
           Contactează-ne
-        </Link>
+        </Button>
       </div>
     </SectionWrapper>
   )
 }
+
+
+/*
+
+[FOOTER STRUCTURE]
+[Logo & Social]
+Athlete Path
+[Social Icons: LinkedIn, Instagram]
+
+[Company]
+- Despre Noi
+- Program Fondator
+- Contact
+
+[Legal]
+- Termeni și Condiții
+- Politica de Confidențialitate
+- Politica de Cookies
+
+[Comunitate MVP]
+- 3/15 Atleți
+- 5/15 Susținători
+- 3 Cluburi Partenere
+
+[Newsletter Box]
+Fii la curent cu evoluția platformei
+[Email Input] [Subscribe Button]
+
+[Bottom Bar] 
+© 2024 Athlete Path. Construim viitorul sportului românesc.
+*/

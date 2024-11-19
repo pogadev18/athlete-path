@@ -14,6 +14,7 @@ import PostHogPageView from '@/components/posthog-page-view'
 
 import { Oswald, Roboto_Condensed } from 'next/font/google'
 import { BreakpointOverlay } from '@/components/breakpoint-overlay'
+import { Footer } from '@/components/footer'
 
 const oswalad = Oswald({
   subsets: ['latin'],
@@ -73,6 +74,7 @@ export default async function RootLayout({
           <div className="flex flex-col w-full">
             {/* {appConfig.mode === 'live' && <Header />} */}
             <div>{children}</div>
+            <Footer />
             {/* {appConfig.mode === 'comingSoon' ? <ComingSoonFooter /> : <Footer />} */}
           </div>
         </Providers>
