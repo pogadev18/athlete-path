@@ -19,12 +19,15 @@ export async function Header() {
   const user = await getCurrentUser()
 
   return (
-    <div className="px-5 md:px-6">
+    <header
+      id="top"
+      className="z-40 sticky top-0 left-0 right-0 bg-gradient-to-r from-slate-50 to-slate-200  py-4 transition-all duration-500 shadow-md"
+    >
       <div className="mx-auto flex w-full max-w-7xl py-4 justify-between">
         <div className="flex justify-between gap-10 items-center">
           <Link href="/" className="flex items-center gap-2">
-            <Image src="/group.jpeg" alt="Group Finder Logo" width={40} height={40} className="rounded-full" />
-            <span className="text-sm md:text-base lg:text-2xl font-bold">{applicationName}</span>
+            <Image src="/logo_black.svg" alt="Group Finder Logo" width={40} height={40} className="rounded-full" />
+            <span className="font-bold">{applicationName}</span>
           </Link>
 
           <HeaderLinks isAuthenticated={!!user} />
@@ -36,7 +39,7 @@ export async function Header() {
           </Suspense>
         </div>
       </div>
-    </div>
+    </header>
   )
 }
 
