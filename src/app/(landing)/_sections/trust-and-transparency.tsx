@@ -15,8 +15,8 @@ const TrustPoint: React.FC<TrustPointProps> = ({ iconSrc, title, description }) 
     <div className="mb-4">
       <Image src={iconSrc} alt={title} width={100} height={100} className="transition-all" />
     </div>
-    <p className="text-xl font-bold text-gray-900 mb-2">{title}</p>
-    <p className="text-gray-600">{description}</p>
+    <h3 className="text-2xl mb-2">{title}</h3>
+    <p>{description}</p>
   </div>
 )
 
@@ -53,15 +53,15 @@ export const TrustAndTransparency: FC = () => {
       <div className="flex flex-wrap justify-center items-center gap-8 pt-8 border-t border-gray-200">
         <div className="flex items-center gap-2">
           <ShieldCheck className="w-5 h-5 text-orange-700" />
-          <span className="text-sm text-gray-600">Verified by Stripe</span>
+          <span className="text-sm">Verified by Stripe</span>
         </div>
         <div className="flex items-center gap-2">
           <ShieldCheck className="w-5 h-5 text-orange-700" />
-          <span className="text-sm text-gray-600">SSL Secure Payment</span>
+          <span className="text-sm">SSL Secure Payment</span>
         </div>
         <div className="flex items-center gap-2">
           <ShieldCheck className="w-5 h-5 text-orange-700" />
-          <span className="text-sm text-gray-600">GDPR Compliant</span>
+          <span className="text-sm">GDPR Compliant</span>
         </div>
       </div>
     </SectionWrapper>

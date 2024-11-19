@@ -59,23 +59,23 @@ const StepCard: FC<StepCardProps> = ({ number, title, steps, buttonText, iconSrc
       <div className="inline-flex items-center justify-center mb-6">
         <Image src={iconSrc} alt={title} width={150} height={100} className="transition-all" />
       </div>
-      <h3 className="text-xl font-bold text-gray-900 mb-6">{title}</h3>
+      <h3 className="text-2xl mb-6">{title}</h3>
     </div>
 
     {/* Steps */}
-    <div className="space-y-4 mb-8 relative">
+    <ul className="space-y-4 mb-8 relative">
       {steps.map((step, index) => (
-        <div key={index} className="flex gap-4 text-left">
+        <li key={index} className="flex gap-4 text-left">
           <div className="flex-shrink-0 w-6 h-6 rounded-full bg-orange-700/10 text-orange-700 flex items-center justify-center text-sm font-medium">
             {index + 1}
           </div>
-          <div className="text-gray-600">
+          <p>
             {step.title}
-            <span className="block text-sm font-medium">{step.substep}</span>
-          </div>
-        </div>
+            <span className="block text-sm font-bold">{step.substep}</span>
+          </p>
+        </li>
       ))}
-    </div>
+    </ul>
 
     {/* Button */}
     <Button
@@ -95,17 +95,17 @@ const BenefitsCard: FC<BenefitsCardProps> = ({ title, groups, buttonText, iconSr
       <div className="inline-flex items-center justify-center mb-6">
         <Image src={iconSrc} alt={title} width={150} height={100} className="transition-all" />
       </div>
-      <h3 className="text-xl font-bold text-gray-900 mb-6">{title}</h3>
+      <h3 className="text-2xl mb-6">{title}</h3>
     </div>
 
     {/* Benefits Groups */}
     <div className="space-y-6 mb-8">
       {groups.map((group, index) => (
         <div key={index}>
-          <h4 className="font-medium text-gray-900 mb-2 text-left">{group.title}</h4>
+          <p className="font-bold mb-2 text-left">{group.title}</p>
           <ul className="space-y-2">
             {group.benefits.map((benefit, i) => (
-              <li key={i} className="flex items-start gap-2 text-gray-600">
+              <li key={i} className="flex items-start gap-2">
                 <div className="flex-shrink-0 w-5 h-5 rounded-full bg-orange-700/10 text-orange-700 flex items-center justify-center mt-0.5">
                   <Star className="w-3 h-3" />
                 </div>

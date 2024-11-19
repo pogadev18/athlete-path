@@ -58,6 +58,17 @@ export const metadata: Metadata = {
       : undefined
 }
 
+/*
+TODO:
+- header
+- copywriting
+- texts (sizes, colors, etc) - make sure they're uniform
+- newsletter footer
+- favicon
+- posthog analytics and events
+
+*/
+
 export default async function RootLayout({
   children
 }: Readonly<{

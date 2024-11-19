@@ -34,13 +34,13 @@ export const AthleteCard: FC<AthleteCardProps> = ({
       <div className="p-6">
         {/* Header */}
         <div className="mb-4">
-          <p className="font-semibold">
+          <h3 className="text-2xl mb-2">
             {name} <span className="">| {age} ani</span>
-          </p>
-          <div className="text-orange-700 font-medium mt-1">
+          </h3>
+          <p className="text-orange-700 mt-1">
             {sport}
             {specialty && <span> • {specialty}</span>}
-          </div>
+          </p>
         </div>
 
         {/* Dream Quote */}
@@ -50,22 +50,22 @@ export const AthleteCard: FC<AthleteCardProps> = ({
         <div className="border-t border-gray-300 my-4"></div>
 
         {/* Objective */}
-        <div className="mb-4">
-          <div className="text-sm font-bold mb-1">Obiectiv</div>
+        <div className="mb-10">
+          <p className="mb-1 border rounded-md inline-block text-sm px-2 py-1 bg-orange-100">Obiectiv</p>
           <p className="font-medium">{objective}</p>
         </div>
 
         {/* Needs */}
         <div className="space-y-2 mb-6">
           {needs.map((need, index) => (
-            <div key={index} className="flex items-center text-sm">
+            <div key={index} className="flex items-center">
               <span className="text-orange-700">
                 <ChevronRight />
               </span>
-              <div className="flex justify-between w-full">
-                <span className="font-medium">{need.title}</span>
-                <span className="font-medium">{need.amount} €</span>
-              </div>
+              <p className="flex justify-between w-full">
+                <span>{need.title}</span>
+                <span>{need.amount}€</span>
+              </p>
             </div>
           ))}
         </div>
@@ -83,8 +83,8 @@ export const AthleteCard: FC<AthleteCardProps> = ({
             />
           </div>
           <div className="flex justify-between text-sm">
-            <span>{amountRaised.toLocaleString()} € strânși</span>
-            <span className="whitespace-nowrap">din {totalNeeded.toLocaleString()} €</span>
+            <span>{amountRaised.toLocaleString()}€ strânși</span>
+            <span className="whitespace-nowrap">din {totalNeeded.toLocaleString()}€</span>
           </div>
         </div>
 

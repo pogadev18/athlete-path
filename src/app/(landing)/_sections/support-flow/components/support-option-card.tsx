@@ -34,7 +34,7 @@ export const SupportOptionCard = ({ option, isSelected, onSelect }: SupportOptio
 
       {/* Amount */}
       <div className="my-5">
-        <span className="text-4xl font-bold text-orange-600">{option.amount}€</span>
+        <div className="text-4xl font-bold text-orange-600">{option.amount}€</div>
       </div>
 
       {/* Benefits */}

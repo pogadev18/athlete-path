@@ -59,19 +59,17 @@ const faqsMVP = {
 
 const FAQAccordion: React.FC<FAQSectionProps> = ({ title, data }) => (
   <div className="bg-white rounded-xl p-6 md:p-8">
-    <div className="flex items-center gap-3 mb-6">
-      <h3 className="text-xl font-semibold text-gray-900">{title}</h3>
+    <div className="flex items-center gap-3 mb-2">
+      <h3 className="text-2xl text-primary">{title}</h3>
     </div>
 
     <Accordion type="single" collapsible className="w-full">
       {data.map((faq, index) => (
         <AccordionItem key={index} value={`${title}-faq-${index}`} className="border-b border-gray-200 last:border-0">
-          <AccordionTrigger className="text-left py-4 text-gray-600 hover:text-orange-700 transition-colors">
+          <AccordionTrigger className="text-left py-4 hover:text-orange-700 transition-colors">
             {faq.question}
           </AccordionTrigger>
-          <AccordionContent className="text-gray-600 text-left text-[16px] pb-4 whitespace-pre-line">
-            {faq.answer}
-          </AccordionContent>
+          <AccordionContent className="text-left text-[18px] pb-4 whitespace-pre-line">{faq.answer}</AccordionContent>
         </AccordionItem>
       ))}
     </Accordion>
@@ -108,7 +106,7 @@ export const FaqSection = () => {
 
       {/* Optional: Contact CTA */}
       <div className="mt-12 text-center">
-        <p className="text-gray-600 mb-4">Nu ai găsit răspunsul căutat?</p>
+        <h3 className="text-2xl mb-4">Nu ai găsit răspunsul căutat?</h3>
         <Button className="inline-flex items-center justify-center bg-primary rounded-lg hover:bg-orange-700 transition-colors">
           Contactează-ne
         </Button>
@@ -116,34 +114,3 @@ export const FaqSection = () => {
     </SectionWrapper>
   )
 }
-
-
-/*
-
-[FOOTER STRUCTURE]
-[Logo & Social]
-Athlete Path
-[Social Icons: LinkedIn, Instagram]
-
-[Company]
-- Despre Noi
-- Program Fondator
-- Contact
-
-[Legal]
-- Termeni și Condiții
-- Politica de Confidențialitate
-- Politica de Cookies
-
-[Comunitate MVP]
-- 3/15 Atleți
-- 5/15 Susținători
-- 3 Cluburi Partenere
-
-[Newsletter Box]
-Fii la curent cu evoluția platformei
-[Email Input] [Subscribe Button]
-
-[Bottom Bar] 
-© 2024 Athlete Path. Construim viitorul sportului românesc.
-*/

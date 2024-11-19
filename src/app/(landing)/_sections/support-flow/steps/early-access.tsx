@@ -81,10 +81,10 @@ export const EarlyAccess = ({ athlete, supportDetails, onReset }: EarlyAccessPro
           <div className="hidden m:flex w-20 h-20 mx-auto bg-orange-100 rounded-full items-center justify-center">
             <PartyPopper className="w-10 h-10 text-orange-500" />
           </div>
-          <p className="hidden m:block text-center text-gray-600 mt-4 font-medium">
+          <p className="hidden m:block text-center mt-4 font-bold">
             Felicitări! Ești printre pionierii care modelează viitorul sportului românesc!
           </p>
-          <p className="block m:hidden text-center text-gray-600 mt-4 font-medium">
+          <p className="block m:hidden text-center mt-4 font-bold">
             Felicitări! Ești printre pionierii care modelează viitorul sportului românesc! 🎉
           </p>
         </motion.div>
@@ -100,12 +100,12 @@ export const EarlyAccess = ({ athlete, supportDetails, onReset }: EarlyAccessPro
             </div>
             <div className="text-left">
               <p className="font-bold">{athlete.name}</p>
-              <p className="text-gray-600">Suma aleasă: {supportDetails.amount.toLocaleString()}€</p>
+              <p>Suma aleasă: {supportDetails.amount.toLocaleString()}€</p>
             </div>
           </div>
 
           <div>
-            <p className="text-gray-600 font-medium mb-3">Beneficii viitoare</p>
+            <p className="font-bold mb-3">Beneficii viitoare</p>
             <ul className="flex flex-col gap-2">
               {benefitsToDisplay &&
                 benefitsToDisplay.map((benefit, index) => (
@@ -122,7 +122,7 @@ export const EarlyAccess = ({ athlete, supportDetails, onReset }: EarlyAccessPro
 
         {/* We launch soon */}
         <div className="mb-5 px-2 text-center w-full m:w-[450px] m-auto flex justify-center flex-col gap-3 items-center">
-          <p className="text-gray-600 mt-4 font-medium text-2xl">Lansăm în curând!</p>
+          <h3 className="mt-4 text-2xl">Lansăm în curând!</h3>
           <p>
             Suntem în etapa finală de dezvoltare și implementare a sistemului de plăți pentru a asigura tranzacții
             sigure.
@@ -131,7 +131,7 @@ export const EarlyAccess = ({ athlete, supportDetails, onReset }: EarlyAccessPro
 
         {/* Email Collection */}
         <div className="mb-5 px-2 text-center w-full m:w-[450px] m-auto flex justify-center flex-col gap-3 items-center">
-          <p className="text-gray-600 mt-4 font-medium text-2xl">Vrei să fii primul care află când lansăm?</p>
+          <h3 className="mt-4 text-2xl">Vrei să fii primul care află când lansăm?</h3>
           <p>
             Tot ce trebuie să faci este să îți lași adresa de email și vei fi notificat imediat ce platforma este live.
           </p>
@@ -149,7 +149,7 @@ export const EarlyAccess = ({ athlete, supportDetails, onReset }: EarlyAccessPro
 
         {/* Program Fondator */}
         <div className="px-2 text-center w-full m:w-[450px] m-auto flex justify-center flex-col gap-3 items-center">
-          <p className="text-gray-600 mt-4 font-medium text-2xl">Vei fi înscris în programul fondator</p>
+          <h3 className="mt-4 text-2xl">Vei fi înscris în programul fondator</h3>
           <ul className="flex flex-col gap-2">
             {EARLY_ACCESS_BENEFITS.map((point, index) => (
               <li key={index} className="flex items-center gap-2">
