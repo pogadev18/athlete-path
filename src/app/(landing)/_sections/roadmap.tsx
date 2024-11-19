@@ -1,0 +1,102 @@
+import { Button } from '@/components/ui/button'
+import { SectionWrapper } from './section-wrapper'
+import { Rocket, Brain, Megaphone, Target } from 'lucide-react'
+
+type RoadmapItem = {
+  period: string
+  title: string
+  features: string[]
+  icon: React.ElementType
+  status: 'current' | 'upcoming'
+}
+
+const RoadmapCard: React.FC<RoadmapItem> = ({ period, title, features, icon: Icon, status }) => (
+  <div className="relative flex flex-col m:flex-row gap-4 group">
+    {/* Timeline connector */}
+    <div className="hidden m:block absolute left-[30px] top-28 bottom-0 w-0.5 bg-gray-200 -z-10" />
+
+    {/* Icon and period */}
+    <div className="flex md:flex-col items-center gap-4 md:w-16">
+      <div
+        className={`
+            w-14 h-14 rounded-full flex items-center justify-center
+            ${status === 'current' ? 'bg-orange-700 text-white' : 'bg-orange-700/10 text-orange-700'}
+            transition-colors duration-300 group-hover:bg-orange-700 group-hover:text-white
+          `}
+      >
+        <Icon className="w-6 h-6" />
+      </div>
+      <div className="text-sm font-medium text-gray-500 md:text-center whitespace-nowrap">{period}</div>
+    </div>
+
+    {/* Content */}
+    <div className="flex-1 bg-white rounded-xl p-6 shadow-sm">
+      <h3 className="text-xl text-left font-semibold text-gray-900 mb-4">{title}</h3>
+      <ul className="space-y-3">
+        {features.map((feature, index) => (
+          <li key={index} className="flex items-start gap-2 text-gray-600">
+            <span className="text-orange-700">▹</span>
+            {feature}
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+)
+
+export const RoadMap = () => {
+  const roadmapItems: RoadmapItem[] = [
+    {
+      period: '2024 Q4',
+      title: 'Lansare',
+      icon: Rocket,
+      status: 'current',
+      features: ['Platformă de funding', 'Comunitate de susținători', 'Program fondator exclusiv']
+    },
+    {
+      period: '2025 Q1',
+      title: 'Dezvoltare Sportiv',
+      icon: Brain,
+      status: 'upcoming',
+      features: ['Suport nutrițional', 'Consiliere psihologică', 'Management financiar']
+    },
+    {
+      period: '2025 Q2',
+      title: 'Creștere și Promovare',
+      icon: Megaphone,
+      status: 'upcoming',
+      features: ['Parteneriate media', 'Oportunități de sponsorizare', 'Evenimente exclusive']
+    },
+    {
+      period: '2025 Q3',
+      title: 'Ecosistem Complet',
+      icon: Target,
+      status: 'upcoming',
+      features: ['Recuperare și prevenție', 'Analiză performanță', 'Mentorat personalizat']
+    }
+  ]
+
+  return (
+    <SectionWrapper
+      id="roadmap"
+      bgGradient
+      title="Construim viitorul sportului românesc"
+      subtitle="De la suport financiar la un ecosistem complet de dezvoltare."
+    >
+      {/* Timeline */}
+      <div className="space-y-8 md:space-y-12 mb-16">
+        {roadmapItems.map((item, index) => (
+          <RoadmapCard key={index} {...item} />
+        ))}
+      </div>
+
+      {/* CTA */}
+      <div className="text-center">
+        <p className="text-lg text-gray-600 mb-6">Fii parte din această transformare încă de la început</p>
+        <Button className="bg-primary text-white rounded-lg hover:bg-orange-700 transition-colors font-medium">
+          Susține un Sportiv
+        </Button>
+      </div>
+    </SectionWrapper>
+  )
+}
