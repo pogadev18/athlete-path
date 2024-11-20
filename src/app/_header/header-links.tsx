@@ -6,6 +6,29 @@ import { BookIcon, SearchIcon, UsersIcon } from 'lucide-react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 
+export const MVP_LINKS = [
+  {
+    title: 'Atleți',
+    href: '/#athletes'
+  },
+  {
+    title: 'Cum funcționează',
+    href: '/#howItWorks'
+  },
+  {
+    title: 'Distribuția veniturilor',
+    href: '/#revenueChart'
+  },
+  {
+    title: 'Planul de dezvoltare',
+    href: '/#roadmap'
+  },
+  {
+    title: 'Întrebări frecvente',
+    href: '/#faq'
+  }
+]
+
 export function HeaderLinks({ isAuthenticated }: { isAuthenticated: boolean }) {
   const path = usePathname()
   const { isMobile } = useMediaQuery()
@@ -38,18 +61,12 @@ export function HeaderLinks({ isAuthenticated }: { isAuthenticated: boolean }) {
       )}
 
       {(isLandingPage || !isAuthenticated) && (
-        <div className="hidden md:flex gap-4">
-          <Button variant={'link'} asChild>
-            <Link href="/#features">Features</Link>
-          </Button>
-
-          <Button variant={'link'} asChild>
-            <Link href="/#pricing">Pricing</Link>
-          </Button>
-
-          <Button variant={'link'} asChild>
-            <Link href={'/browse'}>Browse Groups</Link>
-          </Button>
+        <div className="hidden m:flex gap-4">
+          {MVP_LINKS.map((link, index) => (
+            <Button key={index} variant="link" asChild className="p-0 text-black hover:text-primary">
+              <Link href={link.href || ''}>{link.title}</Link>
+            </Button>
+          ))}
         </div>
       )}
     </>
