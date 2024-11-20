@@ -45,7 +45,7 @@ export function NewsletterForm() {
           required
           type="email"
           name="email"
-          className="text w-full m:w-[320px] m-auto"
+          className="text-black w-full m:w-[320px] m-auto"
           id="email"
           placeholder="Introdu adresa ta de email"
         />

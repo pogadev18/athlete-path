@@ -4,7 +4,6 @@ import type { Athlete } from './athletes-grid'
 
 import type { SupportOption } from '../components/support-option-card'
 import { NewsletterForm } from '@/app/(coming-soon)/newsletter-form'
-import { Button } from '@/components/ui/button'
 
 type EarlyAccessProps = {
   athlete: Athlete

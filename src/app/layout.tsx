@@ -60,10 +60,8 @@ export const metadata: Metadata = {
 
 /*
 TODO:
-- header
-- newsletter footer
-- favicon
 - posthog analytics and events
+- og:image for social media
 - copywriting
 - intro video
 
