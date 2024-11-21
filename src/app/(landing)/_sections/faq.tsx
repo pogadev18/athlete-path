@@ -107,9 +107,16 @@ export const FaqSection = () => {
       {/* Optional: Contact CTA */}
       <div className="mt-12 text-center">
         <h3 className="text-2xl mb-4">Nu ai găsit răspunsul căutat?</h3>
-        <Button className="inline-flex items-center justify-center bg-primary rounded-lg hover:bg-orange-700 transition-colors">
-          Contactează-ne
-        </Button>
+        <p>
+          Ne poți trimite un email pe adresa
+          <a
+            href="mailto:contact@athletepath.pro"
+            className="text-orange-700 underline inline-block mx-2 transition-colors hover:text-orange-800"
+          >
+            contact@athletepath.pro
+          </a>
+          și te vom ajuta cu plăcere.
+        </p>
       </div>
     </SectionWrapper>
   )

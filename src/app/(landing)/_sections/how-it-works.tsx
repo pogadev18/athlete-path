@@ -116,15 +116,6 @@ const BenefitsCard: FC<BenefitsCardProps> = ({ title, groups, buttonText, iconSr
         </div>
       ))}
     </div>
-
-    {/* Button */}
-    <Button
-      className="w-full flex items-center justify-center gap-2 px-6 py-3 bg-white transition-colors group"
-      variant="outline"
-    >
-      {buttonText}
-      <ChevronRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-    </Button>
   </div>
 )
 
