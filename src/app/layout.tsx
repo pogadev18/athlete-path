@@ -61,10 +61,10 @@ export const metadata: Metadata = {
 /*
 TODO:
 - posthog analytics and events
+- custom domain email
 - og:image for social media
-- copywriting
+- copywriting (double check everyhting)
 - intro video
-
 */
 
 export default async function RootLayout({
