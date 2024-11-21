@@ -14,6 +14,8 @@ import { FaqSection } from './_sections/faq'
 import { RevenueModel } from './_sections/revenue-model'
 import { RoadMap } from './_sections/roadmap'
 
+import { BackToTopArrow } from './back-to-top-arrow'
+
 export default async function Home() {
   if (appConfig.mode === 'comingSoon') {
     return <ComingSoon />
@@ -36,6 +38,7 @@ export default async function Home() {
         <RevenueModel />
         <RoadMap />
         <FaqSection />
+        <BackToTopArrow sectionLink="#hero" />
       </div>
     )
   }

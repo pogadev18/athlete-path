@@ -147,7 +147,7 @@ export const SupportSelection = ({ athlete, onBack, onContinue }: SupportSelecti
       {/* Fixed Header */}
       <div className="sticky top-0 bg-white py-5 border-b">
         <div className="w-full text-right">
-          <span className="text-sm text-gray-600">Pasul 1 din 3</span>
+          <span className="text-sm">Pasul 1 din 3</span>
         </div>
 
         {/* Athlete Mini Profile */}
@@ -156,15 +156,15 @@ export const SupportSelection = ({ athlete, onBack, onContinue }: SupportSelecti
             <User className="w-5 h-5 text-gray-400" />
           </div>
           <div>
-            <h3 className="font-medium">{athlete.name}</h3>
-            <p className="text-sm text-gray-600">{athlete.sport}</p>
+            <p className="font-medium">{athlete.name}</p>
+            <p className="text-sm">{athlete.sport}</p>
           </div>
         </div>
 
         {/* Progress Bar */}
         <div className="mt-8">
           <div className="flex justify-between mb-1">
-            <span>Progres</span>
+            <p>Progres</p>
             <span className="text-orange-700">
               {(() => {
                 const { isOverflow, newProgressPercent } = calculateProgressInfo()
@@ -173,7 +173,6 @@ export const SupportSelection = ({ athlete, onBack, onContinue }: SupportSelecti
                 }
                 return `${newProgressPercent}%`
               })()}{' '}
-              din {athlete.needs.reduce((acc, need) => acc + need.amount, 0).toLocaleString()}€
             </span>
           </div>
 
@@ -200,12 +199,12 @@ export const SupportSelection = ({ athlete, onBack, onContinue }: SupportSelecti
           </div>
 
           {/* Amount details */}
-          <div className="flex justify-between mt-2 text-gray-600">
-            <span>{athlete.amountRaised.toLocaleString()} € strânși</span>
+          <p className="flex justify-between mt-2">
+            <span>{athlete.amountRaised.toLocaleString()}€ strânși</span>
             <span className="whitespace-nowrap">
-              din {athlete.needs.reduce((acc, need) => acc + need.amount, 0).toLocaleString()} €
+              din {athlete.needs.reduce((acc, need) => acc + need.amount, 0).toLocaleString()}€
             </span>
-          </div>
+          </p>
 
           {/* Progress preview message */}
           {calculateProgressInfo().difference > 0 && validationError?.type !== 'error' && (
@@ -226,7 +225,7 @@ export const SupportSelection = ({ athlete, onBack, onContinue }: SupportSelecti
       <div className="flex-1 overflow-y-auto py-6">
         {/* Support Options */}
         <div className="space-y-5">
-          <h2 className="text-xl font-semibold">Alege suma de sprijin:</h2>
+          <p className="font-bold">Alege suma de sprijin:</p>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
             {supportOptions.map((option) => (
@@ -241,7 +240,7 @@ export const SupportSelection = ({ athlete, onBack, onContinue }: SupportSelecti
 
           {/* Custom Amount Section */}
           <div className="text-center">
-            <p className="text-gray-600 mb-4 font-bold">SAU INTRODU SUMA DORITĂ</p>
+            <p className="mb-4 font-bold">SAU INTRODU SUMA DORITĂ</p>
             <div className="max-w-xs mx-auto">
               <div className="relative">
                 <label htmlFor="custom-amount" className="text-center block text-sm mb-1">
@@ -269,9 +268,7 @@ export const SupportSelection = ({ athlete, onBack, onContinue }: SupportSelecti
                   <motion.div
                     initial={{ opacity: 0, y: -10 }}
                     animate={{ opacity: 1, y: 0 }}
-                    className={`
-                    relative pl-5 mt-4 text-sm bg-slate-500 leading-5 text-white rounded-md py-[6px]
-                  `}
+                    className="relative pl-5 mt-4 text-sm bg-slate-500 leading-5 text-white rounded-md py-[6px]"
                   >
                     <AlertCircle className="w-4 h-4 absolute left-2 top-2" />
                     <span>{validationError.message}</span>

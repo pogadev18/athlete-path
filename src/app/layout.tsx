@@ -10,7 +10,7 @@ import { Providers } from '@/providers/providers'
 import { applicationName, appConfig } from '@/app-config'
 import PostHogPageView from '@/components/posthog-page-view'
 // import { ComingSoonFooter } from '@/app/(coming-soon)/footer'
-// import { Header } from '@/app/_header/header'
+import { Header } from '@/app/_header/header'
 
 import { Oswald, Roboto_Condensed } from 'next/font/google'
 import { BreakpointOverlay } from '@/components/breakpoint-overlay'
@@ -32,18 +32,18 @@ const { mode } = appConfig
 
 export const metadata: Metadata = {
   title: applicationName,
-  icons: [{ rel: 'icon', type: 'image/png', sizes: '48x48', url: '/favicon.ico' }],
+  icons: [{ rel: 'icon', type: 'image/png', sizes: '48x48', url: '/icon.svg' }],
   keywords:
     'athletes, sports, fans, community, social media, sports media, sports community, sports fans, sports athletes, sports social media, sports social network, sports social community, sports social platform, sports social network, sports social media platform, sports social media network',
   description: 'Connecting athletes and fans like never before.',
   openGraph:
     mode === 'comingSoon'
       ? {
-          title: 'WDCStarterKit.com',
+          title: 'AthletePath.pro',
           description:
-            "I'm building the ultimate next.js starter kit to help you hit the ground runnning on your next saas product.",
-          url: 'https://wdcstarterkit.com',
-          siteName: 'WDC StarterKit',
+            'Construim viitorul sportului românesc prin conectarea atleților și a fanilor ca niciodată înainte.',
+          url: 'https://athletepath.pro',
+          siteName: 'AthletePath.pro',
           type: 'website',
           images: [
             {
@@ -51,12 +51,21 @@ export const metadata: Metadata = {
               secureUrl: 'https://wdcstarterkit.com/starterkitcard.png',
               width: 800,
               height: 418,
-              alt: 'The WDC StarterKit social media card image'
+              alt: 'AthletePath.pro'
             }
           ]
         }
       : undefined
 }
+
+/*
+TODO:
+- posthog analytics and events
+- custom domain email
+- og:image for social media
+- copywriting (double check everyhting)
+- intro video
+*/
 
 export default async function RootLayout({
   children
@@ -72,7 +81,7 @@ export default async function RootLayout({
           </Suspense>
           <NextTopLoader />
           <div className="flex flex-col w-full">
-            {/* {appConfig.mode === 'live' && <Header />} */}
+            {appConfig.mode === 'live' && <Header />}
             <div>{children}</div>
             <Footer />
             {/* {appConfig.mode === 'comingSoon' ? <ComingSoonFooter /> : <Footer />} */}

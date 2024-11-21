@@ -28,9 +28,9 @@ const ExpenseList = () => {
   return (
     <div className="w-full l:w-[640px] p-4 sm:p-6 bg-white rounded-lg shadow-md">
       {/* Main Title */}
-      <h2 className="text-left text-lg l:text-2xl font-bold mb-4 text-orange-700">
+      <h3 className="text-left text-2xl leading-relaxed font-bold mb-4 text-orange-700">
         Adina | Atletă - Campioană națională
-      </h2>
+      </h3>
 
       {/* Expenses List */}
       <div className="space-y-4">
@@ -39,8 +39,8 @@ const ExpenseList = () => {
             <span className="text-orange-700">
               <ChevronRight />
             </span>
-            <p className="leading-tight text-left l:text-xl">{expense.title}</p>
-            <p className="whitespace-nowrap">{expense.amount} €</p>
+            <p className="leading-tight text-left">{expense.title}</p>
+            <p className="whitespace-nowrap">{expense.amount}€</p>
           </div>
         ))}
       </div>
@@ -50,9 +50,9 @@ const ExpenseList = () => {
 
       {/* Total */}
       <div className="flex justify-between items-center mb-4">
-        <h3 className="text-base l:text-2xl font-bold text-orange-700">Total Necesar</h3>
+        <h3 className="text-2xl leading-relaxed font-bold text-orange-700">Total Necesar</h3>
         <span className="text-base sm:text-lg text-orange-700 whitespace-nowrap font-bold">
-          {totalNeeded.toLocaleString()} €
+          {totalNeeded.toLocaleString()}€
         </span>
       </div>
 
@@ -68,10 +68,10 @@ const ExpenseList = () => {
             style={{ width: `${progressPercentage}%` }}
           />
         </div>
-        <div className="flex justify-between text-sm">
-          <span>{amountRaised} € strânși</span>
-          <span className="whitespace-nowrap">din {totalNeeded.toLocaleString()} €</span>
-        </div>
+        <p className="flex justify-between">
+          <span>{amountRaised}€ strânși</span>
+          <span className="whitespace-nowrap">din {totalNeeded.toLocaleString()}€</span>
+        </p>
       </div>
     </div>
   )
@@ -87,18 +87,18 @@ const SocialProof = () => {
             <TooltipTrigger asChild>
               <div className="flex items-center gap-2">
                 <InfoIcon size={16} className="text-orange-700" />
-                <span className="font-medium">Program Fondator </span>
+                <p className="font-bold text-sm">Program Fondator </p>
               </div>
             </TooltipTrigger>
             <TooltipContent>Primii 15 sportivi și susținători beneficiază de avantaje exclusive.</TooltipContent>
           </Tooltip>
         </TooltipProvider>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 text-sm">
           <Users size={16} className="text-orange-700" />
           <span>3 / 15 Atleți</span>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 text-sm">
           <Heart size={16} className="text-orange-700" />
           <span>5 / 15 Susținători</span>
         </div>
