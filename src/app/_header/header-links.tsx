@@ -16,12 +16,12 @@ export const MVP_LINKS = [
     href: '/#howItWorks'
   },
   {
-    title: 'Distribuția veniturilor',
-    href: '/#revenueChart'
-  },
-  {
     title: 'Planul de dezvoltare',
     href: '/#roadmap'
+  },
+  {
+    title: 'Distribuția veniturilor',
+    href: '/#revenueChart'
   },
   {
     title: 'Întrebări frecvente',

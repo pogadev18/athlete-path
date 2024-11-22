@@ -37,7 +37,7 @@ export const Footer = () => {
             </div>
             <a
               href="mailto:contact@athletepath.pro"
-              className="text-gray-300 hover:text-white transition-colors block mt-5"
+              className="text-gray-300 hover:text-white underline transition-colors block mt-5"
             >
               contact@athletepath.pro
             </a>

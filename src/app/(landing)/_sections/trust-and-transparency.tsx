@@ -23,18 +23,18 @@ const TrustPoint: React.FC<TrustPointProps> = ({ iconSrc, title, description }) 
 export const TrustAndTransparency: FC = () => {
   const trustPoints = [
     {
-      iconSrc: 'https://athletepath.pro/percentage.svg',
+      iconSrc: '/percentage.svg',
       title: '80% din fonduri direct către sportiv',
       description:
         'Majoritatea fondurilor strânse sunt direcționate către dezvoltarea sportivului, asigurând un impact maxim.'
     },
     {
-      iconSrc: 'https://athletepath.pro/updates.svg',
+      iconSrc: '/updates.svg',
       title: 'Actualizări regulate despre progres',
       description: 'Urmărește evoluția sportivilor și vezi cum contribuția ta face diferența în timp real.'
     },
     {
-      iconSrc: 'https://athletepath.pro/secured.svg',
+      iconSrc: '/secured.svg',
       title: 'Sistem de plăți securizat',
       description: 'Toate tranzacțiile sunt protejate și procesate în siguranță prin platforma Stripe.'
     }

@@ -2,6 +2,7 @@ import { Button } from '@/components/ui/button'
 import { SectionWrapper } from './section-wrapper'
 import { Rocket, Brain, Megaphone, Target } from 'lucide-react'
 import { cn } from '@/lib/utils'
+import Link from 'next/link'
 
 type RoadmapItem = {
   period: string
@@ -54,32 +55,50 @@ const RoadmapCard: React.FC<RoadmapItem> = ({ period, title, features, icon: Ico
 export const RoadMap = () => {
   const roadmapItems: RoadmapItem[] = [
     {
-      period: '2024 Q4',
-      title: 'Lansare',
+      period: '2025 Q1',
+      title: 'Lansarea platformei',
       icon: Rocket,
       status: 'current',
-      features: ['Platformă de funding', 'Comunitate de susținători', 'Program fondator exclusiv']
-    },
-    {
-      period: '2025 Q1',
-      title: 'Dezvoltare Sportiv',
-      icon: Brain,
-      status: 'upcoming',
-      features: ['Suport nutrițional', 'Consiliere psihologică', 'Management financiar']
+      features: [
+        'Platformă de finanțare care conectează sportivii cu susținătorii',
+        'Crearea unei comunități puternice pentru primii utilizatori',
+        'Program exclusiv pentru membrii fondatori'
+      ]
     },
     {
       period: '2025 Q2',
-      title: 'Creștere și Promovare',
-      icon: Megaphone,
+      title: 'Evoluție și performanță',
+      icon: Brain,
       status: 'upcoming',
-      features: ['Parteneriate media', 'Oportunități de sponsorizare', 'Evenimente exclusive']
+      features: [
+        'Parteneriate cu nutriționiști de top pentru îndrumare personalizată',
+        'Coaching mental și suport psihologic sportiv',
+        'Program de educație financiară adaptat sportivilor',
+        'Bază de date cu oportunități educaționale și de dezvoltare'
+      ]
     },
     {
       period: '2025 Q3',
-      title: 'Ecosistem Complet',
+      title: 'Creștere și promovare',
+      icon: Megaphone,
+      status: 'upcoming',
+      features: [
+        'Parteneriate media strategice pentru vizibilitatea sportivilor',
+        'Marketplace exclusiv pentru sponsorizări',
+        'Sistem de asistență pentru burse sportive',
+        'Protocoale de prevenție și recuperare'
+      ]
+    },
+    {
+      period: '2025 Q4',
+      title: 'Ecosistem complet',
       icon: Target,
       status: 'upcoming',
-      features: ['Recuperare și prevenție', 'Analiză performanță', 'Mentorat personalizat']
+      features: [
+        'Platformă pentru oportunități competiționale internaționale',
+        'Monitorizare personalizată a dezvoltării sportivilor',
+        'Program de mentorat cu sportivi de elită'
+      ]
     }
   ]
 
@@ -100,8 +119,11 @@ export const RoadMap = () => {
       {/* CTA */}
       <div className="text-center">
         <h3 className="text-2xl mb-6">Fii parte din această transformare încă de la început</h3>
-        <Button className="bg-primary text-white rounded-lg hover:bg-orange-700 transition-colors font-medium">
-          Susține un sportiv
+        <Button
+          variant="link"
+          className="bg-primary text-white rounded-lg hover:bg-orange-700 transition-colors font-medium hover:no-underline"
+        >
+          <Link href="/#athletes">Susține un sportiv</Link>
         </Button>
       </div>
     </SectionWrapper>
