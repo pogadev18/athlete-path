@@ -15,7 +15,7 @@ interface FAQSectionProps {
 const faqsMVP = {
   general: [
     {
-      question: 'Cum sunt folosiți banii donați?',
+      question: 'Cum sunt folosiți banii?',
       answer: `80% din contribuție merge direct către sportiv indiferent dacă este afiliat cu un club sau o organizație. 10% către platformă pentru dezvoltare și operare, 5% către clubul partener (dacă există), și 5% pentru inițiative dedicate comunității de susținători.`
     },
     {
@@ -38,7 +38,7 @@ const faqsMVP = {
   sportivi: [
     {
       question: 'Cum mă pot alătura ca sportiv?',
-      answer: `În această etapă, selectăm primii 15 sportivi pentru Programul Fondator. Dacă ești interesat, completează formularul de contact și te vom contacta pentru detalii.`
+      answer: `În această etapă, selectăm primii 15 sportivi pentru Programul Fondator. Dacă ești interesat(ă), contactează-ne la adresa de email: contact@athletepath.pro`
     },
     {
       question: 'Ce procent din fonduri primesc ca sportiv?',

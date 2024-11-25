@@ -64,7 +64,7 @@ TODO:
 - custom domain email
 - og:image for social media
 - copywriting (double check everyhting)
-- intro video
+- intro video - colaj cu parintii si sportivii in care fiecare sa zica cate o problema, voiceover cu mine si eu la final
 */
 
 export default async function RootLayout({

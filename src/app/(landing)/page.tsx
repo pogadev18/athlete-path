@@ -35,8 +35,8 @@ export default async function Home() {
         <AthletesSection />
         <HowItWorksSection />
         <TrustAndTransparency />
-        <RevenueModel />
         <RoadMap />
+        <RevenueModel />
         <FaqSection />
         <BackToTopArrow sectionLink="#hero" />
       </div>

@@ -1,9 +1,11 @@
-import { ChevronRight, Star, Trophy, Users, ArrowRight } from 'lucide-react'
+import { ChevronRight, Star } from 'lucide-react'
 import type { FC } from 'react'
 import Image from 'next/image'
 
 import { Button } from '@/components/ui/button'
 import { SectionWrapper } from './section-wrapper'
+import Link from 'next/link'
+import { JoinAsAthleteButton } from './join-as-athlete-button'
 
 const SUPPORTER_STEPS = [
   { title: 'Alege un sportiv', substep: 'Descoperă poveștile atleților și viziunea lor.' },
@@ -35,6 +37,7 @@ type StepCardProps = {
   steps: { title: string; substep?: string }[]
   buttonText: string
   iconSrc: string
+  children: React.ReactNode
 }
 
 type BenefitGroup = {
@@ -49,7 +52,7 @@ type BenefitsCardProps = {
   iconSrc: string
 }
 
-const StepCard: FC<StepCardProps> = ({ number, title, steps, buttonText, iconSrc }) => (
+const StepCard: FC<StepCardProps> = ({ number, title, steps, buttonText, iconSrc, children }) => (
   <div className="bg-white rounded-xl shadow-md p-8 hover:shadow-md transition-shadow relative overflow-hidden group">
     {/* Background Number */}
     <div className="absolute -right-5 -top-4 text-[120px] font-bold text-gray-200 select-none">{number}</div>
@@ -77,14 +80,7 @@ const StepCard: FC<StepCardProps> = ({ number, title, steps, buttonText, iconSrc
       ))}
     </ul>
 
-    {/* Button */}
-    <Button
-      className="w-full flex items-center justify-center gap-2 px-6 py-3 bg-white transition-colors group"
-      variant="outline"
-    >
-      {buttonText}
-      <ChevronRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-    </Button>
+    <div>{children}</div>
   </div>
 )
 
@@ -131,27 +127,36 @@ export const HowItWorksSection = () => {
         {/* Supporters Card */}
         <StepCard
           number="1"
-          iconSrc="https://athletepath.pro/fans_support_icon.svg"
+          iconSrc="/fans_support_icon.svg"
           title="Susține campionii de mâine"
           steps={SUPPORTER_STEPS}
           buttonText="Descoperă sportivii"
-        />
+        >
+          <Button className="p-0 w-full bg-white transition-colors group hover:no-underline" variant="outline">
+            <Link href="#athletes" className="w-full h-full flex items-center justify-center gap-2">
+              Descoperă sportivii
+              <ChevronRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+            </Link>
+          </Button>
+        </StepCard>
 
         {/* Athletes Card */}
         <StepCard
           number="2"
-          iconSrc="https://athletepath.pro/how_it_works_step1.svg"
+          iconSrc="/how_it_works_step1.svg"
           title="Dezvoltă-ți cariera sportivă"
           steps={ATHLETES_STEPS}
           buttonText="Alătură-te ca sportiv"
-        />
+        >
+          <JoinAsAthleteButton />
+        </StepCard>
       </div>
       <div className="mt-14">
         <h3 className="text-2xl mb-6">Program Fondator - Locuri Limitate</h3>
         <div className="flex justify-center">
           {/* Benefits Card */}
           <BenefitsCard
-            iconSrc="https://athletepath.pro/benefits.svg"
+            iconSrc="/benefits.svg"
             title="Beneficii program fondator"
             groups={[
               {
