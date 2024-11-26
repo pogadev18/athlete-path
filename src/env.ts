@@ -25,7 +25,7 @@ export const env = createEnv({
     NEXT_PUBLIC_STRIPE_KEY: z.string().min(1),
     NEXT_PUBLIC_POSTHOG_KEY: z.string().min(1),
     NEXT_PUBLIC_POSTHOG_HOST: z.string().min(1),
-    NEXT_PUBLIC_POSTHOG_TEST_MODE: z.string().min(1),
+    NEXT_PUBLIC_POSTHOG_TEST_MODE: z.string().optional(),
     NEXT_PUBLIC_PRICE_ID_BASIC: z.string().min(1),
     NEXT_PUBLIC_PRICE_ID_PREMIUM: z.string().min(1),
     NEXT_PUBLIC_STRIPE_MANAGE_URL: z.string().min(1),
