@@ -61,6 +61,7 @@ export const metadata: Metadata = {
 /*
 TODO:
 - posthog analytics and events
+- cookies banner about analytics?
 - custom domain email
 - og:image for social media
 - copywriting (double check everyhting)

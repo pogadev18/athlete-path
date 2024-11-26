@@ -1,6 +1,7 @@
 'use client'
 
 import { Sheet, SheetContent } from '@/components/ui/sheet'
+import { usePostHog } from 'posthog-js/react'
 
 import { useState } from 'react'
 
@@ -12,6 +13,8 @@ import { AthletesGrid } from './steps/athletes-grid' // step 0 (initial view)
 import { SupportSelection } from './steps/support-selection' // step 1
 import { PaymentMethod } from './steps/payment-method' // step 2
 import { EarlyAccess } from './steps/early-access' // step 3
+import { testPostHogEvent } from '@/lib/posthog'
+import { env } from '@/env'
 
 export type SelectedAthlete = {
   athlete: Athlete
@@ -24,6 +27,8 @@ export type SelectedAthlete = {
 }
 
 export const SupportFlowSection = () => {
+  const posthog = usePostHog()
+
   const [selectedAthlete, setSelectedAthlete] = useState<SelectedAthlete | null>(null)
 
   const renderContent = () => {
@@ -62,10 +67,35 @@ export const SupportFlowSection = () => {
     }
   }
 
+  const onAthleteSelect = async (athlete: Athlete) => {
+    setSelectedAthlete({ athlete, step: 1 })
+
+    if (env.NEXT_PUBLIC_POSTHOG_TEST_MODE) {
+      const paramsForTestMode = {
+        posthog,
+        eventName: 'user_selected_athlete_to_support',
+        properties: {
+          actionType: 'click',
+          component: 'support_flow',
+          athleteName: athlete.name
+        }
+      }
+
+      await testPostHogEvent(paramsForTestMode)
+    }
+
+    // catch event in production
+    posthog.capture('user_selected_athlete_to_support', {
+      actionType: 'click',
+      component: 'support_flow',
+      athleteName: athlete.name
+    })
+  }
+
   return (
     <>
       {/* Grid is always visible in background */}
-      <AthletesGrid onAthleteSelect={(athlete) => setSelectedAthlete({ athlete, step: 1 })} />
+      <AthletesGrid onAthleteSelect={onAthleteSelect} />
 
       {/* Sheet for the flow */}
       <Sheet
