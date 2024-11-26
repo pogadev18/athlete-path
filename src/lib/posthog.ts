@@ -17,7 +17,7 @@ export const getPostHogConfig = () => {
     },
     // Test configuration - separate project in posthog dashboard for testing
     test: {
-      apiKey: env.NEXT_PUBLIC_POSTHOG_TEST_KEY,
+      apiKey: env.NEXT_PUBLIC_POSTHOG_KEY,
       apiHost: env.NEXT_PUBLIC_POSTHOG_HOST
     }
   }
