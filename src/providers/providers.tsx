@@ -17,9 +17,15 @@ if (typeof window !== 'undefined') {
       capture_pageview: false,
       capture_pageleave: true,
       loaded: (posthog) => {
-        if (env.NEXT_PUBLIC_POSTHOG_TEST_MODE) {
+        // Enable debug mode for both local testing and development environment
+        const isTestEnvironment = env.NEXT_PUBLIC_APP_ENV === 'development' || env.NEXT_PUBLIC_POSTHOG_TEST_MODE
+
+        if (isTestEnvironment) {
           posthog.debug()
-          console.log('PostHog initialized in test mode')
+          console.log(`PostHog initialized in ${env.NEXT_PUBLIC_APP_ENV} environment`, {
+            testMode: Boolean(env.NEXT_PUBLIC_POSTHOG_TEST_MODE),
+            environment: env.NEXT_PUBLIC_APP_ENV
+          })
         }
       }
     })
