@@ -80,7 +80,7 @@ export const SupportFlowSection = () => {
       description: 'User selected an athlete to support and can now see the payment options'
     }
 
-    if (env.NEXT_PUBLIC_POSTHOG_TEST_MODE) {
+    if (env.NEXT_PUBLIC_APP_ENV === 'development' || env.NEXT_PUBLIC_POSTHOG_TEST_MODE) {
       const paramsForTestMode = {
         posthog,
         eventName: posthogEventName,
