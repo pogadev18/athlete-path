@@ -70,26 +70,28 @@ export const SupportFlowSection = () => {
   const onAthleteSelect = async (athlete: Athlete) => {
     setSelectedAthlete({ athlete, step: 1 })
 
+    const posthogEventName = 'user_support_flow_started'
+
+    const posthogProperties = {
+      actionType: 'click',
+      component: 'support_flow',
+      athleteName: athlete.name,
+      step: 1,
+      description: 'User selected an athlete to support and can now see the payment options'
+    }
+
     if (env.NEXT_PUBLIC_POSTHOG_TEST_MODE) {
       const paramsForTestMode = {
         posthog,
-        eventName: 'user_selected_athlete_to_support',
-        properties: {
-          actionType: 'click',
-          component: 'support_flow',
-          athleteName: athlete.name
-        }
+        eventName: posthogEventName,
+        properties: posthogProperties
       }
 
       await testPostHogEvent(paramsForTestMode)
     }
 
     // catch event in production
-    posthog.capture('user_selected_athlete_to_support', {
-      actionType: 'click',
-      component: 'support_flow',
-      athleteName: athlete.name
-    })
+    posthog.capture(posthogEventName, posthogProperties)
   }
 
   return (
