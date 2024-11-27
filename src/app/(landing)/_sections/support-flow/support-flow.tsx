@@ -90,7 +90,6 @@ export const SupportFlowSection = () => {
       await testPostHogEvent(paramsForTestMode)
     }
 
-    // catch event in production
     posthog.capture(posthogEventName, posthogProperties)
   }
 

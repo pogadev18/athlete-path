@@ -1,5 +1,6 @@
 'use client'
 
+import { usePostHog } from 'posthog-js/react'
 import { useState } from 'react'
 import { motion } from 'framer-motion'
 import { User, AlertCircle } from 'lucide-react'
@@ -7,6 +8,8 @@ import { Button } from '@/components/ui/button'
 import { SupportOptionCard, type SupportOption } from '../components/support-option-card'
 import type { Athlete } from './athletes-grid'
 import { Input } from '@/components/ui/input'
+import { env } from '@/env'
+import { testPostHogEvent } from '@/lib/posthog'
 
 export const supportOptions: SupportOption[] = [
   {
@@ -38,15 +41,10 @@ type SupportSelectionProps = {
 }
 
 export const SupportSelection = ({ athlete, onBack, onContinue }: SupportSelectionProps) => {
+  const posthog = usePostHog()
   const [selectedOption, setSelectedOption] = useState<SupportOption | null>(null)
   const [customAmount, setCustomAmount] = useState<string>('')
   const [validationError, setValidationError] = useState<ValidationError | null>(null)
-
-  const calculateNewProgress = (amount: number) => {
-    const totalNeeded = athlete.needs.reduce((acc, need) => acc + need.amount, 0)
-    const newAmount = athlete.amountRaised + amount
-    return Math.min(Math.round((newAmount / totalNeeded) * 100), 100)
-  }
 
   const getPackageForAmount = (amount: number): SupportOption | null => {
     return supportOptions.find((option) => option.amount === amount) || null
@@ -139,6 +137,35 @@ export const SupportSelection = ({ athlete, onBack, onContinue }: SupportSelecti
       difference,
       overflowAmount: overflowAmount > 0 ? Math.round(overflowAmount) : 0,
       isOverflow: newAmount > totalNeeded
+    }
+  }
+
+  const handleContinue = async () => {
+    if (isValid()) {
+      onContinue(selectedOption, selectedOption?.amount || Number(customAmount))
+
+      if (customAmount) {
+        const posthogEventName = 'user_support_flow_custom_amount_selected'
+        const posthogProperties = {
+          actionType: 'click',
+          component: 'support_selection',
+          customAmount,
+          step: 2,
+          description: 'User selected a custom amount form the input'
+        }
+
+        if (env.NEXT_PUBLIC_APP_ENV === 'development' || env.NEXT_PUBLIC_POSTHOG_TEST_MODE) {
+          const paramsForTestMode = {
+            posthog,
+            eventName: posthogEventName,
+            properties: posthogProperties
+          }
+
+          await testPostHogEvent(paramsForTestMode)
+        }
+
+        posthog.capture(posthogEventName, posthogProperties)
+      }
     }
   }
 
@@ -283,11 +310,7 @@ export const SupportSelection = ({ athlete, onBack, onContinue }: SupportSelecti
       {/* Fixed Footer */}
       <div className="sticky bottom-0 px-6 py-5 bg-white border-t border-gray-300">
         <Button
-          onClick={() => {
-            if (isValid()) {
-              onContinue(selectedOption, selectedOption?.amount || Number(customAmount))
-            }
-          }}
+          onClick={handleContinue}
           disabled={!isValid()}
           className="w-full bg-orange-500 hover:bg-orange-600 text-white disabled:bg-gray-300"
         >
