@@ -1,6 +1,5 @@
 'use client'
 
-import { usePostHog } from 'posthog-js/react'
 import { useState } from 'react'
 import { motion } from 'framer-motion'
 import { User, AlertCircle } from 'lucide-react'
@@ -9,7 +8,7 @@ import { SupportOptionCard, type SupportOption } from '../components/support-opt
 import type { Athlete } from './athletes-grid'
 import { Input } from '@/components/ui/input'
 import { env } from '@/env'
-import { testPostHogEvent } from '@/lib/posthog'
+import { captureEvent } from '@/lib/posthog'
 
 export const supportOptions: SupportOption[] = [
   {
@@ -41,7 +40,6 @@ type SupportSelectionProps = {
 }
 
 export const SupportSelection = ({ athlete, onBack, onContinue }: SupportSelectionProps) => {
-  const posthog = usePostHog()
   const [selectedOption, setSelectedOption] = useState<SupportOption | null>(null)
   const [customAmount, setCustomAmount] = useState<string>('')
   const [validationError, setValidationError] = useState<ValidationError | null>(null)
@@ -145,26 +143,13 @@ export const SupportSelection = ({ athlete, onBack, onContinue }: SupportSelecti
       onContinue(selectedOption, selectedOption?.amount || Number(customAmount))
 
       if (customAmount) {
-        const posthogEventName = 'user_support_flow_custom_amount_selected'
-        const posthogProperties = {
+        await captureEvent('user_support_flow_custom_amount_selected', {
           actionType: 'click',
           component: 'support_selection',
           customAmount,
           step: 2,
-          description: 'User selected a custom amount form the input'
-        }
-
-        if (env.NEXT_PUBLIC_APP_ENV === 'development' || env.NEXT_PUBLIC_POSTHOG_TEST_MODE) {
-          const paramsForTestMode = {
-            posthog,
-            eventName: posthogEventName,
-            properties: posthogProperties
-          }
-
-          await testPostHogEvent(paramsForTestMode)
-        }
-
-        posthog.capture(posthogEventName, posthogProperties)
+          description: 'User selected a custom amount from the input'
+        })
       }
     }
   }

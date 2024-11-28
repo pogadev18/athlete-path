@@ -1,15 +1,12 @@
 'use client'
 
 import { useState } from 'react'
-import { motion } from 'framer-motion'
 import { ChevronLeft, CreditCard, User } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import type { Athlete } from './athletes-grid'
 import type { SupportOption } from '../components/support-option-card'
 import { cn } from '@/lib/utils'
-import { usePostHog } from 'posthog-js/react'
-import { env } from '@/env'
-import { testPostHogEvent } from '@/lib/posthog'
+import { captureEvent } from '@/lib/posthog'
 
 type PaymentMethodProps = {
   athlete: Athlete
@@ -25,13 +22,12 @@ type PaymentType = 'card' | 'paypal'
 
 export const PaymentMethod = ({ athlete, supportDetails, onBack, onContinue }: PaymentMethodProps) => {
   const [selectedMethod, setSelectedMethod] = useState<PaymentType | null>(null)
-  const posthog = usePostHog()
-  const handleContinue = () => {
+
+  const handleContinue = async () => {
     if (selectedMethod) {
       onContinue(selectedMethod)
 
-      const posthogEventName = 'user_support_flow_ready_to_pay'
-      const posthogProperties = {
+      await captureEvent('user_support_flow_ready_to_pay', {
         actionType: 'click',
         component: 'payment_method',
         method: selectedMethod,
@@ -39,19 +35,7 @@ export const PaymentMethod = ({ athlete, supportDetails, onBack, onContinue }: P
         step: 3,
         description:
           'User selected the payment method to support the athlete. The user is now ready to proceed to final payment step.'
-      }
-
-      if (env.NEXT_PUBLIC_APP_ENV === 'development' || env.NEXT_PUBLIC_POSTHOG_TEST_MODE) {
-        const paramsForTestMode = {
-          posthog,
-          eventName: posthogEventName,
-          properties: posthogProperties
-        }
-
-        testPostHogEvent(paramsForTestMode)
-      }
-
-      posthog.capture(posthogEventName, posthogProperties)
+      })
     }
   }
 

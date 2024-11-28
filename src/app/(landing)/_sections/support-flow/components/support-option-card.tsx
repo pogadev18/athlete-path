@@ -2,9 +2,7 @@
 
 import { motion } from 'framer-motion'
 import { Check } from 'lucide-react'
-import { usePostHog } from 'posthog-js/react'
-import { env } from '@/env'
-import { testPostHogEvent } from '@/lib/posthog'
+import { captureEvent } from '@/lib/posthog'
 
 export type SupportOption = {
   title: string
@@ -19,14 +17,10 @@ type SupportOptionCardProps = {
 }
 
 export const SupportOptionCard = ({ option, isSelected, onSelect }: SupportOptionCardProps) => {
-  const posthog = usePostHog()
-
   const handleOnClick = async () => {
     onSelect(option)
 
-    const posthogEventName = 'user_support_flow_amount_selected'
-
-    const posthogProperties = {
+    await captureEvent('user_support_flow_amount_selected', {
       actionType: 'click',
       component: 'support_option_card',
       amount: option.amount,
@@ -34,19 +28,7 @@ export const SupportOptionCard = ({ option, isSelected, onSelect }: SupportOptio
       title: option.title,
       step: 2,
       description: 'User selected the amount to support the athlete via the predefined options / cards'
-    }
-
-    if (env.NEXT_PUBLIC_APP_ENV === 'development' || env.NEXT_PUBLIC_POSTHOG_TEST_MODE) {
-      const paramsForTestMode = {
-        posthog,
-        eventName: posthogEventName,
-        properties: posthogProperties
-      }
-
-      await testPostHogEvent(paramsForTestMode)
-    }
-
-    posthog.capture(posthogEventName, posthogProperties)
+    })
   }
 
   return (

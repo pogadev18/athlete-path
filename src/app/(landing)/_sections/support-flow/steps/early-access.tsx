@@ -1,5 +1,5 @@
 import { motion, AnimatePresence } from 'framer-motion'
-import { Check, PartyPopper, User, ArrowLeft } from 'lucide-react'
+import { Check, PartyPopper, User } from 'lucide-react'
 import type { Athlete } from './athletes-grid'
 
 import type { SupportOption } from '../components/support-option-card'
