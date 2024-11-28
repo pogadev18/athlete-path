@@ -31,31 +31,31 @@ export const CookieConsent: FC<CookieConsentProps> = ({ onAccept, onDecline }) =
     <Dialog open={true} modal={true}>
       <DialogContent className="m:max-w-[425px]">
         <DialogHeader>
-          <DialogTitle>Cookie Consent Required</DialogTitle>
+          <DialogTitle>Setări de confidențialitate</DialogTitle>
           <DialogDescription className="text-black text-[16px] mt-3 block">
-            Before you continue to AthletePath.pro
+            Înainte să continui pe AthletePath.pro
           </DialogDescription>
         </DialogHeader>
 
         <div className="py-4">
-          <p className="text-[16px] text-sm leading-relaxed">
-            This website stores cookies on your computer. These cookies are used to collect information about how you
-            interact with our website and allow us to remember you. We use this information in order to improve and
-            customize your browsing experience and for analytics and metrics about our visitors both on this website and
-            other media. To find out more about the cookies we use, see our Privacy Policy.
+          <p className="text-[16px] leading-relaxed">
+            Folosim tehnologii precum cookie-urile pentru a-ți oferi cea mai bună experiență și pentru a înțelege cum
+            interacționezi cu platforma noastră. Aceste informații ne ajută să construim o comunitate mai puternică
+            pentru sportivi și susținătorii lor. Datele colectate ne permit să îmbunătățim experiența ta pe platformă și
+            să măsurăm impactul pe care îl avem în comunitatea sportivă.
           </p>
           <p className="text-[16px] leading-relaxed mt-5">
-            If you decline, your information won't be tracked when you visit this website. A single cookie will be used
-            in your browser to remember your preference not to be tracked.
+            Dacă refuzi, nu vom urmări modul în care folosești platforma. Vom salva doar un cookie pentru a reține
+            preferința ta de a nu fi urmărit.
           </p>
         </div>
 
         <DialogFooter className="flex gap-2 sm:gap-0">
           <Button variant="outline" onClick={onDecline}>
-            Decline All
+            Nu sunt de acord
           </Button>
-          <Button className="bg-primary" onClick={onAccept}>
-            Accept All
+          <Button className="bg-primary hover:bg-orange-700" onClick={onAccept}>
+            Sunt de acord
           </Button>
         </DialogFooter>
       </DialogContent>

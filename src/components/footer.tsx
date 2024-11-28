@@ -45,16 +45,14 @@ export const Footer = () => {
 
           {/* Company */}
           <FooterSection title="Companie">
-            <FooterLink href="/despre">Despre Noi</FooterLink>
-            <FooterLink href="/program-fondator">Program Fondator</FooterLink>
+            <FooterLink href="/about">Despre Noi</FooterLink>
             <FooterLink href="/contact">Contact</FooterLink>
           </FooterSection>
 
           {/* Legal */}
           <FooterSection title="Legal">
-            <FooterLink href="/termeni">Termeni și Condiții</FooterLink>
-            <FooterLink href="/confidentialitate">Politica de Confidențialitate</FooterLink>
-            <FooterLink href="/cookies">Politica de Cookies</FooterLink>
+            <FooterLink href="/privacy">Politica de Confidențialitate</FooterLink>
+            <FooterLink href="/terms-of-service">Termeni și Condiții</FooterLink>
           </FooterSection>
         </div>
 
