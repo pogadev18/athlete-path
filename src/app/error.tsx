@@ -12,12 +12,13 @@ export default function ErrorPage({ error }: { error: Error & { digest?: string 
     <div className="container mx-auto py-12 min-h-screen space-y-8">
       {isAuthenticationError ? (
         <>
-          <h1 className={pageTitleStyles}>Oops! You Need to Be Logged In</h1>
-          <p className="text-lg">To access this page, please log in first.</p>
-
+          <h1 className={pageTitleStyles}>Opps! Ceva nu a funcționat așa cum ți-ai dorit!</h1>
+          {/* <h1 className={pageTitleStyles}>Oops! You Need to Be Logged In</h1> */}
+          {/* <p className="text-lg">To access this page, please log in first.</p> */}
+          {/* 
           <Button asChild>
             <Link href="/sign-in">Sign In</Link>
-          </Button>
+          </Button> */}
         </>
       ) : (
         <>

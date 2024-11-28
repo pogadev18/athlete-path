@@ -2,13 +2,17 @@
 
 import posthog from 'posthog-js'
 import { PostHogProvider } from 'posthog-js/react'
-import { ReactNode } from 'react'
-import { env } from '@/env'
+import { ReactNode, useEffect, useState } from 'react'
 import { RootProvider } from 'fumadocs-ui/provider'
 
+import { env } from '@/env'
+import { CookieConsent } from '@/components/cookie-consent'
 import { getPostHogConfig } from '@/lib/posthog'
 
-if (typeof window !== 'undefined') {
+// Constants for local storage
+const CONSENT_KEY = 'analytics-consent'
+
+function initializePostHog() {
   const config = getPostHogConfig()
 
   if (config) {
@@ -18,6 +22,7 @@ if (typeof window !== 'undefined') {
       capture_pageleave: true,
       loaded: (posthog) => {
         // Enable debug mode for both local testing and development environment
+
         const isTestEnvironment = env.NEXT_PUBLIC_APP_ENV === 'development' || env.NEXT_PUBLIC_POSTHOG_TEST_MODE
 
         if (isTestEnvironment) {
@@ -33,9 +38,44 @@ if (typeof window !== 'undefined') {
 }
 
 export function Providers({ children }: { children: ReactNode }) {
+  const [showConsent, setShowConsent] = useState(false)
+  const [hasConsent, setHasConsent] = useState(false)
+
+  useEffect(() => {
+    // Check for existing consent
+    const consent = localStorage.getItem(CONSENT_KEY)
+
+    if (consent === 'true') {
+      setHasConsent(true)
+      initializePostHog()
+    } else if (consent === 'false') {
+      setHasConsent(false)
+    } else {
+      // No previous choice, show consent banner
+      setShowConsent(true)
+    }
+  }, [])
+
+  const handleAccept = () => {
+    localStorage.setItem(CONSENT_KEY, 'true')
+    setHasConsent(true)
+    setShowConsent(false)
+    initializePostHog()
+  }
+
+  const handleDecline = () => {
+    localStorage.setItem(CONSENT_KEY, 'false')
+    setHasConsent(false)
+    setShowConsent(false)
+    // Optionally, you could call posthog.opt_out_capturing() here
+    // if PostHog was previously initialized
+  }
+
   return (
     <RootProvider>
-      <PostHogProvider client={posthog}>{children}</PostHogProvider>
+      {/* The modal will block interaction until a choice is made */}
+      {showConsent && <CookieConsent onAccept={handleAccept} onDecline={handleDecline} />}
+      {hasConsent ? <PostHogProvider client={posthog}>{children}</PostHogProvider> : children}
     </RootProvider>
   )
 }

@@ -7,6 +7,8 @@ import { Button } from '@/components/ui/button'
 import { SupportOptionCard, type SupportOption } from '../components/support-option-card'
 import type { Athlete } from './athletes-grid'
 import { Input } from '@/components/ui/input'
+import { env } from '@/env'
+import { captureEvent } from '@/lib/posthog'
 
 export const supportOptions: SupportOption[] = [
   {
@@ -41,12 +43,6 @@ export const SupportSelection = ({ athlete, onBack, onContinue }: SupportSelecti
   const [selectedOption, setSelectedOption] = useState<SupportOption | null>(null)
   const [customAmount, setCustomAmount] = useState<string>('')
   const [validationError, setValidationError] = useState<ValidationError | null>(null)
-
-  const calculateNewProgress = (amount: number) => {
-    const totalNeeded = athlete.needs.reduce((acc, need) => acc + need.amount, 0)
-    const newAmount = athlete.amountRaised + amount
-    return Math.min(Math.round((newAmount / totalNeeded) * 100), 100)
-  }
 
   const getPackageForAmount = (amount: number): SupportOption | null => {
     return supportOptions.find((option) => option.amount === amount) || null
@@ -139,6 +135,22 @@ export const SupportSelection = ({ athlete, onBack, onContinue }: SupportSelecti
       difference,
       overflowAmount: overflowAmount > 0 ? Math.round(overflowAmount) : 0,
       isOverflow: newAmount > totalNeeded
+    }
+  }
+
+  const handleContinue = async () => {
+    if (isValid()) {
+      onContinue(selectedOption, selectedOption?.amount || Number(customAmount))
+
+      if (customAmount) {
+        await captureEvent('user_support_flow_custom_amount_selected', {
+          actionType: 'click',
+          component: 'support_selection',
+          customAmount,
+          step: 2,
+          description: 'User selected a custom amount from the input'
+        })
+      }
     }
   }
 
@@ -283,11 +295,7 @@ export const SupportSelection = ({ athlete, onBack, onContinue }: SupportSelecti
       {/* Fixed Footer */}
       <div className="sticky bottom-0 px-6 py-5 bg-white border-t border-gray-300">
         <Button
-          onClick={() => {
-            if (isValid()) {
-              onContinue(selectedOption, selectedOption?.amount || Number(customAmount))
-            }
-          }}
+          onClick={handleContinue}
           disabled={!isValid()}
           className="w-full bg-orange-500 hover:bg-orange-600 text-white disabled:bg-gray-300"
         >

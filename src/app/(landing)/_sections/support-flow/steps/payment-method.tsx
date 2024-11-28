@@ -1,10 +1,12 @@
+'use client'
+
 import { useState } from 'react'
-import { motion } from 'framer-motion'
 import { ChevronLeft, CreditCard, User } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import type { Athlete } from './athletes-grid'
 import type { SupportOption } from '../components/support-option-card'
 import { cn } from '@/lib/utils'
+import { captureEvent } from '@/lib/posthog'
 
 type PaymentMethodProps = {
   athlete: Athlete
@@ -18,53 +20,22 @@ type PaymentMethodProps = {
 
 type PaymentType = 'card' | 'paypal'
 
-const PaymentMethodCard = ({
-  type,
-  isSelected,
-  onSelect
-}: {
-  type: PaymentType
-  isSelected: boolean
-  onSelect: () => void
-}) => (
-  <motion.div
-    whileHover={{ scale: 1.02 }}
-    whileTap={{ scale: 0.98 }}
-    onClick={onSelect}
-    className={`
-      cursor-pointer rounded-xl p-4
-      transition-all duration-200 ease-in-out
-      flex items-center gap-4
-      ${
-        isSelected
-          ? 'bg-orange-50 border-2 border-orange-500'
-          : 'bg-white border border-gray-200 hover:border-orange-200'
-      }
-    `}
-  >
-    {type === 'card' ? <CreditCard className="w-6 h-6 ''" /> : <CreditCard className="w-6 h-6 text-[#00457C]" />}
-    <div className="flex-1">
-      <h3 className="font-medium">{type === 'card' ? 'Card Bancar' : 'PayPal'}</h3>
-      <p className="text-sm ''">{type === 'card' ? 'Plată sigură prin Stripe' : 'Conectare cu contul PayPal'}</p>
-    </div>
-    <div
-      className={`
-      w-5 h-5 rounded-full border-2
-      transition-all duration-200
-      ${isSelected ? 'border-orange-500 bg-orange-500' : 'border-gray-300'}
-    `}
-    >
-      {isSelected && <div className="w-full h-full rounded-full bg-white scale-[0.4]" />}
-    </div>
-  </motion.div>
-)
-
 export const PaymentMethod = ({ athlete, supportDetails, onBack, onContinue }: PaymentMethodProps) => {
   const [selectedMethod, setSelectedMethod] = useState<PaymentType | null>(null)
 
-  const handleContinue = () => {
+  const handleContinue = async () => {
     if (selectedMethod) {
       onContinue(selectedMethod)
+
+      await captureEvent('user_support_flow_ready_to_pay', {
+        actionType: 'click',
+        component: 'payment_method',
+        method: selectedMethod,
+        finalAmount: supportDetails.amount,
+        step: 3,
+        description:
+          'User selected the payment method to support the athlete. The user is now ready to proceed to final payment step.'
+      })
     }
   }
 
@@ -158,7 +129,7 @@ export const PaymentMethod = ({ athlete, supportDetails, onBack, onContinue }: P
       {/* Fixed Footer */}
       <div className="sticky bottom-0 px-6 py-5 bg-white border-t border-gray-300">
         <Button
-          onClick={() => selectedMethod && onContinue(selectedMethod)}
+          onClick={handleContinue}
           disabled={!selectedMethod}
           className="w-full bg-orange-500 hover:bg-orange-600 text-white"
         >
