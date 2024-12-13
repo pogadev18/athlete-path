@@ -106,8 +106,8 @@ export const RoadMap = () => {
     <SectionWrapper
       id="roadmap"
       bgGradient
-      title="Construim viitorul sportului românesc"
-      subtitle="De la suport financiar la un ecosistem complet de dezvoltare."
+      title="Misiunea noastră"
+      subtitle="Construim viitorul sportului românesc: de la suport financiar la un ecosistem complet de dezvoltare."
     >
       {/* Timeline */}
       <div className="space-y-8 md:space-y-12 mb-16">

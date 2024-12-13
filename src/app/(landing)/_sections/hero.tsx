@@ -12,7 +12,7 @@ const ExpenseList = () => {
       amount: 500
     },
     {
-      title: 'Pantofi profesionali de alergare',
+      title: 'Program de nutriție personalizat',
       amount: 250
     },
     {
@@ -26,7 +26,7 @@ const ExpenseList = () => {
   const progressPercentage = Math.min((amountRaised / totalNeeded) * 100, 100)
 
   return (
-    <div className="w-full l:w-[640px] p-4 sm:p-6 bg-white rounded-lg shadow-md">
+    <div className="w-full m:w-[620px] m:m-auto 2l:w-[640px] p-4 sm:p-6 bg-white rounded-lg shadow-md">
       {/* Main Title */}
       <h3 className="text-left text-2xl leading-relaxed font-bold mb-4 text-orange-700">
         Adina | Atletă - Campioană națională
@@ -149,12 +149,12 @@ const SocialProof = () => {
 export const HeroSection = () => {
   return (
     <section
-      className="relative py-10 l:py-0 hero l:h-screen flex justify-center items-center bg-gradient-to-r from-slate-50 to-slate-200"
+      className="relative py-10 2l:py-0 hero 2l:h-screen flex justify-center items-center bg-gradient-to-r from-slate-50 to-slate-200"
       id="hero"
     >
       <div className="container">
         <div className="h-full text-center z-10 text-black">
-          <div className="content relative flex flex-col gap-10 l:gap-0 l:flex-row items-center justify-center">
+          <div className="content relative flex flex-col gap-10 2l:gap-0 2l:flex-row items-center justify-center">
             <Image
               className="hidden l:block absolute l:top-[-210px] l:right-[230px] l:rotate-[130deg] z-10"
               src="/hero_arrow.svg"
@@ -163,17 +163,40 @@ export const HeroSection = () => {
               height={100}
               priority
             />
-            <div className="hero-text text-center l:text-left">
+            {/* Texts (title, USP, CTAs) */}
+            <div className="hero-text text-center 2l:text-left max-w-2xl">
               <h1 className="text-3xl m:text-5xl font-bold l:!leading-[60px]">
-                De la pasiune la glorie: construim următoarea generație de
-                <span className="relative text-orange-700 font-bold">&nbsp;campioni</span>
+                De la pasiune la glorie: construim următoarea generație de campioni
               </h1>
-              <h2 className="text-2xl m:text-4xl mt-5 mb-10 l:!leading-[50px]">
+
+              {/* USP */}
+              <div className="my-6">
+                <p className="leading-relaxed 2l:max-w-xl 2l:text-left font-medium">
+                  Transformăm modul în care
+                  <span className="inline-block m:inline relative px-1 mx-1">
+                    <span className="relative z-10">sportivii</span>
+                    <span className="absolute bottom-[-2px] left-0 w-full h-[4px] bg-orange-400/60"></span>
+                  </span>
+                  își ating potențialul maxim, prin crearea primului
+                  <span className="inline-block m:inline relative px-1 mx-1">
+                    <span className="relative z-10">ecosistem</span>
+                    <span className="absolute bottom-[-2px] left-0 w-full h-[4px] bg-orange-400/60"></span>
+                  </span>
+                  care unește suportul financiar cu
+                  <span className="inline-block m:inline relative px-1 mx-1">
+                    <span className="relative z-10">dezvoltarea completă</span>
+                    <span className="absolute bottom-[-2px] left-0 w-full h-[4px] bg-orange-400/60"></span>
+                  </span>
+                  a carierei lor.
+                </p>
+              </div>
+
+              <h2 className="text-2xl font-light m:text-4xl mb-10 2l:!leading-[54px]">
                 Susține viitorii campioni. <br className="hidden l:block" />
-                Alimentează-le visul. <br className="hidden l:block" />
-                Fii parte din victorie.
+                Contribuie la dezvoltarea lor. <br className="hidden l:block" />
+                Fii parte din transformarea sportului.
               </h2>
-              <div className="buttons flex flex-col l:flex-row justify-center l:justify-start items-center gap-4">
+              <div className="buttons flex flex-col 2l:flex-row justify-center 2l:justify-start items-center gap-4">
                 <Button
                   className="bg-primary hover:bg-orange-600 w-[290px] l:w-[200px] inline-flex items-center"
                   asChild
@@ -185,6 +208,8 @@ export const HeroSection = () => {
                 </Button>
               </div>
             </div>
+
+            {/* ExpenseList, etc...*/}
             <div className="w-full hero-expenses">
               <ExpenseList />
               <div className="mt-5">

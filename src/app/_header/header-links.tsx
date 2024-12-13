@@ -16,7 +16,7 @@ export const MVP_LINKS = [
     href: '/#howItWorks'
   },
   {
-    title: 'Planul de dezvoltare',
+    title: 'Misiunea noastră',
     href: '/#roadmap'
   },
   {

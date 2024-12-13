@@ -13,10 +13,11 @@ const config = {
         '2s': '600px',
         m: '768px',
         l: '1024px',
+        '2l': '1280px',
         xl: '1440px',
         xxl: '1920px'
       },
-      container: { 
+      container: {
         center: true,
         padding: '1.5rem',
         screens: {

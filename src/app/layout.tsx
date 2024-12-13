@@ -60,9 +60,7 @@ export const metadata: Metadata = {
 
 /*
 TODO:
-- posthog analytics and events
 - add NEXT_PUBLIC_APP_ENV in production env in Railway
-- cookies banner about analytics?
 - og:image for social media
 - copywriting (double check everyhting)
 - intro video - colaj cu parintii si sportivii in care fiecare sa zica cate o problema, voiceover cu mine si eu la final

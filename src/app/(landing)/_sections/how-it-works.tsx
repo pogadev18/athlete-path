@@ -8,10 +8,10 @@ import Link from 'next/link'
 import { JoinAsAthleteButton } from './join-as-athlete-button'
 
 const SUPPORTER_STEPS = [
-  { title: 'Alege un sportiv', substep: 'Descoperă poveștile atleților și viziunea lor.' },
+  { title: 'Alege un sportiv', substep: 'Descoperă poveștile și potențialul campionilor de mâine.' },
   {
     title: 'Stabilește contribuția',
-    substep: 'Alege suma și metoda de plată.'
+    substep: 'Investește în dezvoltarea completă a unui sportiv.'
   },
   {
     title: 'Urmărește progresul',
@@ -23,11 +23,11 @@ const ATHLETES_STEPS = [
   { title: 'Creează-ți profilul', substep: 'Împărtășește povestea și obiectivele tale.' },
   {
     title: 'Prezintă nevoile',
-    substep: 'Detaliază costurile pentru dezvoltarea ta.'
+    substep: 'Detaliază planul tău de dezvoltare sportivă.'
   },
   {
     title: 'Conectează-te cu fanii',
-    substep: 'Oferă actualizări despre progresul tău.'
+    substep: 'Construiește o comunitate care te sprijină în toate aspectele.'
   }
 ]
 
@@ -54,9 +54,6 @@ type BenefitsCardProps = {
 
 const StepCard: FC<StepCardProps> = ({ number, title, steps, buttonText, iconSrc, children }) => (
   <div className="bg-white rounded-xl shadow-md p-8 hover:shadow-md transition-shadow relative overflow-hidden group">
-    {/* Background Number */}
-    <div className="absolute -right-5 -top-4 text-[120px] font-bold text-gray-200 select-none">{number}</div>
-
     {/* Icon and Title */}
     <div className="relative">
       <div className="inline-flex items-center justify-center mb-6">
@@ -121,7 +118,7 @@ export const HowItWorksSection = () => {
       bgGradient
       id="howItWorks"
       title="Cum funcționează Athlete Path?"
-      subtitle="Simplu, transparent și cu impact direct în dezvoltarea sportivilor în doar doi pași."
+      subtitle="Simplu, transparent și cu impact direct în dezvoltarea completă a sportivilor."
     >
       <div className="flex flex-col m:flex-row justify-center gap-8 relative">
         {/* Supporters Card */}

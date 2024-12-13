@@ -11,7 +11,7 @@ const athletes = [
     dream: 'Visez să reprezint România la Olimpiada 2028 și să inspir alte generații!',
     objective: 'Pregătire pentru Campionatul European',
     needs: [
-      { title: 'Echipament specializat', amount: 300 },
+      { title: 'Program nutrițional specializat', amount: 300 },
       { title: 'Cantonament intensiv', amount: 700 }
     ],
     amountRaised: 758,
@@ -28,7 +28,7 @@ const athletes = [
     objective: 'Calificare Campionat Mondial U18',
     needs: [
       { title: 'Pregătire specializată', amount: 900 },
-      { title: 'Echipament performanță', amount: 700 }
+      { title: 'Consiliere psihologică sportivă', amount: 700 }
     ],
     amountRaised: 500,
     buttonText: 'Susține performanța lui Alex'
@@ -43,7 +43,7 @@ const athletes = [
     objective: 'Campionatul Balcanic',
     needs: [
       { title: 'Stagiu de pregătire', amount: 1000 },
-      { title: 'Deplasare și cazare', amount: 500 }
+      { title: 'Program de recuperare', amount: 500 }
     ],
     amountRaised: 1050,
     buttonText: 'Susține performanța lui Vlad'
