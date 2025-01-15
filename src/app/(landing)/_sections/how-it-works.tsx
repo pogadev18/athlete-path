@@ -31,11 +31,26 @@ const ATHLETES_STEPS = [
   }
 ]
 
+const ATHLETE_BENEFITS = [
+  { icon: '🏆', text: 'Primești 75% din toate contribuțiile direct în contul tău.' },
+  { icon: '🌟', text: 'Creezi campanii de finanțare între €500 - €10,000.' },
+  { icon: '💪', text: 'Îți prezinți povestea și obiectivele într-un mod profesionist.' },
+  { icon: '🤝', text: 'Construiești o comunitate care te susține pe termen lung.' },
+  { icon: '📈', text: 'Beneficiezi de expunere și oportunități de dezvoltare.' }
+]
+
+const SUPPORTER_BENEFITS = [
+  { icon: '💎', text: 'Prize pool unic: pentru fiecare 10€ investiți, primești 1 Share.' },
+  { icon: '🏦', text: 'Câștiguri lunare: participi la distribuirea lunară din Prize Pool.' },
+  { icon: '📈', text: 'Potențial de creștere: valoarea share-urilor crește cu platforma.' },
+  { icon: '🤝', text: 'Impact direct: vezi cum contribuția ta transformă vieți.' },
+  { icon: '🌟', text: 'Comunitate VIP: acces la evenimente și conținut exclusiv.' }
+]
+
 type StepCardProps = {
-  number: string
   title: string
+  subtitle: string
   steps: { title: string; substep?: string }[]
-  buttonText: string
   iconSrc: string
   children: React.ReactNode
 }
@@ -52,14 +67,15 @@ type BenefitsCardProps = {
   iconSrc: string
 }
 
-const StepCard: FC<StepCardProps> = ({ number, title, steps, buttonText, iconSrc, children }) => (
+const StepCard: FC<StepCardProps> = ({ title, subtitle, steps, iconSrc, children }) => (
   <div className="bg-white rounded-xl shadow-md p-8 hover:shadow-md transition-shadow relative overflow-hidden group">
     {/* Icon and Title */}
     <div className="relative">
       <div className="inline-flex items-center justify-center mb-6">
         <Image src={iconSrc} alt={title} width={150} height={100} className="transition-all" />
       </div>
-      <h3 className="text-2xl mb-6">{title}</h3>
+      <p className="text-xl text-gray-600">{title}</p>
+      <h3 className="text-2xl mb-6">{subtitle}</h3>
     </div>
 
     {/* Steps */}
@@ -71,7 +87,7 @@ const StepCard: FC<StepCardProps> = ({ number, title, steps, buttonText, iconSrc
           </div>
           <p>
             {step.title}
-            <span className="block text-sm font-bold">{step.substep}</span>
+            <span className="block text-gray-600">{step.substep}</span>
           </p>
         </li>
       ))}
@@ -115,37 +131,61 @@ const BenefitsCard: FC<BenefitsCardProps> = ({ title, groups, buttonText, iconSr
 export const HowItWorksSection = () => {
   return (
     <SectionWrapper
-      bgGradient
       id="howItWorks"
       title="Cum funcționează Athlete Path?"
       subtitle="Simplu, transparent și cu impact direct în dezvoltarea completă a sportivilor."
+      motto="Athlete Path este prima platformă din România care îți permite să investești direct în viitorul sportivilor, primind beneficii reale în schimbul suportului tău. Este locul unde pasiunea pentru sport se transformă în oportunități concrete, atât pentru sportivi, cât și pentru susținători."
     >
-      <div className="flex flex-col m:flex-row justify-center gap-8 relative">
+      <div className="flex flex-col m:flex-row justify-center gap-8 relative mt-6">
+        {/* Athletes Card */}
+        <StepCard
+          iconSrc="/how_it_works_step1.svg"
+          title="Pentru sportivi"
+          subtitle="Dezvoltă-ți cariera"
+          steps={ATHLETES_STEPS}
+        >
+          <div className="pt-6 pb-6 border-t border-gray-100">
+            <ul className="space-y-3">
+              {ATHLETE_BENEFITS.map((benefit, index) => (
+                <li key={index} className="flex items-center gap-3 text-left">
+                  <span className="flex-shrink-0">{benefit.icon}</span>
+                  <span className="leading-relaxed">{benefit.text}</span>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-4 italic text-gray-600">
+              Fără datorii, fără obligații - doar suport real pentru visul tău sportiv.
+            </p>
+          </div>
+          <JoinAsAthleteButton />
+        </StepCard>
+
         {/* Supporters Card */}
         <StepCard
-          number="1"
           iconSrc="/fans_support_icon.svg"
-          title="Susține campionii de mâine"
+          title="Pentru susținători"
+          subtitle="Investește în viitorii campioni și primește beneficii reale"
           steps={SUPPORTER_STEPS}
-          buttonText="Descoperă sportivii"
         >
+          <div className="pt-6 pb-6 border-t border-gray-100">
+            <ul className="space-y-3">
+              {SUPPORTER_BENEFITS.map((benefit, index) => (
+                <li key={index} className="flex items-center gap-3 text-left">
+                  <span className="flex-shrink-0">{benefit.icon}</span>
+                  <span className="leading-relaxed">{benefit.text}</span>
+                </li>
+              ))}
+            </ul>
+            <Link href="#athletes" className="block mt-4 text-orange-700 underline">
+              Vreau să aflu mai multe despre Prize Pool
+            </Link>
+          </div>
           <Button className="p-0 w-full bg-white transition-colors group hover:no-underline" variant="outline">
             <Link href="#athletes" className="w-full h-full flex items-center justify-center gap-2">
               Descoperă sportivii
               <ChevronRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
             </Link>
           </Button>
-        </StepCard>
-
-        {/* Athletes Card */}
-        <StepCard
-          number="2"
-          iconSrc="/how_it_works_step1.svg"
-          title="Dezvoltă-ți cariera sportivă"
-          steps={ATHLETES_STEPS}
-          buttonText="Alătură-te ca sportiv"
-        >
-          <JoinAsAthleteButton />
         </StepCard>
       </div>
       <div className="mt-14">
