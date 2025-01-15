@@ -13,9 +13,8 @@ import { TrustAndTransparency } from './_sections/trust-and-transparency'
 import { FaqSection } from './_sections/faq'
 import { RevenueModel } from './_sections/revenue-model'
 import { RoadMap } from './_sections/roadmap'
-import {}
-
 import { BackToTopArrow } from './back-to-top-arrow'
+import { PrizePool } from './_sections/prize-pool'
 
 export default async function Home() {
   if (appConfig.mode === 'comingSoon') {
@@ -34,6 +33,7 @@ export default async function Home() {
       <div>
         <HeroSection />
         <HowItWorksSection />
+        <PrizePool />
         <AthletesSection />
         <TrustAndTransparency />
         <RoadMap />

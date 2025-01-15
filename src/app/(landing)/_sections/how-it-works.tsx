@@ -176,7 +176,7 @@ export const HowItWorksSection = () => {
                 </li>
               ))}
             </ul>
-            <Link href="#athletes" className="block mt-4 text-orange-700 underline">
+            <Link href="#prizePool" className="block mt-4 text-orange-700 underline">
               Vreau să aflu mai multe despre Prize Pool
             </Link>
           </div>
