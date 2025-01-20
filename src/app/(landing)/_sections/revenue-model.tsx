@@ -5,7 +5,7 @@ export const RevenueModel = () => {
   return (
     <SectionWrapper
       id="revenueChart"
-      title="Distribuția veniturilor Athlete Path"
+      title="Distribuția veniturilor din campaniile sportivilor"
       subtitle="Beneficii garantate pentru fiecare participant."
     >
       <RevenueModelChart />

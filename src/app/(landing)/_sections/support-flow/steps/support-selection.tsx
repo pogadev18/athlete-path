@@ -14,17 +14,35 @@ export const supportOptions: SupportOption[] = [
   {
     title: 'Suporter',
     amount: 10,
-    benefits: ['Certificat digital de suporter', 'Updates despre progresul atletului', 'Mulțumiri pe social media']
+    benefits: [
+      '1 Share în Prize Pool',
+      'Certificat digital de suporter',
+      'Updates despre progresul atletului',
+      'Mulțumiri pe social media',
+      'Câștiguri lunare potențiale din Prize Pool'
+    ]
   },
   {
     title: 'Super Fan',
     amount: 30,
-    benefits: ['Toate beneficiile de Suporter', 'Video personalizat de mulțumire', 'Invitație la următoarea competiție']
+    benefits: [
+      '3 Shares în Prize Pool',
+      'Toate beneficiile de Suporter',
+      'Video personalizat de mulțumire',
+      'Invitație la următoarea competiție',
+      'Câștiguri lunare triple din Prize Pool'
+    ]
   },
   {
     title: 'Campion',
     amount: 50,
-    benefits: ['Toate beneficiile de Super Fan', 'Meet & Greet cu atletul', 'Tricou / echipament oficial semnat']
+    benefits: [
+      '5 Shares în Prize Pool',
+      'Toate beneficiile de Super Fan',
+      'Meet & Greet cu atletul',
+      'Tricou / echipament oficial semnat',
+      'Câștiguri lunare maxime din Prize Pool'
+    ]
   }
 ]
 

@@ -66,7 +66,7 @@ export const Footer = () => {
 
         {/* Bottom Bar */}
         <div className="text-center text-gray-400 text-sm">
-          © 2024 Athlete Path. Construim viitorul sportului românesc.
+          © 2025 Athlete Path. Construim viitorul sportului românesc.
         </div>
       </div>
     </footer>

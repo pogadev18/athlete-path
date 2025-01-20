@@ -24,7 +24,7 @@ export const TrustAndTransparency: FC = () => {
   const trustPoints = [
     {
       iconSrc: '/percentage.svg',
-      title: '80% din fonduri direct către sportiv',
+      title: '75% din fonduri direct către sportiv',
       description:
         'Majoritatea fondurilor strânse sunt direcționate către dezvoltarea sportivului, asigurând un impact maxim.'
     },
