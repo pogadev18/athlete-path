@@ -84,7 +84,7 @@ export const PrizePool = () => {
             <div className="bg-white p-4 rounded-lg">
               <p className="font-medium mb-2">Cum se calculează câștigul tău:</p>
               <div className="space-y-2">
-                <p>1. Valoarea per Share = Prize Pool ÷ Total Shares în platformă</p>
+                <p>Valoarea per Share = Prize Pool ÷ Total Shares în platformă</p>
                 <p className="pl-4 text-orange-700">3.000€ ÷ 1.000 shares = 3€ per share</p>
                 <p className="font-medium text-orange-700">Câștigul tău lunar = 5 Shares × 3€ = 15€</p>
               </div>
@@ -117,7 +117,7 @@ export const PrizePool = () => {
 
         {/* FAQ Link */}
         <div className="text-center mt-8">
-          <Link href="#prizePool" className="block mt-4 text-orange-700 underline">
+          <Link href="#faq" className="block mt-4 text-orange-700 underline">
             Vezi întrebările frecvente despre Prize Pool
           </Link>
         </div>

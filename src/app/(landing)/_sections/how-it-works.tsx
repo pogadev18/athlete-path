@@ -114,7 +114,7 @@ const BenefitsCard: FC<BenefitsCardProps> = ({ title, groups, buttonText, iconSr
           <p className="font-bold mb-2 text-left">{group.title}</p>
           <ul className="space-y-2">
             {group.benefits.map((benefit, i) => (
-              <li key={i} className="flex items-start gap-2">
+              <li key={i} className="flex items-start text-left gap-2">
                 <div className="flex-shrink-0 w-5 h-5 rounded-full bg-orange-700/10 text-orange-700 flex items-center justify-center mt-0.5">
                   <Star className="w-3 h-3" />
                 </div>
@@ -198,7 +198,12 @@ export const HowItWorksSection = () => {
             groups={[
               {
                 title: 'Susținători (5/15):',
-                benefits: ['Acces prioritar la evenimente', 'Badge special Founding Supporter', 'Beneficii exclusive']
+                benefits: [
+                  '3 Shares în Prize Pool din partea platformei',
+                  'Acces prioritar la evenimente',
+                  'Badge special Founding Supporter',
+                  'Beneficii exclusive'
+                ]
               },
               {
                 title: 'Sportivi (3/15):',
