@@ -32,8 +32,8 @@ const ATHLETES_STEPS = [
 ]
 
 type StepCardProps = {
-  number: string
   title: string
+  subtitle: string
   steps: { title: string; substep?: string }[]
   buttonText: string
   iconSrc: string
@@ -52,14 +52,15 @@ type BenefitsCardProps = {
   iconSrc: string
 }
 
-const StepCard: FC<StepCardProps> = ({ number, title, steps, buttonText, iconSrc, children }) => (
+const StepCard: FC<StepCardProps> = ({ title, subtitle, steps, iconSrc, children }) => (
   <div className="bg-white rounded-xl shadow-md p-8 hover:shadow-md transition-shadow relative overflow-hidden group">
     {/* Icon and Title */}
     <div className="relative">
       <div className="inline-flex items-center justify-center mb-6">
         <Image src={iconSrc} alt={title} width={150} height={100} className="transition-all" />
       </div>
-      <h3 className="text-2xl mb-6">{title}</h3>
+      <p className="text-xl text-gray-600">{title}</p>
+      <h3 className="text-2xl mb-6">{subtitle}</h3>
     </div>
 
     {/* Steps */}
@@ -71,7 +72,7 @@ const StepCard: FC<StepCardProps> = ({ number, title, steps, buttonText, iconSrc
           </div>
           <p>
             {step.title}
-            <span className="block text-sm font-bold">{step.substep}</span>
+            <span className="block text-gray-600">{step.substep}</span>
           </p>
         </li>
       ))}
@@ -119,13 +120,25 @@ export const HowItWorksSection = () => {
       id="howItWorks"
       title="Cum funcționează Athlete Path?"
       subtitle="Simplu, transparent și cu impact direct în dezvoltarea completă a sportivilor."
+      motto="Athlete Path este prima platformă din România care îți permite să investești direct în viitorul sportivilor. Este locul unde pasiunea pentru sport se transformă în oportunități concrete, atât pentru sportivi, cât și pentru susținători."
     >
-      <div className="flex flex-col m:flex-row justify-center gap-8 relative">
+      <div className="flex flex-col m:flex-row justify-center gap-8 relative mt-6">
+        {/* Athletes Card */}
+        <StepCard
+          iconSrc="/how_it_works_step1.svg"
+          title="Pentru sportivi"
+          subtitle="Dezvoltă-ți cariera"
+          steps={ATHLETES_STEPS}
+          buttonText="Alătură-te ca sportiv"
+        >
+          <JoinAsAthleteButton />
+        </StepCard>
+
         {/* Supporters Card */}
         <StepCard
-          number="1"
           iconSrc="/fans_support_icon.svg"
-          title="Susține campionii de mâine"
+          title="Pentru susținători"
+          subtitle="Investește în viitorii campioni și primește beneficii reale"
           steps={SUPPORTER_STEPS}
           buttonText="Descoperă sportivii"
         >
@@ -135,17 +148,6 @@ export const HowItWorksSection = () => {
               <ChevronRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
             </Link>
           </Button>
-        </StepCard>
-
-        {/* Athletes Card */}
-        <StepCard
-          number="2"
-          iconSrc="/how_it_works_step1.svg"
-          title="Dezvoltă-ți cariera sportivă"
-          steps={ATHLETES_STEPS}
-          buttonText="Alătură-te ca sportiv"
-        >
-          <JoinAsAthleteButton />
         </StepCard>
       </div>
       <div className="mt-14">
@@ -158,15 +160,11 @@ export const HowItWorksSection = () => {
             groups={[
               {
                 title: 'Susținători (5/15):',
-                benefits: ['Acces prioritar la evenimente', 'Badge special Founding Supporter', 'Beneficii exclusive']
+                benefits: ['Badge special Founding Supporter', 'Beneficii exclusive']
               },
               {
                 title: 'Sportivi (3/15):',
-                benefits: [
-                  'Expunere către primii susținători',
-                  'Suport în crearea profilului',
-                  'Promovare preferențială'
-                ]
+                benefits: ['Expunere către primii susținători', 'Suport în crearea profilului']
               }
             ]}
             buttonText="Află mai multe"
