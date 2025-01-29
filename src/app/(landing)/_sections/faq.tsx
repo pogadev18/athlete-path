@@ -16,7 +16,7 @@ const faqsMVP = {
   general: [
     {
       question: 'Cum sunt folosiți banii?',
-      answer: `75% din contribuție merge direct către sportiv indiferent dacă este afiliat cu un club sau o organizație. 20% către platformă pentru dezvoltare și operare, sau 12% + 8% către clubul partener (dacă există), și 5% pentru inițiative dedicate comunității de susținători.`
+      answer: `80% din contribuție merge direct către sportiv indiferent dacă este afiliat cu un club sau o organizație. 10% către platformă pentru dezvoltare și operare, 5% către clubul partener (dacă există), și 5% pentru inițiative dedicate comunității de susținători.`
     },
     {
       question: 'Care este suma minimă cu care pot susține un sportiv?',
@@ -25,7 +25,6 @@ const faqsMVP = {
     {
       question: 'Ce beneficii primesc ca susținător?',
       answer: `Ca membru al Programului Fondator, vei primi:
-      • Câștiguri din Prize Pool + 3 Shares din partea platformei.
       • Beneficiezi de fondul comun (5%) strâns special pentru inițiative dedicate comunității.
       • Badge special "Founding Supporter".
       • Update-uri exclusive de la sportivii susținuți.
@@ -36,60 +35,6 @@ const faqsMVP = {
       answer: `Suntem în etapa finală de dezvoltare. În prezent, colectăm primii 15 susținători și 15 sportivi care vor face parte din Programul Fondator. Aceștia vor beneficia de avantaje exclusive și acces prioritar la lansare.`
     }
   ],
-  prizePool: [
-    {
-      question: 'Ce este Prize Pool-ul?',
-      answer: `Prize Pool este sistemul nostru de recompense prin care susținătorii primesc beneficii lunare bazate pe veniturile platformei. Pentru fiecare 10€ investiți într-un sportiv, primești 1 Share în Prize Pool.`
-    },
-    {
-      question: 'De unde provin banii pentru Prize Pool?',
-      answer: `Prize Pool-ul este format din 30% din veniturile adiționale ale platformei (nu din banii de campanii pentru sportivi). Acestea includ venituri din funcționalități premium, sponsorizări, marketplace și parteneriate.`
-    },
-    {
-      question: 'Cum se calculează câștigurile mele lunare?',
-      answer: `Formula este simplă:
-      • Se calculează valoarea per Share (Prize Pool lunar ÷ Număr total de Shares).
-      • Se înmulțește cu numărul tău de Shares. Exemplu: Dacă ai 5 Shares și valoarea per Share este 3€, primești 15€ lunar.
-      `
-    },
-    {
-      question: 'Cât timp rămân valabile Shares-urile mele?',
-      answer: `Shares-urile rămân active permanent, indiferent dacă campania sportivului s-a încheiat sau nu. Vei primi în continuare beneficii lunare din Prize Pool.`
-    },
-    {
-      question: 'Ce se întâmplă cu Shares-urile dacă sportivul renunță?',
-      answer: `Shares-urile tale rămân active și vei continua să primești beneficii din Prize Pool, indiferent de decizia sportivului.`
-    },
-    {
-      question: 'Există un număr maxim de Shares pe care le pot deține?',
-      answer: `Nu există limită superioară pentru numărul de Shares. Cu cât investești mai mult în sportivi, cu atât primești mai multe Shares.`
-    },
-    {
-      question: 'Cum pot urmări câștigurile din Prize Pool?',
-      answer: `Prin contul tău poți vedea în timp real:
-      • Numărul total de Shares deținute.
-      • Valoarea per Share.
-      • Istoricul câștigurilor lunare.
-      • Distribuțiile viitoare estimate.
-      `
-    },
-    {
-      question: 'Ce se întâmplă dacă platforma crește?',
-      answer: `Pe măsură ce platforma crește și generează mai multe venituri adiționale, Prize Pool-ul crește proporțional, putând duce la creșterea valorii per Share.`
-    },
-    {
-      question: 'Pot vinde sau transfera Shares-urile mele?',
-      answer: `În acest moment, Shares-urile sunt personale și legate de contul tău. Nu pot fi vândute sau transferate între utilizatori.`
-    },
-    {
-      question: 'Cum primesc banii din Prize Pool?',
-      answer: `Distribuția este automată și lunară. Poți:
-      • Folosi suma pentru a susține alți sportivi.
-      • Accesa beneficii premium în platformă.
-      • Retrage banii conform termenilor și condițiilor.
-      `
-    }
-  ],
   sportivi: [
     {
       question: 'Cum mă pot alătura ca sportiv?',
@@ -97,14 +42,14 @@ const faqsMVP = {
     },
     {
       question: 'Ce procent din fonduri primesc ca sportiv?',
-      answer: `75% din toate contribuțiile merg direct către tine, indiferent dacă ești afiliat unui club sau independent. Acest procent este fix și transparent.`
+      answer: `80% din toate contribuțiile merg direct către tine, indiferent dacă ești afiliat unui club sau independent. Acest procent este fix și transparent.`
     }
   ],
   cluburi: [
     {
       question: 'Care sunt beneficiile pentru cluburi?',
       answer: `Cluburile partenere primesc:
-      • 8% din contribuțiile făcute către sportivii lor.
+      • 5% din contribuțiile făcute către sportivii lor.
       • Vizibilitate crescută.
       • Acces la statistici și analize.
       • Suport prioritar pentru sportivi.`
@@ -136,10 +81,6 @@ export const FaqSection = () => {
     {
       title: 'Informații Generale',
       data: faqsMVP.general
-    },
-    {
-      title: 'Prize Pool',
-      data: faqsMVP.prizePool
     },
     {
       title: 'Pentru Sportivi',

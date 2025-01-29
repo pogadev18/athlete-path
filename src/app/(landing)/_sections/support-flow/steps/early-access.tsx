@@ -31,42 +31,30 @@ export const EarlyAccess = ({ athlete, supportDetails, onReset }: EarlyAccessPro
   const findBenefitsBasedOnAmount = (amount: number) => {
     // amount is between 10 and 29
     if (amount >= 10 && amount < 30) {
-      return [
-        '1 Share în Prize Pool',
-        'Certificat digital de suporter',
-        'Updates despre progresul atletului',
-        'Mulțumiri pe social media',
-        'Câștiguri lunare potențiale din Prize Pool'
-      ]
+      return ['Certificat digital de suporter', 'Updates despre progresul atletului', 'Mulțumiri pe social media']
     }
 
     // amount is between 30 and 49
     if (amount >= 30 && amount < 50) {
       return [
-        '3 Shares în Prize Pool',
         'Certificat digital de suporter',
         'Updates despre progresul atletului',
         'Mulțumiri pe social media',
         'Video personalizat de mulțumire',
-        'Invitație la următoarea competiție',
-        'Câștiguri lunare triple din Prize Pool'
+        'Invitație la următoarea competiție'
       ]
     }
 
     // amount is 50 or above
     if (amount >= 50) {
-      const numberOfShares = Math.floor(amount / 10)
-
       return [
-        `${numberOfShares} Shares în Prize Pool`,
         'Certificat digital de suporter',
         'Updates despre progresul atletului',
         'Mulțumiri pe social media',
         'Video personalizat de mulțumire',
         'Invitație la următoarea competiție',
         'Meet & Greet cu atletul',
-        'Tricou / echipament oficial semnat',
-        'Câștiguri lunare maxime din Prize Pool'
+        'Tricou / echipament oficial semnat'
       ]
     }
 

@@ -22,18 +22,18 @@ const CHART_DATA: Record<(typeof DATA_IDS)[keyof typeof DATA_IDS], ChartData> = 
   [DATA_IDS.athleteAffiliated]: {
     id: DATA_IDS.athleteAffiliated,
     data: [
-      { stakeholder: 'Sportiv', data: 75 },
+      { stakeholder: 'Sportiv', data: 80 },
       { stakeholder: 'Susținători', data: 5 },
-      { stakeholder: 'Club', data: 8 },
-      { stakeholder: 'Platformă', data: 12 }
+      { stakeholder: 'Club', data: 5 },
+      { stakeholder: 'Platformă', data: 10 }
     ]
   },
   [DATA_IDS.standAloneAthlete]: {
     id: DATA_IDS.standAloneAthlete,
     data: [
-      { stakeholder: 'Sportiv', data: 75 },
+      { stakeholder: 'Sportiv', data: 80 },
       { stakeholder: 'Susținători', data: 5 },
-      { stakeholder: 'Platformă', data: 20 }
+      { stakeholder: 'Platformă', data: 15 }
     ]
   }
 }
