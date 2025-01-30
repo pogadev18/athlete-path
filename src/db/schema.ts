@@ -4,14 +4,14 @@ import { boolean, index, integer, pgEnum, pgTable, serial, text, timestamp } fro
 export const roleEnum = pgEnum('role', ['member', 'admin'])
 export const accountTypeEnum = pgEnum('type', ['email', 'google', 'github'])
 
-export const users = pgTable('gf_user', {
+export const users = pgTable('ap_user', {
   id: serial('id').primaryKey(),
   email: text('email').unique(),
   emailVerified: timestamp('emailVerified', { mode: 'date' })
 })
 
 export const accounts = pgTable(
-  'gf_accounts',
+  'ap_accounts',
   {
     id: serial('id').primaryKey(),
     userId: serial('userId')
@@ -28,7 +28,7 @@ export const accounts = pgTable(
 )
 
 export const magicLinks = pgTable(
-  'gf_magic_links',
+  'ap_magic_links',
   {
     id: serial('id').primaryKey(),
     email: text('email').notNull().unique(),
@@ -41,7 +41,7 @@ export const magicLinks = pgTable(
 )
 
 export const resetTokens = pgTable(
-  'gf_reset_tokens',
+  'ap_reset_tokens',
   {
     id: serial('id').primaryKey(),
     userId: serial('userId')
@@ -57,7 +57,7 @@ export const resetTokens = pgTable(
 )
 
 export const verifyEmailTokens = pgTable(
-  'gf_verify_email_tokens',
+  'ap_verify_email_tokens',
   {
     id: serial('id').primaryKey(),
     userId: serial('userId')
@@ -72,7 +72,7 @@ export const verifyEmailTokens = pgTable(
   })
 )
 
-export const profiles = pgTable('gf_profile', {
+export const profiles = pgTable('ap_profile', {
   id: serial('id').primaryKey(),
   userId: serial('userId')
     .notNull()
@@ -85,7 +85,7 @@ export const profiles = pgTable('gf_profile', {
 })
 
 export const sessions = pgTable(
-  'gf_session',
+  'ap_session',
   {
     id: text('id').primaryKey(),
     userId: serial('userId')
@@ -102,7 +102,7 @@ export const sessions = pgTable(
 )
 
 export const subscriptions = pgTable(
-  'gf_subscriptions',
+  'ap_subscriptions',
   {
     id: serial('id').primaryKey(),
     userId: serial('userId')
@@ -120,7 +120,7 @@ export const subscriptions = pgTable(
 )
 
 export const following = pgTable(
-  'gf_following',
+  'ap_following',
   {
     id: serial('id').primaryKey(),
     userId: serial('userId')
@@ -141,13 +141,13 @@ export const following = pgTable(
  * The last thing I'd want is for my email list to get lost due to a
  * third party provider shutting down or dropping my data.
  */
-export const newsletters = pgTable('gf_newsletter', {
+export const newsletters = pgTable('ap_newsletter', {
   id: serial('id').primaryKey(),
   email: text('email').notNull().unique()
 })
 
 export const groups = pgTable(
-  'gf_group',
+  'ap_group',
   {
     id: serial('id').primaryKey(),
     userId: serial('userId')
@@ -169,7 +169,7 @@ export const groups = pgTable(
 )
 
 export const memberships = pgTable(
-  'gf_membership',
+  'ap_membership',
   {
     id: serial('id').primaryKey(),
     userId: serial('userId')
@@ -185,7 +185,7 @@ export const memberships = pgTable(
   })
 )
 
-export const invites = pgTable('gf_invites', {
+export const invites = pgTable('ap_invites', {
   id: serial('id').primaryKey(),
   token: text('token')
     .notNull()
@@ -197,7 +197,7 @@ export const invites = pgTable('gf_invites', {
     .references(() => groups.id, { onDelete: 'cascade' })
 })
 
-export const events = pgTable('gf_events', {
+export const events = pgTable('ap_events', {
   id: serial('id').primaryKey(),
   groupId: serial('groupId')
     .notNull()
@@ -208,7 +208,7 @@ export const events = pgTable('gf_events', {
   startsOn: timestamp('startsOn', { mode: 'date' }).notNull()
 })
 
-export const notifications = pgTable('gf_notifications', {
+export const notifications = pgTable('ap_notifications', {
   id: serial('id').primaryKey(),
   userId: serial('userId')
     .notNull()
@@ -223,7 +223,7 @@ export const notifications = pgTable('gf_notifications', {
   createdOn: timestamp('createdOn', { mode: 'date' }).notNull()
 })
 
-export const posts = pgTable('gf_posts', {
+export const posts = pgTable('ap_posts', {
   id: serial('id').primaryKey(),
   userId: serial('userId')
     .notNull()
@@ -237,7 +237,7 @@ export const posts = pgTable('gf_posts', {
 })
 
 export const reply = pgTable(
-  'gf_replies',
+  'ap_replies',
   {
     id: serial('id').primaryKey(),
     userId: serial('userId')
