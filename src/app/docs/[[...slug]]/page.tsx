@@ -1,5 +1,5 @@
 import { getPage, getPages } from '@/app/source'
-import type { Metadata } from 'next'
+import type Metadata from 'next'
 import { DocsPage, DocsBody } from 'fumadocs-ui/page'
 import { notFound } from 'next/navigation'
 
@@ -14,7 +14,7 @@ export default async function Page({ params }: { params: { slug?: string[] } }) 
 
   return (
     <DocsPage toc={page.data.exports.toc}>
-      <DocsBody className="dark:prose-invert">
+      <DocsBody>
         <h1>{page.data.title}</h1>
         <MDX />
       </DocsBody>
