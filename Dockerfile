@@ -56,7 +56,8 @@ RUN chown nextjs:nodejs .next
 COPY --from=builder --chown=nextjs:nodejs /app/.next/standalone ./
 COPY --from=builder --chown=nextjs:nodejs /app/.next/static ./.next/static
 COPY --from=builder --chown=nextjs:nodejs /app/drizzle ./drizzle
-COPY --from=builder --chown=nextjs:nodejs /app/src/db ./src/db
+
+COPY --from=builder --chown=nextjs:nodejs /app/src ./src
 COPY --from=builder --chown=nextjs:nodejs /app/run.sh ./run.sh
 
 # Make run.sh executable
@@ -70,7 +71,6 @@ WORKDIR /app
 USER nextjs
 
 EXPOSE 3000
-
 ENV PORT=3000
 
 CMD ["./run.sh"]
