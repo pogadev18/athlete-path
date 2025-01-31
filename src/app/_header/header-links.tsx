@@ -29,6 +29,21 @@ export const MVP_LINKS = [
   }
 ]
 
+export const PAGE_LINKS = [
+  {
+    title: 'Despre noi',
+    href: '/about'
+  },
+  {
+    title: 'Echipă',
+    href: '/team'
+  },
+  {
+    title: 'Contact',
+    href: '/contact'
+  }
+]
+
 export function HeaderLinks({ isAuthenticated }: { isAuthenticated: boolean }) {
   const path = usePathname()
   const { isMobile } = useMediaQuery()
@@ -61,12 +76,21 @@ export function HeaderLinks({ isAuthenticated }: { isAuthenticated: boolean }) {
       )}
 
       {(isLandingPage || !isAuthenticated) && (
-        <div className="hidden m:flex gap-4">
-          {MVP_LINKS.map((link, index) => (
-            <Button key={index} variant="link" asChild className="p-0 text-black hover:text-primary">
-              <Link href={link.href || ''}>{link.title}</Link>
-            </Button>
-          ))}
+        <div className="hidden l:flex items-center gap-10">
+          <div className="hidden l:flex gap-4">
+            {MVP_LINKS.map((link, index) => (
+              <Button key={index} variant="link" asChild className="p-0 text-black hover:text-primary">
+                <Link href={link.href || ''}>{link.title}</Link>
+              </Button>
+            ))}
+          </div>
+          <div className="relative after:h-[20px] after:w-[1px] after:bg-black after:absolute after:left-[-15px] after:top-[10px] border-black hidden l:flex gap-4">
+            {PAGE_LINKS.map((link, index) => (
+              <Button key={index} variant="link" asChild className="p-0 text-black hover:text-primary">
+                <Link href={link.href || ''}>{link.title}</Link>
+              </Button>
+            ))}
+          </div>
         </div>
       )}
     </>
