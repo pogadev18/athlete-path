@@ -7,7 +7,7 @@ export default function AboutPage() {
       <section className="mb-12">
         <h1 className="text-4xl font-bold mb-6">Despre Noi</h1>
         <p className="mb-8">
-          În fiecare sportiv de performanță există o poveste extraordinară de spus. La AthletePath, ne-am propus să
+          În fiecare sportiv de performanță există o poveste extraordinară de spus. La Athlete Path, ne-am propus să
           transformăm modul în care aceste povești prind viață și cum sportivii își pot construi drumul spre excelență.
         </p>
       </section>
@@ -92,7 +92,7 @@ export default function AboutPage() {
       <section className="mb-12">
         <h3 className="text-2xl font-bold mb-4">Impactul nostru</h3>
         <p>
-          La AthletePath, nu construim doar o platformă - modelăm viitorul sportului. Credem că fiecare sportiv merită
+          La Athlete Path, nu construim doar o platformă - modelăm viitorul sportului. Credem că fiecare sportiv merită
           șansa de a străluci, iar împreună cu comunitatea noastră, facem acest lucru posibil.
         </p>
       </section>
@@ -105,7 +105,7 @@ export default function AboutPage() {
           transformațională. Împreună, putem rescrie regulile succesului în sport și putem crea oportunități reale
           pentru următoarea generație de campioni.
         </p>
-        <p className="font-bold">Fii parte din schimbare. Fii parte din AthletePath.</p>
+        <p className="font-bold">Fii parte din schimbare. Fii parte din Athlete Path.</p>
       </section>
     </div>
   )

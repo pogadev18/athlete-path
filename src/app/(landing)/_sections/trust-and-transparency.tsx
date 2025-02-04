@@ -3,6 +3,7 @@ import { ShieldCheck } from 'lucide-react'
 import Image from 'next/image'
 
 import { SectionWrapper } from './section-wrapper'
+import { NewsletterForm } from '@/app/(coming-soon)/newsletter-form'
 
 type TrustPointProps = {
   iconSrc: string
@@ -62,6 +63,14 @@ export const TrustAndTransparency: FC = () => {
         <div className="flex items-center gap-2">
           <ShieldCheck className="w-5 h-5 text-orange-700" />
           <span className="text-sm">GDPR Compliant</span>
+        </div>
+      </div>
+
+      {/* Newsletter */}
+      <div className="py-8">
+        <div className="max-w-md mx-auto text-center">
+          <p className="font-bold mb-4">Fii la curent cu evoluția platformei</p>
+          <NewsletterForm />
         </div>
       </div>
     </SectionWrapper>
