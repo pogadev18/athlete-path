@@ -1,8 +1,9 @@
 'use client'
 
+import Image from 'next/image'
 import { useState } from 'react'
 import { motion } from 'framer-motion'
-import { User, AlertCircle } from 'lucide-react'
+import { AlertCircle } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { SupportOptionCard, type SupportOption } from '../components/support-option-card'
 import type { Athlete } from './athletes-grid'
@@ -164,8 +165,8 @@ export const SupportSelection = ({ athlete, onBack, onContinue }: SupportSelecti
 
         {/* Athlete Mini Profile */}
         <div className="mt-6 flex items-center gap-3">
-          <div className="w-10 h-10 bg-gray-100 rounded-full flex items-center justify-center">
-            <User className="w-5 h-5 text-gray-400" />
+          <div className="w-[80px] h-[80px] bg-gray-100 rounded-full flex items-center justify-center">
+            <Image width={120} height={120} className="rounded-full" src={athlete.imageSrc} alt={athlete.imageAlt} />
           </div>
           <div>
             <p className="font-medium">{athlete.name}</p>

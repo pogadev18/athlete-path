@@ -203,8 +203,8 @@ export const HeroSection = () => {
                 >
                   <Link href="/#athletes">Susține un atlet</Link>
                 </Button>
-                <Button variant="outline" className="bg-transparent border-black w-[290px] inline-flex items-center">
-                  <Tv2Icon className="mr-2" /> Vezi cum funcționează în 60 de secunde
+                <Button variant="outline" className="bg-transparent border-black w-[315px] inline-flex items-center">
+                  <Tv2Icon className="mr-2" /> Descoperă povestea din spatele Athlete Path
                 </Button>
               </div>
             </div>

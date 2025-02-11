@@ -4,11 +4,11 @@ import { AthleteCard } from '@/components/athlete-card'
 const athletes = [
   {
     name: 'Maria Popescu',
-    imageSrc: '',
+    imageSrc: '/maria_popescu.png',
     imageAlt: 'Maria Popescu',
     age: '12',
-    sport: 'Gimnastică Artistică',
-    dream: 'Visez să reprezint România la Olimpiada 2028 și să inspir alte generații!',
+    sport: 'Gimnastică',
+    dream: 'Visez să reprezint România și să inspir alte generații!',
     objective: 'Pregătire pentru Campionatul European',
     needs: [
       { title: 'Program nutrițional specializat', amount: 300 },
@@ -19,12 +19,12 @@ const athletes = [
   },
   {
     name: 'Alex Mureșan',
-    imageSrc: '',
+    imageSrc: '/alex_muresan.png',
     imageAlt: 'Alex Mureșan',
-    age: '16',
+    age: '17',
     sport: 'Atletism',
-    specialty: '100m & 200m',
-    dream: 'Următorul pas, pentru mine, ar fi recordul național la juniori U18.',
+    // specialty: '100m & 200m',
+    dream: 'Următorul pas, pentru mine, ar fi recordul național la juniori.',
     objective: 'Calificare Campionat Mondial U18',
     needs: [
       { title: 'Pregătire specializată', amount: 900 },
@@ -35,7 +35,7 @@ const athletes = [
   },
   {
     name: 'Vlad Dumitriu',
-    imageSrc: '',
+    imageSrc: '/vlad_dumitru.png',
     imageAlt: 'Vlad Dumitriu',
     age: '15',
     sport: 'Înot',
