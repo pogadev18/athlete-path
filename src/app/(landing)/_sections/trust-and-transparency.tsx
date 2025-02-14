@@ -5,6 +5,25 @@ import Image from 'next/image'
 import { SectionWrapper } from './section-wrapper'
 import { NewsletterForm } from '@/app/(coming-soon)/newsletter-form'
 
+const trustPoints = [
+  {
+    iconSrc: '/percentage.svg',
+    title: '80% din fonduri direct către sportiv',
+    description:
+      'Majoritatea fondurilor strânse sunt direcționate către dezvoltarea sportivului, asigurând un impact maxim.'
+  },
+  {
+    iconSrc: '/updates.svg',
+    title: 'Actualizări regulate despre progres',
+    description: 'Urmărește evoluția sportivilor și vezi cum contribuția ta face diferența în timp real.'
+  },
+  {
+    iconSrc: '/secured.svg',
+    title: 'Sistem de plăți securizat',
+    description: 'Toate tranzacțiile sunt protejate și procesate în siguranță prin platforma Stripe.'
+  }
+]
+
 type TrustPointProps = {
   iconSrc: string
   title: string
@@ -22,25 +41,6 @@ const TrustPoint: React.FC<TrustPointProps> = ({ iconSrc, title, description }) 
 )
 
 export const TrustAndTransparency: FC = () => {
-  const trustPoints = [
-    {
-      iconSrc: '/percentage.svg',
-      title: '80% din fonduri direct către sportiv',
-      description:
-        'Majoritatea fondurilor strânse sunt direcționate către dezvoltarea sportivului, asigurând un impact maxim.'
-    },
-    {
-      iconSrc: '/updates.svg',
-      title: 'Actualizări regulate despre progres',
-      description: 'Urmărește evoluția sportivilor și vezi cum contribuția ta face diferența în timp real.'
-    },
-    {
-      iconSrc: '/secured.svg',
-      title: 'Sistem de plăți securizat',
-      description: 'Toate tranzacțiile sunt protejate și procesate în siguranță prin platforma Stripe.'
-    }
-  ]
-
   return (
     <SectionWrapper id="trust" title="Transparență totală în sprijinul sportivilor">
       {/* Trust points grid */}
@@ -67,7 +67,7 @@ export const TrustAndTransparency: FC = () => {
       </div>
 
       {/* Newsletter */}
-      <div className="py-8">
+      <div className="py-5 bg-orange-100 l:w-[400px] mx-auto rounded-md my-10 shadow-md">
         <div className="max-w-md mx-auto text-center">
           <p className="font-bold mb-4">Fii la curent cu evoluția platformei</p>
           <NewsletterForm />
