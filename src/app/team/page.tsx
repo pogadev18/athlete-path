@@ -13,7 +13,7 @@ const TEAM_MEMBERS = [
     name: '[Numele Tău]',
     role: 'Specialist Dezvoltare Sportivi',
     icon: Trophy,
-    status: 'open',
+    status: 'soon',
     roles: [
       'Dezvoltarea programelor de suport pentru sportivi',
       'Coordonarea parteneriatelor cu specialiști',
@@ -46,7 +46,7 @@ const TEAM_MEMBERS = [
     name: '[Numele Tău]',
     role: 'UI/UX Designer',
     icon: Brush,
-    status: 'open',
+    status: 'soon',
     roles: [
       'Dezvoltarea identității vizuale',
       'Optimizarea experienței utilizatorilor',
@@ -57,7 +57,7 @@ const TEAM_MEMBERS = [
     name: '[Numele Tău]',
     role: 'Coordonator Comunitate',
     icon: Users,
-    status: 'open',
+    status: 'soon',
     roles: [
       'Facilitarea comunicării între sportivi și susținători',
       'Coordonarea comunicării pe social media',
@@ -79,7 +79,7 @@ export default function TeamPage() {
           misiunii noastre.
         </p>
         <p>
-          Pentru oportunitățile disponibile, ne puteți contacta la&nbsp;
+          Pentru oportunitățile disponibile și mai multe detalii, ne puteți contacta la&nbsp;
           <a href="mailto:contact@athletepath.pro" className="underline text-primary">
             contact@athletepath.pro
           </a>
@@ -87,50 +87,59 @@ export default function TeamPage() {
       </section>
 
       {/* Team Section */}
-      <section className="grid grid-cols-1 l:gap-16 gap-12 l:grid-cols-2">
+      <section className="grid grid-cols-1 m:grid-cols-2 gap-8 m:gap-12">
         {TEAM_MEMBERS.map((member, index) => (
-          <div
-            key={index}
-            className="team-member flex flex-col items-center justify-center text-center m:max-w-[450px] m-auto"
-          >
-            {member.image && (
-              <Image
-                src={member.image}
-                alt={member.name}
-                width={350}
-                height={100}
-                className="transition-all rounded-md"
-              />
-            )}
+          <div key={index} className="bg-white rounded-xl shadow-md p-6 flex flex-col items-center text-center h-full">
+            {/* Profile Image/Icon Container */}
+            <div className="mb-4">
+              {member.image ? (
+                <div className="w-[200px] h-[200px] relative rounded-full overflow-hidden mb-4">
+                  <Image src={member.image} alt={member.name} fill className="object-cover" />
+                </div>
+              ) : (
+                <div className="w-20 h-20 rounded-full bg-gray-50 flex items-center justify-center mb-4">
+                  {member.icon && <member.icon className="w-10 h-10" />}
+                </div>
+              )}
+            </div>
 
-            {member.icon && (
-              <div className="relative w-24 h-24 rounded-full bg-gray-100 flex items-center justify-center">
-                {/* <SquarePen className="w-16 h-16" /> */}
-                <member.icon className="w-16 h-16" />
+            {/* Content Container */}
+            <div className="flex flex-col flex-grow">
+              {/* Name and Role */}
+              <div className="mb-4">
+                <p className="text-lg">{member.name}</p>
+                <h3 className="text-2xl">{member.role}</h3>
               </div>
-            )}
-            <p className="text-xl text-gray-600 mt-2">{member.name}</p>
-            <h3
-              className={clsx('text-2xl', {
-                'mb-4': member.status !== 'open'
-              })}
-            >
-              {member.role}
-            </h3>
-            {member.status === 'open' && (
-              <p className="bg-primary text-sm font-bold p-1 rounded-md text-white mt-2 mb-4">rol deschis</p>
-            )}
-            <p>{member.description}</p>
-            {member.roles && (
-              <ul className="flex flex-col items-center">
-                {member.roles.map((role, i) => (
-                  <li key={i} className="flex">
-                    <Dot className="relative top-[2px]" />
-                    <span>{role}</span>
-                  </li>
-                ))}
-              </ul>
-            )}
+
+              {/* Status Badge */}
+              {member.status && (
+                <div className="mb-4">
+                  <span
+                    className={clsx('px-3 py-1 text-sm font-medium rounded-full', {
+                      'bg-gray-100 text-gray-600': member.status === 'soon',
+                      'bg-primary text-white': member.status === 'open'
+                    })}
+                  >
+                    {member.status === 'open' ? 'Rol Disponibil' : 'În Curând'}
+                  </span>
+                </div>
+              )}
+
+              {/* Description or Roles */}
+              <div className="flex-grow">
+                {member.description && <p>{member.description}</p>}
+                {member.roles && (
+                  <ul className="space-y-2 text-left">
+                    {member.roles.map((role, i) => (
+                      <li key={i} className="flex items-start">
+                        <Dot className="flex-shrink-0 w-6 h-6 text-primary" />
+                        <span>{role}</span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            </div>
           </div>
         ))}
       </section>
