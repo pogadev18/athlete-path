@@ -1,8 +1,5 @@
 import { ComingSoonHeader } from '@/app/(coming-soon)/header'
 import { NewsletterForm } from '@/app/(coming-soon)/newsletter-form'
-import Image from 'next/image'
-
-const introText = ''
 
 export function ComingSoon() {
   return (
