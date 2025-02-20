@@ -1,4 +1,12 @@
 import { MailIcon } from 'lucide-react'
+import type { Metadata } from 'next'
+import { applicationName } from '@/app-config'
+
+export async function generateMetadata(): Promise<Metadata> {
+  return {
+    title: `${applicationName} | Contact`
+  }
+}
 
 export default function ContactPage() {
   return (

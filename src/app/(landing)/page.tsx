@@ -1,9 +1,10 @@
 import { ComingSoon } from '@/app/(coming-soon)/coming-soon'
+import type { Metadata } from 'next'
+import { applicationName, appConfig } from '@/app-config'
 
 import { HeroSection } from '@/app/(landing)/_sections/hero'
 // import { NewsletterSection } from '@/app/(landing)/_sections/newsletter'
 
-import { appConfig } from '@/app-config'
 import { getUserPlanUseCase } from '@/use-cases/subscriptions'
 import { getCurrentUser } from '@/lib/session'
 import { Maintenance } from '../maintenance'
@@ -16,6 +17,12 @@ import { RoadMap } from './_sections/roadmap'
 
 import { BackToTopArrow } from './back-to-top-arrow'
 
+export async function generateMetadata(): Promise<Metadata> {
+  return {
+    title: `${applicationName} | Acasă`
+  }
+}
+
 export default async function Home() {
   if (appConfig.mode === 'comingSoon') {
     return <ComingSoon />
@@ -26,8 +33,8 @@ export default async function Home() {
   }
 
   if (appConfig.mode === 'live') {
-    const user = await getCurrentUser()
-    const hasSubscription = user ? (await getUserPlanUseCase(user.id)) !== 'free' : false
+    // const user = await getCurrentUser()
+    // const hasSubscription = user ? (await getUserPlanUseCase(user.id)) !== 'free' : false
 
     return (
       <div>
