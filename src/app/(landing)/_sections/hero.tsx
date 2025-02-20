@@ -2,8 +2,9 @@ import React from 'react'
 import { Button } from '@/components/ui/button'
 import Link from 'next/link'
 import Image from 'next/image'
-import { Tv2Icon, ChevronRight, Users, Star, Heart, Quote, InfoIcon } from 'lucide-react'
+import { ChevronRight, Users, Star, Heart, Quote, InfoIcon } from 'lucide-react'
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip'
+import { IntroVideo } from '@/components/intro-video'
 
 const ExpenseList = () => {
   const expenses = [
@@ -203,9 +204,7 @@ export const HeroSection = () => {
                 >
                   <Link href="/#athletes">Susține un atlet</Link>
                 </Button>
-                <Button variant="outline" className="bg-transparent border-black w-[315px] inline-flex items-center">
-                  <Tv2Icon className="mr-2" /> Descoperă povestea din spatele Athlete Path
-                </Button>
+                <IntroVideo />
               </div>
             </div>
 

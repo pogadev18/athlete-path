@@ -29,7 +29,7 @@ export const CookieConsent: FC<CookieConsentProps> = ({ onAccept, onDecline }) =
   // Always open, can't be closed except by making a choice
   return (
     <Dialog open={true} modal={true}>
-      <DialogContent className="m:max-w-[425px]">
+      <DialogContent className="m:max-w-[425px] [&>button]:hidden">
         <DialogHeader>
           <DialogTitle>Setări de confidențialitate</DialogTitle>
           <DialogDescription className="text-black text-[16px] mt-3 block">
