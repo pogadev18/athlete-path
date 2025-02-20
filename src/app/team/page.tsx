@@ -1,6 +1,15 @@
 import Image from 'next/image'
 import { SquarePen, Video, Brush, Users, Trophy, Dot } from 'lucide-react'
 import clsx from 'clsx'
+import type { Metadata } from 'next'
+
+import { applicationName } from '@/app-config'
+
+export async function generateMetadata(): Promise<Metadata> {
+  return {
+    title: `${applicationName} | Echipă`
+  }
+}
 
 const TEAM_MEMBERS = [
   {

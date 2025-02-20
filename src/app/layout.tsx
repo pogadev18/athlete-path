@@ -6,10 +6,8 @@ import { Toaster } from '@/components/ui/toaster'
 import { cn } from '@/lib/utils'
 import { ReactNode, Suspense } from 'react'
 import { Providers } from '@/providers/providers'
-// import { Footer } from '@/components/footer'
 import { applicationName, appConfig } from '@/app-config'
 import PostHogPageView from '@/components/posthog-page-view'
-// import { ComingSoonFooter } from '@/app/(coming-soon)/footer'
 import { Header } from '@/app/_header/header'
 
 import { Oswald, Roboto_Condensed } from 'next/font/google'
@@ -34,37 +32,17 @@ export const metadata: Metadata = {
   title: applicationName,
   icons: [{ rel: 'icon', type: 'image/png', sizes: '48x48', url: '/icon.svg' }],
   keywords:
-    'athletes, sports, fans, community, social media, sports media, sports community, sports fans, sports athletes, sports social media, sports social network, sports social community, sports social platform, sports social network, sports social media platform, sports social media network',
-  description: 'Connecting athletes and fans like never before.',
-  openGraph:
-    mode === 'comingSoon'
-      ? {
-          title: 'AthletePath.pro',
-          description:
-            'Construim viitorul sportului românesc prin conectarea atleților și a fanilor ca niciodată înainte.',
-          url: 'https://athletepath.pro',
-          siteName: 'AthletePath.pro',
-          type: 'website',
-          images: [
-            {
-              url: 'https://wdcstarterkit.com/starterkitcard.png',
-              secureUrl: 'https://wdcstarterkit.com/starterkitcard.png',
-              width: 800,
-              height: 418,
-              alt: 'AthletePath.pro'
-            }
-          ]
-        }
-      : undefined
+    'athlete path, crowdfunding sportiv, finantare sportivi romania, platforma donații sport, susținere sportivi, burse sportive romania, dezvoltare cariera sportiva, mentori sport, fundraising sportiv, atlet romania, sponsorizare sportivi, comunitate sport romania, performanță sportivă, susținere atletism, sport de performanță, donații transparente, suport atleti, echipament sportiv, athlete development, sport crowdfunding romania, finantare sport, cariera sportiva, performanta atletica, suport nutrițional sportivi, psihologie sportiva, mentorat atleti, competitii sportive romania, investitie in sport, sustenabilitate sport, dezvoltare atletica, sport romania, sport profesionist, finantare transparenta, dezvoltare sportivi tineri, cariera sport profesionist, suporter sport romania',
+  description: 'Construim viitorul sportului românesc.',
+  twitter: {
+    card: 'summary_large_image'
+  },
+  openGraph: {
+    type: 'website',
+    locale: 'ro_RO',
+    siteName: applicationName
+  }
 }
-
-/*
-TODO:
-- add NEXT_PUBLIC_APP_ENV in production env in Railway
-- og:image for social media
-- copywriting (double check everyhting)
-- intro video - colaj cu parintii si sportivii in care fiecare sa zica cate o problema, voiceover cu mine si eu la final
-*/
 
 export default async function RootLayout({
   children

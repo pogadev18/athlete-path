@@ -1,12 +1,9 @@
-import { Lines } from '@/app/(coming-soon)/coming-soon'
 import { DiscordIcon, GithubIcon, XIcon, YoutubeIcon } from '@/components/icons'
 import Link from 'next/link'
 
 export function ComingSoonFooter() {
   return (
     <section className="relative py-12 bg-gradient-to-b dark:from-slate-950 dark:to-slate-800 from-green-200 to-blue-100">
-      <Lines />
-
       <div className="z-20 relative flex flex-col items-center gap-8 ">
         <div className="text-xl">Follow for updates!</div>
 

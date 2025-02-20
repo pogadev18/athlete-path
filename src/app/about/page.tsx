@@ -1,4 +1,12 @@
 import { Card, CardContent } from '@/components/ui/card'
+import type { Metadata } from 'next'
+import { applicationName } from '@/app-config'
+
+export async function generateMetadata(): Promise<Metadata> {
+  return {
+    title: `${applicationName} | Despre Noi`
+  }
+}
 
 export default function AboutPage() {
   return (
