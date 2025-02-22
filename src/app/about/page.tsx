@@ -37,7 +37,7 @@ export default function AboutPage() {
         <div className="space-y-8">
           <Card>
             <CardContent className="pt-6">
-              <h3 className="text-2xl font-bold mb-4">Lansarea platformei (2025 Q1)</h3>
+              <h3 className="text-2xl font-bold mb-4">Lansarea platformei (2025 Q2)</h3>
               <p className="mb-4">
                 Primul nostru pas este crearea unui pod direct între sportivi și susținătorii lor. Platforma noastră
                 revoluționează modul în care sportivii pot fi sprijiniți în drumul lor spre performanță, oferind o
@@ -53,7 +53,7 @@ export default function AboutPage() {
 
           <Card>
             <CardContent className="pt-6">
-              <h3 className="text-2xl font-bold mb-4">Evoluție și performanță (2025 Q2)</h3>
+              <h3 className="text-2xl font-bold mb-4">Evoluție și performanță (2025 Q3)</h3>
               <p className="mb-4">
                 Succesul în sport înseamnă mai mult decât antrenament fizic. De aceea, în a doua etapă ne concentrăm pe
                 dezvoltarea holistică a sportivilor noștri:
@@ -69,7 +69,7 @@ export default function AboutPage() {
 
           <Card>
             <CardContent className="pt-6">
-              <h3 className="text-2xl font-bold mb-4">Creștere și promovare (2025 Q3)</h3>
+              <h3 className="text-2xl font-bold mb-4">Creștere și promovare (2025 Q4)</h3>
               <p className="mb-4">În această etapă, extindem orizonturile și oportunitățile pentru sportivii noștri:</p>
               <ul className="list-disc pl-6 space-y-2">
                 <li>Construim parteneriate media strategice pentru a crește vizibilitatea sportivilor</li>
@@ -82,7 +82,7 @@ export default function AboutPage() {
 
           <Card>
             <CardContent className="pt-6">
-              <h3 className="text-2xl font-bold mb-4">Ecosistem complet (2025 Q4)</h3>
+              <h3 className="text-2xl font-bold mb-4">Ecosistem complet (2026 Q1)</h3>
               <p className="mb-4">Viziunea noastră culminează cu crearea unui ecosistem sportiv complet:</p>
               <ul className="list-disc pl-6 space-y-2">
                 <li>Deschidem porțile către competiții internaționale prin parteneriate strategice</li>

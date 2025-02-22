@@ -1,5 +1,5 @@
 import React, { FC } from 'react'
-import { User, ChevronRight } from 'lucide-react'
+import { Dot } from 'lucide-react'
 import Image from 'next/image'
 import { Button } from './ui/button'
 
@@ -29,8 +29,14 @@ export const AthleteCard: FC<AthleteCardProps> = ({
   return (
     <div className="bg-white rounded-xl shadow-md overflow-hidden">
       {/* Image placeholder */}
-      <div className="relative h-0 pb-[66.67%] overflow-hidden">
-        <Image src={imageSrc} alt={imageAlt} layout="fill" objectFit="cover" />
+      <div className="relative aspect-[400/514] w-full">
+        <Image
+          src={imageSrc}
+          alt={imageAlt}
+          fill
+          className="object-cover"
+          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+        />
       </div>
 
       {/* Content */}
@@ -61,9 +67,9 @@ export const AthleteCard: FC<AthleteCardProps> = ({
         {/* Needs */}
         <div className="space-y-2 mb-6">
           {needs.map((need, index) => (
-            <div key={index} className="flex items-center">
+            <div key={index} className="text-[18px] flex text-left">
               <span className="text-orange-700">
-                <ChevronRight />
+                <Dot />
               </span>
               <p className="flex justify-between w-full">
                 <span>{need.title}</span>

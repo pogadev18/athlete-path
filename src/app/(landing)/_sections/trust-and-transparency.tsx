@@ -10,7 +10,7 @@ const trustPoints = [
     iconSrc: '/percentage.svg',
     title: '80% din fonduri direct către sportiv',
     description:
-      'Majoritatea fondurilor strânse sunt direcționate către dezvoltarea sportivului, asigurând un impact maxim.'
+      'Majoritatea fondurilor strânse sunt direcționate către dezvoltarea sportivului, asigurând un impact maxim. Restul de 20% acoperă costurile operaționale pentru susținerea platformei. Pentru transparență totală, toate rapoartele financiare sunt publicate.'
   },
   {
     iconSrc: '/updates.svg',
@@ -67,7 +67,7 @@ export const TrustAndTransparency: FC = () => {
       </div>
 
       {/* Newsletter */}
-      <div className="py-5 bg-orange-100 l:w-[400px] mx-auto rounded-md my-10 shadow-md">
+      <div className="py-5 px-4 l:px-0 bg-orange-100 l:w-[400px] mx-auto rounded-md my-10 shadow-md">
         <div className="max-w-md mx-auto text-center">
           <p className="font-bold mb-4">Fii la curent cu evoluția platformei</p>
           <NewsletterForm />

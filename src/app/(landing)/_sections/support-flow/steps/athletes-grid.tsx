@@ -3,19 +3,19 @@ import { AthleteCard } from '@/components/athlete-card'
 
 const athletes = [
   {
-    name: 'Maria Popescu',
-    imageSrc: '/maria_popescu.png',
-    imageAlt: 'Maria Popescu',
+    name: 'Pleș Maia',
+    imageSrc: '/ples_maia.png',
+    imageAlt: 'Pleș Maia',
     age: '12',
-    sport: 'Gimnastică',
+    sport: 'Baschet',
     dream: 'Visez să reprezint România și să inspir alte generații!',
-    objective: 'Pregătire pentru Campionatul European',
+    objective: 'Pregătire pentru turneul internațional alături de echipa națională.',
     needs: [
-      { title: 'Program nutrițional specializat', amount: 300 },
-      { title: 'Cantonament intensiv', amount: 700 }
+      { title: 'Cantonament de pregătire intensivă ', amount: 700 },
+      { title: 'Program nutrițional specializat', amount: 400 }
     ],
     amountRaised: 758,
-    buttonText: 'Susține performanța Mariei'
+    buttonText: 'Susține performanța Maiei'
   },
   {
     name: 'Alex Mureșan',

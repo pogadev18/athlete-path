@@ -16,7 +16,7 @@ const faqsMVP = {
   general: [
     {
       question: 'Cum sunt folosiți banii?',
-      answer: `80% din contribuție merge direct către sportiv indiferent dacă este afiliat cu un club sau o organizație, 20% către platformă pentru dezvoltare și operare, sau 12% + 8% către clubul partener dacă există.`
+      answer: `80% din contribuție merge direct către sportiv indiferent dacă este afiliat cu un club sau o organizație, 20% către platformă pentru dezvoltare și operare, sau 12% + 8% către clubul partener dacă există. Aceste procente sunt stabilite pentru faza de lansare și pot fi ajustate în timp, în funcție de evoluția platformei și a costurilor operaționale. Pentru transparență totală, toate modificările vor fi anunțate în prealabil, iar rapoartele financiare vor fi publicate periodic.`
     },
     {
       question: 'Care este suma minimă cu care pot susține un sportiv?',

@@ -1,6 +1,6 @@
 import { Button } from '@/components/ui/button'
 import { SectionWrapper } from './section-wrapper'
-import { Rocket, Brain, Megaphone, Target } from 'lucide-react'
+import { Rocket, Brain, Megaphone, Target, Dot } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import Link from 'next/link'
 
@@ -42,8 +42,10 @@ const RoadmapCard: React.FC<RoadmapItem> = ({ period, title, features, icon: Ico
       </div>
       <ul className="space-y-3">
         {features.map((feature, index) => (
-          <li key={index} className="flex items-start gap-2">
-            <span className="text-orange-700">▹</span>
+          <li key={index} className="flex text-left items-start m:items-center">
+            <span className="text-orange-700">
+              <Dot />
+            </span>
             {feature}
           </li>
         ))}
@@ -55,7 +57,7 @@ const RoadmapCard: React.FC<RoadmapItem> = ({ period, title, features, icon: Ico
 export const RoadMap = () => {
   const roadmapItems: RoadmapItem[] = [
     {
-      period: '2025 Q1',
+      period: '2025 Q2',
       title: 'Lansarea platformei',
       icon: Rocket,
       status: 'current',
@@ -66,7 +68,7 @@ export const RoadMap = () => {
       ]
     },
     {
-      period: '2025 Q2',
+      period: '2025 Q3',
       title: 'Evoluție și performanță',
       icon: Brain,
       status: 'upcoming',
@@ -78,7 +80,7 @@ export const RoadMap = () => {
       ]
     },
     {
-      period: '2025 Q3',
+      period: '2025 Q4',
       title: 'Creștere și promovare',
       icon: Megaphone,
       status: 'upcoming',
@@ -90,7 +92,7 @@ export const RoadMap = () => {
       ]
     },
     {
-      period: '2025 Q4',
+      period: '2026 Q1',
       title: 'Ecosistem complet',
       icon: Target,
       status: 'upcoming',
