@@ -28,44 +28,6 @@ const EARLY_ACCESS_BENEFITS = [
 ]
 
 export const EarlyAccess = ({ athlete, supportDetails, onReset }: EarlyAccessProps) => {
-  const findBenefitsBasedOnAmount = (amount: number) => {
-    // amount is between 10 and 29
-    if (amount >= 10 && amount < 30) {
-      return ['Certificat digital de suporter', 'Updates despre progresul atletului', 'Mulțumiri pe social media']
-    }
-
-    // amount is between 30 and 49
-    if (amount >= 30 && amount < 50) {
-      return [
-        'Certificat digital de suporter',
-        'Updates despre progresul atletului',
-        'Mulțumiri pe social media',
-        'Video personalizat de mulțumire',
-        'Invitație la următoarea competiție'
-      ]
-    }
-
-    // amount is 50 or above
-    if (amount >= 50) {
-      return [
-        'Certificat digital de suporter',
-        'Updates despre progresul atletului',
-        'Mulțumiri pe social media',
-        'Video personalizat de mulțumire',
-        'Invitație la următoarea competiție',
-        'Meet & Greet cu atletul',
-        'Tricou / echipament oficial semnat'
-      ]
-    }
-
-    // amount is below 10
-    if (amount < 10) {
-      return ['Certificat digital de suporter']
-    }
-  }
-
-  const benefitsToDisplay = findBenefitsBasedOnAmount(supportDetails.amount)
-
   return (
     <div className="flex flex-col h-full">
       {/* Fixed Header */}
@@ -91,34 +53,6 @@ export const EarlyAccess = ({ athlete, supportDetails, onReset }: EarlyAccessPro
 
       {/* Scrollable Content */}
       <div className="flex-1 overflow-y-auto py-6">
-        {/* Athlete Info */}
-        <div className="athlete-box mb-5 py-10 px-2 w-full m:w-[450px] m-auto border flex justify-center flex-col gap-5 items-center rounded-md shadow-md">
-          <div className="flex items-center gap-4 mb-6">
-            <div className="w-12 h-12 bg-gray-100 rounded-full flex items-center justify-center">
-              <User className="w-6 h-6 text-gray-400" />
-            </div>
-            <div className="text-left">
-              <p className="font-bold">{athlete.name}</p>
-              <p>Suma aleasă: {supportDetails.amount.toLocaleString()}€</p>
-            </div>
-          </div>
-
-          <div>
-            <p className="font-bold mb-3">Beneficii viitoare</p>
-            <ul className="flex flex-col gap-2">
-              {benefitsToDisplay &&
-                benefitsToDisplay.map((benefit, index) => (
-                  <li key={index} className="flex items-center gap-2">
-                    <div className="rounded-full bg-orange-100 p-1">
-                      <Check className="w-4 h-4 text-orange-600" />
-                    </div>
-                    <span className="text-sm block text-left">{benefit}</span>
-                  </li>
-                ))}
-            </ul>
-          </div>
-        </div>
-
         {/* We launch soon */}
         <div className="mb-5 px-2 text-center w-full m:w-[450px] m-auto flex justify-center flex-col gap-3 items-center">
           <h3 className="mt-4 text-2xl">Lansăm în curând!</h3>
@@ -165,7 +99,7 @@ export const EarlyAccess = ({ athlete, supportDetails, onReset }: EarlyAccessPro
       <div className="sticky bottom-0 px-6 pt-5 pb-2 m:py-5 bg-white border-t border-gray-300">
         <AnimatePresence mode="wait">
           <motion.div initial={{ opacity: 1 }} exit={{ opacity: 0 }} className="space-y-6">
-            <NewsletterForm />
+            <NewsletterForm addSupportEvent />
           </motion.div>
         </AnimatePresence>
       </div>

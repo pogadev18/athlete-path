@@ -1,4 +1,5 @@
 'use client'
+import Image from 'next/image'
 
 import { useState } from 'react'
 import { ChevronLeft, CreditCard, User } from 'lucide-react'
@@ -27,7 +28,7 @@ export const PaymentMethod = ({ athlete, supportDetails, onBack, onContinue }: P
     if (selectedMethod) {
       onContinue(selectedMethod)
 
-      await captureEvent('user_support_flow_ready_to_pay', {
+      await captureEvent('support_ready_to_pay', {
         actionType: 'click',
         component: 'payment_method',
         method: selectedMethod,
@@ -37,6 +38,30 @@ export const PaymentMethod = ({ athlete, supportDetails, onBack, onContinue }: P
           'User selected the payment method to support the athlete. The user is now ready to proceed to final payment step.'
       })
     }
+  }
+
+  const handleCardSelect = async () => {
+    setSelectedMethod('card')
+
+    await captureEvent('support_select_payment_method', {
+      actionType: 'click',
+      component: 'payment_method',
+      method: 'card',
+      step: 2,
+      description: 'User selected card payment method to support the athlete.'
+    })
+  }
+
+  const handlePaypalSelect = async () => {
+    setSelectedMethod('paypal')
+
+    await captureEvent('support_select_payment_method', {
+      actionType: 'click',
+      component: 'payment_method',
+      method: 'paypal',
+      step: 2,
+      description: 'User selected PayPal payment method to support the athlete.'
+    })
   }
 
   return (
@@ -53,8 +78,8 @@ export const PaymentMethod = ({ athlete, supportDetails, onBack, onContinue }: P
 
         {/* Athlete Mini Profile */}
         <div className="mt-6 flex items-center gap-3">
-          <div className="w-10 h-10 bg-gray-100 rounded-full flex items-center justify-center">
-            <User className="w-5 h-5 text-gray-400" />
+          <div className="w-[80px] h-[80px] bg-gray-100 rounded-full flex items-center justify-center">
+            <Image width={120} height={120} className="rounded-full" src={athlete.imageSrc} alt={athlete.imageAlt} />
           </div>
           <div>
             <p className="font-medium">{athlete.name}</p>
@@ -71,7 +96,7 @@ export const PaymentMethod = ({ athlete, supportDetails, onBack, onContinue }: P
         <div className="space-y-4">
           {/* Card Payment Option */}
           <button
-            onClick={() => setSelectedMethod('card')}
+            onClick={handleCardSelect}
             className={`
               w-full p-4 rounded-xl border-2 flex items-center gap-4
               transition-all duration-200
@@ -96,7 +121,7 @@ export const PaymentMethod = ({ athlete, supportDetails, onBack, onContinue }: P
 
           {/* PayPal Option */}
           <button
-            onClick={() => setSelectedMethod('paypal')}
+            onClick={handlePaypalSelect}
             className={cn(
               'w-full p-4 rounded-xl border-2 flex items-center gap-4 transition-all duration-200 border-gray-200 hover:border-orange-200',
               {

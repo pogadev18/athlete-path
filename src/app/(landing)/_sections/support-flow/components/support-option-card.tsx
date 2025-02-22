@@ -20,7 +20,7 @@ export const SupportOptionCard = ({ option, isSelected, onSelect }: SupportOptio
   const handleOnClick = async () => {
     onSelect(option)
 
-    await captureEvent('user_support_flow_amount_selected', {
+    await captureEvent('support_amount_selected', {
       actionType: 'click',
       component: 'support_option_card',
       amount: option.amount,

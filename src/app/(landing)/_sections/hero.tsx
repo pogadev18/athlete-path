@@ -193,9 +193,7 @@ export const HeroSection = () => {
               </div>
 
               <h2 className="text-2xl font-light m:text-4xl mb-10 2l:!leading-[54px]">
-                Susține viitorii campioni. <br className="hidden l:block" />
-                Contribuie la dezvoltarea lor. <br className="hidden l:block" />
-                Fii parte din transformarea sportului.
+                Transformă viitorii campioni prin susținerea ta.
               </h2>
               <div className="buttons flex flex-col 2l:flex-row justify-center 2l:justify-start items-center gap-4">
                 <Button

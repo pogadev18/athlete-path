@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { ChevronRight, MailIcon } from 'lucide-react'
+import { ChevronRight, ChevronRightIcon } from 'lucide-react'
 import React from 'react'
 
 import {
@@ -17,9 +17,10 @@ import { Button } from '@/components/ui/button'
 export const JoinAsAthleteButton = () => {
   const [isOpen, setIsOpen] = useState(false)
 
-  const dialogTitle = 'Îți mulțumim pentru interesul arătat de a te alătura ca sportiv'
+  const dialogTitle = 'Îți mulțumim pentru interesul de a face parte din comunitatea Athlete Path!'
   const dialogDescription =
-    'Cel mai simplu mod de a intra în contact cu noi este să ne trimiți un email la adresa de mai jos. Îndată ce primim mesajul tău, un reprezentant al echipei noastre va lua legătura cu tine pentru a discuta mai multe detalii.'
+    'Completează formularul de mai jos pentru a face primul pas în dezvoltarea carierei tale sportive. Durează mai puțin de 2 minute, iar noi te vom contacta în maxim 48 de ore.'
+
   return (
     <Dialog open={isOpen} onOpenChange={setIsOpen}>
       <DialogTrigger asChild>
@@ -38,9 +39,9 @@ export const JoinAsAthleteButton = () => {
         </DialogHeader>
         <DialogDescription className="text-[18px] mt-3 text-black">
           {dialogDescription}
-          <a href="mailto:contact@athletepath.pro" className="underline text-primary flex items-center gap-2 mt-4">
-            <MailIcon className="text-primary" />
-            contact@athletepath.pro
+          <a href="https://forms.gle/AQrafQpCb5KPoSzH7" target="_blank" className="block underline text-primary mt-4">
+            Vreau să devin sportiv Athlete Path
+            <ChevronRightIcon className="w-4 h-4 inline-block" />
           </a>
         </DialogDescription>
       </DialogContent>
