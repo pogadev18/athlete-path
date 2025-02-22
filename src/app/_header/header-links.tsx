@@ -39,6 +39,10 @@ export const PAGE_LINKS = [
     href: '/team'
   },
   {
+    title: 'Manifest',
+    href: '/manifest'
+  },
+  {
     title: 'Contact',
     href: '/contact'
   }
