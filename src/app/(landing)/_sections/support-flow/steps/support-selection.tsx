@@ -8,8 +8,8 @@ import { Button } from '@/components/ui/button'
 import { SupportOptionCard, type SupportOption } from '../components/support-option-card'
 import type { Athlete } from './athletes-grid'
 import { Input } from '@/components/ui/input'
-import { env } from '@/env'
 import { captureEvent } from '@/lib/posthog'
+import { CustomAmmountSelection } from '../components/custom-ammount-selection'
 
 export const supportOptions: SupportOption[] = [
   {
@@ -144,7 +144,7 @@ export const SupportSelection = ({ athlete, onBack, onContinue }: SupportSelecti
       onContinue(selectedOption, selectedOption?.amount || Number(customAmount))
 
       if (customAmount) {
-        await captureEvent('user_support_flow_custom_amount_selected', {
+        await captureEvent('support_amount_selected', {
           actionType: 'click',
           component: 'support_selection',
           customAmount,
@@ -238,7 +238,18 @@ export const SupportSelection = ({ athlete, onBack, onContinue }: SupportSelecti
       <div className="flex-1 overflow-y-auto py-6">
         {/* Support Options */}
         <div className="space-y-5">
-          <p className="font-bold">Alege suma de sprijin:</p>
+          {/* Custom Amount Section */}
+          <div className="block m:hidden">
+            <CustomAmmountSelection
+              isOnMobile
+              customAmount={customAmount}
+              handleCustomAmountChange={handleCustomAmountChange}
+              validationError={validationError}
+            />
+          </div>
+
+          <p className="font-bold block m:hidden">Sau alege din pachetele de mai jos:</p>
+          <p className="font-bold hidden m:block">Alege suma de sprijin:</p>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
             {supportOptions.map((option) => (
@@ -252,43 +263,12 @@ export const SupportSelection = ({ athlete, onBack, onContinue }: SupportSelecti
           </div>
 
           {/* Custom Amount Section */}
-          <div className="text-center">
-            <p className="mb-4 font-bold">SAU INTRODU SUMA DORITĂ</p>
-            <div className="max-w-xs mx-auto">
-              <div className="relative">
-                <label htmlFor="custom-amount" className="text-center block text-sm mb-1">
-                  Vreau să susțin cu
-                </label>
-                <Input
-                  id="custom-amount"
-                  type="number"
-                  value={customAmount}
-                  placeholder='ex: "12€"'
-                  onChange={handleCustomAmountChange}
-                  onKeyDown={(e) => {
-                    // Prevent minus sign
-                    if (e.key === '-' || e.key === 'e') {
-                      e.preventDefault()
-                    }
-                  }}
-                  min="1"
-                  max="10000"
-                  className="w-[300px] m-auto"
-                />
-
-                {/* Validation Message */}
-                {validationError && (
-                  <motion.div
-                    initial={{ opacity: 0, y: -10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    className="relative pl-5 mt-4 text-sm bg-slate-500 leading-5 text-white rounded-md py-[6px]"
-                  >
-                    <AlertCircle className="w-4 h-4 absolute left-2 top-2" />
-                    <span>{validationError.message}</span>
-                  </motion.div>
-                )}
-              </div>
-            </div>
+          <div className="hidden m:block">
+            <CustomAmmountSelection
+              customAmount={customAmount}
+              handleCustomAmountChange={handleCustomAmountChange}
+              validationError={validationError}
+            />
           </div>
         </div>
       </div>

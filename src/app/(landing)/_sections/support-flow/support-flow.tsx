@@ -66,7 +66,7 @@ export const SupportFlowSection = () => {
   const onAthleteSelect = async (athlete: Athlete) => {
     setSelectedAthlete({ athlete, step: 1 })
 
-    await captureEvent('user_support_flow_started', {
+    await captureEvent('support_started', {
       actionType: 'click',
       component: 'support_flow',
       athleteName: athlete.name,

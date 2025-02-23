@@ -2,7 +2,7 @@ import React from 'react'
 import { Button } from '@/components/ui/button'
 import Link from 'next/link'
 import Image from 'next/image'
-import { ChevronRight, Users, Star, Heart, Quote, InfoIcon } from 'lucide-react'
+import { Users, Heart, Dot, InfoIcon } from 'lucide-react'
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip'
 import { IntroVideo } from '@/components/intro-video'
 
@@ -38,7 +38,7 @@ const ExpenseList = () => {
         {expenses.map((expense, index) => (
           <div key={index} className="grid grid-cols-[auto,1fr,auto] items-center">
             <span className="text-orange-700">
-              <ChevronRight />
+              <Dot />
             </span>
             <p className="leading-tight text-left">{expense.title}</p>
             <p className="whitespace-nowrap">{expense.amount}€</p>
@@ -193,13 +193,11 @@ export const HeroSection = () => {
               </div>
 
               <h2 className="text-2xl font-light m:text-4xl mb-10 2l:!leading-[54px]">
-                Susține viitorii campioni. <br className="hidden l:block" />
-                Contribuie la dezvoltarea lor. <br className="hidden l:block" />
-                Fii parte din transformarea sportului.
+                Transformă viitorii campioni prin susținerea ta.
               </h2>
               <div className="buttons flex flex-col 2l:flex-row justify-center 2l:justify-start items-center gap-4">
                 <Button
-                  className="bg-primary hover:bg-orange-600 w-[290px] l:w-[200px] inline-flex items-center"
+                  className="bg-primary hover:bg-orange-600 w-[315px] l:w-[200px] inline-flex items-center"
                   asChild
                 >
                   <Link href="/#athletes">Susține un atlet</Link>
