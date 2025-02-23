@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { applicationName } from '@/app-config'
 import Image from 'next/image'
+import { Calendar } from 'lucide-react'
 
 export async function generateMetadata(): Promise<Metadata> {
   return {
@@ -14,7 +15,16 @@ export default function ManifestPage() {
       {/* Hero Section */}
       <section className="mb-12">
         <h1 className="text-4xl font-bold mb-6">Manifest: Nu mai vreau miracole.</h1>
-
+        <div className="date-and-author flex items-center gap-2 mb-6">
+          <div className="flex items-center text-gray-500">
+            <Calendar className="w-6 h-6 mr-2" />
+            <time dateTime="2021-09-15">22 Februarie 2025</time>
+          </div>
+          <div className="flex items-center text-gray-500">
+            <span className="mr-2">|</span>
+            <span>Bogdan Pogăcean</span>
+          </div>
+        </div>
         <div className=" relative rounded-md overflow-hidden mb-4 shadow-xl">
           <Image src="/bogdan.jpeg" alt="Bogdan Pogacean" width={1000} height={500} />
         </div>
@@ -49,12 +59,15 @@ export default function ManifestPage() {
 
         <p className="mb-6">
           Dar aici e paradoxul care mă motivează să creez Athlete Path: România produce în continuare sportivi de
-          calibru mondial. David Popovici, dublu campion mondial și european, Ana Bogdan în top 70 WTA, echipa națională
-          de tenis de masă feminin cu medalii europene strălucitoare, Cristina Neagu - desemnată cea mai bună
-          handbalistă din lume pentru a patra oară, Laura Paar - campioană europeană la canotaj. În ciuda
-          infrastructurii precare, a lipsei de finanțare și a inexistenței unei strategii coerente, talentul românesc
-          găsește mereu o cale să strălucească. Iar asta nu face decât să mă întreb: câți campioni am fi avut dacă
-          acești sportivi ar fi avut din start susținerea de care au nevoie?
+          calibru mondial. David Popovici, Simona Halep, echipa națională de tenis de masă feminin cu medalii europene
+          strălucitoare, Cristina Neagu (desemnată cea mai bună handbalistă din lume pentru a patra oară). Acestea sunt
+          doar câteva exemple, iar lista poate continua.
+        </p>
+
+        <p className="mb-6">
+          În ciuda infrastructurii precare, a lipsei de finanțare și a inexistenței unei strategii coerente, talentul
+          românesc găsește mereu o cale să strălucească. Iar asta nu face decât să mă întreb: câți campioni am fi avut
+          dacă acești sportivi ar fi avut din start susținerea de care au nevoie?
         </p>
 
         <p className="mb-8 px-6 py-4 bg-orange-100 rounded-lg border-l-4 border-orange-700">
@@ -77,8 +90,9 @@ export default function ManifestPage() {
         </p>
 
         <p className="mb-6">
-          Nu mai putem aștepta. În timp ce noi dezbatem strategii și alocări bugetare, talente incredibile se pierd
-          zilnic. Fiecare săptămână în care întârziem înseamnă încă un sportiv care renunță la visul său.
+          Nu mai putem aștepta. În timp ce instituțiile statului dezbat la nesfârșit strategii și bugete pentru sport,
+          talente incredibile se pierd zilnic. Fiecare săptămână de întârziere înseamnă încă un sportiv care renunță la
+          visul său.
         </p>
 
         <p className="mb-6">
@@ -107,9 +121,9 @@ export default function ManifestPage() {
         </p>
 
         <p className="mb-6s">
-          Hai să facem asta împreună. Pentru că sunt convins că următorul David Popovici, următoarea Nadia Comăneci sau
-          următorul Gheorghe Hagi există deja. Sunt acolo, în săli de antrenament modeste din toată țara, visând la
-          glorie. Tot ce trebuie să facem este să ne asigurăm că au șansa de a-și transforma visul în realitate.
+          Hai să facem asta împreună. Pentru că sunt convins că următorul mare talent al sportului românesc există deja.
+          Acești tineri sunt acolo, în săli de antrenament modeste din toată țara, visând la glorie. Tot ce trebuie să
+          facem este să ne asigurăm că au șansa de a-și transforma visul în realitate.
         </p>
 
         {/* Final Call to Action */}
