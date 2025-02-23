@@ -1,54 +1,75 @@
-import { applicationName, companyName } from '@/app-config'
+import { Linkedin, InstagramIcon, Send } from 'lucide-react'
+import Image from 'next/image'
 import Link from 'next/link'
-import { ModeToggle } from '@/components/mode-toggle'
+import { NewsletterForm } from '@/app/(coming-soon)/newsletter-form'
 
-export function Footer() {
+const FooterSection: React.FC<{ title: string; children: React.ReactNode }> = ({ title, children }) => (
+  <div>
+    <p className="font-bold mb-4">{title}</p>
+    {children}
+  </div>
+)
+
+const FooterLink: React.FC<{ href: string; children: React.ReactNode }> = ({ href, children }) => (
+  <Link href={href} className="block text-gray-300 hover:text-white mb-2 transition-colors">
+    {children}
+  </Link>
+)
+
+export const Footer = () => {
   return (
-    <>
-      <footer className="border-t bg-gray-100 dark:bg-background">
-        <div className="max-w-screen-xl p-4 py-6 mx-auto lg:py-16 md:p-8 lg:p-10">
-          <div className="grid grid-cols-2 gap-8 md:grid-cols-3 lg:grid-cols-3">
-            <div>
-              <h3 className="mb-6 text-sm font-semibold text-gray-900 uppercase dark:text-white">Company</h3>
+    <footer className="bg-gray-900 text-white">
+      <div className="container pt-10 m:pt-5 pb-14 m:pb-5">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 mb-12">
+          {/* Logo & Social */}
+          <div className="lg:col-span-2">
+            <div className="mb-6 flex items-center gap-1">
+              <Image src="/logo_white.svg" alt="Group Finder Logo" width={40} height={40} className="rounded-full" />
+              <span>Athlete Path</span>
             </div>
-            <div>
-              <h3 className="mb-6 text-sm font-semibold text-gray-900 uppercase dark:text-white">Help center</h3>
-              <ul className="text-gray-500 dark:text-gray-400">
-                <li className="mb-4">
-                  <a href="#" className="hover:underline">
-                    Twitter
-                  </a>
-                </li>
-              </ul>
+            <div className="flex gap-4">
+              <a href="https://linkedin.com" className="text-gray-300 hover:text-white transition-colors">
+                <Linkedin className="w-5 h-5" />
+              </a>
+              <a href="https://instagram.com" className="text-gray-300 hover:text-white transition-colors">
+                <InstagramIcon className="w-5 h-5" />
+              </a>
             </div>
-            <div>
-              <h3 className="mb-6 text-sm font-semibold text-gray-900 uppercase dark:text-white">Legal</h3>
-              <ul className="text-gray-500 dark:text-gray-400">
-                <li className="mb-4">
-                  <Link href="/privacy" className="hover:underline">
-                    Privacy Policy
-                  </Link>
-                </li>
-                <li className="mb-4">
-                  <Link href="/terms-of-service" className="hover:underline">
-                    Terms of Service
-                  </Link>
-                </li>
-              </ul>
-            </div>
+            <a
+              href="mailto:contact@athletepath.pro"
+              className="text-gray-300 hover:text-white underline transition-colors block mt-5"
+            >
+              contact@athletepath.pro
+            </a>
           </div>
-          <div className="mt-8 flex justify-center">
-            <ModeToggle />
+
+          {/* Company */}
+          <FooterSection title="Companie">
+            <FooterLink href="/about">Despre Noi</FooterLink>
+            <FooterLink href="/team">Echipă</FooterLink>
+            <FooterLink href="/contact">Contact</FooterLink>
+          </FooterSection>
+
+          {/* Legal */}
+          <FooterSection title="Legal">
+            <FooterLink href="/privacy">Politica de Confidențialitate</FooterLink>
+            <FooterLink href="/terms-of-service">Termeni și Condiții</FooterLink>
+          </FooterSection>
+        </div>
+
+        {/* Newsletter */}
+        <div className="border-t border-gray-800 py-8">
+          <div className="max-w-md mx-auto text-center">
+            <p className="font-bold mb-4">Fii la curent cu evoluția platformei</p>
+            <NewsletterForm />
           </div>
         </div>
-      </footer>
-      <footer className="py-8 px-5 border-t">
-        <div className="text-center">
-          <span className="block text-sm text-center text-gray-500 dark:text-gray-400">
-            © 2024 <Link href="/">{applicationName}</Link>. All Rights Reserved. Built with ❤️ by {companyName}
-          </span>
+
+        {/* Bottom Bar */}
+        <div className="text-center text-gray-400 text-sm">
+          © 2025 Athlete Path. Construim viitorul sportului românesc.
         </div>
-      </footer>
-    </>
+      </div>
+    </footer>
   )
 }

@@ -7,36 +7,43 @@ import { Button } from '@/components/ui/button'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
 import { Settings2Icon } from 'lucide-react'
-import { HeaderActionsFallback } from '@/app/_header/header-actions-fallback'
+// import { HeaderActionsFallback } from '@/app/_header/header-actions-fallback'
 import { applicationName } from '@/app-config'
 import { SignOutItem } from '@/app/_header/sign-out-item'
 import { getUnreadNotificationsForUserUseCase, getUserProfileUseCase } from '@/use-cases/users'
 import { getProfileImageFullUrl } from '@/app/dashboard/settings/profile/profile-image'
 import { Notifications } from './notifications'
 import { MenuButton } from './menu-button'
+import { MobileMvpNavigation } from './mobile-mvp-navigation'
 
 export async function Header() {
   const user = await getCurrentUser()
 
   return (
-    <div className="px-5 md:px-6">
-      <div className="mx-auto flex w-full max-w-7xl py-4 justify-between">
-        <div className="flex justify-between gap-10 items-center">
+    <header
+      id="top"
+      className="z-40 sticky top-0 left-0 right-0 bg-gradient-to-r from-slate-50 to-slate-200  py-4 transition-all duration-500 shadow-md"
+    >
+      <div className="desktop-header container py-2">
+        <div className="flex w-full justify-between">
           <Link href="/" className="flex items-center gap-2">
-            <Image src="/group.jpeg" alt="Group Finder Logo" width={40} height={40} className="rounded-full" />
-            <span className="text-sm md:text-base lg:text-2xl font-bold">{applicationName}</span>
+            <Image src="/logo_black.svg" alt="Group Finder Logo" width={40} height={40} className="rounded-full" />
+            <span className="font-bold">{applicationName}</span>
           </Link>
 
+          {/* Desktop menu - TODO: change component name */}
           <HeaderLinks isAuthenticated={!!user} />
+          {/* visible below 767px */}
+          <MobileMvpNavigation />
         </div>
 
-        <div className="flex items-center justify-between gap-5">
+        {/* <div className="flex items-center justify-between gap-5">
           <Suspense fallback={<HeaderActionsFallback />}>
             <HeaderActions />
           </Suspense>
-        </div>
+        </div> */}
       </div>
-    </div>
+    </header>
   )
 }
 

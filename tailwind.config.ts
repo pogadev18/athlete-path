@@ -13,6 +13,7 @@ const config = {
         '2s': '600px',
         m: '768px',
         l: '1024px',
+        '2l': '1280px',
         xl: '1440px',
         xxl: '1920px'
       },
@@ -76,12 +77,20 @@ const config = {
       },
       keyframes: {
         'accordion-down': {
-          from: { height: '0' },
-          to: { height: 'var(--radix-accordion-content-height)' }
+          from: {
+            height: '0'
+          },
+          to: {
+            height: 'var(--radix-accordion-content-height)'
+          }
         },
         'accordion-up': {
-          from: { height: 'var(--radix-accordion-content-height)' },
-          to: { height: '0' }
+          from: {
+            height: 'var(--radix-accordion-content-height)'
+          },
+          to: {
+            height: '0'
+          }
         }
       },
       animation: {
@@ -92,7 +101,7 @@ const config = {
         base: '18px'
       },
       fontFamily: {
-        sans: ['var(--font-roboto)', 'sans-serif'], // Set default font to Roboto
+        sans: ['var(--font-roboto)', 'sans-serif'],
         oswald: ['var(--font-oswald)'],
         roboto: ['var(--font-roboto)']
       }
@@ -104,8 +113,7 @@ const config = {
       addBase({
         body: {
           fontFamily: theme('fontFamily.sans'),
-          fontSize: theme('fontSize.base'),
-          color: theme('colors.gray.700')
+          fontSize: theme('fontSize.base')
         },
         'h1, h2, h3, h4, h5, h6': { fontFamily: theme('fontFamily.oswald') }
       })

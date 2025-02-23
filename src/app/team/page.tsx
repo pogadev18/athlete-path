@@ -1,0 +1,157 @@
+import Image from 'next/image'
+import { SquarePen, Video, Brush, Users, Trophy, Dot } from 'lucide-react'
+import clsx from 'clsx'
+import type { Metadata } from 'next'
+
+import { applicationName } from '@/app-config'
+
+export async function generateMetadata(): Promise<Metadata> {
+  return {
+    title: `${applicationName} | Echipă`
+  }
+}
+
+const TEAM_MEMBERS = [
+  {
+    name: 'Bogdan Pogăcean',
+    role: 'Fondator',
+    image: '/bogdan.jpeg',
+    description: `După 12 ani de baschet, Bogdan este acum programator și fondatorul Athlete Path, un proiect de suflet prin care ajută sportivii să-și atingă potențialul maxim.`
+  },
+  {
+    name: '[Numele Tău]',
+    role: 'Specialist Dezvoltare Sportivi',
+    icon: Trophy,
+    status: 'soon',
+    roles: [
+      'Dezvoltarea programelor de suport pentru sportivi',
+      'Coordonarea parteneriatelor cu specialiști',
+      'Monitorizarea progresului sportivilor'
+    ]
+  },
+  {
+    name: '[Numele Tău]',
+    role: 'Creator de Conținut & Povești',
+    icon: SquarePen,
+    status: 'open',
+    roles: [
+      'Crearea de conținut (blog și social media)',
+      'Interviuri cu sportivii și crearea de povești autentice',
+      'Dezvoltarea strategiei de content și unei voci unice pentru brand'
+    ]
+  },
+  {
+    name: '[Numele Tău]',
+    role: 'Producător Video',
+    icon: Video,
+    status: 'open',
+    roles: [
+      'Crearea materialelor video pentru sportivi',
+      'Documentarea progresului și realizărilor',
+      'Producția video-urilor pentru social media'
+    ]
+  },
+  {
+    name: '[Numele Tău]',
+    role: 'UI/UX Designer',
+    icon: Brush,
+    status: 'soon',
+    roles: [
+      'Dezvoltarea identității vizuale',
+      'Optimizarea experienței utilizatorilor',
+      'Design-ul materialelor de marketing'
+    ]
+  },
+  {
+    name: '[Numele Tău]',
+    role: 'Coordonator Comunitate',
+    icon: Users,
+    status: 'soon',
+    roles: [
+      'Facilitarea comunicării între sportivi și susținători',
+      'Coordonarea comunicării pe social media',
+      'Organizarea evenimentelor și întâlnirilor'
+    ]
+  }
+]
+
+export default function TeamPage() {
+  return (
+    <div className="container py-10 m:py-24 m:max-w-[1000px] m-auto">
+      {/* Hero Section */}
+      <section className="mb-12">
+        <h1 className="text-4xl font-bold mb-6">Echipă</h1>
+        <p className="mb-2">
+          Suntem o echipă în creștere, formată din profesioniști pasionați de sport și tehnologie. Căutăm oameni
+          talentați care împărtășesc viziunea noastră de a transforma modul în care sportivii își pot atinge potențialul
+          maxim. Dacă vrei să fii parte din revoluția sportului românesc, explorează rolurile disponibile și alătură-te
+          misiunii noastre.
+        </p>
+        <p>
+          Pentru oportunitățile disponibile și mai multe detalii, ne puteți contacta la&nbsp;
+          <a href="mailto:contact@athletepath.pro" className="underline text-primary">
+            contact@athletepath.pro
+          </a>
+        </p>
+      </section>
+
+      {/* Team Section */}
+      <section className="grid grid-cols-1 m:grid-cols-2 gap-8 m:gap-12">
+        {TEAM_MEMBERS.map((member, index) => (
+          <div key={index} className="bg-white rounded-xl shadow-md p-6 flex flex-col items-center text-center h-full">
+            {/* Profile Image/Icon Container */}
+            <div className="mb-4">
+              {member.image ? (
+                <div className="w-[200px] h-[200px] relative rounded-full overflow-hidden mb-4">
+                  <Image src={member.image} alt={member.name} fill className="object-cover" />
+                </div>
+              ) : (
+                <div className="w-20 h-20 rounded-full bg-gray-50 flex items-center justify-center mb-4">
+                  {member.icon && <member.icon className="w-10 h-10" />}
+                </div>
+              )}
+            </div>
+
+            {/* Content Container */}
+            <div className="flex flex-col flex-grow">
+              {/* Name and Role */}
+              <div className="mb-4">
+                <p className="text-lg">{member.name}</p>
+                <h3 className="text-2xl">{member.role}</h3>
+              </div>
+
+              {/* Status Badge */}
+              {member.status && (
+                <div className="mb-4">
+                  <span
+                    className={clsx('px-3 py-1 text-sm font-medium rounded-full', {
+                      'bg-gray-100 text-gray-600': member.status === 'soon',
+                      'bg-primary text-white': member.status === 'open'
+                    })}
+                  >
+                    {member.status === 'open' ? 'Rol Disponibil' : 'În Curând'}
+                  </span>
+                </div>
+              )}
+
+              {/* Description or Roles */}
+              <div className="flex-grow">
+                {member.description && <p>{member.description}</p>}
+                {member.roles && (
+                  <ul className="space-y-2 text-left">
+                    {member.roles.map((role, i) => (
+                      <li key={i} className="flex items-start">
+                        <Dot className="flex-shrink-0 w-6 h-6 text-primary" />
+                        <span>{role}</span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            </div>
+          </div>
+        ))}
+      </section>
+    </div>
+  )
+}

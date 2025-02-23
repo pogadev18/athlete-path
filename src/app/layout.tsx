@@ -6,14 +6,13 @@ import { Toaster } from '@/components/ui/toaster'
 import { cn } from '@/lib/utils'
 import { ReactNode, Suspense } from 'react'
 import { Providers } from '@/providers/providers'
-// import { Footer } from '@/components/footer'
 import { applicationName, appConfig } from '@/app-config'
 import PostHogPageView from '@/components/posthog-page-view'
-// import { ComingSoonFooter } from '@/app/(coming-soon)/footer'
-// import { Header } from '@/app/_header/header'
+import { Header } from '@/app/_header/header'
 
 import { Oswald, Roboto_Condensed } from 'next/font/google'
 import { BreakpointOverlay } from '@/components/breakpoint-overlay'
+import { Footer } from '@/components/footer'
 
 const oswalad = Oswald({
   subsets: ['latin'],
@@ -31,30 +30,18 @@ const { mode } = appConfig
 
 export const metadata: Metadata = {
   title: applicationName,
-  icons: [{ rel: 'icon', type: 'image/png', sizes: '48x48', url: '/favicon.ico' }],
+  icons: [{ rel: 'icon', type: 'image/png', sizes: '48x48', url: '/icon.svg' }],
   keywords:
-    'athletes, sports, fans, community, social media, sports media, sports community, sports fans, sports athletes, sports social media, sports social network, sports social community, sports social platform, sports social network, sports social media platform, sports social media network',
-  description: 'Connecting athletes and fans like never before.',
-  openGraph:
-    mode === 'comingSoon'
-      ? {
-          title: 'WDCStarterKit.com',
-          description:
-            "I'm building the ultimate next.js starter kit to help you hit the ground runnning on your next saas product.",
-          url: 'https://wdcstarterkit.com',
-          siteName: 'WDC StarterKit',
-          type: 'website',
-          images: [
-            {
-              url: 'https://wdcstarterkit.com/starterkitcard.png',
-              secureUrl: 'https://wdcstarterkit.com/starterkitcard.png',
-              width: 800,
-              height: 418,
-              alt: 'The WDC StarterKit social media card image'
-            }
-          ]
-        }
-      : undefined
+    'athlete path, crowdfunding sportiv, finantare sportivi romania, platforma donații sport, susținere sportivi, burse sportive romania, dezvoltare cariera sportiva, mentori sport, fundraising sportiv, atlet romania, sponsorizare sportivi, comunitate sport romania, performanță sportivă, susținere atletism, sport de performanță, donații transparente, suport atleti, echipament sportiv, athlete development, sport crowdfunding romania, finantare sport, cariera sportiva, performanta atletica, suport nutrițional sportivi, psihologie sportiva, mentorat atleti, competitii sportive romania, investitie in sport, sustenabilitate sport, dezvoltare atletica, sport romania, sport profesionist, finantare transparenta, dezvoltare sportivi tineri, cariera sport profesionist, suporter sport romania',
+  description: 'Construim viitorul sportului românesc.',
+  twitter: {
+    card: 'summary_large_image'
+  },
+  openGraph: {
+    type: 'website',
+    locale: 'ro_RO',
+    siteName: applicationName
+  }
 }
 
 export default async function RootLayout({
@@ -64,15 +51,16 @@ export default async function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning className={`${oswalad.variable} ${roboto.variable} !scroll-smooth`}>
-      <body className={cn('min-h-screen bg-background antialiased')}>
+      <body className={cn('min-h-screen antialiased')}>
         <Providers>
           <Suspense>
             <PostHogPageView />
           </Suspense>
           <NextTopLoader />
           <div className="flex flex-col w-full">
-            {/* {appConfig.mode === 'live' && <Header />} */}
+            {appConfig.mode === 'live' && <Header />}
             <div>{children}</div>
+            <Footer />
             {/* {appConfig.mode === 'comingSoon' ? <ComingSoonFooter /> : <Footer />} */}
           </div>
         </Providers>

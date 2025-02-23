@@ -1,0 +1,133 @@
+import { Button } from '@/components/ui/button'
+import { SectionWrapper } from './section-wrapper'
+import { Rocket, Brain, Megaphone, Target, Dot } from 'lucide-react'
+import { cn } from '@/lib/utils'
+import Link from 'next/link'
+
+type RoadmapItem = {
+  period: string
+  title: string
+  features: string[]
+  icon: React.ElementType
+  status: 'current' | 'upcoming'
+}
+
+const RoadmapCard: React.FC<RoadmapItem> = ({ period, title, features, icon: Icon, status }) => (
+  <div className="relative flex flex-col m:flex-row gap-4 group">
+    {/* Timeline connector */}
+    <div className="hidden m:block absolute left-[30px] top-28 bottom-0 w-0.5 bg-gray-300 z-10" />
+
+    {/* Icon and period */}
+    <div className="flex md:flex-col items-center gap-4 md:w-16">
+      <div
+        className={cn('w-14 h-14 rounded-full flex items-center justify-center', {
+          'bg-orange-700 text-white': status === 'current',
+          'bg-orange-700/10 text-orange-700': status === 'upcoming'
+        })}
+      >
+        <Icon className="w-6 h-6" />
+      </div>
+      <div className="text-sm font-medium md:text-center whitespace-nowrap">{period}</div>
+    </div>
+
+    {/* Content */}
+    <div className="flex-1 bg-white rounded-xl p-6 shadow-sm relative">
+      <div>
+        <h3 className="text-2xl text-left mb-4">{title}</h3>
+        {status === 'current' && (
+          <div className="absolute top-5 right-5 border border-orange-700 rounded-full p-2 w-[100px] text-sm">
+            În desfășurare
+          </div>
+        )}
+      </div>
+      <ul className="space-y-3">
+        {features.map((feature, index) => (
+          <li key={index} className="flex text-left items-start m:items-center">
+            <span className="text-orange-700">
+              <Dot />
+            </span>
+            {feature}
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+)
+
+export const RoadMap = () => {
+  const roadmapItems: RoadmapItem[] = [
+    {
+      period: '2025 Q2',
+      title: 'Lansarea platformei',
+      icon: Rocket,
+      status: 'current',
+      features: [
+        'Platformă de finanțare care conectează sportivii cu susținătorii',
+        'Crearea unei comunități puternice pentru primii utilizatori',
+        'Program exclusiv pentru membrii fondatori'
+      ]
+    },
+    {
+      period: '2025 Q3',
+      title: 'Evoluție și performanță',
+      icon: Brain,
+      status: 'upcoming',
+      features: [
+        'Parteneriate cu nutriționiști de top pentru îndrumare personalizată',
+        'Coaching mental și suport psihologic sportiv',
+        'Program de educație financiară adaptat sportivilor',
+        'Bază de date cu oportunități educaționale și de dezvoltare'
+      ]
+    },
+    {
+      period: '2025 Q4',
+      title: 'Creștere și promovare',
+      icon: Megaphone,
+      status: 'upcoming',
+      features: [
+        'Parteneriate media strategice pentru vizibilitatea sportivilor',
+        'Marketplace exclusiv pentru sponsorizări',
+        'Sistem de asistență pentru burse sportive',
+        'Protocoale de prevenție și recuperare'
+      ]
+    },
+    {
+      period: '2026 Q1',
+      title: 'Ecosistem complet',
+      icon: Target,
+      status: 'upcoming',
+      features: [
+        'Platformă pentru oportunități competiționale internaționale',
+        'Monitorizare personalizată a dezvoltării sportivilor',
+        'Program de mentorat cu sportivi de elită'
+      ]
+    }
+  ]
+
+  return (
+    <SectionWrapper
+      id="roadmap"
+      bgGradient
+      title="Misiunea noastră"
+      subtitle="Construim viitorul sportului românesc: de la suport financiar la un ecosistem complet de dezvoltare."
+    >
+      {/* Timeline */}
+      <div className="space-y-8 md:space-y-12 mb-16">
+        {roadmapItems.map((item, index) => (
+          <RoadmapCard key={index} {...item} />
+        ))}
+      </div>
+
+      {/* CTA */}
+      <div className="text-center">
+        <h3 className="text-2xl mb-6">Fii parte din această transformare încă de la început</h3>
+        <Button
+          variant="link"
+          className="bg-primary text-white rounded-lg hover:bg-orange-700 transition-colors font-medium hover:no-underline"
+        >
+          <Link href="/#athletes">Susține un sportiv</Link>
+        </Button>
+      </div>
+    </SectionWrapper>
+  )
+}

@@ -1,7 +1,7 @@
 #!/bin/bash -e
 
-pushd ./drizzle/migrate
+# Run the migration from the correct location
 npm run db:migrate
-popd 
 
+# Start the server
 node server.js
