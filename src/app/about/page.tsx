@@ -1,6 +1,8 @@
 import { Card, CardContent } from '@/components/ui/card'
 import type { Metadata } from 'next'
-import { applicationName } from '@/app-config'
+
+import { appConfig, applicationName } from '@/app-config'
+import NotFound from '../not-found'
 
 export async function generateMetadata(): Promise<Metadata> {
   return {
@@ -9,6 +11,10 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default function AboutPage() {
+  if (appConfig.mode === 'comingSoon') {
+    return <NotFound />
+  }
+
   return (
     <div className="container py-10 m:py-24 m:max-w-[1000px] m-auto">
       {/* Hero Section */}

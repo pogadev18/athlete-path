@@ -3,7 +3,6 @@ import type { Metadata } from 'next'
 import { applicationName, appConfig } from '@/app-config'
 
 import { HeroSection } from '@/app/(landing)/_sections/hero'
-// import { NewsletterSection } from '@/app/(landing)/_sections/newsletter'
 
 import { getUserPlanUseCase } from '@/use-cases/subscriptions'
 import { getCurrentUser } from '@/lib/session'
