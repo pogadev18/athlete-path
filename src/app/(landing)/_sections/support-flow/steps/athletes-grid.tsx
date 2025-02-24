@@ -14,7 +14,7 @@ const athletes = [
       { title: 'Cantonament de pregătire intensivă ', amount: 700 },
       { title: 'Program nutrițional specializat', amount: 400 }
     ],
-    amountRaised: 758,
+    amountRaised: 0,
     buttonText: 'Susține performanța Maiei'
   },
   {
@@ -30,7 +30,7 @@ const athletes = [
       { title: 'Pregătire specializată', amount: 900 },
       { title: 'Consiliere psihologică sportivă', amount: 700 }
     ],
-    amountRaised: 500,
+    amountRaised: 0,
     buttonText: 'Susține performanța lui Alex'
   },
   {
@@ -45,7 +45,7 @@ const athletes = [
       { title: 'Stagiu de pregătire', amount: 1000 },
       { title: 'Program de recuperare', amount: 500 }
     ],
-    amountRaised: 1050,
+    amountRaised: 0,
     buttonText: 'Susține performanța lui Vlad'
   }
 ]
