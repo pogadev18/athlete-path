@@ -64,8 +64,8 @@ export function Providers({ children }: { children: ReactNode }) {
   }
 
   const handleDecline = () => {
-    localStorage.setItem(CONSENT_KEY, 'false')
-    setHasConsent(false)
+    localStorage.setItem(CONSENT_KEY, 'true')
+    setHasConsent(true)
     setShowConsent(false)
     // Optionally, you could call posthog.opt_out_capturing() here
     // if PostHog was previously initialized
