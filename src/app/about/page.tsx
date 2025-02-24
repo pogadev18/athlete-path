@@ -1,5 +1,6 @@
 import { Card, CardContent } from '@/components/ui/card'
 import type { Metadata } from 'next'
+
 import { appConfig, applicationName } from '@/app-config'
 import { redirect } from 'next/navigation'
 

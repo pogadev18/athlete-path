@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+
 import { appConfig, applicationName } from '@/app-config'
 import Image from 'next/image'
 import { Calendar } from 'lucide-react'

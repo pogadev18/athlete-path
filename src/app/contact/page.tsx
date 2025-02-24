@@ -1,5 +1,6 @@
 import { MailIcon } from 'lucide-react'
 import type { Metadata } from 'next'
+
 import { appConfig, applicationName } from '@/app-config'
 import { redirect } from 'next/navigation'
 

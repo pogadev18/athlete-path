@@ -2,9 +2,11 @@ import Image from 'next/image'
 import { SquarePen, Video, Brush, Users, Trophy, Dot } from 'lucide-react'
 import clsx from 'clsx'
 import type { Metadata } from 'next'
+
 import { redirect } from 'next/navigation'
 
 import { applicationName, appConfig } from '@/app-config'
+
 
 export async function generateMetadata(): Promise<Metadata> {
   return {
