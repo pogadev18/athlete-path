@@ -26,8 +26,6 @@ const roboto = Roboto_Condensed({
   variable: '--font-roboto'
 })
 
-const { mode } = appConfig
-
 export const metadata: Metadata = {
   title: applicationName,
   icons: [{ rel: 'icon', type: 'image/png', sizes: '48x48', url: '/icon.svg' }],
@@ -60,8 +58,7 @@ export default async function RootLayout({
           <div className="flex flex-col w-full">
             {appConfig.mode === 'live' && <Header />}
             <div>{children}</div>
-            <Footer />
-            {/* {appConfig.mode === 'comingSoon' ? <ComingSoonFooter /> : <Footer />} */}
+            {appConfig.mode === 'comingSoon' ? null : <Footer />}
           </div>
         </Providers>
         <Toaster />
