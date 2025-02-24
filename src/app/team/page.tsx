@@ -3,10 +3,8 @@ import { SquarePen, Video, Brush, Users, Trophy, Dot } from 'lucide-react'
 import clsx from 'clsx'
 import type { Metadata } from 'next'
 
-import { redirect } from 'next/navigation'
-
 import { applicationName, appConfig } from '@/app-config'
-
+import NotFound from '../not-found'
 
 export async function generateMetadata(): Promise<Metadata> {
   return {
@@ -80,7 +78,7 @@ const TEAM_MEMBERS = [
 
 export default function TeamPage() {
   if (appConfig.mode === 'comingSoon') {
-    redirect('/')
+    return <NotFound />
   }
 
   return (
