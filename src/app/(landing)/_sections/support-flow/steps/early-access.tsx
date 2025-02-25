@@ -57,8 +57,8 @@ export const EarlyAccess = ({ athlete, supportDetails, onReset }: EarlyAccessPro
         <div className="mb-5 px-2 text-center w-full m:w-[450px] m-auto flex justify-center flex-col gap-3 items-center">
           <h3 className="mt-4 text-2xl">Lansăm în curând!</h3>
           <p>
-            Suntem în etapa finală de dezvoltare și implementare a sistemului de plăți pentru a asigura tranzacții
-            sigure.
+            Suntem în etapa de testare a platformei și lucrăm la înființarea oficială a ONG-ului Athlete Path pentru a
+            asigura transparență totală și conformitate legală.
           </p>
         </div>
 
@@ -66,7 +66,8 @@ export const EarlyAccess = ({ athlete, supportDetails, onReset }: EarlyAccessPro
         <div className="mb-5 px-2 text-center w-full m:w-[450px] m-auto flex justify-center flex-col gap-3 items-center">
           <h3 className="mt-4 text-2xl">Vrei să fii primul care află când lansăm?</h3>
           <p>
-            Tot ce trebuie să faci este să îți lași adresa de email și vei fi notificat imediat ce platforma este live.
+            Tot ce trebuie să faci este să îți lași adresa de email și vei fi notificat imediat ce platforma este gata
+            de utilizare.
           </p>
           <ul className="flex flex-col gap-2">
             {TRUST_POINTS.map((point, index) => (
