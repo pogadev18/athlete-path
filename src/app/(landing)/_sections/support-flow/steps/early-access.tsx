@@ -64,7 +64,7 @@ export const EarlyAccess = ({ athlete, supportDetails, onReset }: EarlyAccessPro
 
         {/* Email Collection */}
         <div className="mb-5 px-2 text-center w-full m:w-[450px] m-auto flex justify-center flex-col gap-3 items-center">
-          <h3 className="mt-4 text-2xl">Vrei să fii primul care află când lansăm?</h3>
+          <h3 className="mt-4 text-2xl">Vrei să fii la curent cu evoluția și să știi când donațiile se pot accepta?</h3>
           <p>
             Tot ce trebuie să faci este să îți lași adresa de email și vei fi notificat imediat ce platforma este gata
             de utilizare.
