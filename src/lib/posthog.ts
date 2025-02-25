@@ -77,11 +77,6 @@ export const testPostHogEvent = async ({ posthog, eventName, properties }: PostH
 
 export const captureEvent = async (eventName: string, properties: EventProperties) => {
   // Check for consent
-  const hasAnalyticsConsent = localStorage.getItem(CONSENT_KEY) === 'true'
-
-  if (!hasAnalyticsConsent) {
-    return
-  }
 
   const APP_ENV = env.NEXT_PUBLIC_APP_ENV || 'local'
   const isTestEnvironment = APP_ENV === 'development' || env.NEXT_PUBLIC_POSTHOG_TEST_MODE
