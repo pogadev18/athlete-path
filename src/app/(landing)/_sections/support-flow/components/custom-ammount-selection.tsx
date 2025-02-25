@@ -1,8 +1,9 @@
-import React, { KeyboardEvent } from 'react'
+'use client'
+
+import React, { type KeyboardEvent, useEffect, useRef } from 'react'
 import { Input } from '@/components/ui/input'
 import { motion } from 'framer-motion'
 import { AlertCircle } from 'lucide-react'
-import { is } from 'drizzle-orm'
 import clsx from 'clsx'
 
 type CustomAmmountSelectionProps = {
@@ -18,6 +19,14 @@ export const CustomAmmountSelection = ({
   validationError,
   isOnMobile
 }: CustomAmmountSelectionProps) => {
+  const inputRef = useRef<HTMLInputElement>(null)
+
+  useEffect(() => {
+    if (inputRef.current) {
+      inputRef.current.blur()
+    }
+  }, [])
+
   return (
     <div>
       <p
@@ -40,6 +49,8 @@ export const CustomAmmountSelection = ({
             Vreau să susțin cu
           </label>
           <Input
+            ref={inputRef}
+            autoFocus={false}
             id="custom-amount"
             type="number"
             value={customAmount}

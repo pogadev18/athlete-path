@@ -1,10 +1,20 @@
 import { SectionWrapper } from './section-wrapper'
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion'
-import { Button } from '@/components/ui/button'
-
+import { ChevronRightIcon } from 'lucide-react'
 interface FAQ {
   question: string
   answer: string
+  hasComponent?: boolean
+  component?: React.ReactNode
+}
+
+const JoinAsAthleteButton = () => {
+  return (
+    <a href="https://forms.gle/AQrafQpCb5KPoSzH7" target="_blank" className="block underline text-primary mt-4">
+      Vreau să devin sportiv Athlete Path
+      <ChevronRightIcon className="w-4 h-4 inline-block" />
+    </a>
+  )
 }
 
 interface FAQSectionProps {
@@ -37,7 +47,9 @@ const faqsMVP = {
   sportivi: [
     {
       question: 'Cum mă pot alătura ca sportiv?',
-      answer: `În această etapă, selectăm primii 15 sportivi pentru Programul Fondator. Dacă ești interesat(ă), contactează-ne la adresa de email: contact@athletepath.pro`
+      answer: `În această etapă, selectăm primii 15 sportivi pentru Programul Fondator. Dacă ești interesat(ă), completează formularul de mai jos (durează mai puțin de 2 minute).`,
+      hasComponent: true,
+      component: <JoinAsAthleteButton />
     },
     {
       question: 'Ce procent din fonduri primesc ca sportiv?',
@@ -66,7 +78,10 @@ const FAQAccordion: React.FC<FAQSectionProps> = ({ title, data }) => (
           <AccordionTrigger className="text-left py-4 hover:text-orange-700 transition-colors">
             {faq.question}
           </AccordionTrigger>
-          <AccordionContent className="text-left text-[18px] pb-4 whitespace-pre-line">{faq.answer}</AccordionContent>
+          <AccordionContent className="text-left text-[18px] pb-4 whitespace-pre-line">
+            {faq.answer}
+            {faq.hasComponent && faq.component}
+          </AccordionContent>
         </AccordionItem>
       ))}
     </Accordion>

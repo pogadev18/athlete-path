@@ -1,4 +1,4 @@
-import { MailIcon } from 'lucide-react'
+import { MailIcon, LinkedinIcon } from 'lucide-react'
 import type { Metadata } from 'next'
 
 import { appConfig, applicationName } from '@/app-config'
@@ -11,10 +11,6 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default function ContactPage() {
-  if (appConfig.mode === 'comingSoon') {
-    return <NotFound />
-  }
-
   return (
     <div className="container py-10 m:py-24 m:max-w-[700px] m-auto">
       {/* Hero Section */}
@@ -28,6 +24,15 @@ export default function ContactPage() {
         <a href="mailto:contact@athletepath.pro" className="underline text-primary flex items-center gap-2 mt-4">
           <MailIcon className="text-primary" />
           contact@athletepath.pro
+        </a>
+        <a
+          href="https://www.linkedin.com/company/athlete-path"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="underline text-primary flex items-center gap-2 mt-4"
+        >
+          <LinkedinIcon className="text-primary" />
+          Pagină LinkedIn
         </a>
       </section>
     </div>

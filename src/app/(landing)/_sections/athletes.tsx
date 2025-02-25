@@ -1,6 +1,7 @@
 import { SupportFlowSection } from './support-flow/support-flow'
 import { SectionWrapper } from './section-wrapper'
 import { NGOBanner } from './ong-banner'
+import { Testimonials } from './support-flow/components/testimonials'
 
 export const AthletesSection = () => {
   return (
@@ -11,6 +12,7 @@ export const AthletesSection = () => {
     >
       <SupportFlowSection />
       <NGOBanner />
+      <Testimonials />
     </SectionWrapper>
   )
 }

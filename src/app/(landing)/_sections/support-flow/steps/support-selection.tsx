@@ -3,13 +3,13 @@
 import Image from 'next/image'
 import { useState } from 'react'
 import { motion } from 'framer-motion'
-import { AlertCircle } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { SupportOptionCard, type SupportOption } from '../components/support-option-card'
 import type { Athlete } from './athletes-grid'
 import { Input } from '@/components/ui/input'
 import { captureEvent } from '@/lib/posthog'
 import { CustomAmmountSelection } from '../components/custom-ammount-selection'
+import { AthleteAvatarProfile } from '../components/athlete-avatar-profile'
 
 export const supportOptions: SupportOption[] = [
   {
@@ -164,15 +164,12 @@ export const SupportSelection = ({ athlete, onBack, onContinue }: SupportSelecti
         </div>
 
         {/* Athlete Mini Profile */}
-        <div className="mt-6 flex items-center gap-3">
-          <div className="w-[80px] h-[80px] bg-gray-100 rounded-full flex items-center justify-center">
-            <Image width={120} height={120} className="rounded-full" src={athlete.imageSrc} alt={athlete.imageAlt} />
-          </div>
-          <div>
-            <p className="font-medium">{athlete.name}</p>
-            <p className="text-sm">{athlete.sport}</p>
-          </div>
-        </div>
+        <AthleteAvatarProfile
+          imageSrc={athlete.imageSrc}
+          imageAlt={athlete.imageAlt}
+          name={athlete.name}
+          sport={athlete.sport}
+        />
 
         {/* Progress Bar */}
         <div className="mt-8">
