@@ -1,5 +1,4 @@
 'use client'
-import Image from 'next/image'
 
 import { useState } from 'react'
 import { ChevronLeft, CreditCard, User } from 'lucide-react'
@@ -8,6 +7,7 @@ import type { Athlete } from './athletes-grid'
 import type { SupportOption } from '../components/support-option-card'
 import { cn } from '@/lib/utils'
 import { captureEvent } from '@/lib/posthog'
+import { AthleteAvatarProfile } from '../components/athlete-avatar-profile'
 
 type PaymentMethodProps = {
   athlete: Athlete
@@ -77,15 +77,12 @@ export const PaymentMethod = ({ athlete, supportDetails, onBack, onContinue }: P
         </div>
 
         {/* Athlete Mini Profile */}
-        <div className="mt-6 flex items-center gap-3">
-          <div className="w-[80px] h-[80px] bg-gray-100 rounded-full flex items-center justify-center">
-            <Image width={120} height={120} className="rounded-full" src={athlete.imageSrc} alt={athlete.imageAlt} />
-          </div>
-          <div>
-            <p className="font-medium">{athlete.name}</p>
-            <p className="text-sm">{athlete.sport}</p>
-          </div>
-        </div>
+        <AthleteAvatarProfile
+          name={athlete.name}
+          sport={athlete.sport}
+          imageSrc={athlete.imageSrc}
+          imageAlt={athlete.imageAlt}
+        />
       </div>
 
       {/* Scrollable Content */}

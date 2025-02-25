@@ -9,7 +9,7 @@ const athletes = [
     age: '12',
     sport: 'Baschet',
     dream: 'Visez să reprezint România și să inspir alte generații!',
-    objective: 'Pregătire pentru turneul internațional alături de echipa națională.',
+    objective: 'Turneu internațional cu echipa națională.',
     needs: [
       { title: 'Cantonament de pregătire intensivă ', amount: 700 },
       { title: 'Program nutrițional specializat', amount: 400 }
@@ -18,35 +18,35 @@ const athletes = [
     buttonText: 'Susține performanța Maiei'
   },
   {
-    name: 'Alex Mureșan',
-    imageSrc: '/alex_muresan.png',
-    imageAlt: 'Alex Mureșan',
-    age: '17',
+    name: 'Alexandra Hudea',
+    imageSrc: '/alexandra_hudea.png',
+    imageAlt: 'Alexandra Hudea',
+    age: '18',
     sport: 'Atletism',
     // specialty: '100m & 200m',
-    dream: 'Următorul pas, pentru mine, ar fi recordul național la juniori.',
-    objective: 'Calificare Campionat Mondial U18',
+    dream: 'Vreau să ajung la Jocurile Olimpice și să câștig o medalie.',
+    objective: 'Calificare Campionat European U18',
     needs: [
-      { title: 'Pregătire specializată', amount: 900 },
-      { title: 'Consiliere psihologică sportivă', amount: 700 }
+      { title: 'Pregătire specializată', amount: 400 },
+      { title: 'Pantofi alergare pistă', amount: 350 }
     ],
     amountRaised: 0,
-    buttonText: 'Susține performanța lui Alex'
+    buttonText: 'Susține performanța Alexandrei'
   },
   {
-    name: 'Vlad Dumitriu',
-    imageSrc: '/vlad_dumitru.png',
+    name: 'Alexandru Cernea',
+    imageSrc: '/alexandru_cernea.png',
     imageAlt: 'Vlad Dumitriu',
-    age: '15',
-    sport: 'Înot',
-    dream: 'Îmi doresc să duc înotul românesc în elita mondială!',
+    age: '12',
+    sport: 'Baschet',
+    dream: 'Îmi doresc să joc la un nivel cât mai înalt și să mă dezvolt continuu.',
     objective: 'Campionatul Balcanic',
     needs: [
-      { title: 'Stagiu de pregătire', amount: 1000 },
-      { title: 'Program de recuperare', amount: 500 }
+      { title: 'Program mobilitate și agilitate', amount: 400 },
+      { title: 'Pregătire tehnică individuală', amount: 500 }
     ],
     amountRaised: 0,
-    buttonText: 'Susține performanța lui Vlad'
+    buttonText: 'Susține performanța lui Alexandru'
   }
 ]
 

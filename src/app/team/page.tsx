@@ -1,10 +1,12 @@
 import Image from 'next/image'
-import { SquarePen, Video, Brush, Users, Trophy, Dot } from 'lucide-react'
+import { SquarePen, Video, Brush, Users, Trophy, Dot, LinkedinIcon } from 'lucide-react'
 import clsx from 'clsx'
 import type { Metadata } from 'next'
 
 import { applicationName, appConfig } from '@/app-config'
 import NotFound from '../not-found'
+import { desc } from 'drizzle-orm'
+import { LinkedIn } from 'arctic'
 
 export async function generateMetadata(): Promise<Metadata> {
   return {
@@ -17,7 +19,15 @@ const TEAM_MEMBERS = [
     name: 'Bogdan Pogăcean',
     role: 'Fondator',
     image: '/bogdan.jpeg',
-    description: `După 12 ani de baschet, Bogdan este acum programator și fondatorul Athlete Path, un proiect de suflet prin care ajută sportivii să-și atingă potențialul maxim.`
+    description: `După 12 ani de baschet, Bogdan este acum programator și fondatorul Athlete Path, un proiect de suflet prin care ajută sportivii să-și atingă potențialul maxim.`,
+    linkedInProfileUrl: 'https://www.linkedin.com/in/pogadev/'
+  },
+  {
+    name: 'Nikolina Ount',
+    role: 'Product Manager',
+    image: '/nikolina.jpeg',
+    description: `Nikolina aduce o experiență de peste 5 ani în managementul produselor digitale și este pasionată de sport, tehnologie și dezvoltarea personală.`,
+    linkedInProfileUrl: 'https://www.linkedin.com/in/nikolina-ount-208737b0/'
   },
   {
     name: '[Numele Tău]',
@@ -77,10 +87,6 @@ const TEAM_MEMBERS = [
 ]
 
 export default function TeamPage() {
-  if (appConfig.mode === 'comingSoon') {
-    return <NotFound />
-  }
-
   return (
     <div className="container py-10 m:py-24 m:max-w-[1000px] m-auto">
       {/* Hero Section */}
@@ -123,6 +129,16 @@ export default function TeamPage() {
               <div className="mb-4">
                 <p className="text-lg">{member.name}</p>
                 <h3 className="text-2xl">{member.role}</h3>
+                {member.linkedInProfileUrl && (
+                  <a
+                    href={member.linkedInProfileUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-primary block my-2"
+                  >
+                    <LinkedinIcon className="w-6 h-6 inline-block" />
+                  </a>
+                )}
               </div>
 
               {/* Status Badge */}
