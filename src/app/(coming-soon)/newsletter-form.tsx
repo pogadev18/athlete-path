@@ -28,7 +28,6 @@ export const NewsletterForm = ({ addSupportEvent }: { addSupportEvent?: boolean 
       })
 
       if (addSupportEvent) {
-        console.log('hello!!!!')
         await captureEvent('support_newsletter_subscribed', {
           actionType: 'submit',
           component: 'newsletter_form',
