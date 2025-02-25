@@ -1,4 +1,4 @@
-import { Linkedin, InstagramIcon, Send } from 'lucide-react'
+import { Linkedin } from 'lucide-react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { NewsletterForm } from '@/app/(coming-soon)/newsletter-form'
@@ -28,11 +28,13 @@ export const Footer = () => {
               <span>Athlete Path</span>
             </div>
             <div className="flex gap-4">
-              <a href="https://linkedin.com" className="text-gray-300 hover:text-white transition-colors">
+              <a
+                href="https://www.linkedin.com/company/athlete-path"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-gray-300 hover:text-white transition-colors"
+              >
                 <Linkedin className="w-5 h-5" />
-              </a>
-              <a href="https://instagram.com" className="text-gray-300 hover:text-white transition-colors">
-                <InstagramIcon className="w-5 h-5" />
               </a>
             </div>
             <a

@@ -105,39 +105,6 @@ const SocialProof = () => {
         </div>
       </div>
 
-      {/* Testimonials with Enhanced Visual Elements */}
-      {/* <div className="grid grid-cols-2 gap-4">
-        <div className="bg-white/50 p-4 rounded-lg relative">
-          <Quote size={16} className="absolute text-orange-700/20 top-2 left-2" />
-          <blockquote className="text-sm pt-3">
-            <p className="mb-3">
-              "Sunt mândru să pot susține următoarea generație de campioni. Fiecare contribuție contează."
-            </p>
-            <footer className="text-sm flex items-center gap-2">
-              <div className="w-6 h-6 rounded-full bg-orange-700/10 flex items-center justify-center">
-                <span className="text-orange-700 font-medium">A</span>
-              </div>
-              Alexandru M.
-            </footer>
-          </blockquote>
-        </div>
-
-        <div className="bg-white/50 p-4 rounded-lg relative">
-          <Quote size={16} className="absolute text-orange-700/20 top-2 left-2" />
-          <blockquote className="text-sm pt-3">
-            <p className="mb-3">
-              "Am văzut determinarea acestor atleți și știu că investiția în ei va aduce rezultate."
-            </p>
-            <footer className="text-sm flex items-center gap-2">
-              <div className="w-6 h-6 rounded-full bg-orange-700/10 flex items-center justify-center">
-                <span className="text-orange-700 font-medium">M</span>
-              </div>
-              Maria D.
-            </footer>
-          </blockquote>
-        </div>
-      </div> */}
-
       {/* Optional Trust Indicators */}
       {/* <div className="flex items-center justify-center gap-2 mt-6 text-xs text-gray-500">
         <span>Plăți securizate prin</span>
