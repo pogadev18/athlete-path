@@ -11,10 +11,6 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default function ContactPage() {
-  if (appConfig.mode === 'comingSoon') {
-    return <NotFound />
-  }
-
   return (
     <div className="container py-10 m:py-24 m:max-w-[700px] m-auto">
       {/* Hero Section */}

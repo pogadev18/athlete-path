@@ -87,10 +87,6 @@ const TEAM_MEMBERS = [
 ]
 
 export default function TeamPage() {
-  if (appConfig.mode === 'comingSoon') {
-    return <NotFound />
-  }
-
   return (
     <div className="container py-10 m:py-24 m:max-w-[1000px] m-auto">
       {/* Hero Section */}
