@@ -27,7 +27,7 @@ const ExpenseList = () => {
   const progressPercentage = Math.min((amountRaised / totalNeeded) * 100, 100)
 
   return (
-    <div className="w-full m:w-[620px] m:m-auto 2l:w-[640px] p-4 sm:p-6 bg-white rounded-lg shadow-md">
+    <div className="w-full hidden l:block m:w-[620px] m:m-auto 2l:w-[640px] p-4 sm:p-6 bg-white rounded-lg shadow-md">
       {/* Main Title */}
       <h3 className="text-left text-2xl leading-relaxed font-bold mb-4 text-orange-700">
         Adina | Atletă - Campioană națională
