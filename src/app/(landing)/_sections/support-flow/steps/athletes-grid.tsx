@@ -25,7 +25,7 @@ const athletes = [
     sport: 'Atletism',
     // specialty: '100m & 200m',
     dream: 'Vreau să ajung la Jocurile Olimpice și să câștig o medalie.',
-    objective: 'Calificare Campionat European U18',
+    objective: 'Calificare Campionat European U20',
     needs: [
       { title: 'Pregătire specializată', amount: 400 },
       { title: 'Pantofi alergare pistă', amount: 350 }
