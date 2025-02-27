@@ -147,10 +147,10 @@ export const HeroSection = () => {
                   </span>
                   își ating potențialul maxim, prin crearea primului
                   <span className="inline-block m:inline relative px-1 mx-1">
-                    <span className="relative z-10">ecosistem</span>
+                    <span className="relative z-10">ecosistem,</span>
                     <span className="absolute bottom-[-2px] left-0 w-full h-[4px] bg-orange-400/60"></span>
                   </span>
-                  care unește suportul financiar cu
+                  de tip crowdfunding, care unește suportul financiar cu
                   <span className="inline-block m:inline relative px-1 mx-1">
                     <span className="relative z-10">dezvoltarea completă</span>
                     <span className="absolute bottom-[-2px] left-0 w-full h-[4px] bg-orange-400/60"></span>
