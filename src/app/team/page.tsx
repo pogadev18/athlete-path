@@ -29,17 +29,7 @@ const TEAM_MEMBERS = [
     description: `Nikolina aduce o experiență de peste 5 ani în managementul produselor digitale și este pasionată de sport, tehnologie și dezvoltarea personală.`,
     linkedInProfileUrl: 'https://www.linkedin.com/in/nikolina-ount-208737b0/'
   },
-  {
-    name: '[Numele Tău]',
-    role: 'Specialist Dezvoltare Sportivi',
-    icon: Trophy,
-    status: 'soon',
-    roles: [
-      'Dezvoltarea programelor de suport pentru sportivi',
-      'Coordonarea parteneriatelor cu specialiști',
-      'Monitorizarea progresului sportivilor'
-    ]
-  },
+
   {
     name: '[Numele Tău]',
     role: 'Creator de Conținut & Povești',
@@ -53,9 +43,20 @@ const TEAM_MEMBERS = [
   },
   {
     name: '[Numele Tău]',
+    role: 'UI/UX Designer',
+    icon: Brush,
+    status: 'open',
+    roles: [
+      'Dezvoltarea identității vizuale',
+      'Optimizarea experienței utilizatorilor',
+      'Design-ul materialelor de marketing'
+    ]
+  },
+  {
+    name: '[Numele Tău]',
     role: 'Producător Video',
     icon: Video,
-    status: 'open',
+    status: 'soon',
     roles: [
       'Crearea materialelor video pentru sportivi',
       'Documentarea progresului și realizărilor',
@@ -64,13 +65,13 @@ const TEAM_MEMBERS = [
   },
   {
     name: '[Numele Tău]',
-    role: 'UI/UX Designer',
-    icon: Brush,
+    role: 'Specialist Dezvoltare Sportivi',
+    icon: Trophy,
     status: 'soon',
     roles: [
-      'Dezvoltarea identității vizuale',
-      'Optimizarea experienței utilizatorilor',
-      'Design-ul materialelor de marketing'
+      'Dezvoltarea programelor de suport pentru sportivi',
+      'Coordonarea parteneriatelor cu specialiști',
+      'Monitorizarea progresului sportivilor'
     ]
   },
   {
