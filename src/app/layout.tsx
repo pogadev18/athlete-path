@@ -31,19 +31,22 @@ export const metadata: Metadata = {
   icons: [{ rel: 'icon', type: 'image/png', sizes: '48x48', url: '/icon.svg' }],
   keywords:
     'athlete path, crowdfunding sportiv, finantare sportivi romania, platforma donații sport, susținere sportivi, burse sportive romania, dezvoltare cariera sportiva, mentori sport, fundraising sportiv, atlet romania, sponsorizare sportivi, comunitate sport romania, performanță sportivă, susținere atletism, sport de performanță, donații transparente, suport atleti, echipament sportiv, athlete development, sport crowdfunding romania, finantare sport, cariera sportiva, performanta atletica, suport nutrițional sportivi, psihologie sportiva, mentorat atleti, competitii sportive romania, investitie in sport, sustenabilitate sport, dezvoltare atletica, sport romania, sport profesionist, finantare transparenta, dezvoltare sportivi tineri, cariera sport profesionist, suporter sport romania',
-  description: 'Construim viitorul sportului românesc.',
+  description:
+    'Construim viitorul sportului românesc. Transformăm modul în care sportivii își ating potențialul maxim, prin crearea primului ecosistem, de tip crowdfunding, care unește suportul financiar cu dezvoltarea completă a carierei lor.',
   metadataBase: new URL('https://athletepath.ro'),
+  authors: {
+    name: 'Athlete Path',
+    url: 'https://athletepath.ro'
+  },
   twitter: {
     card: 'summary_large_image',
     site: '@AthletePathRo',
-    description: 'Construim viitorul sportului românesc.',
-    images: ['feature.png']
+    description: 'Construim viitorul sportului românesc.'
   },
   openGraph: {
     type: 'website',
     locale: 'ro_RO',
-    siteName: applicationName,
-    images: ['feature.png']
+    siteName: applicationName
   }
 }
 
