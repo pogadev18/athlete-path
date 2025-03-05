@@ -1,29 +1,9 @@
 'use client'
 
-import React, { useState, useEffect } from 'react'
+import React, { useState } from 'react'
 import { Quote, ChevronLeft, ChevronRight } from 'lucide-react'
 
-const TESTIMONIALS = [
-  {
-    author: 'Alex Zamfir',
-    content: `Performanța, în orice domeniu, se face cu investiții majore. Când vine vorba de copii și juniori sportivi, în afara părinților nu prea mai vrea nimeni să se implice financiar, iar părinții au și ei limitele lor. Cred și sper ca această platformă să faciliteze accesul sportivilor către susținerea de care au nevoie și mai sper ca în câțiva ani această susținere, pornită aici, să dea roade.`,
-    title: 'General Manager at THE FUNNY BRAND'
-  },
-  {
-    author: 'Carla-Beatriz Bunta',
-    content:
-      'Am făcut la rândul meu mulți ani de sport și știu cât de greu poate fi pentru un sportiv de performanță să-și atingă adevăratul potențial atunci când resursele financiare devin un obstacol. Această aplicație este mai mult decât o platformă, este o șansă reală pentru sportivii talentați să continue să lupte pentru visul lor. Cred cu tărie că susținerea comunității poate face diferența, iar această inițiativă oferă exact acel sprijin de care mulți au nevoie!',
-    title: 'Fostă sportivă, actual programator'
-  },
-  {
-    author: 'Raul Reci',
-    content: `M-am alăturat acestei mișcări pentru că, fiind și eu sportiv, știu cât de greu poate fi când nu ai suficient
-            sprijin sau resurse. Proiectul tău mi se pare super util, iar faptul că vrei să creezi ceva care să ajute
-            alți sportivi mă face să vreau să contribui și eu la construirea acestui mediu de susținere. E un proiect
-            care îmi vorbește din inimă și cred că poate face o diferență reală pentru mulți tineri talentați.`,
-    title: 'Sportiv'
-  }
-]
+import { TESTIMONIALS } from '@/util/constants'
 
 export const Testimonials = () => {
   const [activeIndex, setActiveIndex] = useState(0)
