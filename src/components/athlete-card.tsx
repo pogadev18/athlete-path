@@ -4,12 +4,15 @@ import Image from 'next/image'
 import { Button } from './ui/button'
 
 import type { Athlete } from '@/app/(landing)/_sections/support-flow/steps/athletes-grid'
+import { cn } from '@/lib/utils'
 
 type AthleteCardProps = {
+  className?: string
   onSelect: () => void
 } & Athlete
 
 export const AthleteCard: FC<AthleteCardProps> = ({
+  className,
   name,
   age,
   sport,
@@ -27,7 +30,7 @@ export const AthleteCard: FC<AthleteCardProps> = ({
   const progressPercentage = Math.min((amountRaised / totalNeeded) * 100, 100)
 
   return (
-    <div className="bg-white rounded-xl shadow-md overflow-hidden">
+    <div className={cn('bg-white rounded-xl shadow-md overflow-hidden', className)}>
       {/* Image placeholder */}
       <div className="relative aspect-[400/514] w-full">
         <Image
@@ -35,7 +38,7 @@ export const AthleteCard: FC<AthleteCardProps> = ({
           alt={imageAlt}
           fill
           className="object-cover"
-          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+          // sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
         />
       </div>
 
