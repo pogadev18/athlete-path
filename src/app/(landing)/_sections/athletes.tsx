@@ -11,7 +11,6 @@ export const AthletesSection = () => {
       subtitle="Fiecare dintre ei are un vis. Tu poți face diferența."
     >
       <SupportFlowSection />
-      <NGOBanner />
       <Testimonials />
     </SectionWrapper>
   )
