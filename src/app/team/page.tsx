@@ -96,7 +96,7 @@ export default function TeamPage() {
         <p className="mb-2">
           Suntem o echipă în creștere, formată din profesioniști pasionați de sport și tehnologie. Căutăm oameni
           talentați care împărtășesc viziunea noastră de a transforma modul în care sportivii își pot atinge potențialul
-          maxim. Dacă vrei să fii parte din revoluția sportului românesc, explorează rolurile disponibile și alătură-te
+          maxim. Dacă vrei să fii parte din schimbarea sportului românesc, explorează rolurile disponibile și alătură-te
           misiunii noastre.
         </p>
         <p>

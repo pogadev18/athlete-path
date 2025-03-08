@@ -1,4 +1,4 @@
-import { Linkedin } from 'lucide-react'
+import { Linkedin, InstagramIcon } from 'lucide-react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { NewsletterForm } from '@/app/(coming-soon)/newsletter-form'
@@ -36,6 +36,14 @@ export const Footer = () => {
               >
                 <Linkedin className="w-5 h-5" />
               </a>
+              <a
+                href="https://www.instagram.com/athletepath.pro/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-gray-300 hover:text-white transition-colors"
+              >
+                <InstagramIcon className="w-5 h-5" />
+              </a>
             </div>
             <a
               href="mailto:contact@athletepath.pro"
@@ -50,6 +58,7 @@ export const Footer = () => {
             <FooterLink href="/about">Despre Noi</FooterLink>
             <FooterLink href="/team">Echipă</FooterLink>
             <FooterLink href="/manifest">Manifest</FooterLink>
+            <FooterLink href="/initiative-sustinute">Inițiative susținute</FooterLink>
             <FooterLink href="/contact">Contact</FooterLink>
           </FooterSection>
 

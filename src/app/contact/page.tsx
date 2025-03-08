@@ -1,8 +1,7 @@
-import { MailIcon, LinkedinIcon } from 'lucide-react'
+import { MailIcon, LinkedinIcon, InstagramIcon } from 'lucide-react'
 import type { Metadata } from 'next'
 
-import { appConfig, applicationName } from '@/app-config'
-import NotFound from '../not-found'
+import { applicationName } from '@/app-config'
 
 export async function generateMetadata(): Promise<Metadata> {
   return {
@@ -32,7 +31,16 @@ export default function ContactPage() {
           className="underline text-primary flex items-center gap-2 mt-4"
         >
           <LinkedinIcon className="text-primary" />
-          Pagină LinkedIn
+          LinkedIn
+        </a>
+        <a
+          href="https://www.instagram.com/athletepath.pro/"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="underline text-primary flex items-center gap-2 mt-4"
+        >
+          <InstagramIcon className="text-primary" />
+          Instagram
         </a>
       </section>
     </div>

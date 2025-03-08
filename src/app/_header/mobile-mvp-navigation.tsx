@@ -15,7 +15,7 @@ export const MobileMvpNavigation = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
 
   return (
-    <div className="block l:hidden">
+    <div className="block 3l:hidden">
       <Button onClick={() => setIsMenuOpen(true)} variant="ghost" size="icon" className="hover:bg-transparent ">
         <AlignJustify className={cn('h-10 w-8 text-black hover:text-primary block', {})} />
       </Button>

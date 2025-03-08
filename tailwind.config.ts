@@ -13,6 +13,7 @@ const config = {
         '2s': '600px',
         m: '768px',
         l: '1024px',
+        '3l': '1120px',
         '2l': '1280px',
         xl: '1440px',
         xxl: '1920px'

@@ -83,3 +83,23 @@ export const TESTIMONIALS = [
     title: 'Sportiv (fotbal / darts)'
   }
 ]
+
+export const SUPPORTED_PROJECTS = {
+  bucatariaSportivilor: {
+    title: 'Bucătăria Sportivilor',
+    subtitile: 'Hrană pentru performanță, fonduri pentru viitorul sportului',
+    content:
+      'În lumea sportului românesc, talentul adesea nu este suficient. Ionuț Adrian Munteanu, sportiv și instructor de kickboxing, a trăit personal această realitate dureroasă. La 15 ani, în loc să-și dedice timpul perfecționării tehnicii, a fost nevoit să muncească pentru a-și susține pasiunea. Visul său de performanță a fost umbrit de realitățile financiare, o poveste mult prea comună în sportul românesc.  Din această experiență s-a născut "Bucătăria Sportivilor", un concept care transformă o masă delicioasă într-un act de susținere pentru tinerii sportivi. Acest restaurant tip fast-food nu este doar un loc unde poți savura preparate gustoase gătite la jar, ci un motor de schimbare pentru comunitatea sportivă.  Modelul lor de business este remarcabil prin transparență și generozitate: după acoperirea cheltuielilor de operare și asigurarea unor salarii decente pentru echipă, TOATE profiturile sunt direcționate către: antrenamente gratuite pentru copiii din familii cu posibilități limitate, organizarea de competiții de kickboxing accesibile tuturor, acoperirea abonamentelor pentru tinerii pasionați care altfel ar abandona sportul.  Ce admirăm cel mai mult la Bucătăria Sportivilor este angajamentul pentru transparență totală. Prin grupul lor de Facebook, Ionuț și echipa sa împărtășesc regulat rapoarte financiare și actualizări despre impactul fondurilor generate. Această inițiativă demonstrează perfect că afacerile sociale pot crea modele sustenabile de sprijin pentru sport, o viziune pe care o împărtășim și la Athlete Path.  Te invităm să descoperi Bucătăria Sportivilor și să te alături acestei mișcări care transformă o simplă masă într-o investiție în viitorul sportului românesc.',
+    imageSrc: '/bucataria_sportivilor.jpg',
+    tags: ['Nutriție', 'Fundraising', 'Kickboxing'],
+    benefits: [
+      'Antrenamente gratuite pentru copiii din familii cu posibilități limitate',
+      'Organizarea de competiții de kickboxing accesibile tuturor',
+      'Acoperirea abonamentelor pentru tinerii pasionați care altfel ar abandona sportul'
+    ],
+    ctaText: 'Descoperă inițiativa',
+    ctaLink: 'https://bucatariasportivilor.ro/',
+    visitText: 'Vizitează',
+    visitLink: 'https://www.facebook.com/share/16G6HHPiik/?mibextid=wwXIfr'
+  }
+}
