@@ -1,7 +1,7 @@
 import { Linkedin, InstagramIcon } from 'lucide-react'
 import Image from 'next/image'
 import Link from 'next/link'
-import { NewsletterForm } from '@/app/(coming-soon)/newsletter-form'
+import { SubstackSubscribe } from './substack-subscribe'
 
 const FooterSection: React.FC<{ title: string; children: React.ReactNode }> = ({ title, children }) => (
   <div>
@@ -72,8 +72,8 @@ export const Footer = () => {
         {/* Newsletter */}
         <div className="border-t border-gray-800 py-8">
           <div className="max-w-md mx-auto text-center">
-            <p className="font-bold mb-4">Fii la curent cu evoluția platformei</p>
-            <NewsletterForm />
+            <p className="font-bold mb-4">Fii la curent cu ultimele noutăți</p>
+            <SubstackSubscribe bgWhite={false} />
           </div>
         </div>
 

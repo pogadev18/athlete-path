@@ -1,9 +1,9 @@
-import { motion, AnimatePresence } from 'framer-motion'
-import { Check, PartyPopper, User } from 'lucide-react'
+import { motion } from 'framer-motion'
+import { Check, PartyPopper } from 'lucide-react'
 import type { Athlete } from './athletes-grid'
 
 import type { SupportOption } from '../components/support-option-card'
-import { NewsletterForm } from '@/app/(coming-soon)/newsletter-form'
+import { SubstackSubscribe } from '@/components/substack-subscribe'
 
 type EarlyAccessProps = {
   athlete: Athlete
@@ -57,8 +57,8 @@ export const EarlyAccess = ({ athlete, supportDetails, onReset }: EarlyAccessPro
         <div className="mb-5 px-2 text-center w-full m:w-[450px] m-auto flex justify-center flex-col gap-3 items-center">
           <h3 className="mt-4 text-2xl">Lansăm în curând!</h3>
           <p>
-            Suntem în etapa de testare a platformei și lucrăm la înființarea oficială a ONG-ului Athlete Path pentru a
-            asigura transparență totală și conformitate legală.
+            Suntem în etapa de testare a platformei și lucrăm la forma legală a proiectului pentru a asigura
+            transparență totală.
           </p>
         </div>
 
@@ -69,6 +69,7 @@ export const EarlyAccess = ({ athlete, supportDetails, onReset }: EarlyAccessPro
             Tot ce trebuie să faci este să îți lași adresa de email și vei fi notificat imediat ce platforma este gata
             de utilizare.
           </p>
+          <SubstackSubscribe />
           <ul className="flex flex-col gap-2">
             {TRUST_POINTS.map((point, index) => (
               <li key={index} className="flex items-center gap-2">
@@ -97,13 +98,13 @@ export const EarlyAccess = ({ athlete, supportDetails, onReset }: EarlyAccessPro
         </div>
       </div>
 
-      <div className="sticky bottom-0 px-6 pt-5 pb-2 m:py-5 bg-white border-t border-gray-300">
+      {/* <div className="sticky bottom-0 px-6 pt-5 pb-2 m:py-5 bg-white border-t border-gray-300">
         <AnimatePresence mode="wait">
           <motion.div initial={{ opacity: 1 }} exit={{ opacity: 0 }} className="space-y-6">
-            <NewsletterForm addSupportEvent />
+            <SubstackSubscribe height="150" />
           </motion.div>
         </AnimatePresence>
-      </div>
+      </div> */}
     </div>
   )
 }

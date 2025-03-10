@@ -3,7 +3,7 @@ import { ShieldCheck } from 'lucide-react'
 import Image from 'next/image'
 
 import { SectionWrapper } from './section-wrapper'
-import { NewsletterForm } from '@/app/(coming-soon)/newsletter-form'
+import { SubstackSubscribe } from '@/components/substack-subscribe'
 
 const trustPoints = [
   {
@@ -66,11 +66,18 @@ export const TrustAndTransparency: FC = () => {
         </div>
       </div>
 
-      {/* Newsletter */}
-      <div className="py-5 px-4 l:px-0 bg-orange-100 l:w-[400px] mx-auto rounded-md my-10 shadow-md">
-        <div className="max-w-md mx-auto text-center">
-          <p className="font-bold mb-4">Fii la curent cu evoluția platformei</p>
-          <NewsletterForm />
+      <div className="py-5 px-4 l:px-0 l:w-[550px] mx-auto rounded-md my-10 shadow-md">
+        <div className="max-w-md mx-auto">
+          <p className="font-bold mb-4 text-left">Fii la curent cu ultimele noutăți</p>
+          <p className="text-left text-sm text-[15px]">
+            Abonează-te la acest newsletter pentru a primi actualizări despre:
+          </p>
+          <ul className="text-left list-disc pl-5 text-[15px]">
+            <li>Poveștile impresionante ale sportivilor noștri</li>
+            <li>Progresul platformei și noi funcționalități</li>
+            <li>Oportunități de implicare și sprijin</li>
+          </ul>
+          <SubstackSubscribe />
         </div>
       </div>
     </SectionWrapper>
