@@ -3,10 +3,7 @@ import { SquarePen, Video, Brush, Users, Trophy, Dot, LinkedinIcon } from 'lucid
 import clsx from 'clsx'
 import type { Metadata } from 'next'
 
-import { applicationName, appConfig } from '@/app-config'
-import NotFound from '../not-found'
-import { desc } from 'drizzle-orm'
-import { LinkedIn } from 'arctic'
+import { applicationName } from '@/app-config'
 
 export async function generateMetadata(): Promise<Metadata> {
   return {
@@ -17,7 +14,7 @@ export async function generateMetadata(): Promise<Metadata> {
 const TEAM_MEMBERS = [
   {
     name: 'Bogdan Pogăcean',
-    role: 'Fondator',
+    role: 'Fondator & CEO',
     image: '/bogdan.jpeg',
     description: `După 12 ani de baschet, Bogdan este acum programator și fondatorul Athlete Path, un proiect de suflet prin care ajută sportivii să-și atingă potențialul maxim.`,
     linkedInProfileUrl: 'https://www.linkedin.com/in/pogadev/'
@@ -29,7 +26,17 @@ const TEAM_MEMBERS = [
     description: `Nikolina aduce o experiență de peste 5 ani în managementul produselor digitale și este pasionată de sport, tehnologie și dezvoltarea personală.`,
     linkedInProfileUrl: 'https://www.linkedin.com/in/nikolina-ount-208737b0/'
   },
+  {
+    name: 'Ioana Stupariu',
+    role: 'Advisor - Legal & Operations ',
+    image: '/ioana_stupariu.jpeg',
+    description:
+      'Jurist de profesie, Ioana lucrează îndeaproape cu startup-uri europene de 8 ani, ca advisor, mentor, sau co-fondator. Pentru ea, Athlete Path e îmbinarea perfectă dintre sport, mentorat, performanță și startupuri, arii pentru care a avut mereu un interes aparte.',
+    linkedInProfileUrl: 'https://www.linkedin.com/in/ioanastupariu/'
+  }
+]
 
+const OPEN_ROLES = [
   {
     name: '[Numele Tău]',
     role: 'Creator de Conținut & Povești',
@@ -113,15 +120,9 @@ export default function TeamPage() {
           <div key={index} className="bg-white rounded-xl shadow-md p-6 flex flex-col items-center text-center h-full">
             {/* Profile Image/Icon Container */}
             <div className="mb-4">
-              {member.image ? (
-                <div className="w-[200px] h-[200px] relative rounded-full overflow-hidden mb-4">
-                  <Image src={member.image} alt={member.name} fill className="object-cover" />
-                </div>
-              ) : (
-                <div className="w-20 h-20 rounded-full bg-gray-50 flex items-center justify-center mb-4">
-                  {member.icon && <member.icon className="w-10 h-10" />}
-                </div>
-              )}
+              <div className="w-[160px] h-[180px] relative rounded-full overflow-hidden mb-4 shadow-md">
+                <Image src={member.image} alt={member.name} fill className="object-cover" />
+              </div>
             </div>
 
             {/* Content Container */}
@@ -142,23 +143,52 @@ export default function TeamPage() {
                 )}
               </div>
 
+              {/* Description  */}
+              <div className="flex-grow">{member.description && <p>{member.description}</p>}</div>
+            </div>
+          </div>
+        ))}
+      </section>
+
+      {/* Open Roles */}
+      <h3 className="mb-10 mt-20 text-center text-2xl">Roluri Disponibile</h3>
+      <section className="grid grid-cols-1 m:grid-cols-2 gap-8 m:gap-12">
+        {OPEN_ROLES.map((member, index) => (
+          <div key={index} className="bg-white rounded-xl shadow-md p-6 flex flex-col items-center text-center h-full">
+            {/* Profile Image/Icon Container */}
+            <div className="mb-4">
+              <div className="w-20 h-20 rounded-full bg-gray-50 flex items-center justify-center mb-4">
+                {member.icon && <member.icon className="w-10 h-10" />}
+              </div>
+            </div>
+
+            {/* Content Container */}
+            <div className="flex flex-col flex-grow">
+              {/* Name and Role */}
+              <div className="mb-4">
+                <p className="text-lg">{member.name}</p>
+                <h3 className="text-2xl">{member.role}</h3>
+              </div>
+
               {/* Status Badge */}
               {member.status && (
                 <div className="mb-4">
                   <span
                     className={clsx('px-3 py-1 text-sm font-medium rounded-full', {
                       'bg-gray-100 text-gray-600': member.status === 'soon',
-                      'bg-primary text-white': member.status === 'open'
+                      'bg-primary text-white': member.status === 'open',
+                      'bg-orange-700 text-white': member.status === 'advisor'
                     })}
                   >
-                    {member.status === 'open' ? 'Rol Disponibil' : 'În Curând'}
+                    {member.status === 'open' && 'Rol Disponibil'}
+                    {member.status === 'soon' && 'În Curând'}
+                    {member.status === 'advisor' && 'Consultant'}
                   </span>
                 </div>
               )}
 
               {/* Description or Roles */}
               <div className="flex-grow">
-                {member.description && <p>{member.description}</p>}
                 {member.roles && (
                   <ul className="space-y-2 text-left">
                     {member.roles.map((role, i) => (
