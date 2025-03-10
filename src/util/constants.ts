@@ -81,6 +81,11 @@ export const TESTIMONIALS = [
             alți sportivi mă face să vreau să contribui și eu la construirea acestui mediu de susținere. E un proiect
             care îmi vorbește din inimă și cred că poate face o diferență reală pentru mulți tineri talentați.`,
     title: 'Sportiv (fotbal / darts)'
+  },
+  {
+    author: 'Andrei Giarmati',
+    content: `Cred cu tărie că acest proiect va avea un impact asupra viitorului tinerilor atleți din România. Îmi doresc să am plăcerea de a mă implica în acest proiect frumos și de a-l susține cât mai mult posibil pentru reușita pe care o merită.`,
+    title: 'Antrenor și nutriționist'
   }
 ]
 
