@@ -7,7 +7,7 @@ export function getSubscriptionPlan(subscription?: Subscription) {
   if (!subscription) {
     return 'free'
   } else {
-    return subscription.stripePriceId === env.NEXT_PUBLIC_PRICE_ID_PREMIUM ? 'premium' : 'basic'
+    return subscription.stripePriceId === env.NEXT_PUBLIC_PRICE_ID_CAMPION ? 'premium' : 'basic'
   }
 }
 

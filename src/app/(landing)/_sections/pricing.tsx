@@ -92,7 +92,7 @@ export function PricingSection({ hasSubscription }: { hasSubscription: boolean }
             title="Basic"
             price="25"
             hasSubscription={hasSubscription}
-            priceId={env.NEXT_PUBLIC_PRICE_ID_BASIC}
+            priceId={env.NEXT_PUBLIC_PRICE_ID_SUPER_FAN}
             features={[
               'Complete Next.js Solution',
               'Stripe Integration',
@@ -106,7 +106,7 @@ export function PricingSection({ hasSubscription }: { hasSubscription: boolean }
             title="Premium"
             price="55"
             hasSubscription={hasSubscription}
-            priceId={env.NEXT_PUBLIC_PRICE_ID_PREMIUM}
+            priceId={env.NEXT_PUBLIC_PRICE_ID_SUPORTER}
             features={[
               'Complete Next.js Solution',
               'Stripe Integration',

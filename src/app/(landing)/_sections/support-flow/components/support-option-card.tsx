@@ -6,7 +6,8 @@ import { captureEvent } from '@/lib/posthog'
 
 export type SupportOption = {
   title: string
-  amount: number
+  price: number
+  priceId: string
   benefits: string[]
 }
 
@@ -23,7 +24,7 @@ export const SupportOptionCard = ({ option, isSelected, onSelect }: SupportOptio
     await captureEvent('support_amount_selected', {
       actionType: 'click',
       component: 'support_option_card',
-      amount: option.amount,
+      amount: option.price,
       benefits: option.benefits,
       title: option.title,
       step: 2,
@@ -51,7 +52,7 @@ export const SupportOptionCard = ({ option, isSelected, onSelect }: SupportOptio
 
       {/* Amount */}
       <div className="my-5">
-        <div className="text-4xl font-bold text-orange-600">{option.amount}€</div>
+        <div className="text-4xl font-bold text-orange-600">{option.price}€</div>
       </div>
 
       {/* Benefits */}

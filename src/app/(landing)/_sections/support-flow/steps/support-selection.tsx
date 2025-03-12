@@ -1,30 +1,32 @@
 'use client'
 
-import Image from 'next/image'
 import { useState } from 'react'
 import { motion } from 'framer-motion'
-import { Button } from '@/components/ui/button'
 import { SupportOptionCard, type SupportOption } from '../components/support-option-card'
 import type { Athlete } from './athletes-grid'
-import { Input } from '@/components/ui/input'
 import { captureEvent } from '@/lib/posthog'
 import { CustomAmmountSelection } from '../components/custom-ammount-selection'
 import { AthleteAvatarProfile } from '../components/athlete-avatar-profile'
+import { env } from '@/env'
+import { CheckoutCampaignButton } from '@/components/stripe/upgrade-button/checkout-campaign-button'
 
 export const supportOptions: SupportOption[] = [
   {
     title: 'Suporter',
-    amount: 10,
+    price: 10,
+    priceId: env.NEXT_PUBLIC_PRICE_ID_SUPORTER,
     benefits: ['Certificat digital de suporter', 'Updates despre progresul atletului', 'Mulțumiri pe social media']
   },
   {
     title: 'Super Fan',
-    amount: 30,
+    price: 30,
+    priceId: env.NEXT_PUBLIC_PRICE_ID_SUPER_FAN,
     benefits: ['Toate beneficiile de Suporter', 'Video personalizat de mulțumire', 'Invitație la următoarea competiție']
   },
   {
     title: 'Campion',
-    amount: 50,
+    price: 50,
+    priceId: env.NEXT_PUBLIC_PRICE_ID_CAMPION,
     benefits: ['Toate beneficiile de Super Fan', 'Meet & Greet cu atletul', 'Tricou / echipament oficial semnat']
   }
 ]
@@ -46,7 +48,7 @@ export const SupportSelection = ({ athlete, onBack, onContinue }: SupportSelecti
   const [validationError, setValidationError] = useState<ValidationError | null>(null)
 
   const getPackageForAmount = (amount: number): SupportOption | null => {
-    return supportOptions.find((option) => option.amount === amount) || null
+    return supportOptions.find((option) => option.price === amount) || null
   }
 
   const validateAmount = (value: string): ValidationError | null => {
@@ -94,7 +96,7 @@ export const SupportSelection = ({ athlete, onBack, onContinue }: SupportSelecti
 
     if (matchingPackage) {
       setSelectedOption(matchingPackage)
-      setCustomAmount(matchingPackage.amount.toString())
+      setCustomAmount(matchingPackage.price.toString())
     } else {
       setSelectedOption(null)
       setCustomAmount(value)
@@ -113,7 +115,7 @@ export const SupportSelection = ({ athlete, onBack, onContinue }: SupportSelecti
 
   const getDisplayAmount = (): string => {
     if (selectedOption) {
-      return selectedOption.amount.toLocaleString()
+      return selectedOption.price.toLocaleString()
     }
     if (customAmount && !isNaN(Number(customAmount))) {
       return Number(customAmount).toLocaleString()
@@ -123,7 +125,7 @@ export const SupportSelection = ({ athlete, onBack, onContinue }: SupportSelecti
 
   const calculateProgressInfo = () => {
     const totalNeeded = athlete.needs.reduce((acc, need) => acc + need.amount, 0)
-    const contributionAmount = selectedOption?.amount || Number(customAmount) || 0
+    const contributionAmount = selectedOption?.price || Number(customAmount) || 0
     const newAmount = athlete.amountRaised + contributionAmount
     const currentProgressPercent = Math.round((athlete.amountRaised / totalNeeded) * 100)
     const newProgressPercent = Math.round((newAmount / totalNeeded) * 100)
@@ -141,7 +143,7 @@ export const SupportSelection = ({ athlete, onBack, onContinue }: SupportSelecti
 
   const handleContinue = async () => {
     if (isValid()) {
-      onContinue(selectedOption, selectedOption?.amount || Number(customAmount))
+      onContinue(selectedOption, selectedOption?.price || Number(customAmount))
 
       if (customAmount) {
         await captureEvent('support_amount_selected', {
@@ -271,14 +273,15 @@ export const SupportSelection = ({ athlete, onBack, onContinue }: SupportSelecti
       </div>
 
       {/* Fixed Footer */}
+      {/* TODO: calculate stripe commisions and the platform comissions when showing the progress of the campaign!!! */}
       <div className="sticky bottom-0 px-6 py-5 bg-white border-t border-gray-300">
-        <Button
-          onClick={handleContinue}
-          disabled={!isValid()}
+        <CheckoutCampaignButton
+          athleteName={athlete.name}
+          priceId={selectedOption?.priceId!}
           className="w-full bg-orange-500 hover:bg-orange-600 text-white disabled:bg-gray-300"
         >
           Continuă cu {getDisplayAmount()}€
-        </Button>
+        </CheckoutCampaignButton>
       </div>
     </div>
   )
