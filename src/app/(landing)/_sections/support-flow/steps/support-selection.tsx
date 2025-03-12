@@ -273,7 +273,6 @@ export const SupportSelection = ({ athlete, onBack, onContinue }: SupportSelecti
       </div>
 
       {/* Fixed Footer */}
-      {/* TODO: calculate stripe commisions and the platform comissions when showing the progress of the campaign!!! */}
       <div className="sticky bottom-0 px-6 py-5 bg-white border-t border-gray-300">
         <CheckoutCampaignButton
           athleteName={athlete.name}

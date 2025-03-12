@@ -80,7 +80,7 @@ export const generateStripeActionForCampaign = unauthenticatedAction
       ],
       payment_method_types: ['card'],
       success_url: `${env.HOST_NAME}/success`,
-      cancel_url: `${env.HOST_NAME}/cancel`,
+      cancel_url: `${env.HOST_NAME}/#athletes`,
       payment_intent_data: {
         metadata: {
           athleteName
