@@ -1,3 +1,5 @@
+import { SquarePen, Video, Brush, Users, Trophy } from 'lucide-react'
+
 export const ATHLETES = [
   {
     name: 'Pleș Maia',
@@ -108,3 +110,95 @@ export const SUPPORTED_PROJECTS = {
     visitLink: 'https://www.facebook.com/share/16G6HHPiik/?mibextid=wwXIfr'
   }
 }
+
+// TEAM
+export const TEAM_MEMBERS = [
+  {
+    name: 'Bogdan Pogăcean',
+    role: 'Fondator & CEO',
+    image: '/bogdan.jpeg',
+    description: `După 12 ani de baschet, Bogdan este acum programator și fondatorul Athlete Path, un proiect de suflet prin care ajută sportivii să-și atingă potențialul maxim.`,
+    linkedInProfileUrl: 'https://www.linkedin.com/in/pogadev/'
+  },
+  {
+    name: 'Nikolina Ount',
+    role: 'Product Manager',
+    image: '/nikolina.jpeg',
+    description: `Nikolina aduce o experiență de peste 5 ani în managementul produselor digitale și este pasionată de sport, tehnologie și dezvoltarea personală.`,
+    linkedInProfileUrl: 'https://www.linkedin.com/in/nikolina-ount-208737b0/'
+  },
+  {
+    name: 'Ioana Stupariu',
+    role: 'Advisor - Legal & Operations',
+    image: '/ioana_stupariu.jpeg',
+    description:
+      'Jurist de profesie, Ioana lucrează îndeaproape cu startup-uri europene de 8 ani, ca advisor, mentor, sau co-fondator. Pentru ea, Athlete Path e îmbinarea perfectă dintre sport, mentorat, performanță și startupuri, arii pentru care a avut mereu un interes aparte.',
+    linkedInProfileUrl: 'https://www.linkedin.com/in/ioanastupariu/'
+  },
+  {
+    name: 'Adina Săniuță',
+    role: 'Advisor - Marketing & Business',
+    image: '/adina.png',
+    description:
+      'Adina este lector universitar în domeniul managementului și marketingului. Ea are peste 15 ani de experiență în marketing, acumulată în diverse industrii, inclusiv Retail, IT&C, FMCG, Construcții și politici publice.',
+    linkedInProfileUrl: 'https://www.linkedin.com/in/adina-saniuta/'
+  }
+]
+
+export const OPEN_ROLES = [
+  {
+    name: '[Numele Tău]',
+    role: 'Creator de Conținut & Povești',
+    icon: SquarePen,
+    status: 'open',
+    roles: [
+      'Crearea de conținut (blog și social media)',
+      'Interviuri cu sportivii și crearea de povești autentice',
+      'Dezvoltarea strategiei de content și unei voci unice pentru brand'
+    ]
+  },
+  {
+    name: '[Numele Tău]',
+    role: 'UI/UX Designer',
+    icon: Brush,
+    status: 'open',
+    roles: [
+      'Dezvoltarea identității vizuale',
+      'Optimizarea experienței utilizatorilor',
+      'Design-ul materialelor de marketing'
+    ]
+  },
+  {
+    name: '[Numele Tău]',
+    role: 'Producător Video',
+    icon: Video,
+    status: 'soon',
+    roles: [
+      'Crearea materialelor video pentru sportivi',
+      'Documentarea progresului și realizărilor',
+      'Producția video-urilor pentru social media'
+    ]
+  },
+  {
+    name: '[Numele Tău]',
+    role: 'Specialist Dezvoltare Sportivi',
+    icon: Trophy,
+    status: 'soon',
+    roles: [
+      'Dezvoltarea programelor de suport pentru sportivi',
+      'Coordonarea parteneriatelor cu specialiști',
+      'Monitorizarea progresului sportivilor'
+    ]
+  },
+  {
+    name: '[Numele Tău]',
+    role: 'Coordonator Comunitate',
+    icon: Users,
+    status: 'soon',
+    roles: [
+      'Facilitarea comunicării între sportivi și susținători',
+      'Coordonarea comunicării pe social media',
+      'Organizarea evenimentelor și întâlnirilor'
+    ]
+  }
+]
