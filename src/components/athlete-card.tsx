@@ -24,89 +24,86 @@ export const AthleteCard: FC<AthleteCardProps> = ({
   needs,
   amountRaised,
   buttonText,
+  camapaignRunning,
   onSelect
 }) => {
   const totalNeeded = needs.reduce((sum, need) => sum + need.amount, 0)
   const progressPercentage = Math.min((amountRaised / totalNeeded) * 100, 100)
 
   return (
-    <div className={cn('bg-white rounded-xl shadow-md overflow-hidden', className)}>
-      {/* Image placeholder */}
-      <div className="relative aspect-[400/514] w-full">
-        <Image
-          src={imageSrc}
-          alt={imageAlt}
-          fill
-          className="object-cover"
-          // sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-        />
-      </div>
-
-      {/* Content */}
-      <div className="p-6">
-        {/* Header */}
-        <div className="mb-4">
-          <h3 className="text-2xl mb-2">
-            {name} <span className="">| {age} ani</span>
-          </h3>
-          <p className="text-orange-700 mt-1">
-            {sport}
-            {specialty && <span> • {specialty}</span>}
-          </p>
+    <div className={cn('bg-white rounded-xl shadow-md overflow-hidden w-full mb-8', className)}>
+      <div className="flex flex-col s:flex-col m:flex-row">
+        {/* Image */}
+        <div className="relative w-full m:w-2/5 aspect-square m:aspect-[4/5]">
+          <Image src={imageSrc} alt={imageAlt} fill className="object-cover" />
         </div>
 
-        {/* Dream Quote */}
-        <blockquote className="italic mb-4">"{dream}"</blockquote>
+        {/* Content */}
+        <div className="p-4 s:p-6 w-full m:w-3/5">
+          {/* Header */}
+          <div className="mb-4">
+            <h3 className="text-lg s:text-xl l:text-2xl mb-2">
+              {name} <span className="">| {age} ani</span>
+            </h3>
+            <p className="text-orange-700 mt-1 text-sm s:text-base">
+              {sport}
+              {specialty && <span> • {specialty}</span>}
+            </p>
+          </div>
 
-        {/* Divider */}
-        <div className="border-t border-gray-300 my-4"></div>
+          {/* Dream Quote */}
+          <blockquote className="italic mb-4 text-sm s:text-base">"{dream}"</blockquote>
 
-        {/* Objective */}
-        <div className="mb-10">
-          <p className="mb-1 border rounded-md inline-block text-sm px-2 py-1 bg-orange-100">Obiectiv</p>
-          <p className="font-medium">{objective}</p>
-        </div>
+          {/* Divider */}
+          <div className="border-t border-gray-300 my-4"></div>
 
-        {/* Needs */}
-        <div className="space-y-2 mb-6">
-          {needs.map((need, index) => (
-            <div key={index} className="text-[18px] flex text-left">
-              <span className="text-orange-700">
-                <Dot />
-              </span>
-              <p className="flex justify-between w-full">
-                <span>{need.title}</span>
-                <span>{need.amount}€</span>
-              </p>
+          {/* Objective */}
+          <div className="mb-10">
+            <p className="mb-1 border rounded-md inline-block text-sm px-2 py-1 bg-orange-100">Obiectiv</p>
+            <p className="font-medium">{objective}</p>
+          </div>
+
+          {/* Needs */}
+          <div className="space-y-2 mb-6">
+            {needs.map((need, index) => (
+              <div key={index} className="text-[18px] flex text-left">
+                <span className="text-orange-700">
+                  <Dot />
+                </span>
+                <p className="flex justify-between w-full">
+                  <span>{need.title}</span>
+                  <span>{need.amount}€</span>
+                </p>
+              </div>
+            ))}
+          </div>
+
+          {/* Progress Section */}
+          <div className="bg-orange-50/50 rounded-lg p-3 sm:p-4 text-sm mb-6">
+            <div className="flex justify-between mb-2">
+              <p>Progres</p>
+              <span className="text-orange-700">{progressPercentage.toFixed(0)}%</span>
             </div>
-          ))}
-        </div>
+            <div className="h-2 bg-gray-300 rounded-full mb-2">
+              <div
+                className="h-full bg-orange-700 rounded-full transition-all duration-500"
+                style={{ width: `${progressPercentage}%` }}
+              />
+            </div>
+            <div className="flex justify-between text-sm">
+              <span>{amountRaised.toLocaleString()}€ strânși</span>
+              <span className="whitespace-nowrap">din {totalNeeded.toLocaleString()}€</span>
+            </div>
+          </div>
 
-        {/* Progress Section */}
-        <div className="bg-orange-50/50 rounded-lg p-3 sm:p-4 text-sm mb-6">
-          <div className="flex justify-between mb-2">
-            <p>Progres</p>
-            <span className="text-orange-700">{progressPercentage.toFixed(0)}%</span>
-          </div>
-          <div className="h-2 bg-gray-300 rounded-full mb-2">
-            <div
-              className="h-full bg-orange-700 rounded-full transition-all duration-500"
-              style={{ width: `${progressPercentage}%` }}
-            />
-          </div>
-          <div className="flex justify-between text-sm">
-            <span>{amountRaised.toLocaleString()}€ strânși</span>
-            <span className="whitespace-nowrap">din {totalNeeded.toLocaleString()}€</span>
-          </div>
+          {/* Button */}
+          <Button
+            onClick={onSelect}
+            className="w-full bg-primary text-white rounded-lg hover:bg-orange-600 transition-colors font-medium"
+          >
+            {buttonText}
+          </Button>
         </div>
-
-        {/* Button */}
-        <Button
-          onClick={onSelect}
-          className="w-full bg-primary text-white rounded-lg hover:bg-orange-600 transition-colors font-medium"
-        >
-          {buttonText}
-        </Button>
       </div>
     </div>
   )
