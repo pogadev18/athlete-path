@@ -2,9 +2,13 @@ import React, { FC } from 'react'
 import { Dot } from 'lucide-react'
 import Image from 'next/image'
 import { Button } from './ui/button'
+import clsx from 'clsx'
 
 import type { Athlete } from '@/app/(landing)/_sections/support-flow/steps/athletes-grid'
 import { cn } from '@/lib/utils'
+import Link from 'next/link'
+import { CampaingProgress } from './campaign/campaing-progress'
+import { CampaignObjective } from './campaign/campaign-objective'
 
 type AthleteCardProps = {
   className?: string
@@ -25,13 +29,14 @@ export const AthleteCard: FC<AthleteCardProps> = ({
   amountRaised,
   buttonText,
   camapaignRunning,
+  campaignId,
   onSelect
 }) => {
   const totalNeeded = needs.reduce((sum, need) => sum + need.amount, 0)
   const progressPercentage = Math.min((amountRaised / totalNeeded) * 100, 100)
 
   return (
-    <div className={cn('bg-white rounded-xl shadow-md overflow-hidden w-full mb-8', className)}>
+    <div className={cn('bg-white rounded-xl shadow-md overflow-hidden w-full mb-8 max-w-5xl mx-auto', className)}>
       <div className="flex flex-col s:flex-col m:flex-row">
         {/* Image */}
         <div className="relative w-full m:w-2/5 aspect-square m:aspect-[4/5]">
@@ -58,10 +63,7 @@ export const AthleteCard: FC<AthleteCardProps> = ({
           <div className="border-t border-gray-300 my-4"></div>
 
           {/* Objective */}
-          <div className="mb-10">
-            <p className="mb-1 border rounded-md inline-block text-sm px-2 py-1 bg-orange-100">Obiectiv</p>
-            <p className="font-medium">{objective}</p>
-          </div>
+          <CampaignObjective objective={objective} />
 
           {/* Needs */}
           <div className="space-y-2 mb-6">
@@ -79,29 +81,24 @@ export const AthleteCard: FC<AthleteCardProps> = ({
           </div>
 
           {/* Progress Section */}
-          <div className="bg-orange-50/50 rounded-lg p-3 sm:p-4 text-sm mb-6">
-            <div className="flex justify-between mb-2">
-              <p>Progres</p>
-              <span className="text-orange-700">{progressPercentage.toFixed(0)}%</span>
-            </div>
-            <div className="h-2 bg-gray-300 rounded-full mb-2">
-              <div
-                className="h-full bg-orange-700 rounded-full transition-all duration-500"
-                style={{ width: `${progressPercentage}%` }}
-              />
-            </div>
-            <div className="flex justify-between text-sm">
-              <span>{amountRaised.toLocaleString()}€ strânși</span>
-              <span className="whitespace-nowrap">din {totalNeeded.toLocaleString()}€</span>
-            </div>
-          </div>
+          <CampaingProgress
+            amountRaised={amountRaised}
+            progressPercentage={progressPercentage}
+            totalNeeded={totalNeeded}
+          />
 
           {/* Button */}
           <Button
-            onClick={onSelect}
-            className="w-full bg-primary text-white rounded-lg hover:bg-orange-600 transition-colors font-medium"
+            asChild
+            // onClick={onSelect}
+            className={clsx(
+              '2s:w-1/2 w-full bg-primary text-white rounded-lg hover:bg-orange-600 transition-colors font-medium',
+              {
+                'opacity-30 cursor-not-allowed pointer-events-none': !camapaignRunning
+              }
+            )}
           >
-            {buttonText}
+            <Link href={`/campaign/${campaignId}`}>{buttonText}</Link>
           </Button>
         </div>
       </div>

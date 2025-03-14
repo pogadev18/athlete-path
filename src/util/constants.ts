@@ -5,6 +5,7 @@ export const ACTIVE_ATHLETES = [
     name: 'Paul & Mircea Popoacă',
     imageSrc: '/paul_mircea.png',
     imageAlt: 'Paul și Mircea',
+    club: 'Dinamo',
     age: '16',
     sport: 'Tennis',
     dream: 'Ne dorim să jucăm la un turneu ITF, pe lună, în străinătate, pentru acumulare de experiență și puncte.',
@@ -14,7 +15,8 @@ export const ACTIVE_ATHLETES = [
       { title: 'Cazare pentru turneu', amount: 1000 }
     ],
     amountRaised: 0,
-    buttonText: 'Susține performanța lui Paul și Mircea'
+    buttonText: 'Susține performanța lui Paul și Mircea',
+    campaignId: 'paul-mircea'
   }
 ]
 

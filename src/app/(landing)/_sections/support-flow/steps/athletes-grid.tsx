@@ -17,6 +17,7 @@ export type Athlete = {
   amountRaised: number
   buttonText: string
   camapaignRunning?: boolean
+  campaignId?: string
 }
 
 type AthletesGridProps = {
@@ -30,7 +31,7 @@ export const AthletesGrid: FC<AthletesGridProps> = ({ onAthleteSelect }) => {
 
       <div className="flex flex-col my-10">
         {ACTIVE_ATHLETES.map((athlete, index) => (
-          <AthleteCard key={index} {...athlete} camapaignRunning onSelect={() => onAthleteSelect(athlete)} />
+          <AthleteCard key={index} {...athlete} campaignId={athlete.campaignId} camapaignRunning onSelect={() => onAthleteSelect(athlete)} />
         ))}
       </div>
       <hr />
