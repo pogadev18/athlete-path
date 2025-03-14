@@ -122,7 +122,7 @@ export const TEAM_MEMBERS = [
   },
   {
     name: 'Nikolina Ount',
-    role: 'Product Manager',
+    role: 'Co-Founder & Product Manager',
     image: '/nikolina.jpeg',
     description: `Nikolina aduce o experiență de peste 5 ani în managementul produselor digitale și este pasionată de sport, tehnologie și dezvoltarea personală.`,
     linkedInProfileUrl: 'https://www.linkedin.com/in/nikolina-ount-208737b0/'
