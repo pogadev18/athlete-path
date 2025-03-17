@@ -8,6 +8,7 @@ import { stripe } from '@/lib/stripe'
 import { PublicError } from '@/use-cases/errors'
 import { redirect } from 'next/navigation'
 import { z } from 'zod'
+import { getAmountInCentsFromPriceId, getPackageNameFromPriceId } from '@/util/stripe/price-id-utilities'
 
 const schema = z.object({
   priceId: z.union([
@@ -16,30 +17,6 @@ const schema = z.object({
     z.literal(env.NEXT_PUBLIC_PRICE_ID_CAMPION)
   ])
 })
-
-const campaignSchema = z
-  .object({
-    priceId: z
-      .union([
-        z.literal(env.NEXT_PUBLIC_PRICE_ID_SUPORTER),
-        z.literal(env.NEXT_PUBLIC_PRICE_ID_SUPER_FAN),
-        z.literal(env.NEXT_PUBLIC_PRICE_ID_CAMPION),
-        z.string().optional()
-      ])
-      .optional(),
-    athleteName: z.string(),
-    customAmount: z.string().optional()
-  })
-  .refine(
-    (data) => {
-      // Either priceId or customAmount must be provided
-      return !!data.priceId || !!data.customAmount
-    },
-    {
-      message: 'You need to provide either priceId or customAmount',
-      path: ['customAmount']
-    }
-  )
 
 export const generateStripeSessionAction = authenticatedAction
   .createServerAction()
@@ -78,6 +55,30 @@ export const generateStripeSessionAction = authenticatedAction
     redirect(stripeSession.url!)
   })
 
+const campaignSchema = z
+  .object({
+    priceId: z
+      .union([
+        z.literal(env.NEXT_PUBLIC_PRICE_ID_SUPORTER),
+        z.literal(env.NEXT_PUBLIC_PRICE_ID_SUPER_FAN),
+        z.literal(env.NEXT_PUBLIC_PRICE_ID_CAMPION),
+        z.string().optional()
+      ])
+      .optional(),
+    athleteName: z.string(),
+    customAmount: z.string().optional()
+  })
+  .refine(
+    (data) => {
+      // Either priceId or customAmount must be provided
+      return !!data.priceId || !!data.customAmount
+    },
+    {
+      message: 'You need to provide either priceId or customAmount',
+      path: ['customAmount']
+    }
+  )
+
 export const generateStripeActionForCampaign = unauthenticatedAction
   .createServerAction()
   .input(campaignSchema)
@@ -96,7 +97,6 @@ export const generateStripeActionForCampaign = unauthenticatedAction
 
     let checkoutUrl: string
     try {
-      // Create the line items array
       let lineItems
 
       console.log('✅ Initial validation passed')
@@ -104,15 +104,23 @@ export const generateStripeActionForCampaign = unauthenticatedAction
       // Determine which path to take (predefined or custom)
       if (priceId && (!customAmount || customAmount === '0')) {
         console.log('🔹 Using predefined package with priceId:', priceId)
+        const packageName = getPackageNameFromPriceId(priceId)
+        const amountInCents = getAmountInCentsFromPriceId(priceId)
 
         // Use predefined product with fixed price
         lineItems = [
           {
-            price: priceId,
+            price_data: {
+              currency: 'eur',
+              product_data: {
+                name: packageName,
+                description: `Susținere pentru ${athleteName}`
+              },
+              unit_amount: amountInCents
+            },
             quantity: 1
           }
         ]
-
         console.log('✅ Created line items for predefined package:', lineItems)
       } else if (customAmount) {
         console.log('🔹 Using custom amount:', customAmount)
