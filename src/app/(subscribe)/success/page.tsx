@@ -1,21 +1,90 @@
 import Confetti from '@/components/confetti'
 import { Button } from '@/components/ui/button'
 import Link from 'next/link'
+import { LinkedinIcon, InstagramIcon, ChevronLeft } from 'lucide-react'
+import { FaqSection } from '@/app/(landing)/_sections/faq'
+import { SUCCESS_PAGE_FAQS_SECTION } from '@/util/constants'
 
 export default function SuccessPage() {
   return (
-    <>
-      <div className="flex flex-col gap-8 items-center pb-24">
-        <h1 className="text-4xl mt-24">You&apos;ve been upgraded!</h1>
-
-        <Confetti />
-
-        <p>Click below to start using our service</p>
-
-        <Button asChild>
-          <Link href={'/dashboard'}>View Dashboard</Link>
+    <div className="container py-10 m:py-24 m:max-w-[1000px] m-auto">
+      <section className="mb-12">
+        <Button
+          variant="link"
+          className="p-0 mb-5 text-primary rounded-lg hover:text-orange-700 transition-colors font-medium hover:no-underline"
+        >
+          <Link href="/#athletes" className="flex items-center text-[16px]">
+            <ChevronLeft />
+            Înapoi la campanii
+          </Link>
         </Button>
-      </div>
-    </>
+        <h1 className="text-4xl font-bold mb-6">Mulțumim pentru susținere</h1>
+        <p>Contribuția ta tocmai a adus un sportiv mai aproape de visul său. 🏆</p>
+      </section>
+      <section className="mb-12">
+        <h3 className="text-2xl font-bold mb-4">Impactul donației tale</h3>
+        <ul className="list-disc pl-8">
+          <li>80% din suma donată merge direct către sportivul pe care l-ai susținut</li>
+          <li>Contribui la construirea unui ecosistem sportiv transparent în România</li>
+        </ul>
+      </section>
+      <section className="mb-12">
+        <h3 className="text-2xl font-bold mb-4">Următorii pași</h3>
+        <p>
+          În acest moment, ești printre primii susținători ai platformei Athlete Path și te considerăm un{' '}
+          <span className="font-bold">Membru Fondator</span> al comunității noastre. Această primă campanie ne ajută să
+          validăm conceptul și să dezvoltăm funcționalitățile complete ale platformei.
+        </p>
+      </section>
+      <section className="mb-12">
+        <h3 className="text-2xl font-bold mb-4">Sistem de beneficii în dezvoltare</h3>
+        <p>
+          Sistemul complet de beneficii (certificat digital, updates, video personalizat, invitații la competiții, etc.)
+          va fi implementat în următoarele iterații ale platformei. Lucrăm la:
+        </p>
+        <ul className="list-disc pl-8 mb-4">
+          <li>Crearea conturilor personalizate pentru susținători</li>
+          <li>Sistemul de livrare a beneficiilor digitale și fizice</li>
+          <li>Dashboard-ul de urmărire a progresului sportivilor susținuți</li>
+        </ul>
+        <p>Te vom ține la curent prin email cu toate noutățile despre:</p>
+        <ul className="list-disc pl-8">
+          <li>Evoluția sportivului pe care l-ai susținut</li>
+          <li>Dezvoltarea platformei și noile funcționalități</li>
+        </ul>
+      </section>
+      <section className="mb-12">
+        <h3 className="text-2xl font-bold mb-4">Împărtășește impactul</h3>
+        <p>Ajută-ne să extindem comunitatea Athlete Path și să susținem mai mulți sportivi talentați:</p>
+        <a
+          href="https://www.linkedin.com/company/athlete-path"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="underline text-primary flex items-center gap-2 mt-4"
+        >
+          <LinkedinIcon className="text-primary" />
+          LinkedIn
+        </a>
+        <a
+          href="https://www.instagram.com/athletepath.pro/"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="underline text-primary flex items-center gap-2 mt-4"
+        >
+          <InstagramIcon className="text-primary" />
+          Instagram
+        </a>
+      </section>
+      <section>
+        <FaqSection sections={SUCCESS_PAGE_FAQS_SECTION} />
+        <Button
+          variant="link"
+          className="block m-auto bg-primary text-white rounded-lg hover:bg-orange-700 transition-colors font-medium hover:no-underline"
+        >
+          <Link href="/#athletes">Înapoi la campanii</Link>
+        </Button>
+      </section>
+      <Confetti />
+    </div>
   )
 }

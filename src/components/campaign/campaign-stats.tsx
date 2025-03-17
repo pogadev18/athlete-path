@@ -1,0 +1,21 @@
+import type { FC } from 'react'
+
+type CampaignStatsProps = {
+  supporters: number
+  daysRemaining: number
+}
+
+export const CampaignStats: FC<CampaignStatsProps> = ({ daysRemaining, supporters }) => {
+  return (
+    <div className="flex justify-between items-center">
+      <div className="flex items-center gap-2">
+        <p className="font-bold">{supporters}</p>
+        <p>susținători</p>
+      </div>
+      <div className="flex items-center gap-2">
+        <p className="font-bold">{daysRemaining}</p>
+        <p>zile rămase</p>
+      </div>
+    </div>
+  )
+}
