@@ -7,6 +7,7 @@ import { CustomAmmountSelection } from '../components/custom-ammount-selection'
 import { AthleteAvatarProfile } from '../components/athlete-avatar-profile'
 import { env } from '@/env'
 import { CheckoutCampaignButton } from '@/components/stripe/upgrade-button/checkout-campaign-button'
+import { getPriceIdForAmount } from '@/util/stripe/price-id-utilities'
 
 export const supportOptions: SupportOption[] = [
   {
@@ -172,11 +173,18 @@ export const SupportSelection = ({ athlete, onBack, onContinue }: SupportSelecti
       return selectedOption.priceId
     }
 
-    // For custom amounts, we'll need a default price ID or handle this separately
-    // This depends on how your Stripe integration works for custom amounts
-    return '' // For custom amounts, this might be handled differently by CheckoutCampaignButton
-  }
+    // If we have a custom amount that matches a predefined amount, return its price ID
+    const numAmount = Number(customAmount)
+    if (!isNaN(numAmount) && numAmount >= 5) {
+      const matchingPriceId = getPriceIdForAmount(numAmount)
+      if (matchingPriceId) {
+        return matchingPriceId
+      }
+    }
 
+    // For true custom amounts, return empty string
+    return ''
+  }
   // Get the effective amount for checkout based on selection or custom input
   const getEffectiveAmount = (): number => {
     // If we have a selected option, use its price
