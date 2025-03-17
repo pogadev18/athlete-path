@@ -37,9 +37,8 @@ export default async function Home() {
     {
       /* TODO:
       - calculate stripe commisions and the platform comissions when showing the progress of the campaign
-      - create other cards for payments (1, 3, 5 EUR) or think about a custom amount together with stripe
-      - create an athelte page for the campaing
       - fix the html inside the FAQS on home page
+      - add tests for the payment process
       */
     }
 
