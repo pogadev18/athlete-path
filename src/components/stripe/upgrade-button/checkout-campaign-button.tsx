@@ -9,12 +9,16 @@ export function CheckoutCampaignButton({
   className,
   children,
   priceId,
-  athleteName
+  athleteName,
+  isDisabled,
+  customAmount
 }: {
   className?: string
   children: ReactNode
   priceId: string
   athleteName: string
+  isDisabled?: boolean
+  customAmount?: string
 }) {
   const { execute, isPending } = useServerAction(generateStripeActionForCampaign)
 
@@ -25,7 +29,7 @@ export function CheckoutCampaignButton({
         execute({ priceId, athleteName })
       }}
     >
-      <LoaderButton isLoading={isPending} className={className}>
+      <LoaderButton isLoading={isPending} className={className} disabled={isDisabled || isPending}>
         {children}
       </LoaderButton>
     </form>

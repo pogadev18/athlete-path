@@ -3,14 +3,13 @@ import Image from 'next/image'
 import { Button } from './ui/button'
 import clsx from 'clsx'
 
-import type { Athlete } from '@/app/(landing)/_sections/support-flow/steps/athletes-grid'
+import type { Athlete } from './support-flow/steps/athletes-grid'
 import { cn } from '@/lib/utils'
 import Link from 'next/link'
 import { CampaingProgress, CampaignHeader, CampaignDream, CampaignObjective, CampaignNeeds } from './campaign'
 
 type AthleteCardProps = {
   className?: string
-  onSelect: () => void
 } & Athlete
 
 export const AthleteCard: FC<AthleteCardProps> = ({
@@ -27,8 +26,7 @@ export const AthleteCard: FC<AthleteCardProps> = ({
   amountRaised,
   buttonText,
   camapaignRunning,
-  campaignId,
-  onSelect
+  campaignId
 }) => {
   const totalNeeded = needs.reduce((sum, need) => sum + need.amount, 0)
   const progressPercentage = Math.min((amountRaised / totalNeeded) * 100, 100)

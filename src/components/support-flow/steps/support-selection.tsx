@@ -1,10 +1,8 @@
 'use client'
 
 import { useState } from 'react'
-import { motion } from 'framer-motion'
 import { SupportOptionCard, type SupportOption } from '../components/support-option-card'
 import type { Athlete } from './athletes-grid'
-import { captureEvent } from '@/lib/posthog'
 import { CustomAmmountSelection } from '../components/custom-ammount-selection'
 import { AthleteAvatarProfile } from '../components/athlete-avatar-profile'
 import { env } from '@/env'
@@ -64,6 +62,10 @@ export const SupportSelection = ({ athlete, onBack, onContinue }: SupportSelecti
       return { message: 'Suma trebuie să fie mai mare decât 0', type: 'error' }
     }
 
+    if (numValue < 5) {
+      return { message: 'Suma minimă este de 5€', type: 'error' }
+    }
+
     if (numValue > 10000) {
       return {
         message: 'În prezent, acceptăm donații de maxim 10,000€',
@@ -89,28 +91,46 @@ export const SupportSelection = ({ athlete, onBack, onContinue }: SupportSelecti
       return
     }
 
-    const numValue = Number(value)
-
-    // Check if amount matches a package
-    const matchingPackage = getPackageForAmount(numValue)
-
-    if (matchingPackage) {
-      setSelectedOption(matchingPackage)
-      setCustomAmount(matchingPackage.price.toString())
-    } else {
-      setSelectedOption(null)
-      setCustomAmount(value)
+    // Empty input case - keep the card selected if any
+    if (value === '') {
+      setCustomAmount('')
+      setValidationError(null)
+      return
     }
 
+    const numValue = Number(value)
+
+    // Always update the custom amount first
+    setCustomAmount(value)
+
+    // Set validation error based on current value
     setValidationError(validateAmount(value))
+
+    // Handle the package matching logic
+    const matchingPackage = getPackageForAmount(numValue)
+
+    // When typing in custom input, prioritize it over card selection
+    if (matchingPackage) {
+      // Only automatically select a card if exact match is found
+      setSelectedOption(matchingPackage)
+    } else {
+      // If typing in custom input with a value that doesn't match any card,
+      // deselect any currently selected card
+      setSelectedOption(null)
+    }
   }
 
-  const isValid = (): boolean => {
-    if (selectedOption) return true
-    if (!customAmount) return false
-
-    const validation = validateAmount(customAmount)
-    return validation === null || validation.type === 'warning'
+  const handleOptionSelect = (option: SupportOption) => {
+    // Toggle selection: If the same option is clicked again, deselect it
+    if (selectedOption?.title === option.title) {
+      setSelectedOption(null)
+      setCustomAmount('') // Clear the amount when deselecting
+      setValidationError(null)
+    } else {
+      setSelectedOption(option)
+      setCustomAmount(option.price.toString())
+      setValidationError(null) // Clear any validation errors when selecting a predefined option
+    }
   }
 
   const getDisplayAmount = (): string => {
@@ -123,38 +143,50 @@ export const SupportSelection = ({ athlete, onBack, onContinue }: SupportSelecti
     return '0'
   }
 
-  const calculateProgressInfo = () => {
-    const totalNeeded = athlete.needs.reduce((acc, need) => acc + need.amount, 0)
-    const contributionAmount = selectedOption?.price || Number(customAmount) || 0
-    const newAmount = athlete.amountRaised + contributionAmount
-    const currentProgressPercent = Math.round((athlete.amountRaised / totalNeeded) * 100)
-    const newProgressPercent = Math.round((newAmount / totalNeeded) * 100)
-    const difference = newProgressPercent - currentProgressPercent
-    const overflowAmount = newAmount - totalNeeded
-
-    return {
-      newProgressPercent,
-      currentProgressPercent,
-      difference,
-      overflowAmount: overflowAmount > 0 ? Math.round(overflowAmount) : 0,
-      isOverflow: newAmount > totalNeeded
+  // Determine if the button should be disabled
+  const isButtonDisabled = (): boolean => {
+    // If there's a validation error of type 'error', disable the button
+    if (validationError && validationError.type === 'error') {
+      return true
     }
+
+    // If we have a selected package, button should be enabled
+    if (selectedOption) {
+      return false
+    }
+
+    // If custom amount is entered but no package is selected, check if the amount is valid
+    if (customAmount) {
+      const numAmount = Number(customAmount)
+      return isNaN(numAmount) || numAmount < 5
+    }
+
+    // If nothing is selected and no custom amount, disable the button
+    return true
   }
 
-  const handleContinue = async () => {
-    if (isValid()) {
-      onContinue(selectedOption, selectedOption?.price || Number(customAmount))
-
-      if (customAmount) {
-        await captureEvent('support_amount_selected', {
-          actionType: 'click',
-          component: 'support_selection',
-          customAmount,
-          step: 2,
-          description: 'User selected a custom amount from the input'
-        })
-      }
+  // Get the price ID for checkout based on selection or custom amount
+  const getCheckoutPriceId = (): string => {
+    // If we have a selected option with a priceId, use that
+    if (selectedOption?.priceId) {
+      return selectedOption.priceId
     }
+
+    // For custom amounts, we'll need a default price ID or handle this separately
+    // This depends on how your Stripe integration works for custom amounts
+    return '' // For custom amounts, this might be handled differently by CheckoutCampaignButton
+  }
+
+  // Get the effective amount for checkout based on selection or custom input
+  const getEffectiveAmount = (): number => {
+    // If we have a selected option, use its price
+    if (selectedOption) {
+      return selectedOption.price
+    }
+
+    // Otherwise, use the custom amount if valid
+    const numAmount = Number(customAmount)
+    return !isNaN(numAmount) ? numAmount : 0
   }
 
   return (
@@ -162,7 +194,7 @@ export const SupportSelection = ({ athlete, onBack, onContinue }: SupportSelecti
       {/* Fixed Header */}
       <div className="sticky top-0 bg-white py-5 border-b">
         <div className="w-full text-right">
-          <span className="text-sm">Pasul 1 din 3</span>
+          <span className="text-sm">Pasul 1 din 2</span>
         </div>
 
         {/* Athlete Mini Profile */}
@@ -172,65 +204,6 @@ export const SupportSelection = ({ athlete, onBack, onContinue }: SupportSelecti
           name={athlete.name}
           sport={athlete.sport}
         />
-
-        {/* Progress Bar */}
-        <div className="mt-8">
-          <div className="flex justify-between mb-1">
-            <p>Progres</p>
-            <span className="text-orange-700">
-              {(() => {
-                const { isOverflow, newProgressPercent } = calculateProgressInfo()
-                if (isOverflow) {
-                  return 'Mai mult de 100%'
-                }
-                return `${newProgressPercent}%`
-              })()}{' '}
-            </span>
-          </div>
-
-          <div className="h-2 bg-gray-200 rounded-full overflow-hidden">
-            {/* Original progress */}
-            <div
-              className="h-full bg-orange-700 transition-all duration-500"
-              style={{
-                width: `${Math.round((athlete.amountRaised / athlete.needs.reduce((acc, need) => acc + need.amount, 0)) * 100)}%`
-              }}
-            />
-            {/* Preview progress */}
-            {calculateProgressInfo().difference > 0 && validationError?.type !== 'error' && (
-              <motion.div
-                initial={{ width: 0 }}
-                animate={{ width: `${calculateProgressInfo().difference}%` }}
-                transition={{ duration: 0.5 }}
-                className="h-full bg-orange-400 -mt-2"
-                style={{
-                  marginLeft: `${Math.round((athlete.amountRaised / athlete.needs.reduce((acc, need) => acc + need.amount, 0)) * 100)}%`
-                }}
-              />
-            )}
-          </div>
-
-          {/* Amount details */}
-          <p className="flex justify-between mt-2">
-            <span>{athlete.amountRaised.toLocaleString()}€ strânși</span>
-            <span className="whitespace-nowrap">
-              din {athlete.needs.reduce((acc, need) => acc + need.amount, 0).toLocaleString()}€
-            </span>
-          </p>
-
-          {/* Progress preview message */}
-          {calculateProgressInfo().difference > 0 && validationError?.type !== 'error' && (
-            <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="text-orange-700 mt-2">
-              {(() => {
-                const { isOverflow, overflowAmount, difference } = calculateProgressInfo()
-                if (isOverflow) {
-                  return `Cu susținerea ta se atinge target-ul + încă ${overflowAmount.toLocaleString()}€ peste.`
-                }
-                return `+${difference}% cu susținerea ta.`
-              })()}
-            </motion.p>
-          )}
-        </div>
       </div>
 
       {/* Scrollable Content */}
@@ -256,7 +229,7 @@ export const SupportSelection = ({ athlete, onBack, onContinue }: SupportSelecti
                 key={option.title}
                 option={option}
                 isSelected={selectedOption?.title === option.title}
-                onSelect={setSelectedOption}
+                onSelect={handleOptionSelect}
               />
             ))}
           </div>
@@ -276,7 +249,9 @@ export const SupportSelection = ({ athlete, onBack, onContinue }: SupportSelecti
       <div className="sticky bottom-0 px-6 py-5 bg-white border-t border-gray-300">
         <CheckoutCampaignButton
           athleteName={athlete.name}
-          priceId={selectedOption?.priceId!}
+          priceId={getCheckoutPriceId()}
+          isDisabled={isButtonDisabled()}
+          customAmount={getEffectiveAmount().toString()}
           className="w-full bg-orange-500 hover:bg-orange-600 text-white disabled:bg-gray-300"
         >
           Continuă cu {getDisplayAmount()}€

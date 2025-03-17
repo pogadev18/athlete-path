@@ -20,28 +20,23 @@ export type Athlete = {
   campaignId?: string
 }
 
-type AthletesGridProps = {
-  onAthleteSelect: (athlete: Athlete) => void
-}
-
-export const AthletesGrid: FC<AthletesGridProps> = ({ onAthleteSelect }) => {
+export const AthletesGrid = () => {
   return (
     <>
-      <h2 className="text-4xl my-20 leading-snug">Campanii active</h2>
+      <h2 className="text-4xl mt-10 leading-snug">Campanii active</h2>
 
       <div className="flex flex-col my-10">
         {ACTIVE_ATHLETES.map((athlete, index) => (
-          <AthleteCard key={index} {...athlete} campaignId={athlete.campaignId} camapaignRunning onSelect={() => onAthleteSelect(athlete)} />
+          <AthleteCard key={index} {...athlete} campaignId={athlete.campaignId} camapaignRunning />
         ))}
       </div>
       <hr />
-      <h2 className="text-4xl mt-10 mb-20 leading-snug">Campanii viitoare</h2>
+      <h2 className="text-4xl mt-10 leading-snug">Campanii viitoare</h2>
       <div className="flex flex-col my-10">
         {COMING_SOON_ATHLETES.map((athlete, index) => (
           <AthleteCard
             key={index}
             {...athlete}
-            onSelect={() => onAthleteSelect(athlete)}
             camapaignRunning={false}
             className={cn('', {
               'select-none opacity-30 cursor-not-allowed pointer-events-none': !athlete.camapaignRunning

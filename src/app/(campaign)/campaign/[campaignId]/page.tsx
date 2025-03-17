@@ -7,30 +7,24 @@ const getMockCampaignData = (campaignId: string) => {
 }
 
 export default function CampaignPage(props: { params: { campaignId: string } }) {
-  const campaignData = getMockCampaignData(props.params.campaignId)
+  const campaignAthlete = getMockCampaignData(props.params.campaignId)
 
-  if (!campaignData) {
+  if (!campaignAthlete) {
     return <div>Campaign not found</div>
   }
 
-  const totalNeeded = campaignData.needs.reduce((sum, need) => sum + need.amount, 0)
-  const progressPercentage = Math.min((campaignData.amountRaised / totalNeeded) * 100, 100)
+  const totalNeeded = campaignAthlete.needs.reduce((sum, need) => sum + need.amount, 0)
+  const progressPercentage = Math.min((campaignAthlete.amountRaised / totalNeeded) * 100, 100)
 
   return (
     <div className="container py-10 m:py-16 m:max-w-[1000px] mx-auto">
       {/* Hero Section */}
       <HeroCampaign
-        athleteName={campaignData.name}
-        age={campaignData.age}
-        sport={campaignData.sport}
-        objective={campaignData.objective}
-        image={campaignData.imageSrc}
-        progressPercentage={progressPercentage}
-        amountRaised={campaignData.amountRaised}
-        targetAmount={totalNeeded}
+        athlete={campaignAthlete}
         supporters={0}
-        dream={campaignData.dream}
         daysRemaining={12}
+        totalNeeded={totalNeeded}
+        progressPercentage={progressPercentage}
       />
 
       {/* Tabs Navigation */}

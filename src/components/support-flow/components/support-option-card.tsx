@@ -34,19 +34,25 @@ export const SupportOptionCard = ({ option, isSelected, onSelect }: SupportOptio
 
   return (
     <motion.div
-      whileHover={{ scale: 1.0 }}
       whileTap={{ scale: 0.98 }}
       onClick={handleOnClick}
       className={`
-        cursor-pointer rounded-xl p-4 py-10
+        relative cursor-pointer rounded-xl p-4 py-10
         transition-all duration-75 ease-in-out
         ${
           isSelected
-            ? 'bg-orange-50 border-2 border-orange-500'
+            ? 'bg-orange-50 border-2 border-orange-500 shadow-md'
             : 'bg-white border border-gray-200 hover:border-orange-200 hover:shadow-md'
         }
       `}
     >
+      {/* Selected indicator */}
+      {isSelected && (
+        <div className="absolute top-3 right-3 w-6 h-6 bg-orange-500 rounded-full flex items-center justify-center">
+          <Check className="w-4 h-4 text-white" />
+        </div>
+      )}
+
       {/* Title */}
       <h3 className="text-2xl font-bold">{option.title}</h3>
 
@@ -58,14 +64,17 @@ export const SupportOptionCard = ({ option, isSelected, onSelect }: SupportOptio
       {/* Benefits */}
       <ul className="space-y-4">
         {option.benefits.map((benefit, index) => (
-          <li key={index} className="flex items-center gap-2">
-            <div className="rounded-full bg-orange-100 p-1">
-              <Check className="w-4 h-4 text-orange-600" />
+          <li key={index} className="flex items-start gap-2">
+            <div className={`rounded-full p-1 ${isSelected ? 'bg-orange-200' : 'bg-orange-100'}`}>
+              <Check className={`w-4 h-4 ${isSelected ? 'text-orange-600' : 'text-orange-500'}`} />
             </div>
             <span className="text-sm block text-left">{benefit}</span>
           </li>
         ))}
       </ul>
+
+      {/* Bottom selected indicator/message - optional enhancement */}
+      {isSelected && <div className="mt-4 text-center text-sm font-medium text-orange-600">Opțiune selectată</div>}
     </motion.div>
   )
 }
