@@ -220,7 +220,7 @@ export const FAQS_MVP = {
     },
     {
       question: 'Care este suma minimă cu care pot susține un sportiv?',
-      answer: `Nu există o sumă minimă. Poți susține cu orice sumă dorești.`
+      answer: `Suma minimă de susținere este de 5 EUR.`
     },
     {
       question: 'Ce beneficii primesc ca susținător?',

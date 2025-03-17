@@ -23,13 +23,13 @@ export default function CampaignPage(props: { params: { campaignId: string } }) 
         athleteName={campaignData.name}
         age={campaignData.age}
         sport={campaignData.sport}
-        club={campaignData.club}
         objective={campaignData.objective}
         image={campaignData.imageSrc}
         progressPercentage={progressPercentage}
         amountRaised={campaignData.amountRaised}
         targetAmount={totalNeeded}
         supporters={0}
+        dream={campaignData.dream}
         daysRemaining={12}
       />
 

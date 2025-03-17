@@ -1,5 +1,4 @@
 import React, { FC } from 'react'
-import { Dot } from 'lucide-react'
 import Image from 'next/image'
 import { Button } from './ui/button'
 import clsx from 'clsx'
@@ -7,8 +6,7 @@ import clsx from 'clsx'
 import type { Athlete } from '@/app/(landing)/_sections/support-flow/steps/athletes-grid'
 import { cn } from '@/lib/utils'
 import Link from 'next/link'
-import { CampaingProgress } from './campaign/campaing-progress'
-import { CampaignObjective } from './campaign/campaign-objective'
+import { CampaingProgress, CampaignHeader, CampaignDream, CampaignObjective, CampaignNeeds } from './campaign'
 
 type AthleteCardProps = {
   className?: string
@@ -47,17 +45,11 @@ export const AthleteCard: FC<AthleteCardProps> = ({
         <div className="p-4 s:p-6 w-full m:w-3/5">
           {/* Header */}
           <div className="mb-4">
-            <h3 className="text-lg s:text-xl l:text-2xl mb-2">
-              {name} <span className="">| {age} ani</span>
-            </h3>
-            <p className="text-orange-700 mt-1 text-sm s:text-base">
-              {sport}
-              {specialty && <span> • {specialty}</span>}
-            </p>
+            <CampaignHeader name={name} age={age} sport={sport} specialty={specialty} />
           </div>
 
           {/* Dream Quote */}
-          <blockquote className="italic mb-4 text-sm s:text-base">"{dream}"</blockquote>
+          <CampaignDream dream={dream} />
 
           {/* Divider */}
           <div className="border-t border-gray-300 my-4"></div>
@@ -67,17 +59,7 @@ export const AthleteCard: FC<AthleteCardProps> = ({
 
           {/* Needs */}
           <div className="space-y-2 mb-6">
-            {needs.map((need, index) => (
-              <div key={index} className="text-[18px] flex text-left">
-                <span className="text-orange-700">
-                  <Dot />
-                </span>
-                <p className="flex justify-between w-full">
-                  <span>{need.title}</span>
-                  <span>{need.amount}€</span>
-                </p>
-              </div>
-            ))}
+            <CampaignNeeds needs={needs} />
           </div>
 
           {/* Progress Section */}
