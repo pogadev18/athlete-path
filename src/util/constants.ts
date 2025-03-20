@@ -36,7 +36,8 @@ export const COMING_SOON_ATHLETES = [
     ],
     amountRaised: 0,
     buttonText: 'Susține performanța Alexandrei',
-    camapaignRunning: false
+    camapaignRunning: false,
+    campaignId: 'alexandra-hudea'
   },
   {
     name: 'Pleș Maia',
@@ -52,7 +53,8 @@ export const COMING_SOON_ATHLETES = [
     ],
     amountRaised: 0,
     buttonText: 'Susține performanța Maiei',
-    camapaignRunning: false
+    camapaignRunning: false,
+    campaignId: 'ples-maia'
   },
   {
     name: 'Alexandru Cernea',

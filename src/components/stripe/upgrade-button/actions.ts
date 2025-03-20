@@ -66,7 +66,8 @@ const campaignSchema = z
       ])
       .optional(),
     athleteName: z.string(),
-    customAmount: z.string().optional()
+    customAmount: z.string().optional(),
+    campaignId: z.string()
   })
   .refine(
     (data) => {
@@ -82,7 +83,7 @@ const campaignSchema = z
 export const generateStripeActionForCampaign = unauthenticatedAction
   .createServerAction()
   .input(campaignSchema)
-  .handler(async ({ input: { priceId, athleteName, customAmount } }) => {
+  .handler(async ({ input: { priceId, athleteName, customAmount, campaignId } }) => {
     console.log('🔍 Server Action Started:', { priceId, athleteName, customAmount })
 
     if (!athleteName) {
@@ -179,12 +180,14 @@ export const generateStripeActionForCampaign = unauthenticatedAction
         payment_intent_data: {
           metadata: {
             athleteName,
-            customAmount: customAmount || undefined
+            customAmount: customAmount || undefined,
+            campaignId
           }
         },
         metadata: {
           athleteName,
-          customAmount: customAmount || undefined
+          customAmount: customAmount || undefined,
+          campaignId
         }
       }
 

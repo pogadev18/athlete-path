@@ -17,7 +17,7 @@ export type Athlete = {
   amountRaised: number
   buttonText: string
   camapaignRunning?: boolean
-  campaignId?: string
+  campaignId: string
 }
 
 export const AthletesGrid = () => {
@@ -38,6 +38,7 @@ export const AthletesGrid = () => {
             key={index}
             {...athlete}
             camapaignRunning={false}
+            campaignId={athlete.campaignId as string}
             className={cn('', {
               'select-none opacity-30 cursor-not-allowed pointer-events-none': !athlete.camapaignRunning
             })}

@@ -1,5 +1,5 @@
 import { HeroCampaign } from './components/hero-campaign'
-import { CampaignTabs, StoryTab, ObjectivesTab, ResourcesTab, SupportersTab } from './components/campaign-tabs'
+// import { CampaignTabs, StoryTab, ObjectivesTab, ResourcesTab, SupportersTab } from './components/campaign-tabs'
 import { ACTIVE_ATHLETES } from '@/util/constants'
 
 const getMockCampaignData = (campaignId: string) => {
