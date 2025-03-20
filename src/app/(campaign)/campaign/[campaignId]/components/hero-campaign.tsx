@@ -4,9 +4,13 @@ import { useState } from 'react'
 import Image from 'next/image'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
-import { CampaingProgress } from '@/components/campaign/campaing-progress'
-import { CampaignObjective } from '@/components/campaign/campaign-objective'
-import { CampaignDream, CampaignHeader, CampaignStats } from '@/components/campaign'
+import {
+  CampaignDream,
+  CampaignHeader,
+  CampaignStats,
+  CampaignProgress,
+  CampaignObjective
+} from '@/components/campaign'
 import type { Athlete } from '@/components/support-flow/steps/athletes-grid'
 
 import { captureEvent } from '@/lib/posthog'
@@ -95,7 +99,7 @@ export const HeroCampaign: React.FC<HeroCampaignProps> = ({
                   <CampaignObjective objective={objective} />
                 </div>
 
-                <CampaingProgress
+                <CampaignProgress
                   amountRaised={amountRaised}
                   progressPercentage={progressPercentage}
                   totalNeeded={totalNeeded}
