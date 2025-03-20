@@ -44,6 +44,19 @@ export function CampaignProgressContainer({
     )
   }
 
+  const finalData = data && data[0]
+
+  if (!finalData) {
+    return (
+      <CampaignProgress
+        progressPercentage={0}
+        amountRaised={0}
+        totalNeeded={totalNeeded}
+        daysRemaining={daysRemaining}
+      />
+    )
+  }
+
   // Show error state
   if (error) {
     console.error('Error loading campaign progress:', error)
@@ -59,13 +72,20 @@ export function CampaignProgressContainer({
   }
 
   // If we have data, render the progress component
+
+  /*
+  TODO:
+  - check why data retursn an array
+  - check Claude AI implemention for the Stripe webhook and revalidateTag (the last conversation in the Athlete Path Technical / Architecture project)
+  - use the container instead of the campaing progress
+*/
   return (
     <CampaignProgress
-      progressPercentage={data?.progressPercentage || 0}
-      amountRaised={data?.amountRaised || 0}
+      progressPercentage={finalData.progressPercentage || 0}
+      amountRaised={finalData.amountRaised || 0}
       totalNeeded={totalNeeded}
-      netAmountForAthlete={data?.netAmountForAthlete}
-      supporterCount={data?.supporterCount}
+      netAmountForAthlete={finalData.netAmountForAthlete}
+      supporterCount={finalData.supporterCount}
       daysRemaining={daysRemaining}
       showNetAmount={showNetAmount}
     />
