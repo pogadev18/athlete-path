@@ -8,7 +8,7 @@ import {
   CampaignDream,
   CampaignHeader,
   CampaignStats,
-  CampaignProgress,
+  CampaignProgressContainer,
   CampaignObjective
 } from '@/components/campaign'
 import type { Athlete } from '@/components/support-flow/steps/athletes-grid'
@@ -22,10 +22,7 @@ import { SupportSelection } from '@/components/support-flow/steps/support-select
 
 type HeroCampaignProps = {
   athlete: Athlete
-  supporters: number
   totalNeeded: number
-  daysRemaining: number
-  progressPercentage: number
 }
 
 export type SelectedAthlete = {
@@ -38,14 +35,8 @@ export type SelectedAthlete = {
   paymentMethod?: 'card' | 'paypal'
 }
 
-export const HeroCampaign: React.FC<HeroCampaignProps> = ({
-  athlete,
-  supporters,
-  daysRemaining,
-  totalNeeded,
-  progressPercentage
-}) => {
-  const { name, age, sport, dream, objective, amountRaised, imageSrc } = athlete
+export const HeroCampaign: React.FC<HeroCampaignProps> = ({ athlete, totalNeeded }) => {
+  const { name, age, sport, dream, objective, imageSrc } = athlete
   const [selectedAthlete, setSelectedAthlete] = useState<SelectedAthlete | null>(null)
 
   const renderContent = () => {
@@ -99,13 +90,9 @@ export const HeroCampaign: React.FC<HeroCampaignProps> = ({
                   <CampaignObjective objective={objective} />
                 </div>
 
-                <CampaignProgress
-                  amountRaised={amountRaised}
-                  progressPercentage={progressPercentage}
-                  totalNeeded={totalNeeded}
-                />
+                <CampaignProgressContainer campaignId={athlete.campaignId} totalNeeded={totalNeeded} showNetAmount />
 
-                <CampaignStats supporters={supporters} daysRemaining={daysRemaining} />
+                <CampaignStats supporters={2} daysRemaining={12} />
 
                 <Button
                   className={

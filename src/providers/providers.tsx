@@ -4,13 +4,15 @@ import posthog from 'posthog-js'
 import { PostHogProvider } from 'posthog-js/react'
 import { ReactNode, useEffect, useState } from 'react'
 import { RootProvider } from 'fumadocs-ui/provider'
-
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { env } from '@/env'
 import { CookieConsent } from '@/components/cookie-consent'
 import { getPostHogConfig } from '@/lib/posthog'
 
 // Constants for local storage
 const CONSENT_KEY = 'analytics-consent'
+
+const queryClient = new QueryClient()
 
 function initializePostHog() {
   const config = getPostHogConfig()
@@ -75,7 +77,13 @@ export function Providers({ children }: { children: ReactNode }) {
     <RootProvider>
       {/* The modal will block interaction until a choice is made */}
       {showConsent && <CookieConsent onAccept={handleAccept} onDecline={handleDecline} />}
-      {hasConsent ? <PostHogProvider client={posthog}>{children}</PostHogProvider> : children}
+      {hasConsent ? (
+        <PostHogProvider client={posthog}>
+          <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>
+        </PostHogProvider>
+      ) : (
+        children
+      )}
     </RootProvider>
   )
 }

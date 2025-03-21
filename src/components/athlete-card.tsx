@@ -6,7 +6,7 @@ import clsx from 'clsx'
 import type { Athlete } from './support-flow/steps/athletes-grid'
 import { cn } from '@/lib/utils'
 import Link from 'next/link'
-import { CampaignProgress, CampaignHeader, CampaignDream, CampaignObjective, CampaignNeeds } from './campaign'
+import { CampaignProgressContainer, CampaignHeader, CampaignDream, CampaignObjective, CampaignNeeds } from './campaign'
 
 type AthleteCardProps = {
   className?: string
@@ -23,13 +23,11 @@ export const AthleteCard: FC<AthleteCardProps> = ({
   imageAlt,
   objective,
   needs,
-  amountRaised,
   buttonText,
   camapaignRunning,
   campaignId
 }) => {
   const totalNeeded = needs.reduce((sum, need) => sum + need.amount, 0)
-  const progressPercentage = Math.min((amountRaised / totalNeeded) * 100, 100)
 
   return (
     <div className={cn('bg-white rounded-xl shadow-md overflow-hidden w-full mb-8 max-w-5xl mx-auto', className)}>
@@ -61,11 +59,7 @@ export const AthleteCard: FC<AthleteCardProps> = ({
           </div>
 
           {/* Progress Section */}
-          <CampaignProgress
-            amountRaised={amountRaised}
-            progressPercentage={progressPercentage}
-            totalNeeded={totalNeeded}
-          />
+          <CampaignProgressContainer campaignId={campaignId} totalNeeded={totalNeeded} />
 
           {/* Button */}
           <Button

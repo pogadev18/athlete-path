@@ -2,7 +2,7 @@
 
 import { useQuery, keepPreviousData } from '@tanstack/react-query'
 import { CampaignProgress } from './campaing-progress'
-import { getCampaignProgress } from '../stripe/campaign-service/actions'
+import { getCampaignProgress } from '../stripe/campaign-service'
 
 type CampaignProgressContainerProps = {
   campaignId: string
@@ -17,18 +17,18 @@ export function CampaignProgressContainer({
   totalNeeded,
   daysRemaining,
   showNetAmount = true,
-  refetchInterval = 300000 // 5 minutes by default
+  refetchInterval = 300000
 }: CampaignProgressContainerProps) {
   async function fetchCampaignProgressAction(campaignId: string, totalNeeded: number) {
     try {
-      return await getCampaignProgress({ campaignId, totalNeeded })
+      return await getCampaignProgress(campaignId, totalNeeded)
     } catch (error) {
       console.error('Error in fetchCampaignProgressAction:', error)
       throw new Error('Failed to fetch campaign progress')
     }
   }
 
-  const { data, isLoading, error, isPlaceholderData } = useQuery({
+  const { data, isLoading, error } = useQuery({
     queryKey: ['campaignProgress', campaignId],
     queryFn: () => fetchCampaignProgressAction(campaignId, totalNeeded),
     refetchInterval: refetchInterval,
@@ -44,9 +44,7 @@ export function CampaignProgressContainer({
     )
   }
 
-  const finalData = data && data[0]
-
-  if (!finalData) {
+  if (!data) {
     return (
       <CampaignProgress
         progressPercentage={0}
@@ -74,18 +72,18 @@ export function CampaignProgressContainer({
   // If we have data, render the progress component
 
   /*
-  TODO:
-  - check why data retursn an array
+  TODO: 
+  - check why data returns an array
   - check Claude AI implemention for the Stripe webhook and revalidateTag (the last conversation in the Athlete Path Technical / Architecture project)
   - use the container instead of the campaing progress
 */
   return (
     <CampaignProgress
-      progressPercentage={finalData.progressPercentage || 0}
-      amountRaised={finalData.amountRaised || 0}
+      progressPercentage={data.progressPercentage || 0}
+      amountRaised={data.amountRaised || 0}
       totalNeeded={totalNeeded}
-      netAmountForAthlete={finalData.netAmountForAthlete}
-      supporterCount={finalData.supporterCount}
+      netAmountForAthlete={data.netAmountForAthlete}
+      supporterCount={data.supporterCount}
       daysRemaining={daysRemaining}
       showNetAmount={showNetAmount}
     />

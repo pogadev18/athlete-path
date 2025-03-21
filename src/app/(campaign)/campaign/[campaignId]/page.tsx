@@ -14,18 +14,11 @@ export default function CampaignPage(props: { params: { campaignId: string } }) 
   }
 
   const totalNeeded = campaignAthlete.needs.reduce((sum, need) => sum + need.amount, 0)
-  const progressPercentage = Math.min((campaignAthlete.amountRaised / totalNeeded) * 100, 100)
 
   return (
     <div className="container py-10 m:py-16 m:max-w-[1000px] mx-auto">
-      {/* Hero Section */}
-      <HeroCampaign
-        athlete={campaignAthlete}
-        supporters={0}
-        daysRemaining={12}
-        totalNeeded={totalNeeded}
-        progressPercentage={progressPercentage}
-      />
+      <h1 className="text-4xl font-bold mb-6">Campanie {campaignAthlete.name}</h1>
+      <HeroCampaign athlete={campaignAthlete} totalNeeded={totalNeeded} />
 
       {/* Tabs Navigation */}
       {/* <CampaignTabs campaignId={campaignData.id}> */}
