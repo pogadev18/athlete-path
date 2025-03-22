@@ -2,10 +2,12 @@
 
 import { useQuery, keepPreviousData } from '@tanstack/react-query'
 import { CampaignProgress } from './campaing-progress'
+import { CampaignProgressBarLoader } from './campaign-progress-bar-loader'
 import { getCampaignProgress } from '../stripe/campaign-service'
 
 type CampaignProgressContainerProps = {
   campaignId: string
+  camapaignRunning: boolean
   totalNeeded: number
   daysRemaining?: number
   showNetAmount?: boolean
@@ -16,6 +18,7 @@ export function CampaignProgressContainer({
   campaignId,
   totalNeeded,
   daysRemaining,
+  camapaignRunning,
   showNetAmount = true,
   refetchInterval = 300000
 }: CampaignProgressContainerProps) {
@@ -29,6 +32,7 @@ export function CampaignProgressContainer({
   }
 
   const { data, isLoading, error } = useQuery({
+    enabled: camapaignRunning,
     queryKey: ['campaignProgress', campaignId],
     queryFn: () => fetchCampaignProgressAction(campaignId, totalNeeded),
     refetchInterval: refetchInterval,
@@ -37,11 +41,7 @@ export function CampaignProgressContainer({
   })
 
   if (isLoading && !data) {
-    return (
-      <div className="bg-orange-50/50 rounded-lg p-3 sm:p-4 text-sm mb-6 animate-pulse">
-        <div className="h-16"></div>
-      </div>
-    )
+    return <CampaignProgressBarLoader />
   }
 
   if (!data) {

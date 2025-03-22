@@ -5,6 +5,8 @@ import { PostHogProvider } from 'posthog-js/react'
 import { ReactNode, useEffect, useState } from 'react'
 import { RootProvider } from 'fumadocs-ui/provider'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
+import { ReactQueryDevtools } from '@tanstack/react-query-devtools'
+
 import { env } from '@/env'
 import { CookieConsent } from '@/components/cookie-consent'
 import { getPostHogConfig } from '@/lib/posthog'
@@ -12,7 +14,15 @@ import { getPostHogConfig } from '@/lib/posthog'
 // Constants for local storage
 const CONSENT_KEY = 'analytics-consent'
 
-const queryClient = new QueryClient()
+const queryClient = new QueryClient({
+  defaultOptions: {
+    queries: {
+      staleTime: 60 * 1000, // 1 minute
+      retry: 1,
+      refetchOnWindowFocus: false
+    }
+  }
+})
 
 function initializePostHog() {
   const config = getPostHogConfig()
@@ -24,7 +34,6 @@ function initializePostHog() {
       capture_pageleave: true,
       loaded: (posthog) => {
         // Enable debug mode for both local testing and development environment
-
         const isTestEnvironment = env.NEXT_PUBLIC_APP_ENV === 'development' || env.NEXT_PUBLIC_POSTHOG_TEST_MODE
 
         if (isTestEnvironment) {
@@ -75,15 +84,17 @@ export function Providers({ children }: { children: ReactNode }) {
 
   return (
     <RootProvider>
-      {/* The modal will block interaction until a choice is made */}
-      {showConsent && <CookieConsent onAccept={handleAccept} onDecline={handleDecline} />}
-      {hasConsent ? (
-        <PostHogProvider client={posthog}>
-          <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>
-        </PostHogProvider>
-      ) : (
-        children
-      )}
+      {/* IMPORTANT: Always provide the QueryClientProvider */}
+      <QueryClientProvider client={queryClient}>
+        {/* The modal will block interaction until a choice is made */}
+        {showConsent && <CookieConsent onAccept={handleAccept} onDecline={handleDecline} />}
+
+        {/* Only wrap with PostHogProvider if consent is given */}
+        {hasConsent ? <PostHogProvider client={posthog}>{children}</PostHogProvider> : children}
+
+        {/* Add React Query DevTools in development mode */}
+        {process.env.NODE_ENV === 'development' && <ReactQueryDevtools initialIsOpen={false} />}
+      </QueryClientProvider>
     </RootProvider>
   )
 }

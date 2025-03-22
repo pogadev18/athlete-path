@@ -16,7 +16,7 @@ export type Athlete = {
   needs: { title: string; amount: number }[]
   amountRaised: number
   buttonText: string
-  camapaignRunning?: boolean
+  camapaignRunning: boolean
   campaignId: string
 }
 

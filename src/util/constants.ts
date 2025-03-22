@@ -16,7 +16,8 @@ export const ACTIVE_ATHLETES = [
     ],
     amountRaised: 0,
     buttonText: 'Susține performanța lui Paul și Mircea',
-    campaignId: 'paul-mircea'
+    campaignId: 'paul-mircea',
+    camapaignRunning: true
   }
 ]
 

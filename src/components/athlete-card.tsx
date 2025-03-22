@@ -59,7 +59,11 @@ export const AthleteCard: FC<AthleteCardProps> = ({
           </div>
 
           {/* Progress Section */}
-          <CampaignProgressContainer campaignId={campaignId} totalNeeded={totalNeeded} />
+          <CampaignProgressContainer
+            camapaignRunning={camapaignRunning}
+            campaignId={campaignId}
+            totalNeeded={totalNeeded}
+          />
 
           {/* Button */}
           <Button

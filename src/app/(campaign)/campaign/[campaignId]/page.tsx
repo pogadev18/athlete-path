@@ -1,3 +1,4 @@
+import { redirect } from 'next/navigation'
 import { HeroCampaign } from './components/hero-campaign'
 // import { CampaignTabs, StoryTab, ObjectivesTab, ResourcesTab, SupportersTab } from './components/campaign-tabs'
 import { ACTIVE_ATHLETES } from '@/util/constants'
@@ -11,6 +12,10 @@ export default function CampaignPage(props: { params: { campaignId: string } }) 
 
   if (!campaignAthlete) {
     return <div>Campaign not found</div>
+  }
+
+  if (campaignAthlete.camapaignRunning === false) {
+    redirect('/')
   }
 
   const totalNeeded = campaignAthlete.needs.reduce((sum, need) => sum + need.amount, 0)

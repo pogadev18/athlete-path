@@ -90,7 +90,12 @@ export const HeroCampaign: React.FC<HeroCampaignProps> = ({ athlete, totalNeeded
                   <CampaignObjective objective={objective} />
                 </div>
 
-                <CampaignProgressContainer campaignId={athlete.campaignId} totalNeeded={totalNeeded} showNetAmount />
+                <CampaignProgressContainer
+                  camapaignRunning={athlete.camapaignRunning}
+                  campaignId={athlete.campaignId}
+                  totalNeeded={totalNeeded}
+                  showNetAmount
+                />
 
                 <CampaignStats supporters={2} daysRemaining={12} />
 
