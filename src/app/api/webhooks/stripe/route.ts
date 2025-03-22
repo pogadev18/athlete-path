@@ -64,6 +64,8 @@ export async function POST(req: Request) {
             await stripe.paymentIntents.update(session.payment_intent as string, {
               receipt_email: email
             })
+            revalidatePath(`/campaign/${campaignId}`)
+            revalidatePath(`/`)
           } catch (err) {
             console.error('❌ Failed to update PaymentIntent with receipt_email:', err)
           }

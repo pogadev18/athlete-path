@@ -22,11 +22,6 @@ export const getCampaignProgress = cache(
     }
 
     try {
-      // const paymentIntents = await stripe.paymentIntents.list({
-      //   limit: 100, // might need to adjust this
-      //   expand: ['data.latest_charge']
-      // })
-
       const campaignPaymentIntents = await stripe.paymentIntents.search({
         query: `metadata['campaignId']:'${campaignId}' AND status:'succeeded'`
       })
@@ -68,7 +63,8 @@ export const getCampaignProgress = cache(
       const netAmountForAthlete = amountRaised - platformFee
 
       // Calculate progress percentage, capped at 100%
-      const progressPercentage = Math.min((amountRaised / totalNeeded) * 100, 100)
+      const progressPercentage = Math.min((amountRaised / totalNeeded) * 100, 100) // -> "totalNeeded" represents the gross amount to raise
+      // const progressPercentage = Math.min((netAmountForAthlete / totalNeeded) * 100, 100) // -> "totalNeeded" represents what the athlete actually needs to receive
 
       // Count unique supporters (using email or customer ID if available)
       const supporterEmails = new Set()
@@ -76,10 +72,7 @@ export const getCampaignProgress = cache(
 
       for (const pi of campaignPaymentIntents.data) {
         const customer = pi.customer
-        // @ts-ignore
         const email = pi.receipt_email
-
-        console.log('email 2!!!', email)
 
         if (customer) supporterIds.add(customer)
         if (email) supporterEmails.add(email)

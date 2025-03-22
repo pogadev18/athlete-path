@@ -30,14 +30,7 @@ export function CampaignProgressWithData({
   }
 
   if (!data || error) {
-    return (
-      <CampaignProgress
-        progressPercentage={0}
-        amountRaised={0}
-        totalNeeded={totalNeeded}
-        daysRemaining={daysRemaining}
-      />
-    )
+    return <CampaignProgress progressPercentage={0} amountRaised={0} totalNeeded={totalNeeded} />
   }
 
   return (
@@ -46,8 +39,6 @@ export function CampaignProgressWithData({
       amountRaised={data.amountRaised || 0}
       totalNeeded={totalNeeded}
       netAmountForAthlete={data.netAmountForAthlete}
-      supporterCount={data.supporterCount}
-      daysRemaining={daysRemaining}
       showNetAmount={showNetAmount}
     />
   )

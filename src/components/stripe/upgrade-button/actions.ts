@@ -112,7 +112,7 @@ export const generateStripeActionForCampaign = unauthenticatedAction
         lineItems = [
           {
             price_data: {
-              currency: 'ron',
+              currency: 'eur',
               product_data: {
                 name: packageName,
                 description: `Susținere pentru ${athleteName}`
