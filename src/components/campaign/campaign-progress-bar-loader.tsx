@@ -27,12 +27,6 @@ export const CampaignProgressBarLoader = () => {
         <div className="h-3 w-40 bg-gray-200 rounded animate-pulse"></div>
         <div className="ml-1 h-3 w-3 bg-gray-200 rounded-full animate-pulse"></div>
       </div>
-
-      {/* Additional stats */}
-      <div className="flex justify-between mt-2">
-        <div className="h-3 w-20 bg-gray-200 rounded animate-pulse"></div>
-        <div className="h-3 w-20 bg-gray-200 rounded animate-pulse"></div>
-      </div>
     </div>
   )
 }

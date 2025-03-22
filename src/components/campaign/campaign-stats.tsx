@@ -10,7 +10,7 @@ export const CampaignStats: FC<CampaignStatsProps> = ({ daysRemaining, supporter
     <div className="flex justify-between items-center">
       <div className="flex items-center gap-2">
         <p className="font-bold">{supporters}</p>
-        <p>susținători</p>
+        <p>{supporters === 1 ? 'susținător' : 'susținători'}</p>
       </div>
       <div className="flex items-center gap-2">
         <p className="font-bold">{daysRemaining}</p>

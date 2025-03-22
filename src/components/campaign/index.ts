@@ -4,9 +4,8 @@ import { CampaignObjective } from './campaign-objective'
 import { CampaignProgress } from './campaing-progress'
 import { CampaignNeeds } from './campaign-needs'
 import { CampaignStats } from './campaign-stats'
-import { CampaignProgressContainer } from './campaign-progress-container'
 import { CampaignProgressBarLoader } from './campaign-progress-bar-loader'
-
+import { CampaignProgressWithData } from './campaign-progress-with-data'
 export {
   CampaignStats,
   CampaignDream,
@@ -14,6 +13,6 @@ export {
   CampaignObjective,
   CampaignProgress,
   CampaignNeeds,
-  CampaignProgressContainer,
-  CampaignProgressBarLoader
+  CampaignProgressBarLoader,
+  CampaignProgressWithData
 }

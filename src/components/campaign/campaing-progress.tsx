@@ -67,20 +67,6 @@ export const CampaignProgress: FC<CampaignProgressProps> = ({
           </TooltipProvider>
         </div>
       )}
-
-      {/* Additional stats */}
-      <div className="flex justify-between mt-2">
-        {supporterCount !== undefined && (
-          <div className="text-xs text-gray-600">
-            <span>{supporterCount} susținători</span>
-          </div>
-        )}
-        {daysRemaining !== undefined && (
-          <div className="text-xs text-gray-600">
-            <span>{daysRemaining} zile rămase</span>
-          </div>
-        )}
-      </div>
     </div>
   )
 }

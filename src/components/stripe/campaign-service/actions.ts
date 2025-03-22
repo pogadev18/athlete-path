@@ -22,17 +22,25 @@ export const getCampaignProgress = cache(
     }
 
     try {
-      const paymentIntents = await stripe.paymentIntents.list({
-        limit: 100, // might need to adjust this
-        expand: ['data.latest_charge']
+      // const paymentIntents = await stripe.paymentIntents.list({
+      //   limit: 100, // might need to adjust this
+      //   expand: ['data.latest_charge']
+      // })
+
+      const campaignPaymentIntents = await stripe.paymentIntents.search({
+        query: `metadata['campaignId']:'${campaignId}' AND status:'succeeded'`
       })
 
-      const campaignPaymentIntents = paymentIntents.data.filter(
-        (paymentIntent) => paymentIntent.metadata.campaignId === campaignId && paymentIntent.status === 'succeeded'
-      )
+      console.log('paymentIntents!!!', campaignPaymentIntents)
+
+      // const campaignPaymentIntents = paymentIntents.data.filter(
+      //   (paymentIntent) => paymentIntent.metadata.campaignId === campaignId && paymentIntent.status === 'succeeded'
+      // )
+
+      // console.log('campaignPaymentIntents', campaignPaymentIntents)
 
       // Calculate total amount (in EUR cents)
-      const totalAmountInCents = campaignPaymentIntents.reduce((sum, pi) => sum + pi.amount, 0)
+      const totalAmountInCents = campaignPaymentIntents.data.reduce((sum, pi) => sum + pi.amount, 0)
 
       // Calculate total amount in EUR
       const amountRaised = totalAmountInCents / 100
@@ -66,7 +74,7 @@ export const getCampaignProgress = cache(
       const supporterEmails = new Set()
       const supporterIds = new Set()
 
-      for (const pi of campaignPaymentIntents) {
+      for (const pi of campaignPaymentIntents.data) {
         const customer = pi.customer
         // @ts-ignore
         const email = pi.receipt_email

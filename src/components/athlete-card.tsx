@@ -6,7 +6,7 @@ import clsx from 'clsx'
 import type { Athlete } from './support-flow/steps/athletes-grid'
 import { cn } from '@/lib/utils'
 import Link from 'next/link'
-import { CampaignProgressContainer, CampaignHeader, CampaignDream, CampaignObjective, CampaignNeeds } from './campaign'
+import { CampaignHeader, CampaignDream, CampaignObjective, CampaignNeeds, CampaignProgressWithData } from './campaign'
 
 type AthleteCardProps = {
   className?: string
@@ -59,7 +59,7 @@ export const AthleteCard: FC<AthleteCardProps> = ({
           </div>
 
           {/* Progress Section */}
-          <CampaignProgressContainer
+          <CampaignProgressWithData
             camapaignRunning={camapaignRunning}
             campaignId={campaignId}
             totalNeeded={totalNeeded}

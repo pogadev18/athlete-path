@@ -52,6 +52,23 @@ export async function POST(req: Request) {
           revalidatePath(`/campaign/${campaignId}`)
           revalidatePath(`/`)
         }
+
+        if (
+          (session.payment_intent && session.customer_details && session.customer_details.email) ||
+          session.customer_email
+        ) {
+          try {
+            console.log('📧 Syncing receipt_email to PaymentIntent:', session.customer_email)
+            const email = session.customer_details?.email || session.customer_email
+
+            await stripe.paymentIntents.update(session.payment_intent as string, {
+              receipt_email: email
+            })
+          } catch (err) {
+            console.error('❌ Failed to update PaymentIntent with receipt_email:', err)
+          }
+        }
+
         break
       }
 
