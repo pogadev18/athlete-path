@@ -1,4 +1,3 @@
-import type { FC } from 'react'
 import { AthleteCard } from '@/components/athlete-card'
 import { cn } from '@/lib/utils'
 

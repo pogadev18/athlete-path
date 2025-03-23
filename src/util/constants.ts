@@ -1,23 +1,44 @@
 import { SquarePen, Video, Brush, Users, Trophy } from 'lucide-react'
 
+// export const ACTIVE_ATHLETES = [
+//   {
+//     name: 'Paul & Mircea Popoacă',
+//     imageSrc: '/paul_mircea.png',
+//     imageAlt: 'Paul și Mircea',
+//     club: 'Dinamo',
+//     age: '16',
+//     sport: 'Tennis',
+//     dream: 'Ne dorim să jucăm la un turneu ITF, pe lună, în străinătate, pentru acumulare de experiență și puncte.',
+//     objective: 'Participarea turnee ITF',
+//     needs: [
+//       { title: 'Deplasare la turneu', amount: 600 },
+//       { title: 'Cazare pentru turneu', amount: 1000 }
+//     ],
+//     amountRaised: 0,
+//     buttonText: 'Susține performanța lui Paul și Mircea',
+//     campaignId: 'paul-mircea',
+//     camapaignRunning: true
+//   }
+// ]
+
 export const ACTIVE_ATHLETES = [
   {
-    name: 'Paul & Mircea Popoacă',
-    imageSrc: '/paul_mircea.png',
-    imageAlt: 'Paul și Mircea',
-    club: 'Dinamo',
-    age: '16',
-    sport: 'Tennis',
-    dream: 'Ne dorim să jucăm la un turneu ITF, pe lună, în străinătate, pentru acumulare de experiență și puncte.',
-    objective: 'Participarea turnee ITF',
+    name: 'Alexandra Hudea',
+    imageSrc: '/alexandra_hudea.png',
+    imageAlt: 'Alexandra Hudea',
+    age: '18',
+    sport: 'Atletism',
+    // specialty: '100m & 200m',
+    dream: 'Vreau să ajung la Jocurile Olimpice și să câștig o medalie.',
+    objective: 'Calificare Campionat European U20',
     needs: [
-      { title: 'Deplasare la turneu', amount: 600 },
-      { title: 'Cazare pentru turneu', amount: 1000 }
+      { title: 'Pregătire specializată', amount: 400 },
+      { title: 'Pantofi alergare pistă', amount: 350 }
     ],
     amountRaised: 0,
-    buttonText: 'Susține performanța lui Paul și Mircea',
-    campaignId: 'paul-mircea',
-    camapaignRunning: true
+    buttonText: 'Susține performanța Alexandrei',
+    camapaignRunning: true,
+    campaignId: 'alexandra-hudea'
   }
 ]
 

@@ -1,6 +1,5 @@
 import React, { FC } from 'react'
 import { InfoIcon } from 'lucide-react'
-// Remove unused import: import { is } from 'drizzle-orm'
 
 type CampaignProgressProps = {
   progressPercentage: number
@@ -35,7 +34,7 @@ export const CampaignProgress: FC<CampaignProgressProps> = ({
       <div className="flex justify-between mb-2">
         <p>Progres</p>
         <div className="flex items-center">
-          <span className="text-orange-700">{boundedProgress.toFixed(0)}%</span>
+          <span className="text-orange-700">{boundedProgress.toFixed(2)}%</span>
         </div>
       </div>
 
@@ -55,7 +54,7 @@ export const CampaignProgress: FC<CampaignProgressProps> = ({
 
       {/* Net amount - always visible */}
       {!isOnHomePage && showNetAmount && netAmountForAthlete !== undefined && (
-        <div className="mt-3 text-xs border-t pt-2 border-gray-200">
+        <div className="mt-3 text-[13px] border-t pt-2 border-gray-200">
           {/* Net amount with icon */}
           <div className="flex items-center gap-1 text-gray-700 mb-1">
             <InfoIcon className="h-3.5 w-3.5" />

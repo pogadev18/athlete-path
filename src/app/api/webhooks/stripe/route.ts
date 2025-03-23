@@ -36,8 +36,8 @@ export async function POST(req: Request) {
           console.log(`💰 Amount: ${paymentIntent.amount / 100} ${paymentIntent.currency.toUpperCase()}`)
 
           // Invalidate any cached data for this campaign to refresh the UI
-          revalidatePath(`/campaign/${campaignId}`)
-          revalidatePath(`/`)
+          // revalidatePath(`/campaign/${campaignId}`)
+          // revalidatePath(`/`)
         }
         break
       }
@@ -49,8 +49,8 @@ export async function POST(req: Request) {
 
         if (campaignId) {
           console.log(`✅ Checkout completed for campaign: ${campaignId}`)
-          revalidatePath(`/campaign/${campaignId}`)
-          revalidatePath(`/`)
+          // revalidatePath(`/campaign/${campaignId}`)
+          // revalidatePath(`/`)
         }
 
         if (

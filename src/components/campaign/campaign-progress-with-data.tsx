@@ -20,6 +20,7 @@ export function CampaignProgressWithData({
   showNetAmount = true,
   isOnHomePage = true
 }: CampaignProgressWithDataProps) {
+  // Use the enhanced hook with refresh capability
   const { data, isLoading, error } = useCampaignProgress(campaignId, totalNeeded, {
     enabled: camapaignRunning,
     refetchInterval: 300000,
@@ -40,6 +41,7 @@ export function CampaignProgressWithData({
       amountRaised={data.amountRaised || 0}
       totalNeeded={totalNeeded}
       netAmountForAthlete={data.netAmountForAthlete}
+      supporterCount={data.supporterCount}
       showNetAmount={showNetAmount}
       isOnHomePage={isOnHomePage}
     />
