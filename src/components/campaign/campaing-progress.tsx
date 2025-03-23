@@ -63,13 +63,13 @@ export const CampaignProgress: FC<CampaignProgressProps> = ({
           </div>
 
           {/* Always visible explanation */}
-          <p className="text-gray-600 ml-4">
+          <p className="text-gray-700 ml-4">
             Această sumă reprezintă ce primește sportivul după deducerea comisionului platformei (
             {platformFeePercentage}%).
           </p>
 
           {/* Progress calculation explanation - always visible */}
-          <p className="text-gray-600 mt-1 ml-4">
+          <p className="text-gray-700 mt-1 ml-4">
             Progresul arată raportul dintre suma netă ({netAmountForAthlete.toLocaleString()}€) și obiectivul
             sportivului ({totalNeeded.toLocaleString()}€).
           </p>
