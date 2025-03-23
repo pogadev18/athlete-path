@@ -10,14 +10,15 @@ type CampaignProgressWithDataProps = {
   camapaignRunning?: boolean
   daysRemaining?: number
   showNetAmount?: boolean
+  isOnHomePage?: boolean
 }
 
 export function CampaignProgressWithData({
   campaignId,
   totalNeeded,
   camapaignRunning = true,
-  daysRemaining,
-  showNetAmount = true
+  showNetAmount = true,
+  isOnHomePage = true
 }: CampaignProgressWithDataProps) {
   const { data, isLoading, error } = useCampaignProgress(campaignId, totalNeeded, {
     enabled: camapaignRunning,
@@ -40,6 +41,7 @@ export function CampaignProgressWithData({
       totalNeeded={totalNeeded}
       netAmountForAthlete={data.netAmountForAthlete}
       showNetAmount={showNetAmount}
+      isOnHomePage={isOnHomePage}
     />
   )
 }

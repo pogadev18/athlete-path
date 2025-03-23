@@ -1,6 +1,6 @@
 import React, { FC } from 'react'
-import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip'
 import { InfoIcon } from 'lucide-react'
+// Remove unused import: import { is } from 'drizzle-orm'
 
 type CampaignProgressProps = {
   progressPercentage: number
@@ -8,6 +8,9 @@ type CampaignProgressProps = {
   totalNeeded: number
   netAmountForAthlete?: number
   showNetAmount?: boolean
+  daysRemaining?: number
+  supporterCount?: number
+  isOnHomePage?: boolean
 }
 
 export const CampaignProgress: FC<CampaignProgressProps> = ({
@@ -15,7 +18,10 @@ export const CampaignProgress: FC<CampaignProgressProps> = ({
   progressPercentage,
   totalNeeded,
   netAmountForAthlete,
-  showNetAmount = true
+  showNetAmount = true,
+  daysRemaining,
+  supporterCount,
+  isOnHomePage
 }) => {
   // Ensure percentage is between 0-100
   const boundedProgress = Math.min(Math.max(progressPercentage, 0), 100)
@@ -23,53 +29,14 @@ export const CampaignProgress: FC<CampaignProgressProps> = ({
   // Calculate the additional amount needed due to platform fees
   const platformFeePercentage = 20 // 20%
 
-  /**
-   * Calculate the additional percentage needed due to platform fees.
-   *
-   * Math explanation:
-   * - If an athlete needs to receive X euros (totalNeeded)
-   * - And the platform takes 20% (platformFeePercentage)
-   * - Then the athlete only receives 80% (100% - 20%) of each donation
-   *
-   * To calculate how much MORE they need to raise:
-   * 1. If they receive 80% of donations, then:
-   *    actualDonationsNeeded = totalNeeded / 0.8
-   *
-   * 2. Additional amount = actualDonationsNeeded - totalNeeded
-   *    = totalNeeded / 0.8 - totalNeeded
-   *    = totalNeeded * (1/0.8 - 1)
-   *    = totalNeeded * (1.25 - 1)
-   *    = totalNeeded * 0.25
-   *
-   * 3. As a percentage of the totalNeeded:
-   *    additionalPercentage = (additional amount / totalNeeded) * 100
-   *    = (totalNeeded * 0.25 / totalNeeded) * 100
-   *    = 25%
-   *
-   * So for a 20% platform fee, athletes need to raise 25% more than their actual goal.
-   */
-  const additionalPercentage = (platformFeePercentage / (100 - platformFeePercentage)) * 100 // 25%
-
   return (
     <div className="bg-orange-50/50 rounded-lg p-3 sm:p-4 text-sm mb-6">
+      {/* Header with progress percentage */}
       <div className="flex justify-between mb-2">
         <p>Progres</p>
-        <TooltipProvider>
-          <Tooltip>
-            <TooltipTrigger asChild>
-              <div className="flex items-center">
-                <span className="text-orange-700">{boundedProgress.toFixed(0)}%</span>
-                <InfoIcon className="ml-1 h-3 w-3 text-gray-400" />
-              </div>
-            </TooltipTrigger>
-            <TooltipContent className="max-w-xs text-xs">
-              <p>
-                Pentru a atinge obiectivul, sportivii trebuie să strângă cu {additionalPercentage.toFixed(0)}% mai mult
-                decât suma necesară pentru a acoperi comisionul platformei de {platformFeePercentage}%.
-              </p>
-            </TooltipContent>
-          </Tooltip>
-        </TooltipProvider>
+        <div className="flex items-center">
+          <span className="text-orange-700">{boundedProgress.toFixed(0)}%</span>
+        </div>
       </div>
 
       {/* Progress bar */}
@@ -86,29 +53,36 @@ export const CampaignProgress: FC<CampaignProgressProps> = ({
         <span className="whitespace-nowrap">din {totalNeeded.toLocaleString()}€</span>
       </div>
 
-      {/* Net amount with tooltip explanation (modified to include fee context) */}
-      {showNetAmount && netAmountForAthlete !== undefined && (
-        <div className="mt-2 text-xs text-gray-600 flex items-center">
-          <TooltipProvider>
-            <Tooltip>
-              <TooltipTrigger asChild>
-                <div className="flex items-center">
-                  <span>Suma netă pentru sportiv: {netAmountForAthlete.toLocaleString()}€</span>
-                  <InfoIcon className="ml-1 h-3 w-3" />
-                </div>
-              </TooltipTrigger>
-              <TooltipContent className="max-w-xs">
-                <p>
-                  Această sumă reprezintă valoarea estimată pe care o va primi sportivul după deducerea comisionului
-                  platformei ({platformFeePercentage}%).
-                </p>
-                <p className="mt-2">
-                  Pentru a primi {totalNeeded}€, sportivul trebuie să strângă aproximativ{' '}
-                  {(totalNeeded * (1 + additionalPercentage / 100)).toFixed(0)}€.
-                </p>
-              </TooltipContent>
-            </Tooltip>
-          </TooltipProvider>
+      {/* Net amount - always visible */}
+      {!isOnHomePage && showNetAmount && netAmountForAthlete !== undefined && (
+        <div className="mt-3 text-xs border-t pt-2 border-gray-200">
+          {/* Net amount with icon */}
+          <div className="flex items-center gap-1 text-gray-700 mb-1">
+            <InfoIcon className="h-3.5 w-3.5" />
+            <span className="font-medium">Suma netă pentru sportiv: {netAmountForAthlete.toLocaleString()}€</span>
+          </div>
+
+          {/* Always visible explanation */}
+          <p className="text-gray-600 ml-4">
+            Această sumă reprezintă ce primește sportivul după deducerea comisionului platformei (
+            {platformFeePercentage}%).
+          </p>
+
+          {/* Progress calculation explanation - always visible */}
+          <p className="text-gray-600 mt-1 ml-4">
+            Progresul arată raportul dintre suma netă ({netAmountForAthlete.toLocaleString()}€) și obiectivul
+            sportivului ({totalNeeded.toLocaleString()}€).
+          </p>
+        </div>
+      )}
+
+      {/* Footer stats */}
+      {!isOnHomePage && (
+        <div className="flex items-center gap-5 mt-3">
+          <p>
+            {supporterCount} {supporterCount === 1 ? 'susținător' : 'susținători'}
+          </p>
+          <p>{daysRemaining} zile rămase</p>
         </div>
       )}
     </div>

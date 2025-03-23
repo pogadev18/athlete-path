@@ -1,9 +1,6 @@
 import React from 'react'
 
 export const CampaignProgressBarLoader = () => {
-  const randomWidth = (min: number, max: number) => {
-    return `${Math.floor(Math.random() * (max - min + 1)) + min}%`
-  }
   return (
     <div className="bg-orange-50/50 rounded-lg p-3 sm:p-4 text-sm mb-6">
       <div className="flex justify-between mb-2">
@@ -13,7 +10,7 @@ export const CampaignProgressBarLoader = () => {
 
       {/* Progress bar skeleton */}
       <div className="h-2 bg-gray-200 rounded-full mb-2">
-        <div className="h-full bg-gray-300 rounded-full animate-pulse" style={{ width: randomWidth(15, 85) }}></div>
+        <div className="h-full bg-gray-300 rounded-full animate-pulse" />
       </div>
 
       {/* Amounts raised and needed */}

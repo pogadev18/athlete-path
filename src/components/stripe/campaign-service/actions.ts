@@ -26,14 +26,6 @@ export const getCampaignProgress = cache(
         query: `metadata['campaignId']:'${campaignId}' AND status:'succeeded'`
       })
 
-      console.log('paymentIntents!!!', campaignPaymentIntents)
-
-      // const campaignPaymentIntents = paymentIntents.data.filter(
-      //   (paymentIntent) => paymentIntent.metadata.campaignId === campaignId && paymentIntent.status === 'succeeded'
-      // )
-
-      // console.log('campaignPaymentIntents', campaignPaymentIntents)
-
       // Calculate total amount (in EUR cents)
       const totalAmountInCents = campaignPaymentIntents.data.reduce((sum, pi) => sum + pi.amount, 0)
 
@@ -43,28 +35,12 @@ export const getCampaignProgress = cache(
       // Calculate platform fee
       const platformFee = (amountRaised * PLATFORM_FEE_PERCENTAGE) / 100
 
-      // // Calculate Stripe fees (approximate)
-      // let stripeFees = 0
-
-      // // Try to get actual Stripe fees if available
-      // for (const pi of campaignPaymentIntents) {
-      //   if (pi.latest_charge && typeof pi.latest_charge !== 'string' && 'fee' in pi.latest_charge) {
-      //     // If we have expanded charge data with fee info
-      //     stripeFees += (typeof pi.latest_charge.fee === 'number' ? pi.latest_charge.fee : 0) / 100
-      //   } else {
-      //     // Otherwise use an approximation (e.g., 1.4% + €0.25 for European cards)
-      //     // This is just an approximation - actual fees vary by card type, country, etc.
-      //     const estimatedFee = (pi.amount * 0.015 + 25) / 100
-      //     stripeFees += estimatedFee
-      //   }
-      // }
-
       // Net amount the athlete receives
       const netAmountForAthlete = amountRaised - platformFee
 
       // Calculate progress percentage, capped at 100%
-      const progressPercentage = Math.min((amountRaised / totalNeeded) * 100, 100) // -> "totalNeeded" represents the gross amount to raise
-      // const progressPercentage = Math.min((netAmountForAthlete / totalNeeded) * 100, 100) // -> "totalNeeded" represents what the athlete actually needs to receive
+      // const progressPercentage = Math.min((amountRaised / totalNeeded) * 100, 100) // -> "totalNeeded" represents the gross amount to raise
+      const progressPercentage = Math.min((netAmountForAthlete / totalNeeded) * 100, 100) // -> "totalNeeded" represents what the athlete actually needs to receive
 
       // Count unique supporters (using email or customer ID if available)
       const supporterEmails = new Set()

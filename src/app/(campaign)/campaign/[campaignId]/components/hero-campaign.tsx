@@ -88,6 +88,7 @@ export const HeroCampaign: React.FC<HeroCampaignProps> = ({ athlete, totalNeeded
           amountRaised={0}
           totalNeeded={totalNeeded}
           daysRemaining={12}
+          supporterCount={data?.supporterCount}
           showNetAmount={true}
         />
       )
@@ -99,8 +100,8 @@ export const HeroCampaign: React.FC<HeroCampaignProps> = ({ athlete, totalNeeded
         amountRaised={data.amountRaised || 0}
         totalNeeded={totalNeeded}
         netAmountForAthlete={data.netAmountForAthlete}
-        supporterCount={data.supporterCount}
         daysRemaining={12}
+        supporterCount={data.supporterCount}
         showNetAmount={true}
       />
     )
@@ -129,8 +130,6 @@ export const HeroCampaign: React.FC<HeroCampaignProps> = ({ athlete, totalNeeded
                 </div>
 
                 {renderCampaignProgress()}
-
-                <CampaignStats supporters={data?.supporterCount || 0} daysRemaining={12} />
 
                 <Button
                   className={
