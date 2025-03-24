@@ -3,7 +3,31 @@ import { stripe } from '@/lib/stripe'
 import { headers } from 'next/headers'
 import type Stripe from 'stripe'
 // import { createSubscriptionUseCase, updateSubscriptionUseCase } from '@/use-cases/subscriptions'
+import {
+  createCampaignPaymentUseCase,
+  updateCampaignPaymentUseCase,
+  checkPaymentExistsUseCase
+} from '@/use-cases/campaign-payments'
 import { revalidatePath, revalidateTag } from 'next/cache'
+
+function getCustomFieldValue(session: Stripe.Checkout.Session, fieldKey: string): string | null {
+  if (!session.custom_fields || !Array.isArray(session.custom_fields)) {
+    return null
+  }
+
+  const field = session.custom_fields.find((field) => field.key === fieldKey)
+
+  if (!field) {
+    return null
+  }
+
+  // Handle different field types
+  if ('dropdown' in field && field.dropdown) {
+    return field.dropdown.value
+  }
+
+  return null
+}
 
 export async function POST(req: Request) {
   const body = await req.text()
@@ -35,9 +59,26 @@ export async function POST(req: Request) {
           console.log(`🎉 Payment succeeded for campaign: ${campaignId}, athlete: ${athleteName || 'Unknown'}`)
           console.log(`💰 Amount: ${paymentIntent.amount / 100} ${paymentIntent.currency.toUpperCase()}`)
 
-          // Invalidate any cached data for this campaign to refresh the UI
-          // revalidatePath(`/campaign/${campaignId}`)
-          // revalidatePath(`/`)
+          const paymentExists = await checkPaymentExistsUseCase(paymentIntent.id)
+
+          if (!paymentExists) {
+            await createCampaignPaymentUseCase({
+              campaignId,
+              paymentIntentId: paymentIntent.id,
+              amountCents: paymentIntent.amount,
+              customAmount: !!paymentIntent.metadata.customAmount,
+              currency: paymentIntent.currency,
+              athleteName: athleteName || '',
+              customerEmail: paymentIntent.receipt_email || null,
+              // subscribedToNewsletter: paymentIntent.metadata.subscribedToNewsletter === 'true',
+              paidAt: new Date(paymentIntent.created * 1000),
+              createdAt: new Date()
+            })
+            console.log(`💾 Payment data stored in database for campaign: ${campaignId}`)
+          } else {
+            console.log(`⏩ Payment ${paymentIntent.id} already exists in database, skipping insertion`)
+          }
+
           revalidateTag(`campaign-progress`)
         }
         break
@@ -50,29 +91,39 @@ export async function POST(req: Request) {
 
         if (campaignId) {
           console.log(`✅ Checkout completed for campaign: ${campaignId}`)
-          // revalidatePath(`/campaign/${campaignId}`)
-          // revalidatePath(`/`)
-          revalidateTag(`campaign-progress`)
-        }
 
-        if (
-          (session.payment_intent && session.customer_details && session.customer_details.email) ||
-          session.customer_email
-        ) {
-          try {
-            console.log('📧 Syncing receipt_email to PaymentIntent:', session.customer_email)
-            const email = session.customer_details?.email || session.customer_email
+          // Update the payment record with newsletter preference and email
+          if (session.payment_intent && typeof session.payment_intent === 'string') {
+            try {
+              // Get customer email from session
+              const email = session.customer_details?.email || session.customer_email || null
+              console.log(`📧 Customer email: ${email}`)
 
-            await stripe.paymentIntents.update(session.payment_intent as string, {
-              receipt_email: email
-            })
-            revalidatePath(`/campaign/${campaignId}`)
-            revalidatePath(`/`)
-          } catch (err) {
-            console.error('❌ Failed to update PaymentIntent with receipt_email:', err)
+              // Also update the email on the Stripe payment intent for consistency
+              if (email) {
+                // Get newsletter preference from custom fields
+                const newsletterValue = getCustomFieldValue(session, 'subscribed_to_newsletter')
+                const subscribedToNewsletter = newsletterValue === 'yes'
+
+                await stripe.paymentIntents.update(session.payment_intent, {
+                  receipt_email: email
+                })
+                // Update both newsletter preference and email in one operation
+                await updateCampaignPaymentUseCase(session.payment_intent, {
+                  subscribedToNewsletter,
+                  customerEmail: email
+                })
+                console.log(`📧 Updated Stripe payment intent with email: ${email}`)
+              }
+            } catch (err) {
+              console.error('❌ Error updating payment record:', err)
+            }
           }
-        }
 
+          // Refresh UI
+
+          revalidateTag('campaign-progress')
+        }
         break
       }
 
