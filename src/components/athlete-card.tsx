@@ -7,12 +7,13 @@ import type { Athlete } from './support-flow/steps/athletes-grid'
 import { cn } from '@/lib/utils'
 import Link from 'next/link'
 import { CampaignHeader, CampaignDream, CampaignObjective, CampaignNeeds, CampaignProgressWithData } from './campaign'
+import { cachedCampaignProgress } from '@/components/campaign/actions'
 
 type AthleteCardProps = {
   className?: string
 } & Athlete
 
-export const AthleteCard: FC<AthleteCardProps> = ({
+export const AthleteCard: FC<AthleteCardProps> = async ({
   className,
   name,
   age,
@@ -28,6 +29,12 @@ export const AthleteCard: FC<AthleteCardProps> = ({
   campaignId
 }) => {
   const totalNeeded = needs.reduce((sum, need) => sum + need.amount, 0)
+  const campaignProgressFromDB = await cachedCampaignProgress({
+    campaignId: campaignId,
+    totalNeeded
+  })
+
+  const campaignProgressData = campaignProgressFromDB[0]
 
   return (
     <div className={cn('bg-white rounded-xl shadow-md overflow-hidden w-full mb-8 max-w-5xl mx-auto', className)}>
@@ -59,11 +66,7 @@ export const AthleteCard: FC<AthleteCardProps> = ({
           </div>
 
           {/* Progress Section */}
-          <CampaignProgressWithData
-            camapaignRunning={camapaignRunning}
-            campaignId={campaignId}
-            totalNeeded={totalNeeded}
-          />
+          <CampaignProgressWithData campaignProgressData={campaignProgressData} totalNeeded={totalNeeded} />
 
           {/* Button */}
           <Button

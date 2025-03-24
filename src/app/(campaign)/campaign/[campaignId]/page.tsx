@@ -2,12 +2,13 @@ import { redirect } from 'next/navigation'
 import { HeroCampaign } from './components/hero-campaign'
 // import { CampaignTabs, StoryTab, ObjectivesTab, ResourcesTab, SupportersTab } from './components/campaign-tabs'
 import { ACTIVE_ATHLETES } from '@/util/constants'
+import { cachedCampaignProgress } from '@/components/campaign/actions'
 
 const getMockCampaignData = (campaignId: string) => {
   return ACTIVE_ATHLETES.find((athlete) => athlete.campaignId === campaignId)
 }
 
-export default function CampaignPage(props: { params: { campaignId: string } }) {
+export default async function CampaignPage(props: { params: { campaignId: string } }) {
   const campaignAthlete = getMockCampaignData(props.params.campaignId)
 
   if (!campaignAthlete) {
@@ -20,10 +21,17 @@ export default function CampaignPage(props: { params: { campaignId: string } }) 
 
   const totalNeeded = campaignAthlete.needs.reduce((sum, need) => sum + need.amount, 0)
 
+  const campaignProgressFromDB = await cachedCampaignProgress({
+    campaignId: campaignAthlete.campaignId,
+    totalNeeded
+  })
+
+  const campaignProgressData = campaignProgressFromDB[0]
+
   return (
     <div className="container py-10 m:py-16 m:max-w-[1000px] mx-auto">
       <h1 className="text-4xl font-bold mb-6">Campanie {campaignAthlete.name}</h1>
-      <HeroCampaign athlete={campaignAthlete} totalNeeded={totalNeeded} />
+      <HeroCampaign athlete={campaignAthlete} totalNeeded={totalNeeded} campaignProgressData={campaignProgressData} />
 
       {/* Tabs Navigation */}
       {/* <CampaignTabs campaignId={campaignData.id}> */}

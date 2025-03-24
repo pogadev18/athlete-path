@@ -4,15 +4,7 @@ import { useState } from 'react'
 import Image from 'next/image'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
-import { useCampaignProgress } from '@/hooks/use-campaign-progress'
-import {
-  CampaignDream,
-  CampaignHeader,
-  CampaignStats,
-  CampaignProgress,
-  CampaignProgressBarLoader,
-  CampaignObjective
-} from '@/components/campaign'
+import { CampaignDream, CampaignHeader, CampaignProgress, CampaignObjective } from '@/components/campaign'
 import type { Athlete } from '@/components/support-flow/steps/athletes-grid'
 
 import { captureEvent } from '@/lib/posthog'
@@ -21,10 +13,12 @@ import { Sheet, SheetContent } from '@/components/ui/sheet'
 import type { SupportOption } from '@/components/support-flow/components/support-option-card'
 
 import { SupportSelection } from '@/components/support-flow/steps/support-selection'
+import type { CampaignProgressData } from '@/use-cases/campaign-payments'
 
 type HeroCampaignProps = {
   athlete: Athlete
   totalNeeded: number
+  campaignProgressData: CampaignProgressData | null
 }
 
 export type SelectedAthlete = {
@@ -37,15 +31,9 @@ export type SelectedAthlete = {
   paymentMethod?: 'card' | 'paypal'
 }
 
-export const HeroCampaign: React.FC<HeroCampaignProps> = ({ athlete, totalNeeded }) => {
+export const HeroCampaign: React.FC<HeroCampaignProps> = ({ athlete, totalNeeded, campaignProgressData }) => {
   const { name, age, sport, dream, objective, imageSrc } = athlete
   const [selectedAthlete, setSelectedAthlete] = useState<SelectedAthlete | null>(null)
-
-  const { data, isLoading, error } = useCampaignProgress(athlete.campaignId, totalNeeded, {
-    enabled: athlete.camapaignRunning,
-    staleTime: 60000,
-    refetchInterval: 300000
-  })
 
   const renderContent = () => {
     if (!selectedAthlete) return null
@@ -77,31 +65,29 @@ export const HeroCampaign: React.FC<HeroCampaignProps> = ({ athlete, totalNeeded
   }
 
   const renderCampaignProgress = () => {
-    if (isLoading && !data) {
-      return <CampaignProgressBarLoader />
-    }
-
-    if (!data || error) {
+    if (!campaignProgressData) {
       return (
         <CampaignProgress
           progressPercentage={0}
           amountRaised={0}
           totalNeeded={totalNeeded}
-          daysRemaining={12}
-          supporterCount={data?.supporterCount}
+          daysRemaining={0}
+          supporterCount={0}
           showNetAmount={true}
         />
       )
     }
 
+    const { progressPercentage, amountRaised, netAmountForAthlete, supporterCount } = campaignProgressData
+
     return (
       <CampaignProgress
-        progressPercentage={data.progressPercentage || 0}
-        amountRaised={data.amountRaised || 0}
+        progressPercentage={progressPercentage || 0}
+        amountRaised={amountRaised || 0}
         totalNeeded={totalNeeded}
-        netAmountForAthlete={data.netAmountForAthlete}
+        netAmountForAthlete={netAmountForAthlete}
         daysRemaining={12}
-        supporterCount={data.supporterCount}
+        supporterCount={supporterCount}
         showNetAmount={true}
       />
     )

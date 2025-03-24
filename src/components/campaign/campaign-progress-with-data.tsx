@@ -1,47 +1,40 @@
-'use client'
-
 import { CampaignProgress } from './campaing-progress'
-import { CampaignProgressBarLoader } from './campaign-progress-bar-loader'
-import { useCampaignProgress } from '@/hooks/use-campaign-progress'
+import type { CampaignProgressData } from '@/use-cases/campaign-payments'
 
 type CampaignProgressWithDataProps = {
-  campaignId: string
   totalNeeded: number
-  camapaignRunning?: boolean
   daysRemaining?: number
   showNetAmount?: boolean
   isOnHomePage?: boolean
+  campaignProgressData: CampaignProgressData | null
 }
 
 export function CampaignProgressWithData({
-  campaignId,
   totalNeeded,
-  camapaignRunning = true,
   showNetAmount = true,
-  isOnHomePage = true
+  isOnHomePage = true,
+  campaignProgressData
 }: CampaignProgressWithDataProps) {
-  // Use the enhanced hook with refresh capability
-  const { data, isLoading, error } = useCampaignProgress(campaignId, totalNeeded, {
-    enabled: camapaignRunning,
-    refetchInterval: 300000,
-    staleTime: 60000
-  })
-
-  if (isLoading && !data) {
-    return <CampaignProgressBarLoader />
-  }
-
-  if (!data || error) {
-    return <CampaignProgress progressPercentage={0} amountRaised={0} totalNeeded={totalNeeded} />
-  }
+  if (!campaignProgressData)
+    return (
+      <CampaignProgress
+        progressPercentage={0}
+        amountRaised={0}
+        totalNeeded={totalNeeded}
+        netAmountForAthlete={0}
+        supporterCount={0}
+        showNetAmount={showNetAmount}
+        isOnHomePage={isOnHomePage}
+      />
+    )
 
   return (
     <CampaignProgress
-      progressPercentage={data.progressPercentage || 0}
-      amountRaised={data.amountRaised || 0}
+      progressPercentage={campaignProgressData.progressPercentage || 0}
+      amountRaised={campaignProgressData.amountRaised || 0}
       totalNeeded={totalNeeded}
-      netAmountForAthlete={data.netAmountForAthlete}
-      supporterCount={data.supporterCount}
+      netAmountForAthlete={campaignProgressData.netAmountForAthlete}
+      supporterCount={campaignProgressData.supporterCount}
       showNetAmount={showNetAmount}
       isOnHomePage={isOnHomePage}
     />

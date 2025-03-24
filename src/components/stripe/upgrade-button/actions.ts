@@ -175,7 +175,7 @@ export const generateStripeActionForCampaign = unauthenticatedAction
         mode: 'payment',
         line_items: lineItems,
         payment_method_types: ['card'],
-        success_url: `${env.HOST_NAME}/success`,
+        success_url: `${env.HOST_NAME}/success?payment_success&athleteName=${athleteName}`,
         cancel_url: `${env.HOST_NAME}/#athletes`,
         custom_fields: [
           {
