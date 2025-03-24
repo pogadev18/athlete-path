@@ -1,6 +1,7 @@
 'use client'
 
 import { useSearchParams } from 'next/navigation'
+import { Suspense } from 'react'
 
 import Confetti from '@/components/confetti'
 import { Button } from '@/components/ui/button'
@@ -9,7 +10,7 @@ import { LinkedinIcon, InstagramIcon, ChevronLeft } from 'lucide-react'
 import { FaqSection } from '@/app/(landing)/_sections/faq'
 import { SUCCESS_PAGE_FAQS_SECTION } from '@/util/constants'
 
-export default function SuccessPage() {
+function PageContent() {
   const searchParams = useSearchParams()
 
   const athleteName = searchParams.get('athleteName')
@@ -97,5 +98,13 @@ export default function SuccessPage() {
       </section>
       <Confetti />
     </div>
+  )
+}
+
+export default function SuccessPage() {
+  return (
+    <Suspense>
+      <PageContent />
+    </Suspense>
   )
 }
