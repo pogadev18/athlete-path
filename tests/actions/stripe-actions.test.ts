@@ -54,7 +54,8 @@ describe('generateStripeActionForCampaign', () => {
     // and with our mocked implementation, it will return a result
     const result = await generateStripeActionForCampaign({
       priceId: env.NEXT_PUBLIC_PRICE_ID_SUPORTER,
-      athleteName: 'Test Athlete'
+      athleteName: 'Test Athlete',
+      campaignId: 'test-id'
     })
 
     // The function should succeed (not throw an error)
@@ -65,7 +66,8 @@ describe('generateStripeActionForCampaign', () => {
   it('creates session with custom amount', async () => {
     const result = await generateStripeActionForCampaign({
       customAmount: '25',
-      athleteName: 'Test Athlete'
+      athleteName: 'Test Athlete',
+      campaignId: 'test-id'
     })
 
     // The function should succeed
@@ -76,7 +78,8 @@ describe('generateStripeActionForCampaign', () => {
   it('returns error for missing athlete name', async () => {
     const result = await generateStripeActionForCampaign({
       priceId: env.NEXT_PUBLIC_PRICE_ID_SUPORTER,
-      athleteName: ''
+      athleteName: '',
+      campaignId: 'test-id'
     })
 
     // Should return error structure
@@ -88,8 +91,9 @@ describe('generateStripeActionForCampaign', () => {
 
   it('returns error for missing payment information', async () => {
     const result = await generateStripeActionForCampaign({
-      athleteName: 'Test Athlete'
-      // Missing both priceId and customAmount
+      athleteName: 'Test Athlete',
+      campaignId: '',
+      priceId: ''
     })
 
     // Should return error structure
@@ -103,7 +107,8 @@ describe('generateStripeActionForCampaign', () => {
     // Test with amount matching Suporter package
     const result1 = await generateStripeActionForCampaign({
       customAmount: '10', // Matches Suporter package
-      athleteName: 'Test Athlete'
+      athleteName: 'Test Athlete',
+      campaignId: 'test-id'
     })
     expect(result1[0]).not.toBeNull()
     expect(result1[1]).toBeNull()
@@ -111,7 +116,8 @@ describe('generateStripeActionForCampaign', () => {
     // Test with invalid amount
     const result2 = await generateStripeActionForCampaign({
       customAmount: 'invalid',
-      athleteName: 'Test Athlete'
+      athleteName: 'Test Athlete',
+      campaignId: 'test-id'
     })
     expect(result2[0]).toBeNull()
     expect(result2[1]).toHaveProperty('code', 'ERROR')
