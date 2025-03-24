@@ -177,6 +177,24 @@ export const generateStripeActionForCampaign = unauthenticatedAction
         payment_method_types: ['card'],
         success_url: `${env.HOST_NAME}/success`,
         cancel_url: `${env.HOST_NAME}/#athletes`,
+        custom_fields: [
+          {
+            key: 'subscribed_to_newsletter',
+            label: {
+              type: 'custom',
+              custom: 'Vrei să rămâi la curent cu progresul sportivului?'
+            },
+            type: 'dropdown',
+            dropdown: {
+              default_value: 'yes',
+              options: [
+                { label: 'Da', value: 'yes' },
+                { label: 'Nu', value: 'no' }
+              ]
+            },
+            optional: true
+          }
+        ],
         payment_intent_data: {
           metadata: {
             athleteName,

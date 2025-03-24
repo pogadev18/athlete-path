@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query'
-import { getCampaignProgress } from '@/components/stripe/campaign-service/actions'
+import { cachedCampaignProgress } from '@/components/stripe/campaign-service/actions'
 
 export function useCampaignProgress(
   campaignId: string,
@@ -12,7 +12,7 @@ export function useCampaignProgress(
 ) {
   async function fetchCampaignProgressAction(campaignId: string, totalNeeded: number) {
     try {
-      return await getCampaignProgress(campaignId, totalNeeded)
+      return await cachedCampaignProgress(campaignId, totalNeeded)
     } catch (error) {
       console.error('Error in fetchCampaignProgressAction:', error)
       throw new Error('Failed to fetch campaign progress')

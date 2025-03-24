@@ -3,7 +3,7 @@ import { stripe } from '@/lib/stripe'
 import { headers } from 'next/headers'
 import type Stripe from 'stripe'
 // import { createSubscriptionUseCase, updateSubscriptionUseCase } from '@/use-cases/subscriptions'
-import { revalidatePath } from 'next/cache'
+import { revalidatePath, revalidateTag } from 'next/cache'
 
 export async function POST(req: Request) {
   const body = await req.text()
@@ -38,6 +38,7 @@ export async function POST(req: Request) {
           // Invalidate any cached data for this campaign to refresh the UI
           // revalidatePath(`/campaign/${campaignId}`)
           // revalidatePath(`/`)
+          revalidateTag(`campaign-progress`)
         }
         break
       }
@@ -51,6 +52,7 @@ export async function POST(req: Request) {
           console.log(`✅ Checkout completed for campaign: ${campaignId}`)
           // revalidatePath(`/campaign/${campaignId}`)
           // revalidatePath(`/`)
+          revalidateTag(`campaign-progress`)
         }
 
         if (

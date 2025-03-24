@@ -14,8 +14,7 @@ export type CampaignProgressData = {
 
 const PLATFORM_FEE_PERCENTAGE = 20 // 20%
 
-// check how cache from react actually works
-export const getCampaignProgress = async (campaignId: string, totalNeeded: number): Promise<CampaignProgressData> => {
+const getCampaignProgress = async (campaignId: string, totalNeeded: number): Promise<CampaignProgressData> => {
   if (!campaignId) {
     throw new PublicError('Invalid campaign ID')
   }
@@ -76,3 +75,7 @@ export const getCampaignProgress = async (campaignId: string, totalNeeded: numbe
     }
   }
 }
+
+export const cachedCampaignProgress = unstable_cache(getCampaignProgress, ['campaign-progress'], {
+  tags: ['campaign-progress']
+})
