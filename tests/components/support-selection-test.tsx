@@ -26,7 +26,9 @@ describe('SupportSelection', () => {
     objective: 'Test Objective',
     needs: [{ title: 'Test Need', amount: 500 }],
     amountRaised: 100,
-    buttonText: 'Sustine acum'
+    buttonText: 'Sustine acum',
+    camapaignRunning: true,
+    campaignId: 'test-campaign'
   }
 
   const mockOnBack = vi.fn()

@@ -1,3 +1,8 @@
+'use client'
+
+import { useSearchParams } from 'next/navigation'
+import { Suspense } from 'react'
+
 import Confetti from '@/components/confetti'
 import { Button } from '@/components/ui/button'
 import Link from 'next/link'
@@ -5,9 +10,13 @@ import { LinkedinIcon, InstagramIcon, ChevronLeft } from 'lucide-react'
 import { FaqSection } from '@/app/(landing)/_sections/faq'
 import { SUCCESS_PAGE_FAQS_SECTION } from '@/util/constants'
 
-export default function SuccessPage() {
+function PageContent() {
+  const searchParams = useSearchParams()
+
+  const athleteName = searchParams.get('athleteName')
+
   return (
-    <div className="container py-10 m:py-24 m:max-w-[1000px] m-auto">
+    <div className="container py-10 m:py-10 m:max-w-[1000px] m-auto">
       <section className="mb-12">
         <Button
           variant="link"
@@ -19,22 +28,25 @@ export default function SuccessPage() {
           </Link>
         </Button>
         <h1 className="text-4xl font-bold mb-6">Mulțumim pentru susținere</h1>
+        <p className="mb-2">
+          Plata ta a fost procesată cu succes.
+          {athleteName && (
+            <span>
+              <span className="font-bold">&nbsp;{athleteName}</span> îți mulțumește pentru susținere!
+            </span>
+          )}
+        </p>
         <p>Contribuția ta tocmai a adus un sportiv mai aproape de visul său. 🏆</p>
       </section>
       <section className="mb-12">
-        <h3 className="text-2xl font-bold mb-4">Impactul donației tale</h3>
+        <h3 className="text-2xl font-bold mb-4">Impactul susținerii tale</h3>
         <ul className="list-disc pl-8">
-          <li>80% din suma donată merge direct către sportivul pe care l-ai susținut</li>
+          <li>80% din sumă merge direct către sportivul pe care l-ai susținut</li>
           <li>Contribui la construirea unui ecosistem sportiv transparent în România</li>
         </ul>
       </section>
-      <section className="mb-12">
-        <h3 className="text-2xl font-bold mb-4">Următorii pași</h3>
-        <p>
-          În acest moment, ești printre primii susținători ai platformei Athlete Path și te considerăm un{' '}
-          <span className="font-bold">Membru Fondator</span> al comunității noastre. Această primă campanie ne ajută să
-          validăm conceptul și să dezvoltăm funcționalitățile complete ale platformei.
-        </p>
+      <section className="mb-5">
+        <h2 className="text-3xl font-bold">Următorii pași</h2>
       </section>
       <section className="mb-12">
         <h3 className="text-2xl font-bold mb-4">Sistem de beneficii în dezvoltare</h3>
@@ -86,5 +98,13 @@ export default function SuccessPage() {
       </section>
       <Confetti />
     </div>
+  )
+}
+
+export default function SuccessPage() {
+  return (
+    <Suspense>
+      <PageContent />
+    </Suspense>
   )
 }

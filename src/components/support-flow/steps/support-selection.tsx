@@ -258,6 +258,7 @@ export const SupportSelection = ({ athlete, onBack, onContinue }: SupportSelecti
         <CheckoutCampaignButton
           athleteName={athlete.name}
           priceId={getCheckoutPriceId()}
+          campaignId={athlete.campaignId}
           isDisabled={isButtonDisabled()}
           customAmount={getEffectiveAmount().toString()}
           className="w-full bg-orange-500 hover:bg-orange-600 text-white disabled:bg-gray-300"

@@ -66,7 +66,8 @@ const campaignSchema = z
       ])
       .optional(),
     athleteName: z.string(),
-    customAmount: z.string().optional()
+    customAmount: z.string().optional(),
+    campaignId: z.string()
   })
   .refine(
     (data) => {
@@ -82,7 +83,7 @@ const campaignSchema = z
 export const generateStripeActionForCampaign = unauthenticatedAction
   .createServerAction()
   .input(campaignSchema)
-  .handler(async ({ input: { priceId, athleteName, customAmount } }) => {
+  .handler(async ({ input: { priceId, athleteName, customAmount, campaignId } }) => {
     console.log('🔍 Server Action Started:', { priceId, athleteName, customAmount })
 
     if (!athleteName) {
@@ -174,17 +175,37 @@ export const generateStripeActionForCampaign = unauthenticatedAction
         mode: 'payment',
         line_items: lineItems,
         payment_method_types: ['card'],
-        success_url: `${env.HOST_NAME}/success`,
+        success_url: `${env.HOST_NAME}/success?payment_success&athleteName=${athleteName}`,
         cancel_url: `${env.HOST_NAME}/#athletes`,
+        custom_fields: [
+          {
+            key: 'subscribed_to_newsletter',
+            label: {
+              type: 'custom',
+              custom: 'Vrei să rămâi la curent cu progresul sportivului?'
+            },
+            type: 'dropdown',
+            dropdown: {
+              default_value: 'yes',
+              options: [
+                { label: 'Da', value: 'yes' },
+                { label: 'Nu', value: 'no' }
+              ]
+            },
+            optional: true
+          }
+        ],
         payment_intent_data: {
           metadata: {
             athleteName,
-            customAmount: customAmount || undefined
+            customAmount: customAmount || undefined,
+            campaignId
           }
         },
         metadata: {
           athleteName,
-          customAmount: customAmount || undefined
+          customAmount: customAmount || undefined,
+          campaignId
         }
       }
 

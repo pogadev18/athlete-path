@@ -1,8 +1,43 @@
 import { relations, sql } from 'drizzle-orm'
-import { boolean, index, integer, pgEnum, pgTable, serial, text, timestamp } from 'drizzle-orm/pg-core'
+import { boolean, index, integer, pgEnum, pgTable, serial, text, timestamp, uniqueIndex } from 'drizzle-orm/pg-core'
 
 export const roleEnum = pgEnum('role', ['member', 'admin'])
 export const accountTypeEnum = pgEnum('type', ['email', 'google', 'github'])
+
+/**
+ * Table for storing campaign payment data from Stripe webhooks
+ * This eliminates the need to query Stripe API repeatedly for campaign statistics
+ */
+export const campaignPayments = pgTable(
+  'ap_campaign_payments',
+  {
+    id: serial('id').primaryKey(),
+
+    // Campaign and payment identification
+    campaignId: text('campaign_id').notNull(),
+    paymentIntentId: text('payment_intent_id').notNull().unique(),
+
+    // Payment details
+    amountCents: integer('amount_cents').notNull(), // Amount in cents (Stripe format)
+    customAmount: boolean('custom_amount').default(false), // Whether this was a custom amount
+    currency: text('currency').notNull().default('eur'),
+
+    // Athlete and supporter information
+    athleteName: text('athlete_name').notNull(),
+    customerEmail: text('customer_email'),
+    subscribedToNewsletter: boolean('subscribed_to_newsletter').default(false),
+
+    // Timestamps
+    paidAt: timestamp('paid_at').notNull().defaultNow(),
+    createdAt: timestamp('created_at').notNull().defaultNow()
+  },
+  (table) => {
+    return {
+      // Create an index for faster campaign-based queries
+      campaignIdx: uniqueIndex('campaign_idx').on(table.campaignId, table.paymentIntentId)
+    }
+  }
+)
 
 export const users = pgTable('ap_user', {
   id: serial('id').primaryKey(),
@@ -327,3 +362,6 @@ export type Following = typeof following.$inferSelect
 export type GroupId = Group['id']
 
 export type Session = typeof sessions.$inferSelect
+
+export type CampaignPayment = typeof campaignPayments.$inferSelect
+export type NewCampaignPayment = typeof campaignPayments.$inferInsert

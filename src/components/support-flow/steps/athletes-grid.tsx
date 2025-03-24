@@ -1,4 +1,3 @@
-import type { FC } from 'react'
 import { AthleteCard } from '@/components/athlete-card'
 import { cn } from '@/lib/utils'
 
@@ -16,8 +15,8 @@ export type Athlete = {
   needs: { title: string; amount: number }[]
   amountRaised: number
   buttonText: string
-  camapaignRunning?: boolean
-  campaignId?: string
+  camapaignRunning: boolean
+  campaignId: string
 }
 
 export const AthletesGrid = () => {
@@ -38,6 +37,7 @@ export const AthletesGrid = () => {
             key={index}
             {...athlete}
             camapaignRunning={false}
+            campaignId={athlete.campaignId as string}
             className={cn('', {
               'select-none opacity-30 cursor-not-allowed pointer-events-none': !athlete.camapaignRunning
             })}

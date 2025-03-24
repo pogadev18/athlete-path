@@ -4,24 +4,21 @@ import { useState } from 'react'
 import Image from 'next/image'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
-import { CampaingProgress } from '@/components/campaign/campaing-progress'
-import { CampaignObjective } from '@/components/campaign/campaign-objective'
-import { CampaignDream, CampaignHeader, CampaignStats } from '@/components/campaign'
+import { CampaignDream, CampaignHeader, CampaignProgress, CampaignObjective } from '@/components/campaign'
 import type { Athlete } from '@/components/support-flow/steps/athletes-grid'
 
 import { captureEvent } from '@/lib/posthog'
+
 import { Sheet, SheetContent } from '@/components/ui/sheet'
 import type { SupportOption } from '@/components/support-flow/components/support-option-card'
 
-// support steps
 import { SupportSelection } from '@/components/support-flow/steps/support-selection'
+import type { CampaignProgressData } from '@/use-cases/campaign-payments'
 
 type HeroCampaignProps = {
   athlete: Athlete
-  supporters: number
   totalNeeded: number
-  daysRemaining: number
-  progressPercentage: number
+  campaignProgressData: CampaignProgressData | null
 }
 
 export type SelectedAthlete = {
@@ -34,14 +31,8 @@ export type SelectedAthlete = {
   paymentMethod?: 'card' | 'paypal'
 }
 
-export const HeroCampaign: React.FC<HeroCampaignProps> = ({
-  athlete,
-  supporters,
-  daysRemaining,
-  totalNeeded,
-  progressPercentage
-}) => {
-  const { name, age, sport, dream, objective, amountRaised, imageSrc } = athlete
+export const HeroCampaign: React.FC<HeroCampaignProps> = ({ athlete, totalNeeded, campaignProgressData }) => {
+  const { name, age, sport, dream, objective, imageSrc } = athlete
   const [selectedAthlete, setSelectedAthlete] = useState<SelectedAthlete | null>(null)
 
   const renderContent = () => {
@@ -73,6 +64,35 @@ export const HeroCampaign: React.FC<HeroCampaignProps> = ({
     })
   }
 
+  const renderCampaignProgress = () => {
+    if (!campaignProgressData) {
+      return (
+        <CampaignProgress
+          progressPercentage={0}
+          amountRaised={0}
+          totalNeeded={totalNeeded}
+          daysRemaining={0}
+          supporterCount={0}
+          showNetAmount={true}
+        />
+      )
+    }
+
+    const { progressPercentage, amountRaised, netAmountForAthlete, supporterCount } = campaignProgressData
+
+    return (
+      <CampaignProgress
+        progressPercentage={progressPercentage || 0}
+        amountRaised={amountRaised || 0}
+        totalNeeded={totalNeeded}
+        netAmountForAthlete={netAmountForAthlete}
+        daysRemaining={12}
+        supporterCount={supporterCount}
+        showNetAmount={true}
+      />
+    )
+  }
+
   return (
     <>
       <Card className="w-full border-0 shadow-md overflow-hidden">
@@ -95,13 +115,7 @@ export const HeroCampaign: React.FC<HeroCampaignProps> = ({
                   <CampaignObjective objective={objective} />
                 </div>
 
-                <CampaingProgress
-                  amountRaised={amountRaised}
-                  progressPercentage={progressPercentage}
-                  totalNeeded={totalNeeded}
-                />
-
-                <CampaignStats supporters={supporters} daysRemaining={daysRemaining} />
+                {renderCampaignProgress()}
 
                 <Button
                   className={
