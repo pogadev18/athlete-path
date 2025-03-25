@@ -4,7 +4,7 @@ import { FC } from 'react'
 interface FAQ {
   question: string
   answer: string
-  isHtml?: boolean
+  isHTML?: boolean
   component?: React.ReactNode
 }
 
@@ -20,13 +20,13 @@ const FAQAccordion: React.FC<FAQSectionProps> = ({ title, data }) => (
     </div>
 
     <Accordion type="single" collapsible className="w-full">
-      {data.map((faq, index) => (
+      {data?.map((faq, index) => (
         <AccordionItem key={index} value={`${title}-faq-${index}`} className="border-b border-gray-200 last:border-0">
           <AccordionTrigger className="text-left py-4 hover:text-orange-700 transition-colors">
             {faq.question}
           </AccordionTrigger>
           <AccordionContent className="text-left text-[18px] pb-4 whitespace-pre-line">
-            {faq.isHtml ? <div dangerouslySetInnerHTML={{ __html: faq.answer }} /> : faq.answer}
+            {faq.isHTML ? <div dangerouslySetInnerHTML={{ __html: faq.answer }} /> : faq.answer}
             {faq.component && <div className="mt-4">{faq.component}</div>}
           </AccordionContent>
         </AccordionItem>

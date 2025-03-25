@@ -3,16 +3,17 @@ import { HeroCampaign } from './components/hero-campaign'
 // import { CampaignTabs, StoryTab, ObjectivesTab, ResourcesTab, SupportersTab } from './components/campaign-tabs'
 import { ACTIVE_ATHLETES } from '@/util/constants'
 import { cachedCampaignProgress } from '@/components/campaign/actions'
+import { Athlete } from '@/components/support-flow/steps/athletes-grid'
 
 const getMockCampaignData = (campaignId: string) => {
-  return ACTIVE_ATHLETES.find((athlete) => athlete.campaignId === campaignId)
+  return ACTIVE_ATHLETES.find((athlete: Athlete) => athlete.campaignId === campaignId) as unknown as Athlete
 }
 
 export default async function CampaignPage(props: { params: { campaignId: string } }) {
   const campaignAthlete = getMockCampaignData(props.params.campaignId)
 
   if (!campaignAthlete) {
-    return <div>Campaign not found</div>
+    redirect('/')
   }
 
   if (campaignAthlete.camapaignRunning === false) {

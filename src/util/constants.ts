@@ -1,48 +1,47 @@
 import { SquarePen, Video, Brush, Users, Trophy } from 'lucide-react'
 
 // export const ACTIVE_ATHLETES = [
-//   {
-//     name: 'Paul & Mircea Popoacă',
-//     imageSrc: '/paul_mircea.png',
-//     imageAlt: 'Paul și Mircea',
-//     club: 'Dinamo',
-//     age: '16',
-//     sport: 'Tennis',
-//     dream: 'Ne dorim să jucăm la un turneu ITF, pe lună, în străinătate, pentru acumulare de experiență și puncte.',
-//     objective: 'Participarea turnee ITF',
-//     needs: [
-//       { title: 'Deplasare la turneu', amount: 600 },
-//       { title: 'Cazare pentru turneu', amount: 1000 }
-//     ],
-//     amountRaised: 0,
-//     buttonText: 'Susține performanța lui Paul și Mircea',
-//     campaignId: 'paul-mircea',
-//     camapaignRunning: true
-//   }
+// {
+//   name: 'Paul & Mircea Popoacă',
+//   imageSrc: '/paul_mircea.png',
+//   imageAlt: 'Paul și Mircea',
+//   club: 'Dinamo',
+//   age: '16',
+//   sport: 'Tennis',
+//   dream: 'Ne dorim să jucăm la un turneu ITF, pe lună, în străinătate, pentru acumulare de experiență și puncte.',
+//   objective: 'Participarea turnee ITF',
+//   needs: [
+//     { title: 'Deplasare la turneu', amount: 600 },
+//     { title: 'Cazare pentru turneu', amount: 1000 }
+//   ],
+//   amountRaised: 0,
+//   buttonText: 'Susține performanța lui Paul și Mircea',
+//   campaignId: 'paul-mircea',
+//   camapaignRunning: true
+// }
 // ]
 
-export const ACTIVE_ATHLETES = [
-  {
-    name: 'Alexandra Hudea',
-    imageSrc: '/alexandra_hudea.png',
-    imageAlt: 'Alexandra Hudea',
-    age: '18',
-    sport: 'Atletism',
-    // specialty: '100m & 200m',
-    dream: 'Vreau să ajung la Jocurile Olimpice și să câștig o medalie.',
-    objective: 'Calificare Campionat European U20',
-    needs: [
-      { title: 'Pregătire specializată', amount: 400 },
-      { title: 'Pantofi alergare pistă', amount: 350 }
-    ],
-    amountRaised: 0,
-    buttonText: 'Susține performanța Alexandrei',
-    camapaignRunning: true,
-    campaignId: 'alexandra-hudea'
-  }
-]
+export const ACTIVE_ATHLETES = []
 
 export const COMING_SOON_ATHLETES = [
+  {
+    name: 'Paul & Mircea Popoacă',
+    imageSrc: '/paul_mircea.png',
+    imageAlt: 'Paul și Mircea',
+    club: 'Dinamo',
+    age: '16',
+    sport: 'Tennis',
+    dream: 'Ne dorim să jucăm la un turneu ITF, pe lună, în străinătate, pentru acumulare de experiență și puncte.',
+    objective: 'Participarea turnee ITF',
+    needs: [
+      { title: 'Deplasare la turneu', amount: 600 },
+      { title: 'Cazare pentru turneu', amount: 1000 }
+    ],
+    amountRaised: 0,
+    buttonText: 'Susține performanța lui Paul și Mircea',
+    campaignId: 'paul-mircea',
+    camapaignRunning: false
+  },
   {
     name: 'Alexandra Hudea',
     imageSrc: '/alexandra_hudea.png',
@@ -240,7 +239,7 @@ export const FAQS_MVP = {
   general: [
     {
       question: 'Cum sunt folosiți banii?',
-      answer: `80% din contribuție merge direct către sportiv indiferent dacă este afiliat cu un club sau o organizație, 20% către platformă pentru dezvoltare și operare, sau 12% + 8% către clubul partener dacă există. Aceste procente sunt stabilite pentru faza de lansare și pot fi ajustate în timp, în funcție de evoluția platformei și a costurilor operaționale. Pentru transparență totală, toate modificările vor fi anunțate în prealabil, iar rapoartele financiare vor fi publicate periodic.`
+      answer: `80% din contribuție merge direct către sportiv, 20% către platformă pentru dezvoltare și operare. Aceste procente sunt stabilite pentru faza de lansare și pot fi ajustate în timp, în funcție de evoluția platformei și a costurilor operaționale. Pentru transparență totală, toate modificările vor fi anunțate în prealabil, iar rapoartele financiare vor fi publicate periodic.`
     },
     {
       question: 'Care este suma minimă cu care pot susține un sportiv?',
@@ -255,26 +254,19 @@ export const FAQS_MVP = {
     },
     {
       question: 'Când se lansează platforma?',
-      answer: `Suntem în etapa finală de dezvoltare. În prezent, colectăm primii 15 susținători și 15 sportivi care vor face parte din Programul Fondator. Aceștia vor beneficia de avantaje exclusive și acces prioritar la lansare.`
+      answer: `Suntem entuziasmați să anunțăm că platforma Athlete Path își deschide porțile pentru prima campanie oficială în data de 8 Aprilie, 2025.`
     }
   ],
   sportivi: [
     {
       question: 'Cum mă pot alătura ca sportiv?',
-      answer: `În această etapă, selectăm primii 15 sportivi pentru Programul Fondator. Dacă ești interesat(ă), completează <a href="https://www.google.com" class="text-orange-700 underline hover:text-orange-800">acest formular</a> (durează mai puțin de 2 minute).`,
+      answer:
+        'În această etapă, selectăm primii 15 sportivi pentru Programul Fondator. Dacă ești interesat(ă), completează <a href="https://forms.gle/AQrafQpCb5KPoSzH7" target="_blank" class="text-orange-700 underline hover:text-orange-800">acest formular</a> (durează mai puțin de 2 minute).',
       isHTML: true
     },
     {
       question: 'Ce procent din fonduri primesc ca sportiv?',
       answer: `80% din toate contribuțiile merg direct către tine, indiferent dacă ești afiliat unui club sau independent. Acest procent este fix și transparent.`
-    }
-  ],
-  cluburi: [
-    {
-      question: 'Care sunt beneficiile pentru cluburi?',
-      answer: `Cluburile partenere primesc:
-      • 8% din contribuțiile făcute către sportivii lor.
-      • Vizibilitate crescută.`
     }
   ]
 }
@@ -287,10 +279,6 @@ export const HOME_FAQS_SECTIONS = [
   {
     title: 'Pentru Sportivi',
     data: FAQS_MVP.sportivi
-  },
-  {
-    title: 'Pentru Cluburi',
-    data: FAQS_MVP.cluburi
   }
 ]
 
