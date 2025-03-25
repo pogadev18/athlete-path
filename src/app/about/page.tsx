@@ -11,7 +11,6 @@ export async function generateMetadata(): Promise<Metadata> {
 export default function AboutPage() {
   return (
     <div className="container py-10 m:py-24 m:max-w-[1000px] m-auto">
-      {/* Hero Section */}
       <section className="mb-12">
         <h1 className="text-4xl font-bold mb-6">Despre Noi</h1>
         <p className="mb-8">

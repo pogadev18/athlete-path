@@ -1,7 +1,3 @@
-import createNextDocsMDX from 'fumadocs-mdx/config'
-
-const withMDX = createNextDocsMDX()
-
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   output: 'standalone',
@@ -34,4 +30,4 @@ const nextConfig = {
   }
 }
 
-export default withMDX(nextConfig)
+export default nextConfig

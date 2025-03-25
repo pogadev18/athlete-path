@@ -26,8 +26,9 @@ export const env = createEnv({
     NEXT_PUBLIC_POSTHOG_KEY: z.string().min(1),
     NEXT_PUBLIC_POSTHOG_HOST: z.string().min(1),
     NEXT_PUBLIC_POSTHOG_TEST_MODE: z.string().optional(),
-    NEXT_PUBLIC_PRICE_ID_BASIC: z.string().min(1),
-    NEXT_PUBLIC_PRICE_ID_PREMIUM: z.string().min(1),
+    NEXT_PUBLIC_PRICE_ID_SUPORTER: z.string().min(1),
+    NEXT_PUBLIC_PRICE_ID_SUPER_FAN: z.string().min(1),
+    NEXT_PUBLIC_PRICE_ID_CAMPION: z.string().min(1),
     NEXT_PUBLIC_STRIPE_MANAGE_URL: z.string().min(1),
     NEXT_PUBLIC_APP_ENV: z.enum(['local', 'development', 'production'], {
       required_error: 'NEXT_PUBLIC_APP_ENV must be one of "local", "development", or "production"'
@@ -40,8 +41,9 @@ export const env = createEnv({
     GOOGLE_CLIENT_SECRET: process.env.GOOGLE_CLIENT_SECRET,
     STRIPE_API_KEY: process.env.STRIPE_API_KEY,
     STRIPE_WEBHOOK_SECRET: process.env.STRIPE_WEBHOOK_SECRET,
-    NEXT_PUBLIC_PRICE_ID_BASIC: process.env.NEXT_PUBLIC_PRICE_ID_BASIC,
-    NEXT_PUBLIC_PRICE_ID_PREMIUM: process.env.NEXT_PUBLIC_PRICE_ID_PREMIUM,
+    NEXT_PUBLIC_PRICE_ID_SUPORTER: process.env.NEXT_PUBLIC_PRICE_ID_SUPORTER,
+    NEXT_PUBLIC_PRICE_ID_SUPER_FAN: process.env.NEXT_PUBLIC_PRICE_ID_SUPER_FAN,
+    NEXT_PUBLIC_PRICE_ID_CAMPION: process.env.NEXT_PUBLIC_PRICE_ID_CAMPION,
     NEXT_PUBLIC_STRIPE_KEY: process.env.NEXT_PUBLIC_STRIPE_KEY,
     HOST_NAME: process.env.HOST_NAME,
     EMAIL_SERVER_PASSWORD: process.env.EMAIL_SERVER_PASSWORD,

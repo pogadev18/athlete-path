@@ -62,7 +62,7 @@ export const CustomAmmountSelection = ({
                 e.preventDefault()
               }
             }}
-            min="1"
+            min="5"
             max="10000"
             className="w-[90%] ml-1 m:ml-0 m:w-[300px] m:mx-auto"
           />

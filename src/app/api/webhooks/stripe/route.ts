@@ -2,40 +2,172 @@ import { env } from '@/env'
 import { stripe } from '@/lib/stripe'
 import { headers } from 'next/headers'
 import type Stripe from 'stripe'
-import { createSubscriptionUseCase, updateSubscriptionUseCase } from '@/use-cases/subscriptions'
+// import { createSubscriptionUseCase, updateSubscriptionUseCase } from '@/use-cases/subscriptions'
+import {
+  createCampaignPaymentUseCase,
+  updateCampaignPaymentUseCase,
+  checkPaymentExistsUseCase
+} from '@/use-cases/campaign-payments'
+import { revalidatePath, revalidateTag } from 'next/cache'
+
+function getCustomFieldValue(session: Stripe.Checkout.Session, fieldKey: string): string | null {
+  if (!session.custom_fields || !Array.isArray(session.custom_fields)) {
+    return null
+  }
+
+  const field = session.custom_fields.find((field) => field.key === fieldKey)
+
+  if (!field) {
+    return null
+  }
+
+  // Handle different field types
+  if ('dropdown' in field && field.dropdown) {
+    return field.dropdown.value
+  }
+
+  return null
+}
 
 export async function POST(req: Request) {
   const body = await req.text()
   const signature = headers().get('Stripe-Signature') as string
 
+  if (!signature) {
+    console.error('No Stripe signature found in headers')
+    return new Response('Webhook Error: No Stripe signature found in headers', { status: 400 })
+  }
+
   let event: Stripe.Event
 
   try {
+    // Important: Pass the raw body text exactly as received
     event = stripe.webhooks.constructEvent(body, signature, env.STRIPE_WEBHOOK_SECRET)
   } catch (error) {
     return new Response(`Webhook Error: ${error instanceof Error ? error.message : 'Unknown error'}`, { status: 400 })
   }
 
-  if (event.type === 'checkout.session.completed') {
-    const session = event.data.object as Stripe.Checkout.Session
-    const subscription = await stripe.subscriptions.retrieve(session.subscription as string)
+  try {
+    switch (event.type) {
+      // Handle successful payments for campaign donations
+      case 'payment_intent.succeeded': {
+        const paymentIntent = event.data.object as Stripe.PaymentIntent
+        const campaignId = paymentIntent.metadata?.campaignId
+        const athleteName = paymentIntent.metadata?.athleteName
 
-    await createSubscriptionUseCase({
-      userId: parseInt(session.metadata!.userId),
-      stripeSubscriptionId: subscription.id,
-      stripeCustomerId: subscription.customer as string,
-      stripePriceId: subscription.items.data[0]?.price.id,
-      stripeCurrentPeriodEnd: new Date(subscription.current_period_end * 1000)
+        if (campaignId) {
+          console.log(`🎉 Payment succeeded for campaign: ${campaignId}, athlete: ${athleteName || 'Unknown'}`)
+          console.log(`💰 Amount: ${paymentIntent.amount / 100} ${paymentIntent.currency.toUpperCase()}`)
+
+          const paymentExists = await checkPaymentExistsUseCase(paymentIntent.id)
+
+          if (!paymentExists) {
+            await createCampaignPaymentUseCase({
+              campaignId,
+              paymentIntentId: paymentIntent.id,
+              amountCents: paymentIntent.amount,
+              customAmount: !!paymentIntent.metadata.customAmount,
+              currency: paymentIntent.currency,
+              athleteName: athleteName || '',
+              customerEmail: paymentIntent.receipt_email || null,
+              // subscribedToNewsletter: paymentIntent.metadata.subscribedToNewsletter === 'true',
+              paidAt: new Date(paymentIntent.created * 1000),
+              createdAt: new Date()
+            })
+            console.log(`💾 Payment data stored in database for campaign: ${campaignId}`)
+          } else {
+            console.log(`⏩ Payment ${paymentIntent.id} already exists in database, skipping insertion`)
+          }
+
+          revalidateTag(`campaign-progress`)
+        }
+        break
+      }
+
+      // Handle checkout session completed
+      case 'checkout.session.completed': {
+        const session = event.data.object as Stripe.Checkout.Session
+        const campaignId = session.metadata?.campaignId
+
+        if (campaignId) {
+          console.log(`✅ Checkout completed for campaign: ${campaignId}`)
+
+          // Update the payment record with newsletter preference and email
+          if (session.payment_intent && typeof session.payment_intent === 'string') {
+            try {
+              // Get customer email from session
+              const email = session.customer_details?.email || session.customer_email || null
+              console.log(`📧 Customer email: ${email}`)
+
+              // Also update the email on the Stripe payment intent for consistency
+              if (email) {
+                // Get newsletter preference from custom fields
+                const newsletterValue = getCustomFieldValue(session, 'subscribed_to_newsletter')
+                const subscribedToNewsletter = newsletterValue === 'yes'
+
+                await stripe.paymentIntents.update(session.payment_intent, {
+                  receipt_email: email
+                })
+                // Update both newsletter preference and email in one operation
+                await updateCampaignPaymentUseCase(session.payment_intent, {
+                  subscribedToNewsletter,
+                  customerEmail: email
+                })
+                console.log(`📧 Updated Stripe payment intent with email: ${email}`)
+              }
+            } catch (err) {
+              console.error('❌ Error updating payment record:', err)
+            }
+          }
+
+          // Refresh UI
+
+          revalidateTag('campaign-progress')
+        }
+        break
+      }
+
+      // Keep your existing subscription handling code commented for future use
+      case 'customer.subscription.created':
+      case 'customer.subscription.updated': {
+        // TODO: uncomment once we have subscriptions and users to login
+        // if (event.type === 'checkout.session.completed') {
+        //   const session = event.data.object as Stripe.Checkout.Session
+        //   const subscription = await stripe.subscriptions.retrieve(session.subscription as string)
+
+        //   console.log('stripe subscription!!', subscription)
+
+        //   await createSubscriptionUseCase({
+        //     userId: parseInt(session.metadata!.userId),
+        //     stripeSubscriptionId: subscription.id,
+        //     stripeCustomerId: subscription.customer as string,
+        //     stripePriceId: subscription.items.data[0]?.price.id,
+        //     stripeCurrentPeriodEnd: new Date(subscription.current_period_end * 1000)
+        //   })
+        // } else if (['customer.subscription.created', 'customer.subscription.updated'].includes(event.type)) {
+        //   const subscription = event.data.object as Stripe.Subscription
+        //   // if this fails due to race conditions where checkout.session.completed was not fired first, stripe will retry
+        //   await updateSubscriptionUseCase({`
+        //     stripePriceId: subscription.items.data[0]?.price.id,
+        //     stripeSubscriptionId: subscription.id,
+        //     stripeCurrentPeriodEnd: new Date(subscription.current_period_end * 1000)
+        //   })
+        // }
+        break
+      }
+    }
+
+    return new Response(JSON.stringify({ received: true }), {
+      status: 200,
+      headers: { 'Content-Type': 'application/json' }
     })
-  } else if (['customer.subscription.created', 'customer.subscription.updated'].includes(event.type)) {
-    const subscription = event.data.object as Stripe.Subscription
-    // if this fails due to race conditions where checkout.session.completed was not fired first, stripe will retry
-    await updateSubscriptionUseCase({
-      stripePriceId: subscription.items.data[0]?.price.id,
-      stripeSubscriptionId: subscription.id,
-      stripeCurrentPeriodEnd: new Date(subscription.current_period_end * 1000)
+  } catch (error) {
+    console.error(`Error processing webhook event ${event.type}:`, error)
+
+    // Still return 200 to prevent Stripe from retrying
+    return new Response(JSON.stringify({ received: true, error: 'Processing error' }), {
+      status: 200,
+      headers: { 'Content-Type': 'application/json' }
     })
   }
-
-  return new Response(null, { status: 200 })
 }

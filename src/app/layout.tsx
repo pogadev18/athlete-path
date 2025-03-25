@@ -1,5 +1,4 @@
 import '@/app/globals.css'
-import 'fumadocs-ui/style.css'
 import type { Metadata } from 'next'
 import NextTopLoader from 'nextjs-toploader'
 import { Toaster } from '@/components/ui/toaster'

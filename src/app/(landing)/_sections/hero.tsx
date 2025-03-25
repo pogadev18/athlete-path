@@ -101,7 +101,7 @@ const SocialProof = () => {
         </div>
         <div className="flex items-center gap-2 text-sm">
           <Heart size={16} className="text-orange-700" />
-          <span>5 / 15 Susținători</span>
+          <span>0 / 15 Susținători</span>
         </div>
       </div>
 

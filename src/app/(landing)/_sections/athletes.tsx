@@ -1,7 +1,6 @@
-import { SupportFlowSection } from './support-flow/support-flow'
 import { SectionWrapper } from './section-wrapper'
-import { NGOBanner } from './ong-banner'
-import { Testimonials } from './support-flow/components/testimonials'
+import { Testimonials } from '@/components/support-flow/components/testimonials'
+import { AthletesGrid } from '@/components/support-flow/steps/athletes-grid'
 
 export const AthletesSection = () => {
   return (
@@ -10,7 +9,7 @@ export const AthletesSection = () => {
       title="Ajută sportivii care scriu istorie."
       subtitle="Fiecare dintre ei are un vis. Tu poți face diferența."
     >
-      <SupportFlowSection />
+      <AthletesGrid />
       <Testimonials />
     </SectionWrapper>
   )

@@ -14,19 +14,10 @@ interface ChartData {
 }
 
 const DATA_IDS = {
-  athleteAffiliated: 'athlete-affiliated',
   standAloneAthlete: 'standalone-athlete'
 } as const
 
 const CHART_DATA: Record<(typeof DATA_IDS)[keyof typeof DATA_IDS], ChartData> = {
-  [DATA_IDS.athleteAffiliated]: {
-    id: DATA_IDS.athleteAffiliated,
-    data: [
-      { stakeholder: 'Sportiv', data: 80 },
-      { stakeholder: 'Club', data: 8 },
-      { stakeholder: 'Platformă', data: 12 }
-    ]
-  },
   [DATA_IDS.standAloneAthlete]: {
     id: DATA_IDS.standAloneAthlete,
     data: [
@@ -46,7 +37,7 @@ const CHART_CONFIG: ChartConfig = {
 
 export const RevenueModelChart: React.FC = () => {
   // @ts-ignore
-  const [activeChartId, setActiveChartId] = useState<keyof typeof DATA_IDS>(DATA_IDS.athleteAffiliated)
+  const [activeChartId, setActiveChartId] = useState<keyof typeof DATA_IDS>(DATA_IDS.standAloneAthlete)
 
   // @ts-ignore
   const chartData = useMemo(() => CHART_DATA[activeChartId], [activeChartId])
@@ -65,13 +56,7 @@ export const RevenueModelChart: React.FC = () => {
 
   return (
     <div className="mt-20">
-      <div className="flex flex-col m:flex-row justify-center gap-4 w-[230px] m-auto">
-        {/* @ts-ignore */}
-        {renderButton(DATA_IDS.athleteAffiliated, 'Sportiv afiliat')}
-        {/* @ts-ignore */}
-
-        {renderButton(DATA_IDS.standAloneAthlete, 'Sportiv independent')}
-      </div>
+      <div className="flex flex-col m:flex-row justify-center gap-4 w-[230px] m-auto">{/* @ts-ignore */}</div>
       <ChartContainer config={CHART_CONFIG} className="min-h-[200px] w-full mt-10">
         <BarChart accessibilityLayer data={chartData.data}>
           <CartesianGrid vertical={false} />

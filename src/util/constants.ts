@@ -1,20 +1,46 @@
 import { SquarePen, Video, Brush, Users, Trophy } from 'lucide-react'
 
-export const ATHLETES = [
+// export const ACTIVE_ATHLETES = [
+// {
+//   name: 'Paul & Mircea Popoacă',
+//   imageSrc: '/paul_mircea.png',
+//   imageAlt: 'Paul și Mircea',
+//   club: 'Dinamo',
+//   age: '16',
+//   sport: 'Tennis',
+//   dream: 'Ne dorim să jucăm la un turneu ITF, pe lună, în străinătate, pentru acumulare de experiență și puncte.',
+//   objective: 'Participarea turnee ITF',
+//   needs: [
+//     { title: 'Deplasare la turneu', amount: 600 },
+//     { title: 'Cazare pentru turneu', amount: 1000 }
+//   ],
+//   amountRaised: 0,
+//   buttonText: 'Susține performanța lui Paul și Mircea',
+//   campaignId: 'paul-mircea',
+//   camapaignRunning: true
+// }
+// ]
+
+export const ACTIVE_ATHLETES = []
+
+export const COMING_SOON_ATHLETES = [
   {
-    name: 'Pleș Maia',
-    imageSrc: '/ples_maia.png',
-    imageAlt: 'Pleș Maia',
-    age: '12',
-    sport: 'Baschet',
-    dream: 'Visez să reprezint România și să inspir alte generații!',
-    objective: 'Turneu internațional cu echipa națională.',
+    name: 'Paul & Mircea Popoacă',
+    imageSrc: '/paul_mircea.png',
+    imageAlt: 'Paul și Mircea',
+    club: 'Dinamo',
+    age: '16',
+    sport: 'Tennis',
+    dream: 'Ne dorim să jucăm la un turneu ITF, pe lună, în străinătate, pentru acumulare de experiență și puncte.',
+    objective: 'Participarea turnee ITF',
     needs: [
-      { title: 'Cantonament de pregătire intensivă ', amount: 700 },
-      { title: 'Program nutrițional specializat', amount: 400 }
+      { title: 'Deplasare la turneu', amount: 600 },
+      { title: 'Cazare pentru turneu', amount: 1000 }
     ],
     amountRaised: 0,
-    buttonText: 'Susține performanța Maiei'
+    buttonText: 'Susține performanța lui Paul și Mircea',
+    campaignId: 'paul-mircea',
+    camapaignRunning: false
   },
   {
     name: 'Alexandra Hudea',
@@ -30,7 +56,26 @@ export const ATHLETES = [
       { title: 'Pantofi alergare pistă', amount: 350 }
     ],
     amountRaised: 0,
-    buttonText: 'Susține performanța Alexandrei'
+    buttonText: 'Susține performanța Alexandrei',
+    camapaignRunning: false,
+    campaignId: 'alexandra-hudea'
+  },
+  {
+    name: 'Pleș Maia',
+    imageSrc: '/ples_maia.png',
+    imageAlt: 'Pleș Maia',
+    age: '12',
+    sport: 'Baschet',
+    dream: 'Visez să reprezint România și să inspir alte generații!',
+    objective: 'Turneu internațional cu echipa națională.',
+    needs: [
+      { title: 'Cantonament de pregătire intensivă ', amount: 700 },
+      { title: 'Program nutrițional specializat', amount: 400 }
+    ],
+    amountRaised: 0,
+    buttonText: 'Susține performanța Maiei',
+    camapaignRunning: false,
+    campaignId: 'ples-maia'
   },
   {
     name: 'Alexandru Cernea',
@@ -45,22 +90,8 @@ export const ATHLETES = [
       { title: 'Pregătire tehnică individuală', amount: 500 }
     ],
     amountRaised: 0,
-    buttonText: 'Susține performanța lui Alexandru'
-  },
-  {
-    name: 'Paul & Mircea Popoacă',
-    imageSrc: '/paul_mircea.png',
-    imageAlt: 'Paul și Mircea',
-    age: '16',
-    sport: 'Tennis',
-    dream: 'Ne dorim să jucăm la un turneu ITF, pe lună, în străinătate, pentru acumulare de experiență și puncte.',
-    objective: 'Participarea turnee ITF',
-    needs: [
-      { title: 'Deplasare la turneu', amount: 600 },
-      { title: 'Cazare pentru turneu', amount: 1000 }
-    ],
-    amountRaised: 0,
-    buttonText: 'Susține performanța lui Paul și Mircea'
+    buttonText: 'Susține performanța lui Alexandru',
+    camapaignRunning: false
   }
 ]
 
@@ -200,5 +231,79 @@ export const OPEN_ROLES = [
       'Coordonarea comunicării pe social media',
       'Organizarea evenimentelor și întâlnirilor'
     ]
+  }
+]
+
+// FAQs
+export const FAQS_MVP = {
+  general: [
+    {
+      question: 'Cum sunt folosiți banii?',
+      answer: `80% din contribuție merge direct către sportiv, 20% către platformă pentru dezvoltare și operare. Aceste procente sunt stabilite pentru faza de lansare și pot fi ajustate în timp, în funcție de evoluția platformei și a costurilor operaționale. Pentru transparență totală, toate modificările vor fi anunțate în prealabil, iar rapoartele financiare vor fi publicate periodic.`
+    },
+    {
+      question: 'Care este suma minimă cu care pot susține un sportiv?',
+      answer: `Suma minimă de susținere este de 5 EUR.`
+    },
+    {
+      question: 'Ce beneficii primesc ca susținător?',
+      answer: `Ca membru al Programului Fondator, vei primi:
+      • Badge special "Founding Supporter".
+      • Update-uri exclusive de la sportivii susținuți.
+      • Beneficii permanente pe platformă.`
+    },
+    {
+      question: 'Când se lansează platforma?',
+      answer: `Suntem entuziasmați să anunțăm că platforma Athlete Path își deschide porțile pentru prima campanie oficială în data de 8 Aprilie, 2025.`
+    }
+  ],
+  sportivi: [
+    {
+      question: 'Cum mă pot alătura ca sportiv?',
+      answer:
+        'În această etapă, selectăm primii 15 sportivi pentru Programul Fondator. Dacă ești interesat(ă), completează <a href="https://forms.gle/AQrafQpCb5KPoSzH7" target="_blank" class="text-orange-700 underline hover:text-orange-800">acest formular</a> (durează mai puțin de 2 minute).',
+      isHTML: true
+    },
+    {
+      question: 'Ce procent din fonduri primesc ca sportiv?',
+      answer: `80% din toate contribuțiile merg direct către tine, indiferent dacă ești afiliat unui club sau independent. Acest procent este fix și transparent.`
+    }
+  ]
+}
+
+export const HOME_FAQS_SECTIONS = [
+  {
+    title: 'Informații Generale',
+    data: FAQS_MVP.general
+  },
+  {
+    title: 'Pentru Sportivi',
+    data: FAQS_MVP.sportivi
+  }
+]
+
+const FIRST_CAMPAIGN_FAQS = {
+  general: [
+    {
+      question: 'Când voi primi beneficiile asociate susținerii mele?',
+      answer:
+        'Lucrăm la implementarea sistemului complet de beneficii pentru Q3 2025. Te vom anunța pe email imediat ce acesta va fi disponibil.'
+    },
+    {
+      question: 'Cum pot urmări progresul sportivului susținut?',
+      answer:
+        'Până la implementarea platformei complete, vei primi actualizări periodice pe email despre evoluția sportivului și rezultatele obținute.'
+    },
+    {
+      question: 'Pot face o altă donație?',
+      answer: 'Absolut! Poți susține același sportiv sau alți sportivi oricând prin pagina noastră de campanii.'
+    }
+  ]
+}
+
+export const SUCCESS_PAGE_FAQS_SECTION = [
+  {
+    title: '',
+    data: FIRST_CAMPAIGN_FAQS.general
   }
 ]
