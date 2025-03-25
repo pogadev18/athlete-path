@@ -29,12 +29,12 @@ export const AthletesGrid = () => {
         crowdfunding dedicată tinerilor sportivi. Marchează data în calendar și fii printre primii care contribuie la
         transformarea sportului românesc.
       </p>
-      {/* 
+
       <div className="flex flex-col my-10">
         {ACTIVE_ATHLETES.map((athlete, index) => (
           <AthleteCard key={index} {...athlete} campaignId={athlete.campaignId} camapaignRunning />
         ))}
-      </div> */}
+      </div>
       <hr />
       <h2 className="text-4xl mt-10 leading-snug">Campanii viitoare</h2>
       <div className="flex flex-col my-10">

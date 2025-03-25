@@ -1,6 +1,6 @@
 'use client'
 
-import { generateStripeActionForCampaign } from './actions'
+import { generateStripeActionForCampaign } from '../campaign-button/actions'
 import { ReactNode } from 'react'
 import { useServerAction } from 'zsa-react'
 import { LoaderButton } from '@/components/loader-button'

@@ -1,6 +1,7 @@
 'use client'
 
 import { AlignJustify } from 'lucide-react'
+import clsx from 'clsx'
 
 import { useState } from 'react'
 import Image from 'next/image'
@@ -8,16 +9,21 @@ import Link from 'next/link'
 
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from '@/components/ui/sheet'
 import { Button } from '@/components/ui/button'
-import { cn } from '@/lib/utils'
 import { MVP_LINKS, PAGE_LINKS } from './header-links'
+import { MenuIcon } from '@/components/menu-icon'
 
 export const MobileMvpNavigation = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
 
   return (
-    <div className="block 3l:hidden">
-      <Button onClick={() => setIsMenuOpen(true)} variant="ghost" size="icon" className="hover:bg-transparent ">
-        <AlignJustify className={cn('h-10 w-8 text-black hover:text-primary block', {})} />
+    <div>
+      <Button
+        onClick={() => setIsMenuOpen(true)}
+        variant="ghost"
+        size="icon"
+        className="hover:bg-transparent hover:text-orange-700 w-full "
+      >
+        <MenuIcon className="text-black hover:text-orange-700" size="lg" strokeWidth={2} variant="minimal" />
       </Button>
 
       <Sheet open={isMenuOpen} onOpenChange={() => setIsMenuOpen(false)}>
@@ -49,7 +55,10 @@ export const MobileMvpNavigation = () => {
                           onClick={() => setIsMenuOpen(false)}
                           variant="link"
                           asChild
-                          className="p-0 text-black hover:text-primary text-[18px]"
+                          className={clsx('p-0 text-black hover:text-primary text-[18px]', {
+                            'bg-primary text-white px-4 hover:bg-orange-700 hover:text-white hover:no-underline mt-2':
+                              link.isCTA
+                          })}
                         >
                           <Link href={link.href || ''}>{link.title}</Link>
                         </Button>
