@@ -13,7 +13,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default function ManifestPage() {
   return (
-    <div className="container py-10 m:py-24 m:max-w-[1000px] m-auto">
+    <div className="container py-10 m:max-w-[1000px] m-auto">
       {/* Hero Section */}
       <section className="mb-12">
         <h1 className="text-4xl font-bold mb-6 leading-relaxed">

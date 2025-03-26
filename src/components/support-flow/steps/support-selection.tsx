@@ -41,7 +41,7 @@ type SupportSelectionProps = {
   onContinue: (option: SupportOption | null, amount: number) => void
 }
 
-export const SupportSelection = ({ athlete, onBack, onContinue }: SupportSelectionProps) => {
+export const SupportSelection = ({ athlete }: SupportSelectionProps) => {
   const [selectedOption, setSelectedOption] = useState<SupportOption | null>(null)
   const [customAmount, setCustomAmount] = useState<string>('')
   const [validationError, setValidationError] = useState<ValidationError | null>(null)

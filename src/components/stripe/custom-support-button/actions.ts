@@ -78,14 +78,16 @@ export const generateStripeActionForCustomSupport = unauthenticatedAction
         line_items: lineItems,
         payment_method_types: ['card'],
         success_url: `${env.HOST_NAME}/success-custom-support`,
-        cancel_url: `${env.HOST_NAME}/`,
+        cancel_url: `${env.HOST_NAME}/support`,
 
         payment_intent_data: {
           metadata: {
+            info: 'Sustinere platforma',
             customAmount: customAmount || undefined
           }
         },
         metadata: {
+          info: 'Sustinere platforma',
           customAmount: customAmount || undefined
         }
       }
