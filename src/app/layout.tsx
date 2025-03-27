@@ -12,6 +12,7 @@ import { Header } from '@/app/_header/header'
 import { Oswald, Roboto_Condensed } from 'next/font/google'
 import { BreakpointOverlay } from '@/components/breakpoint-overlay'
 import { Footer } from '@/components/footer'
+import { BackToTopArrow } from './(landing)/back-to-top-arrow'
 
 const oswalad = Oswald({
   subsets: ['latin'],
@@ -64,7 +65,10 @@ export default async function RootLayout({
           <NextTopLoader />
           <div className="flex flex-col w-full">
             {appConfig.mode === 'live' && <Header />}
-            <div>{children}</div>
+            <div>
+              {children}
+              <BackToTopArrow />
+            </div>
             {appConfig.mode === 'comingSoon' ? null : <Footer />}
           </div>
         </Providers>

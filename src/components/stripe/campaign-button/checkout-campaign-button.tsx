@@ -23,7 +23,7 @@ export function CheckoutCampaignButton({
   isDisabled?: boolean
   customAmount?: string
 }) {
-  const { execute, isPending } = useServerAction(generateStripeActionForCampaign)
+  const { execute, isPending, isError } = useServerAction(generateStripeActionForCampaign)
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
 
@@ -52,6 +52,11 @@ export function CheckoutCampaignButton({
 
   return (
     <form onSubmit={handleSubmit}>
+      {isError && (
+        <p className="text-center text-sm text-red-500 font-semibold mb-2">
+          Ceva nu a funcționat. Te rog încearcă din nou!
+        </p>
+      )}
       <LoaderButton isLoading={isPending} className={className} disabled={isDisabled || isPending}>
         {children}
       </LoaderButton>

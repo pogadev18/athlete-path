@@ -16,7 +16,7 @@ export function CustomSupportButton({
   isDisabled?: boolean
   customAmount?: string
 }) {
-  const { execute, isPending } = useServerAction(generateStripeActionForCustomSupport)
+  const { execute, isPending, isError } = useServerAction(generateStripeActionForCustomSupport)
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
 
@@ -32,6 +32,11 @@ export function CustomSupportButton({
 
   return (
     <form onSubmit={handleSubmit}>
+      {isError && (
+        <p className="text-center text-sm text-red-500 font-semibold mb-2">
+          Ceva nu a funcționat. Te rog încearcă din nou!
+        </p>
+      )}
       <LoaderButton isLoading={isPending} className={className} disabled={isDisabled || isPending}>
         {children}
       </LoaderButton>

@@ -201,10 +201,6 @@ export const SupportSelection = ({ athlete }: SupportSelectionProps) => {
     <div className="flex flex-col h-full">
       {/* Fixed Header */}
       <div className="sticky top-0 bg-white py-5 border-b">
-        <div className="w-full text-right">
-          <span className="text-sm">Pasul 1 din 2</span>
-        </div>
-
         {/* Athlete Mini Profile */}
         <AthleteAvatarProfile
           imageSrc={athlete.imageSrc}

@@ -77,7 +77,7 @@ export const generateStripeActionForCustomSupport = unauthenticatedAction
         mode: 'payment',
         line_items: lineItems,
         payment_method_types: ['card'],
-        success_url: `${env.HOST_NAME}/success-custom-support`,
+        success_url: `${env.HOST_NAME}/success-custom-support?payment_success=true`,
         cancel_url: `${env.HOST_NAME}/support`,
 
         payment_intent_data: {

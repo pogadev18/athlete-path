@@ -4,11 +4,11 @@ import posthog from 'posthog-js'
 import { PostHogProvider } from 'posthog-js/react'
 import { ReactNode, useEffect, useState } from 'react'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
-import { ReactQueryDevtools } from '@tanstack/react-query-devtools'
 
 import { env } from '@/env'
 import { CookieConsent } from '@/components/cookie-consent'
 import { getPostHogConfig } from '@/lib/posthog'
+import { BackToTopArrow } from '@/app/(landing)/back-to-top-arrow'
 
 // Constants for local storage
 const CONSENT_KEY = 'analytics-consent'
@@ -90,9 +90,6 @@ export function Providers({ children }: { children: ReactNode }) {
 
         {/* Only wrap with PostHogProvider if consent is given */}
         {hasConsent ? <PostHogProvider client={posthog}>{children}</PostHogProvider> : children}
-
-        {/* Add React Query DevTools in development mode */}
-        {process.env.NODE_ENV === 'development' && <ReactQueryDevtools initialIsOpen={false} />}
       </QueryClientProvider>
     </>
   )

@@ -130,8 +130,8 @@ export const generateStripeActionForCampaign = unauthenticatedAction
         mode: 'payment',
         line_items: lineItems,
         payment_method_types: ['card'],
-        success_url: `${env.HOST_NAME}/success?payment_success&athleteName=${athleteName}`,
-        cancel_url: `${env.HOST_NAME}/#athletes`,
+        success_url: `${env.HOST_NAME}/success?payment_success&athleteName=${encodeURIComponent(athleteName)}`,
+        cancel_url: `${env.HOST_NAME}/campaign/${campaignId}`,
         custom_fields: [
           {
             key: 'subscribed_to_newsletter',

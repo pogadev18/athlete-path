@@ -4,9 +4,13 @@ import { HeroCampaign } from './components/hero-campaign'
 import { ACTIVE_ATHLETES } from '@/util/constants'
 import { cachedCampaignProgress } from '@/components/campaign/actions'
 import { Athlete } from '@/components/support-flow/steps/athletes-grid'
+import { getCampaignState, calculateDaysRemaining } from '@/util/campaign/campaign-utils'
+import Link from 'next/link'
+import { ChevronLeft } from 'lucide-react'
+import { Button } from '@/components/ui/button'
 
 const getMockCampaignData = (campaignId: string) => {
-  return ACTIVE_ATHLETES.find((athlete: Athlete) => athlete.campaignId === campaignId) as unknown as Athlete
+  return ACTIVE_ATHLETES.find((athlete: Athlete) => athlete.campaing.id === campaignId) as unknown as Athlete
 }
 
 export default async function CampaignPage(props: { params: { campaignId: string } }) {
@@ -16,24 +20,50 @@ export default async function CampaignPage(props: { params: { campaignId: string
     redirect('/')
   }
 
-  if (campaignAthlete.camapaignRunning === false) {
-    redirect('/')
-  }
+  const { campaing } = campaignAthlete
+  // Calculate total needed amount
+  const totalNeeded = campaing.needs.reduce((sum, need) => sum + need.amount, 0)
 
-  const totalNeeded = campaignAthlete.needs.reduce((sum, need) => sum + need.amount, 0)
-
+  // Fetch campaign progress data
   const campaignProgressFromDB = await cachedCampaignProgress({
-    campaignId: campaignAthlete.campaignId,
+    campaignId: campaing.id,
     totalNeeded
   })
 
   const campaignProgressData = campaignProgressFromDB[0]
 
+  // Calculate days remaining for this campaign
+  const daysRemaining = calculateDaysRemaining(campaignAthlete)
+
+  // Determine if campaign should be shown based on its state
+  const campaignState = getCampaignState(campaignProgressData, totalNeeded, daysRemaining)
+
+  // If campaign is marked as not running and it's not a completed campaign, redirect
+  if (campaing.isRunning === false && !campaignState.isCompleted) {
+    redirect('/')
+  }
+
   return (
     <div className="container py-10 m:py-16 m:max-w-[1000px] mx-auto">
+      <Button
+        variant="link"
+        className="p-0 mb-5 text-primary rounded-lg hover:text-orange-700 transition-colors font-medium hover:no-underline"
+      >
+        <Link href="/" className="flex items-center text-[16px]">
+          <ChevronLeft />
+          Înapoi
+        </Link>
+      </Button>
       <h1 className="text-4xl font-bold mb-6">Campanie {campaignAthlete.name}</h1>
-      <HeroCampaign athlete={campaignAthlete} totalNeeded={totalNeeded} campaignProgressData={campaignProgressData} />
 
+      <HeroCampaign
+        athlete={campaignAthlete}
+        totalNeeded={totalNeeded}
+        campaignProgressData={campaignProgressData}
+        daysRemaining={daysRemaining}
+      />
+
+      {/* Additional campaign content can go here */}
       {/* Tabs Navigation */}
       {/* <CampaignTabs campaignId={campaignData.id}> */}
       {/* <StoryTab>

@@ -52,7 +52,7 @@ export const PAGE_LINKS = [
   },
   {
     title: 'Susține Athlete Path',
-    href: '/support',
+    href: '/suport',
     isCTA: true
   }
 ]

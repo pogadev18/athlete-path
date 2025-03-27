@@ -16,7 +16,7 @@ export default function ManifestPage() {
     <div className="container py-10 m:max-w-[1000px] m-auto">
       {/* Hero Section */}
       <section className="mb-12">
-        <h1 className="text-4xl font-bold mb-6 leading-relaxed">
+        <h1 className="text-4xl font-bold mb-6 leading-[44px] m:leading-relaxed">
           Bogdan Pogăcean, de la sportiv de performanță la programator: "M-am săturat să fie un miracol performanța
           sportivă în România."
         </h1>

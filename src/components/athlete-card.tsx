@@ -2,15 +2,19 @@ import React, { FC } from 'react'
 import Image from 'next/image'
 import { Button } from './ui/button'
 import clsx from 'clsx'
+import { Badge } from './ui/badge'
+import { CheckCircleIcon, ClockIcon, XCircleIcon } from 'lucide-react'
 
 import type { Athlete } from './support-flow/steps/athletes-grid'
 import { cn } from '@/lib/utils'
 import Link from 'next/link'
 import { CampaignHeader, CampaignDream, CampaignObjective, CampaignNeeds, CampaignProgressWithData } from './campaign'
 import { cachedCampaignProgress } from '@/components/campaign/actions'
+import { getCampaignState } from '@/util/campaign/campaign-utils'
 
 type AthleteCardProps = {
   className?: string
+  daysRemaining?: number
 } & Athlete
 
 export const AthleteCard: FC<AthleteCardProps> = async ({
@@ -22,26 +26,62 @@ export const AthleteCard: FC<AthleteCardProps> = async ({
   dream,
   imageSrc,
   imageAlt,
-  objective,
-  needs,
   buttonText,
-  camapaignRunning,
-  campaignId
+  campaing,
+  daysRemaining = 0
 }) => {
-  const totalNeeded = needs.reduce((sum, need) => sum + need.amount, 0)
+  const totalNeeded = campaing.needs.reduce((sum, need) => sum + need.amount, 0)
+
   const campaignProgressFromDB = await cachedCampaignProgress({
-    campaignId: campaignId,
+    campaignId: campaing.id,
     totalNeeded
   })
 
   const campaignProgressData = campaignProgressFromDB[0]
 
+  // Determine campaign state using our utility
+  const campaignState = getCampaignState(campaignProgressData, totalNeeded, daysRemaining)
+
   return (
-    <div className={cn('bg-white rounded-xl shadow-md overflow-hidden w-full mb-8 max-w-5xl mx-auto', className)}>
+    <div
+      className={cn('bg-white rounded-xl shadow-md overflow-hidden w-full mb-8 max-w-5xl mx-auto relative', className)}
+    >
       <div className="flex flex-col s:flex-col m:flex-row">
+        {/* Campaign Status Badge (positioned top-right) */}
+        <div className="absolute top-2 right-2 z-10">
+          {!campaignState.isActive && (
+            <Badge variant={campaignState.isCompleted ? 'default' : 'destructive'} className="gap-1">
+              {campaignState.isCompleted ? (
+                <>
+                  <CheckCircleIcon className="h-3 w-3" />
+                  Obiectiv atins
+                </>
+              ) : (
+                <>
+                  <XCircleIcon className="h-3 w-3" />
+                  Campanie încheiată
+                </>
+              )}
+            </Badge>
+          )}
+        </div>
+
         {/* Image */}
         <div className="relative w-full m:w-2/5 aspect-square m:aspect-[4/5]">
-          <Image src={imageSrc} alt={imageAlt} fill className="object-cover" />
+          {/* Gray overlay for expired campaigns */}
+          {campaignState.isExpired && (
+            <div className="absolute inset-0 bg-gray-800 bg-opacity-40 z-10 flex items-center justify-center">
+              <div className="bg-white bg-opacity-90 px-4 py-2 rounded-md shadow-sm">
+                <p className="text-gray-900 font-medium text-center">Campanie încheiată</p>
+              </div>
+            </div>
+          )}
+          <Image
+            src={imageSrc}
+            alt={imageAlt}
+            fill
+            className={`object-cover ${campaignState.isExpired ? 'filter grayscale' : ''}`}
+          />
         </div>
 
         {/* Content */}
@@ -58,29 +98,50 @@ export const AthleteCard: FC<AthleteCardProps> = async ({
           <div className="border-t border-gray-300 my-4"></div>
 
           {/* Objective */}
-          <CampaignObjective objective={objective} />
+          <CampaignObjective objective={campaing.objective} />
 
           {/* Needs */}
           <div className="space-y-2 mb-6">
-            <CampaignNeeds needs={needs} />
+            <CampaignNeeds needs={campaing.needs} />
           </div>
 
           {/* Progress Section */}
           <CampaignProgressWithData campaignProgressData={campaignProgressData} totalNeeded={totalNeeded} />
 
+          {/* Campaign status message for completed/expired campaigns */}
+          {!campaignState.isActive && (
+            <div className={`text-sm mb-3 text-${campaignState.statusColor} flex items-center gap-1`}>
+              {campaignState.isCompleted ? <CheckCircleIcon className="h-4 w-4" /> : <ClockIcon className="h-4 w-4" />}
+              {campaignState.statusMessage}
+            </div>
+          )}
+
           {/* Button */}
-          <Button
-            asChild
-            // onClick={onSelect}
-            className={clsx(
-              '2s:w-1/2 w-full bg-primary text-white rounded-lg hover:bg-orange-600 transition-colors font-medium',
-              {
-                'opacity-30 cursor-not-allowed pointer-events-none': !camapaignRunning
-              }
-            )}
-          >
-            <Link href={`/campaign/${campaignId}`}>{buttonText}</Link>
-          </Button>
+          {campaignState.isCompleted ? (
+            <Button className="w-full" variant="outline">
+              <Link href={`/campaign/${campaing.id}`}>Vezi campania finalizată</Link>
+            </Button>
+          ) : campaignState.isExpired ? (
+            <Button
+              variant="outline"
+              className="w-full bg-white border-2 border-red-600 text-red-600 py-2 px-4 rounded-lg text-center"
+            >
+              <Link href={`/campaign/${campaing.id}`}>Vezi detalii campanie</Link>
+            </Button>
+          ) : (
+            <Button
+              asChild
+              className={clsx(
+                '2s:w-1/2 w-full bg-primary text-white rounded-lg hover:bg-orange-600 transition-colors font-medium',
+                {
+                  'opacity-30 cursor-not-allowed pointer-events-none':
+                    !campaing.isRunning || campaignState.buttonDisabled
+                }
+              )}
+            >
+              <Link href={`/campaign/${campaing.id}`}>{buttonText}</Link>
+            </Button>
+          )}
         </div>
       </div>
     </div>
