@@ -10,11 +10,11 @@ export const ACTIVE_ATHLETES = [
     sport: 'Tennis',
     dream: 'Ne dorim să jucăm la un turneu ITF, pe lună, în străinătate, pentru acumulare de experiență și puncte.',
     buttonText: 'Susține performanța lui Paul și Mircea',
-    campaing: {
+    campaign: {
       id: 'paul-mircea',
       amountRaised: 0,
       isRunning: true,
-      endDate: '2025-05-18', // YYYY-MM-DD
+      endDate: '2025-04-01', // YYYY-MM-DD
       objective: 'Participarea turnee ITF',
       needs: [
         { title: 'Deplasare la turneu', amount: 600 },
@@ -34,7 +34,7 @@ export const COMING_SOON_ATHLETES = [
     specialty: '100m & 200m',
     dream: 'Vreau să ajung la Jocurile Olimpice și să câștig o medalie.',
     buttonText: 'Susține performanța Alexandrei',
-    campaing: {
+    campaign: {
       id: 'alexandra-hudea',
       amountRaised: 0,
       isRunning: false,

@@ -39,13 +39,13 @@ export const HeroCampaign: React.FC<HeroCampaignProps> = ({
   athlete,
   totalNeeded,
   campaignProgressData,
-  daysRemaining = 0
+  daysRemaining
 }) => {
-  const { name, age, sport, dream, campaing, imageSrc } = athlete
+  const { name, age, sport, dream, campaign, imageSrc } = athlete
   const [selectedAthlete, setSelectedAthlete] = useState<SelectedAthlete | null>(null)
 
   // Determine campaign state
-  const campaignState = getCampaignState(campaignProgressData, totalNeeded, daysRemaining)
+  const campaignState = getCampaignState(campaignProgressData, daysRemaining)
 
   const renderContent = () => {
     if (!selectedAthlete) return null
@@ -119,7 +119,7 @@ export const HeroCampaign: React.FC<HeroCampaignProps> = ({
           <ClockIcon className={`h-5 w-5 text-${campaignState.statusColor}`} />
         )}
         <AlertTitle className={`text-${campaignState.statusColor} font-semibold`}>
-          {campaignState.isCompleted ? 'Campanie finalizată cu succes!' : 'Campanie încheiată'}
+          {campaignState.isCompleted ? 'Campanie finalizată cu succes!' : 'Campanie încheiată!'}
         </AlertTitle>
         <AlertDescription className="mt-2 text-[16px]">{campaignState.statusMessage}</AlertDescription>
       </Alert>
@@ -184,7 +184,7 @@ export const HeroCampaign: React.FC<HeroCampaignProps> = ({
 
                 {/* Objective section */}
                 <div className="mb-10">
-                  <CampaignObjective objective={campaing.objective} />
+                  <CampaignObjective objective={campaign.objective} />
                 </div>
 
                 {renderCampaignProgress()}
@@ -211,8 +211,12 @@ export const HeroCampaign: React.FC<HeroCampaignProps> = ({
                 {/* Campaign timing info */}
                 {!campaignState.isActive && (
                   <div className="flex items-center justify-center text-gray-500 text-sm mt-2">
-                    <CalendarIcon className="h-4 w-4 mr-1" />
-                    {campaignState.isCompleted ? 'Obiectiv atins în avans' : 'Campania s-a încheiat pe data de [date]'}
+                    {campaignState.isCompleted && (
+                      <>
+                        <CalendarIcon className="h-4 w-4 mr-1" />
+                        <p>Obiectiv atins în avans</p>
+                      </>
+                    )}
                   </div>
                 )}
               </div>

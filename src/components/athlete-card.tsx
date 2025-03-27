@@ -10,11 +10,10 @@ import { cn } from '@/lib/utils'
 import Link from 'next/link'
 import { CampaignHeader, CampaignDream, CampaignObjective, CampaignNeeds, CampaignProgressWithData } from './campaign'
 import { cachedCampaignProgress } from '@/components/campaign/actions'
-import { getCampaignState } from '@/util/campaign/campaign-utils'
+import { getCampaignState, calculateDaysRemaining } from '@/util/campaign/campaign-utils'
 
 type AthleteCardProps = {
   className?: string
-  daysRemaining?: number
 } & Athlete
 
 export const AthleteCard: FC<AthleteCardProps> = async ({
@@ -27,20 +26,18 @@ export const AthleteCard: FC<AthleteCardProps> = async ({
   imageSrc,
   imageAlt,
   buttonText,
-  campaing,
-  daysRemaining = 0
+  campaign
 }) => {
-  const totalNeeded = campaing.needs.reduce((sum, need) => sum + need.amount, 0)
+  const totalNeeded = campaign.needs.reduce((sum, need) => sum + need.amount, 0)
 
   const campaignProgressFromDB = await cachedCampaignProgress({
-    campaignId: campaing.id,
+    campaignId: campaign.id,
     totalNeeded
   })
 
   const campaignProgressData = campaignProgressFromDB[0]
-
-  // Determine campaign state using our utility
-  const campaignState = getCampaignState(campaignProgressData, totalNeeded, daysRemaining)
+  const daysRemaining = calculateDaysRemaining(campaign)
+  const campaignState = getCampaignState(campaignProgressData, daysRemaining)
 
   return (
     <div
@@ -98,11 +95,11 @@ export const AthleteCard: FC<AthleteCardProps> = async ({
           <div className="border-t border-gray-300 my-4"></div>
 
           {/* Objective */}
-          <CampaignObjective objective={campaing.objective} />
+          <CampaignObjective objective={campaign.objective} />
 
           {/* Needs */}
           <div className="space-y-2 mb-6">
-            <CampaignNeeds needs={campaing.needs} />
+            <CampaignNeeds needs={campaign.needs} />
           </div>
 
           {/* Progress Section */}
@@ -119,14 +116,18 @@ export const AthleteCard: FC<AthleteCardProps> = async ({
           {/* Button */}
           {campaignState.isCompleted ? (
             <Button className="w-full" variant="outline">
-              <Link href={`/campaign/${campaing.id}`}>Vezi campania finalizată</Link>
+              <Link className="block w-full h-full" href={`/campaign/${campaign.id}`}>
+                Vezi campania finalizată
+              </Link>
             </Button>
           ) : campaignState.isExpired ? (
             <Button
               variant="outline"
               className="w-full bg-white border-2 border-red-600 text-red-600 py-2 px-4 rounded-lg text-center"
             >
-              <Link href={`/campaign/${campaing.id}`}>Vezi detalii campanie</Link>
+              <Link className="block w-full h-full" href={`/campaign/${campaign.id}`}>
+                Vezi detalii campanie
+              </Link>
             </Button>
           ) : (
             <Button
@@ -135,11 +136,11 @@ export const AthleteCard: FC<AthleteCardProps> = async ({
                 '2s:w-1/2 w-full bg-primary text-white rounded-lg hover:bg-orange-600 transition-colors font-medium',
                 {
                   'opacity-30 cursor-not-allowed pointer-events-none':
-                    !campaing.isRunning || campaignState.buttonDisabled
+                    !campaign.isRunning || campaignState.buttonDisabled
                 }
               )}
             >
-              <Link href={`/campaign/${campaing.id}`}>{buttonText}</Link>
+              <Link href={`/campaign/${campaign.id}`}>{buttonText}</Link>
             </Button>
           )}
         </div>

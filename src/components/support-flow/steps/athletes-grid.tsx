@@ -27,7 +27,7 @@ export type Athlete = {
   specialty?: string
   dream: string
   buttonText: string
-  campaing: Campaing
+  campaign: Campaing
 }
 
 export const AthletesGrid = () => {
@@ -54,7 +54,7 @@ export const AthletesGrid = () => {
             key={index}
             {...athlete}
             className={cn('', {
-              'select-none opacity-30 cursor-not-allowed pointer-events-none': !athlete.campaing.isRunning
+              'select-none opacity-30 cursor-not-allowed pointer-events-none': !athlete.campaign.isRunning
             })}
           />
         ))}

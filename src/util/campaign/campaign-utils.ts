@@ -2,7 +2,7 @@ import type { CampaignProgressData } from '@/use-cases/campaign-payments'
 
 export type CampaignState = 'active' | 'completed' | 'expired'
 
-import type { Athlete } from '@/components/support-flow/steps/athletes-grid'
+import type { Campaing } from '@/components/support-flow/steps/athletes-grid'
 
 export interface CampaignStateData {
   state: CampaignState
@@ -17,11 +17,7 @@ export interface CampaignStateData {
 /**
  * Determine campaign state based on progress and days remaining
  */
-export function getCampaignState(
-  progressData: CampaignProgressData | null,
-  totalNeeded: number,
-  daysRemaining: number
-): CampaignStateData {
+export function getCampaignState(progressData: CampaignProgressData | null, daysRemaining: number): CampaignStateData {
   if (!progressData) {
     return {
       state: 'active',
@@ -57,7 +53,7 @@ export function getCampaignState(
       isCompleted: false,
       isExpired: true,
       buttonDisabled: true,
-      statusMessage: 'Campanie încheiată',
+      statusMessage: '',
       statusColor: 'red-600'
     }
   }
@@ -69,19 +65,30 @@ export function getCampaignState(
     isCompleted: false,
     isExpired: false,
     buttonDisabled: false,
-    statusMessage: 'Campanie activă',
+    statusMessage: 'Campanie este activă.',
     statusColor: 'green-600'
   }
 }
 
-export const calculateDaysRemaining = (campaignAthlete: Athlete) => {
-  const { campaing } = campaignAthlete
+export const calculateDaysRemaining = (campaign: Campaing) => {
   // If the campaign has an end date, calculate days remaining
-  if (campaing.endDate) {
-    const endDate = new Date(campaing.endDate)
+  if (campaign.endDate) {
+    // Parse the date parts manually to ensure consistent behavior
+    const [year, month, day] = campaign.endDate.split('-').map(Number)
+
+    // Create date objects with time set to noon to avoid timezone issues
+    const endDate = new Date(year, month - 1, day, 12, 0, 0)
     const today = new Date()
+    today.setHours(12, 0, 0, 0)
+
+    // Calculate difference in days
     const diffTime = endDate.getTime() - today.getTime()
-    const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24))
+    const diffDays = Math.floor(diffTime / (1000 * 60 * 60 * 24))
+
+    console.log('End date:', endDate.toISOString())
+    console.log('Today:', today.toISOString())
+    console.log('Days remaining:', diffDays)
+
     return Math.max(0, diffDays) // Ensure we don't return negative days
   }
 

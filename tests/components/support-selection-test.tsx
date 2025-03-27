@@ -17,18 +17,25 @@ vi.mock('@/components/stripe/upgrade-button/checkout-campaign-button', () => ({
 
 describe('SupportSelection', () => {
   const mockAthlete = {
-    name: 'Test Athlete',
+    name: 'Paul și Mircea Popoacă',
+    imageSrc: '/paul_mircea.png',
+    imageAlt: 'Paul și Mircea',
+    club: 'Dinamo',
+    age: '16',
     sport: 'Tennis',
-    imageSrc: '/test.jpg',
-    imageAlt: 'Test',
-    age: '17',
-    dream: 'Test Dream',
-    objective: 'Test Objective',
-    needs: [{ title: 'Test Need', amount: 500 }],
-    amountRaised: 100,
-    buttonText: 'Sustine acum',
-    camapaignRunning: true,
-    campaignId: 'test-campaign'
+    dream: 'Ne dorim să jucăm la un turneu ITF, pe lună, în străinătate, pentru acumulare de experiență și puncte.',
+    buttonText: 'Susține performanța lui Paul și Mircea',
+    campaign: {
+      id: 'paul-mircea',
+      amountRaised: 0,
+      isRunning: true,
+      endDate: '2025-04-01', // YYYY-MM-DD
+      objective: 'Participarea turnee ITF',
+      needs: [
+        { title: 'Deplasare la turneu', amount: 600 },
+        { title: 'Cazare pentru turneu', amount: 1000 }
+      ]
+    }
   }
 
   const mockOnBack = vi.fn()

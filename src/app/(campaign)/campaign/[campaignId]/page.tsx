@@ -10,7 +10,7 @@ import { ChevronLeft } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 
 const getMockCampaignData = (campaignId: string) => {
-  return ACTIVE_ATHLETES.find((athlete: Athlete) => athlete.campaing.id === campaignId) as unknown as Athlete
+  return ACTIVE_ATHLETES.find((athlete: Athlete) => athlete.campaign.id === campaignId) as unknown as Athlete
 }
 
 export default async function CampaignPage(props: { params: { campaignId: string } }) {
@@ -20,26 +20,26 @@ export default async function CampaignPage(props: { params: { campaignId: string
     redirect('/')
   }
 
-  const { campaing } = campaignAthlete
+  const { campaign } = campaignAthlete
   // Calculate total needed amount
-  const totalNeeded = campaing.needs.reduce((sum, need) => sum + need.amount, 0)
+  const totalNeeded = campaign.needs.reduce((sum, need) => sum + need.amount, 0)
 
   // Fetch campaign progress data
   const campaignProgressFromDB = await cachedCampaignProgress({
-    campaignId: campaing.id,
+    campaignId: campaign.id,
     totalNeeded
   })
 
   const campaignProgressData = campaignProgressFromDB[0]
 
   // Calculate days remaining for this campaign
-  const daysRemaining = calculateDaysRemaining(campaignAthlete)
+  const daysRemaining = calculateDaysRemaining(campaignAthlete.campaign)
 
   // Determine if campaign should be shown based on its state
-  const campaignState = getCampaignState(campaignProgressData, totalNeeded, daysRemaining)
+  const campaignState = getCampaignState(campaignProgressData, daysRemaining)
 
   // If campaign is marked as not running and it's not a completed campaign, redirect
-  if (campaing.isRunning === false && !campaignState.isCompleted) {
+  if (campaign.isRunning === false && !campaignState.isCompleted) {
     redirect('/')
   }
 
@@ -49,7 +49,7 @@ export default async function CampaignPage(props: { params: { campaignId: string
         variant="link"
         className="p-0 mb-5 text-primary rounded-lg hover:text-orange-700 transition-colors font-medium hover:no-underline"
       >
-        <Link href="/" className="flex items-center text-[16px]">
+        <Link href="/#athletes" className="flex items-center text-[16px]">
           <ChevronLeft />
           Înapoi
         </Link>
