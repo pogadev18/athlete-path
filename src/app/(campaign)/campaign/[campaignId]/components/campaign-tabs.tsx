@@ -12,23 +12,29 @@ export const CampaignTabs: React.FC<CampaignTabsProps> = ({ campaignId, defaultT
   return (
     <Card className="w-full border-0 shadow-sm mt-8">
       <Tabs defaultValue={defaultTab} className="w-full">
-        <TabsList className="w-full justify-start border-b rounded-none bg-transparent h-auto p-0">
+        <TabsList className="flex-col justify-start items-start m:flex-row w-full border-b rounded-none bg-transparent h-auto p-0">
           <TabsTrigger
             value="story"
-            className="text-lg py-4 px-6 data-[state=active]:border-b-2 data-[state=active]:border-primary rounded-none"
+            className="m:text-lg w-full justify-start m:justify-center py-2 m:py-4 px-6 data-[state=active]:border-b-2 data-[state=active]:border-primary rounded-none"
           >
             Povestea noastră
           </TabsTrigger>
           <TabsTrigger
             value="achievements"
-            className="text-lg py-4 px-6 data-[state=active]:border-b-2 data-[state=active]:border-primary rounded-none"
+            className="m:text-lg w-full justify-start m:justify-center py-2 m:py-4 px-6 data-[state=active]:border-b-2 data-[state=active]:border-primary rounded-none"
           >
             Realizări
+          </TabsTrigger>
+          <TabsTrigger
+            value="objectives"
+            className="m:text-lg w-full justify-start m:justify-center py-2 m:py-4 px-6 data-[state=active]:border-b-2 data-[state=active]:border-primary rounded-none"
+          >
+            Obiective
           </TabsTrigger>
 
           <TabsTrigger
             value="media"
-            className="text-lg py-4 px-6 data-[state=active]:border-b-2 data-[state=active]:border-primary rounded-none"
+            className="m:text-lg w-full justify-start m:justify-center py-2 m:py-4 px-6 data-[state=active]:border-b-2 data-[state=active]:border-primary rounded-none"
           >
             Media
           </TabsTrigger>
@@ -48,6 +54,12 @@ export const StoryTab: React.FC<{ children: React.ReactNode }> = ({ children }) 
 
 export const AchievementsTab: React.FC<{ children: React.ReactNode }> = ({ children }) => (
   <TabsContent value="achievements" className="pt-6">
+    {children}
+  </TabsContent>
+)
+
+export const ObjectivesTab: React.FC<{ children: React.ReactNode }> = ({ children }) => (
+  <TabsContent value="objectives" className="pt-6">
     {children}
   </TabsContent>
 )

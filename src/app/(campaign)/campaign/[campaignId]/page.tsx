@@ -1,6 +1,6 @@
 import { redirect } from 'next/navigation'
 import { HeroCampaign } from './components/hero-campaign'
-import { CampaignTabs, StoryTab, AchievementsTab, MediaTab } from './components/campaign-tabs'
+import { CampaignTabs, StoryTab, AchievementsTab, MediaTab, ObjectivesTab } from './components/campaign-tabs'
 import { ACTIVE_ATHLETES } from '@/util/constants'
 import { cachedCampaignProgress } from '@/components/campaign/actions'
 import { Athlete } from '@/components/support-flow/steps/athletes-grid'
@@ -9,6 +9,7 @@ import Link from 'next/link'
 import { ChevronLeft } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { AchievementsTabContent } from './components/achievements-tab-content'
+import { MediaTabContent } from './components/media-tab-content'
 
 const getMockCampaignData = (campaignId: string) => {
   return ACTIVE_ATHLETES.find((athlete: Athlete) => athlete.campaign.id === campaignId) as unknown as Athlete
@@ -79,20 +80,11 @@ export default async function CampaignPage(props: { params: { campaignId: string
         <AchievementsTab>
           <AchievementsTabContent />
         </AchievementsTab>
+        <ObjectivesTab>
+          <p>obiective</p>
+        </ObjectivesTab>
         <MediaTab>
-          <div>
-            <h3 className="text-2xl mb-6">Media</h3>
-            <p>Imagini și videoclipuri din activitatea noastră sportivă</p>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-              {[1, 2, 3, 4, 5, 6].map((item) => (
-                <div key={item} className="relative h-64 rounded-lg overflow-hidden bg-gray-100">
-                  <div className="absolute inset-0 flex items-center justify-center">
-                    <p className="text-gray-500">Fotografie din competiție {item}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
+          <MediaTabContent campaignId={campaign.id} />
         </MediaTab>
       </CampaignTabs>
     </div>
