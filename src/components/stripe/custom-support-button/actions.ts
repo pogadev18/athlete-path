@@ -76,6 +76,12 @@ export const generateStripeActionForCustomSupport = unauthenticatedAction
       const sessionConfig = {
         mode: 'payment',
         line_items: lineItems,
+        invoice_creation: {
+          enabled: true,
+          invoice_data: {
+            description: `${productName}`
+          }
+        },
         payment_method_types: ['card'],
         success_url: `${env.HOST_NAME}/success-custom-support?payment_success=true`,
         cancel_url: `${env.HOST_NAME}/support`,

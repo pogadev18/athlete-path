@@ -129,6 +129,12 @@ export const generateStripeActionForCampaign = unauthenticatedAction
       const sessionConfig = {
         mode: 'payment',
         line_items: lineItems,
+        invoice_creation: {
+          enabled: true,
+          invoice_data: {
+            description: `Susținere - ${athleteName}`
+          }
+        },
         payment_method_types: ['card'],
         success_url: `${env.HOST_NAME}/success?payment_success&athleteName=${encodeURIComponent(athleteName)}`,
         cancel_url: `${env.HOST_NAME}/campaign/${campaignId}`,

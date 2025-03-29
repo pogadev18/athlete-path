@@ -17,25 +17,20 @@ export const CampaignTabs: React.FC<CampaignTabsProps> = ({ campaignId, defaultT
             value="story"
             className="text-lg py-4 px-6 data-[state=active]:border-b-2 data-[state=active]:border-primary rounded-none"
           >
-            Povestea mea
+            Povestea noastră
           </TabsTrigger>
           <TabsTrigger
-            value="objectives"
+            value="achievements"
             className="text-lg py-4 px-6 data-[state=active]:border-b-2 data-[state=active]:border-primary rounded-none"
           >
-            Obiective
+            Realizări
           </TabsTrigger>
+
           <TabsTrigger
-            value="resources"
+            value="media"
             className="text-lg py-4 px-6 data-[state=active]:border-b-2 data-[state=active]:border-primary rounded-none"
           >
-            Resurse
-          </TabsTrigger>
-          <TabsTrigger
-            value="supporters"
-            className="text-lg py-4 px-6 data-[state=active]:border-b-2 data-[state=active]:border-primary rounded-none"
-          >
-            Susținători
+            Media
           </TabsTrigger>
         </TabsList>
         {children}
@@ -51,20 +46,14 @@ export const StoryTab: React.FC<{ children: React.ReactNode }> = ({ children }) 
   </TabsContent>
 )
 
-export const ObjectivesTab: React.FC<{ children: React.ReactNode }> = ({ children }) => (
-  <TabsContent value="objectives" className="pt-6">
+export const AchievementsTab: React.FC<{ children: React.ReactNode }> = ({ children }) => (
+  <TabsContent value="achievements" className="pt-6">
     {children}
   </TabsContent>
 )
 
-export const ResourcesTab: React.FC<{ children: React.ReactNode }> = ({ children }) => (
-  <TabsContent value="resources" className="pt-6">
-    {children}
-  </TabsContent>
-)
-
-export const SupportersTab: React.FC<{ children: React.ReactNode }> = ({ children }) => (
-  <TabsContent value="supporters" className="pt-6">
+export const MediaTab: React.FC<{ children: React.ReactNode }> = ({ children }) => (
+  <TabsContent value="media" className="pt-6">
     {children}
   </TabsContent>
 )
