@@ -5,6 +5,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { Badge } from '@/components/ui/badge'
 import { Users, Calendar } from 'lucide-react'
 import Image from 'next/image'
+import { env } from '@/env'
 
 type TournamentResult = {
   tournamentName: string
@@ -18,7 +19,12 @@ type TournamentResult = {
 const PlayerRankings = ({ player, rank18, rankSenior }: { player: string; rank18: number; rankSenior: number }) => (
   <div className="bg-white rounded-md shadow-sm p-4 border border-gray-100">
     <div className="flex items-center mb-3">
-      <Image src="/tennis_player.svg" width={40} height={40} alt="tennis player" />
+      <Image
+        src={`${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/svg/illustrations/tennis_player.svg`}
+        width={40}
+        height={40}
+        alt="tennis player"
+      />
       <p className="font-bold">{player}</p>
     </div>
     <div className="space-y-1">

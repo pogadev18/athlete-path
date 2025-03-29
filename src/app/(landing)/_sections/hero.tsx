@@ -5,6 +5,7 @@ import Image from 'next/image'
 import { Users, Heart, Dot, InfoIcon } from 'lucide-react'
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip'
 import { IntroVideo } from '@/components/intro-video'
+import { env } from '@/env'
 
 const ExpenseList = () => {
   const expenses = [
@@ -125,7 +126,7 @@ export const HeroSection = () => {
           <div className="content relative flex flex-col gap-10 2l:gap-0 2l:flex-row items-center justify-center">
             <Image
               className="hidden l:block absolute l:top-[-210px] l:right-[230px] l:rotate-[130deg] z-10"
-              src="/hero_arrow.svg"
+              src={`${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/svg/illustrations/hero_arrow.svg`}
               alt="Logo Image"
               width={200}
               height={100}

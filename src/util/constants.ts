@@ -1,9 +1,11 @@
 import { SquarePen, Video, Brush, Users, Trophy } from 'lucide-react'
 
+import { env } from '@/env'
+
 export const ACTIVE_ATHLETES = [
   {
     name: 'Paul și Mircea Popoacă',
-    imageSrc: '/paul_mircea.png',
+    imageSrc: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/paul_mircea/6.jpeg`,
     imageAlt: 'Paul și Mircea',
     club: 'Dinamo',
     age: '16',
@@ -27,7 +29,7 @@ export const ACTIVE_ATHLETES = [
 export const COMING_SOON_ATHLETES = [
   {
     name: 'Alexandra Hudea',
-    imageSrc: '/alexandra_hudea.png',
+    imageSrc: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/alexandra_hudea/alexandra_hudea.png`,
     imageAlt: 'Alexandra Hudea',
     age: '18',
     sport: 'Atletism',
@@ -114,7 +116,7 @@ export const SUPPORTED_PROJECTS = {
     subtitile: 'Hrană pentru performanță, fonduri pentru viitorul sportului',
     content:
       'În lumea sportului românesc, talentul adesea nu este suficient. Ionuț Adrian Munteanu, sportiv și instructor de kickboxing, a trăit personal această realitate dureroasă. La 15 ani, în loc să-și dedice timpul perfecționării tehnicii, a fost nevoit să muncească pentru a-și susține pasiunea. Visul său de performanță a fost umbrit de realitățile financiare, o poveste mult prea comună în sportul românesc.  Din această experiență s-a născut "Bucătăria Sportivilor", un concept care transformă o masă delicioasă într-un act de susținere pentru tinerii sportivi. Acest restaurant tip fast-food nu este doar un loc unde poți savura preparate gustoase gătite la jar, ci un motor de schimbare pentru comunitatea sportivă.  Modelul lor de business este remarcabil prin transparență și generozitate: după acoperirea cheltuielilor de operare și asigurarea unor salarii decente pentru echipă, TOATE profiturile sunt direcționate către: antrenamente gratuite pentru copiii din familii cu posibilități limitate, organizarea de competiții de kickboxing accesibile tuturor, acoperirea abonamentelor pentru tinerii pasionați care altfel ar abandona sportul.  Ce admirăm cel mai mult la Bucătăria Sportivilor este angajamentul pentru transparență totală. Prin grupul lor de Facebook, Ionuț și echipa sa împărtășesc regulat rapoarte financiare și actualizări despre impactul fondurilor generate. Această inițiativă demonstrează perfect că afacerile sociale pot crea modele sustenabile de sprijin pentru sport, o viziune pe care o împărtășim și la Athlete Path.  Te invităm să descoperi Bucătăria Sportivilor și să te alături acestei mișcări care transformă o simplă masă într-o investiție în viitorul sportului românesc.',
-    imageSrc: '/bucataria_sportivilor.jpg',
+    imageSrc: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/misc/bucataria_sportivilor.jpg`,
     tags: ['Nutriție', 'Fundraising', 'Kickboxing'],
     benefits: [
       'Antrenamente gratuite pentru copiii din familii cu posibilități limitate',
@@ -133,21 +135,21 @@ export const TEAM_MEMBERS = [
   {
     name: 'Bogdan Pogăcean',
     role: 'Fondator & CEO',
-    image: '/bogdan.jpeg',
+    image: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/team/bogdan.jpeg`,
     description: `După 12 ani de baschet, Bogdan este acum programator și fondatorul Athlete Path, un proiect de suflet prin care ajută sportivii să-și atingă potențialul maxim.`,
     linkedInProfileUrl: 'https://www.linkedin.com/in/pogadev/'
   },
   {
     name: 'Nikolina Ount',
     role: 'Co-Founder & Product Manager',
-    image: '/nikolina.jpeg',
+    image: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/team/nikolina.jpeg`,
     description: `Nikolina aduce o experiență de peste 5 ani în managementul produselor digitale și este pasionată de sport, tehnologie și dezvoltarea personală.`,
     linkedInProfileUrl: 'https://www.linkedin.com/in/nikolina-ount-208737b0/'
   },
   {
     name: 'Ioana Stupariu',
     role: 'Advisor - Legal & Operations',
-    image: '/ioana_stupariu.jpeg',
+    image: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/team/ioana_stupariu.jpeg`,
     description:
       'Jurist de profesie, Ioana lucrează îndeaproape cu startup-uri europene de 8 ani, ca advisor, mentor, sau co-fondator. Pentru ea, Athlete Path e îmbinarea perfectă dintre sport, mentorat, performanță și startupuri, arii pentru care a avut mereu un interes aparte.',
     linkedInProfileUrl: 'https://www.linkedin.com/in/ioanastupariu/'
@@ -155,7 +157,7 @@ export const TEAM_MEMBERS = [
   {
     name: 'Adina Săniuță',
     role: 'Advisor - Marketing & Business',
-    image: '/adina.png',
+    image: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/team/adina.png`,
     description:
       'Adina este lector universitar în domeniul managementului și marketingului. Ea are peste 15 ani de experiență în marketing, acumulată în diverse industrii, inclusiv Retail, IT&C, FMCG, Construcții și politici publice.',
     linkedInProfileUrl: 'https://www.linkedin.com/in/adina-saniuta/'

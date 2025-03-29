@@ -1,24 +1,25 @@
 import type { FC } from 'react'
 import { ShieldCheck } from 'lucide-react'
 import Image from 'next/image'
+import { env } from '@/env'
 
 import { SectionWrapper } from './section-wrapper'
 import { SubstackSubscribe } from '@/components/substack-subscribe'
 
 const trustPoints = [
   {
-    iconSrc: '/percentage.svg',
+    iconSrc: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/svg/icons/percentage.svg`,
     title: '80% din fonduri direct către sportiv',
     description:
       'Majoritatea fondurilor strânse sunt direcționate către dezvoltarea sportivului, asigurând un impact maxim. Restul de 20% acoperă costurile operaționale pentru susținerea platformei. Pentru transparență totală, toate rapoartele financiare sunt publicate.'
   },
   {
-    iconSrc: '/updates.svg',
+    iconSrc: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/svg/icons/updates.svg`,
     title: 'Actualizări regulate despre progres',
     description: 'Urmărește evoluția sportivilor și vezi cum contribuția ta face diferența în timp real.'
   },
   {
-    iconSrc: '/secured.svg',
+    iconSrc: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/svg/icons/secured.svg`,
     title: 'Sistem de plăți securizat',
     description: 'Toate tranzacțiile sunt protejate și procesate în siguranță prin platforma Stripe.'
   }

@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button'
 import { SectionWrapper } from './section-wrapper'
 import Link from 'next/link'
 import { JoinAsAthleteButton } from './join-as-athlete-button'
+import { env } from '@/env'
 
 const SUPPORTER_STEPS = [
   { title: 'Alege un sportiv', substep: 'Descoperă poveștile și potențialul campionilor de mâine.' },
@@ -82,7 +83,7 @@ const StepCard: FC<StepCardProps> = ({ title, subtitle, steps, iconSrc, children
   </div>
 )
 
-const BenefitsCard: FC<BenefitsCardProps> = ({ title, groups, buttonText, iconSrc }) => (
+const BenefitsCard: FC<BenefitsCardProps> = ({ title, groups, iconSrc }) => (
   <div className="bg-white rounded-xl w-full m:w-[368px] shadow-md p-8 hover:shadow-md transition-shadow relative overflow-hidden group">
     {/* Icon and Title */}
     <div className="relative">
@@ -125,7 +126,7 @@ export const HowItWorksSection = () => {
       <div className="flex flex-col m:flex-row justify-center gap-8 relative mt-6">
         {/* Athletes Card */}
         <StepCard
-          iconSrc="/how_it_works_step1.svg"
+          iconSrc={`${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/svg/illustrations/how_it_works_step1.svg`}
           title="Pentru sportivi"
           subtitle="Dezvoltă-ți cariera"
           steps={ATHLETES_STEPS}
@@ -136,7 +137,7 @@ export const HowItWorksSection = () => {
 
         {/* Supporters Card */}
         <StepCard
-          iconSrc="/fans_support_icon.svg"
+          iconSrc={`${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/svg/illustrations/fans_support_icon.svg`}
           title="Pentru susținători"
           subtitle="Investește în viitorii campioni și primește beneficii reale"
           steps={SUPPORTER_STEPS}
@@ -155,7 +156,7 @@ export const HowItWorksSection = () => {
         <div className="flex justify-center">
           {/* Benefits Card */}
           <BenefitsCard
-            iconSrc="/benefits.svg"
+            iconSrc={`${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/svg/icons/benefits.svg`}
             title="Beneficii program fondator"
             groups={[
               {
