@@ -53,7 +53,7 @@ export const Testimonials = () => {
 
   return (
     <div className="py-8 px-4">
-      <h3 className="text-2xl font-bold">Ce spune lumea</h3>
+      <h3>Ce spune lumea</h3>
 
       {/* Slider container */}
       <div className="relative m:w-full mx-auto">

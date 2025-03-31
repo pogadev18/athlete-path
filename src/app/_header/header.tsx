@@ -26,8 +26,7 @@ export async function Header() {
       <div className="desktop-header container py-2">
         <div className="flex w-full justify-between">
           <Link href="/" className="flex items-center gap-2">
-            <Image src="/logo_black.svg" alt="Group Finder Logo" width={40} height={40} className="rounded-full" />
-            <span className="font-bold">{applicationName}</span>
+            <Image src="/logo_black.svg" alt="Group Finder Logo" width={160} height={40} />
           </Link>
 
           {/* Desktop menu - TODO: change component name */}

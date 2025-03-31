@@ -11,11 +11,11 @@ export async function generateMetadata(): Promise<Metadata> {
 export default function PrivacyPage() {
   return (
     <div className="container py-10  m:max-w-[700px] m-auto">
-      <h1 className="text-4xl font-bold mb-6">Politica de confidențialitate</h1>
+      <h1 className="text-4xl m:text-5xl mb-6">Politica de confidențialitate</h1>
       <p className="text-gray-500 mb-2">Ultima actualizare: 29.01.2025</p>
 
       <section className="mb-8">
-        <h2 className="text-2xl font-semibold mb-4">Introducere</h2>
+        <h2 className="font-semibold mb-4">Introducere</h2>
         <p className="mb-4">
           Bine ai venit pe <strong>Athlete Path!</strong> Confidențialitatea ta este importantă pentru noi. Această
           politică explică cum colectăm, folosim și protejăm datele tale în timp ce folosești platforma noastră.
@@ -23,7 +23,7 @@ export default function PrivacyPage() {
       </section>
 
       <section className="mb-8">
-        <h2 className="text-2xl font-semibold mb-4">Ce date colectăm</h2>
+        <h2 className=" font-semibold mb-4">Ce date colectăm</h2>
         <p className="mb-2">Colectăm următoarele tipuri de informații:</p>
         <ul className="list-disc pl-6 mb-4 space-y-2">
           <li>Informații despre modul în care folosești platforma</li>
@@ -33,7 +33,7 @@ export default function PrivacyPage() {
       </section>
 
       <section className="mb-8">
-        <h2 className="text-2xl font-semibold mb-4">Cum folosim cookie-urile</h2>
+        <h2 className=" font-semibold mb-4">Cum folosim cookie-urile</h2>
         <p className="mb-4">Folosim cookie-uri și tehnologii similare pentru:</p>
         <ul className="list-disc pl-6 mb-4 space-y-2">
           <li>A îmbunătăți experiența ta pe platformă</li>
@@ -43,10 +43,10 @@ export default function PrivacyPage() {
       </section>
 
       <section className="mb-8">
-        <h2 className="text-2xl font-semibold mb-4">Tipuri de cookie-uri</h2>
+        <h2 className=" font-semibold mb-4">Tipuri de cookie-uri</h2>
 
         <div className="mb-4">
-          <h3 className="text-xl font-medium mb-2">1. Cookie-uri esențiale</h3>
+          <h3 className="font-medium mb-2">1. Cookie-uri esențiale</h3>
           <ul className="list-disc pl-6 mb-4 space-y-1">
             <li>Necesare pentru funcționarea de bază a platformei</li>
             <li>Nu pot fi dezactivate</li>
@@ -54,7 +54,7 @@ export default function PrivacyPage() {
         </div>
 
         <div className="mb-4">
-          <h3 className="text-xl font-medium mb-2">2. Cookie-uri analitice</h3>
+          <h3 className="font-medium mb-2">2. Cookie-uri analitice</h3>
           <ul className="list-disc pl-6 mb-4 space-y-1">
             <li>Ne ajută să înțelegem cum este folosită platforma</li>
             <li>Pot fi dezactivate din setările tale de confidențialitate</li>
@@ -63,7 +63,7 @@ export default function PrivacyPage() {
       </section>
 
       <section className="mb-8">
-        <h2 className="text-2xl font-semibold mb-4">Drepturile tale</h2>
+        <h2 className=" font-semibold mb-4">Drepturile tale</h2>
         <p className="mb-2">Ai următoarele drepturi:</p>
         <ul className="list-disc pl-6 mb-4 space-y-2">
           <li>Să știi ce date avem despre tine</li>
@@ -74,7 +74,7 @@ export default function PrivacyPage() {
       </section>
 
       <section className="mb-8">
-        <h2 className="text-2xl font-semibold mb-4">Contact</h2>
+        <h2 className=" font-semibold mb-4">Contact</h2>
         <p className="mb-2">Pentru orice întrebări despre confidențialitatea datelor tale, ne poți contacta la:</p>
         <ul className="list-disc pl-6 mb-4">
           <li>
@@ -87,7 +87,7 @@ export default function PrivacyPage() {
       </section>
 
       <section className="mb-8">
-        <h2 className="text-2xl font-semibold mb-4">Modificări ale Politicii</h2>
+        <h2 className=" font-semibold mb-4">Modificări ale Politicii</h2>
         <p className="mb-4">
           Ne rezervăm dreptul de a actualiza această politică. Orice modificări vor fi afișate pe această pagină.
         </p>

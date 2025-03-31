@@ -30,18 +30,16 @@ const ExpenseList = () => {
   return (
     <div className="w-full hidden l:block m:w-[620px] m:m-auto 2l:w-[640px] p-4 sm:p-6 bg-white rounded-lg shadow-md">
       {/* Main Title */}
-      <h3 className="text-left text-2xl leading-relaxed font-bold mb-4 text-orange-700">
-        Adina | Atletă - Campioană națională
-      </h3>
+      <h3 className="text-left font-bold mb-4 text-orange-700">Adina | Atletă - Campioană națională</h3>
 
       {/* Expenses List */}
-      <div className="space-y-4">
+      <div className="space-y-2">
         {expenses.map((expense, index) => (
           <div key={index} className="grid grid-cols-[auto,1fr,auto] items-center">
             <span className="text-orange-700">
               <Dot />
             </span>
-            <p className="leading-tight text-left">{expense.title}</p>
+            <p className="text-left">{expense.title}</p>
             <p className="whitespace-nowrap">{expense.amount}€</p>
           </div>
         ))}
@@ -52,10 +50,8 @@ const ExpenseList = () => {
 
       {/* Total */}
       <div className="flex justify-between items-center mb-4">
-        <h3 className="text-2xl leading-relaxed font-bold text-orange-700">Total Necesar</h3>
-        <span className="text-base sm:text-lg text-orange-700 whitespace-nowrap font-bold">
-          {totalNeeded.toLocaleString()}€
-        </span>
+        <h3 className="font-bold text-orange-700">Total Necesar</h3>
+        <span className="text-orange-700 whitespace-nowrap font-bold">{totalNeeded.toLocaleString()}€</span>
       </div>
 
       {/* Progress Section */}
@@ -134,7 +130,7 @@ export const HeroSection = () => {
             />
             {/* Texts (title, USP, CTAs) */}
             <div className="hero-text text-center 2l:text-left max-w-2xl">
-              <h1 className="text-3xl m:text-5xl font-bold l:!leading-[60px]">
+              <h1 className="text-4xl m:text-5xl">
                 De la pasiune la glorie: construim următoarea generație de campioni
               </h1>
 
@@ -160,8 +156,9 @@ export const HeroSection = () => {
                 </p>
               </div>
 
-              <h2 className="text-2xl font-light m:text-4xl mb-10 2l:!leading-[54px]">
-                Transformă viitorii campioni prin susținerea ta.
+              <h2 className="font-light mb-10 leading-[40px]">
+                Transformă viitorii campioni <br className="hidden m:block" />
+                prin susținerea ta.
               </h2>
               <div className="buttons flex flex-col 2l:flex-row justify-center 2l:justify-start items-center gap-4">
                 <Button

@@ -68,7 +68,7 @@ export const CustomSupport = () => {
   return (
     <div className="bg-white rounded-md p-6 shadow-md">
       <div className="mb-8">
-        <h3 className="text-2xl mb-6">Alege sau introdu suma cu care dorești să contribui</h3>
+        <h3 className="mb-6">Alege sau introdu suma cu care dorești să contribui</h3>
 
         {/* Amount Input Field */}
         <div className="relative">

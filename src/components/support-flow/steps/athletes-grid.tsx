@@ -33,8 +33,8 @@ export type Athlete = {
 export const AthletesGrid = () => {
   return (
     <>
-      <h2 className="text-4xl mt-10 leading-snug">Campanii active</h2>
-      <h3 className="text-2xl my-6">Lansăm oficial prima campanie Athlete Path pe 8 Aprilie 2025! 🚀</h3>
+      <h2 className="mt-10 leading-snug">Campanii active</h2>
+      <h3 className="my-6">Lansăm oficial prima campanie Athlete Path pe 8 Aprilie 2025! 🚀</h3>
       <p className="m:w-[700px] mx-auto mb-10">
         Suntem entuziasmați să anunțăm că platforma Athlete Path își deschide porțile pentru prima campanie oficială de
         crowdfunding dedicată tinerilor sportivi. Marchează data în calendar și fii printre primii care contribuie la

@@ -12,7 +12,7 @@ export default function AboutPage() {
   return (
     <div className="container py-10 m:max-w-[1000px] m-auto">
       <section className="mb-12">
-        <h1 className="text-4xl font-bold mb-6">Despre Noi</h1>
+        <h1 className="mb-6">Despre Noi</h1>
         <p className="mb-8">
           În fiecare sportiv de performanță există o poveste extraordinară de spus. La Athlete Path, ne-am propus să
           transformăm modul în care aceste povești prind viață și cum sportivii își pot construi drumul spre excelență.
@@ -21,7 +21,7 @@ export default function AboutPage() {
 
       {/* Vision Section */}
       <section className="mb-12">
-        <h3 className="text-2xl font-bold mb-4">Viziunea noastră</h3>
+        <h3 className="mb-4">Viziunea noastră</h3>
         <p className="mb-4">
           Credem într-un ecosistem sportiv în care talentul și dedicarea sunt susținute de o comunitate puternică. Ne
           imaginăm o lume în care fiecare sportiv promițător are șansa să-și atingă potențialul maxim, sprijinit de
@@ -40,7 +40,7 @@ export default function AboutPage() {
 
       {/* Impact Section */}
       <section className="mb-12">
-        <h3 className="text-2xl font-bold mb-4">Impactul nostru</h3>
+        <h3 className="mb-4">Impactul nostru</h3>
         <p>
           La Athlete Path, nu construim doar o platformă, ci modelăm viitorul sportului. Credem că fiecare sportiv
           merită șansa de a străluci, iar împreună cu comunitatea noastră, facem acest lucru posibil.

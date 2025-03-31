@@ -16,7 +16,7 @@ export default function SupportPage() {
     <div className="container py-10  m:max-w-[700px] m-auto">
       {/* Hero Section */}
       <section className="mb-5">
-        <h1 className="text-4xl font-bold mb-6">Susține viitorul sportului românesc</h1>
+        <h1 className="mb-6">Susține viitorul sportului românesc</h1>
 
         <ul className="list-disc pl-7">
           <li>Suport pentru costuri operaționale și dezvoltare</li>

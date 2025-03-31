@@ -24,8 +24,7 @@ export const Footer = () => {
           {/* Logo & Social */}
           <div className="lg:col-span-2">
             <div className="mb-6 flex items-center gap-1">
-              <Image src="/logo_white.svg" alt="Group Finder Logo" width={40} height={40} className="rounded-full" />
-              <span>Athlete Path</span>
+              <Image src="/logo_white.svg" alt="Group Finder Logo" width={160} height={40} />
             </div>
             <div className="flex gap-4">
               <a

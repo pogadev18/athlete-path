@@ -214,7 +214,7 @@ export const AchievementsTabContent: React.FC = () => {
 
   return (
     <div className="space-y-8">
-      <h3 className="text-2xl">Realizări sportive</h3>
+      <h3>Realizări sportive</h3>
 
       {/* Player selector */}
       <div className="flex flex-col m:flex-row gap-4">
@@ -280,7 +280,7 @@ const ResultsContent: React.FC<{ singles: TournamentResult[]; doubles: Tournamen
               <path d="M9 2H2v2h5v4H2v2h7V7h5v10H9v-3H2v2h5v4H2v2h7v-3h7v-6h6v-2h-6V5H9V2z" fill="#000000"></path>{' '}
             </g>
           </svg>
-          <h3 className="text-2xl">Turnee simplu</h3>
+          <h3>Turnee simplu</h3>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {singles.map((result, index) => (
@@ -299,7 +299,7 @@ const ResultsContent: React.FC<{ singles: TournamentResult[]; doubles: Tournamen
               <path d="M9 2H2v2h5v4H2v2h7V7h5v10H9v-3H2v2h5v4H2v2h7v-3h7v-6h6v-2h-6V5H9V2z" fill="#000000"></path>{' '}
             </g>
           </svg>
-          <h3 className="text-2xl">Turnee dublu</h3>
+          <h3>Turnee dublu</h3>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {doubles.map((result, index) => (

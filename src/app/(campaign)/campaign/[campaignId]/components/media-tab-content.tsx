@@ -86,7 +86,7 @@ export const MediaTabContent: React.FC<{ campaignId: string }> = ({ campaignId }
 
   return (
     <div className="space-y-6">
-      <h2 className="text-2xl">Media</h2>
+      <h3>Media</h3>
       <p>Imagini și videoclipuri din activitatea noastră sportivă</p>
 
       <Tabs defaultValue="photos" className="w-full">

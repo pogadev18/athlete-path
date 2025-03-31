@@ -61,7 +61,7 @@ const StepCard: FC<StepCardProps> = ({ title, subtitle, steps, iconSrc, children
         <Image src={iconSrc} alt={title} width={150} height={100} className="transition-all" />
       </div>
       <p className="text-xl text-gray-600">{title}</p>
-      <h3 className="text-2xl mb-6">{subtitle}</h3>
+      <h3 className="mb-6">{subtitle}</h3>
     </div>
 
     {/* Steps */}
@@ -90,7 +90,7 @@ const BenefitsCard: FC<BenefitsCardProps> = ({ title, groups, iconSrc }) => (
       <div className="inline-flex items-center justify-center mb-6">
         <Image src={iconSrc} alt={title} width={150} height={100} className="transition-all" />
       </div>
-      <h3 className="text-2xl mb-6">{title}</h3>
+      <h3 className="mb-6">{title}</h3>
     </div>
 
     {/* Benefits Groups */}
@@ -152,7 +152,7 @@ export const HowItWorksSection = () => {
         </StepCard>
       </div>
       <div className="mt-14">
-        <h3 className="text-2xl mb-6">Program Fondator - Locuri Limitate</h3>
+        <h3 className="mb-6">Program Fondator - Locuri Limitate</h3>
         <div className="flex justify-center">
           {/* Benefits Card */}
           <BenefitsCard

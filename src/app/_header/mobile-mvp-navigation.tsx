@@ -41,7 +41,7 @@ export const MobileMvpNavigation = () => {
                           onClick={() => setIsMenuOpen(false)}
                           variant="link"
                           asChild
-                          className="p-0 text-black hover:text-primary text-[18px]"
+                          className="p-0 text-black hover:text-primary "
                         >
                           <Link href={link.href || ''}>{link.title}</Link>
                         </Button>
@@ -55,7 +55,7 @@ export const MobileMvpNavigation = () => {
                           onClick={() => setIsMenuOpen(false)}
                           variant="link"
                           asChild
-                          className={clsx('p-0 text-black hover:text-primary text-[18px]', {
+                          className={clsx('p-0 text-black hover:text-primary', {
                             'bg-primary text-white px-4 hover:bg-orange-700 hover:text-white hover:no-underline mt-2':
                               link.isCTA
                           })}

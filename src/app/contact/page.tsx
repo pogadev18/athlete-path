@@ -14,7 +14,7 @@ export default function ContactPage() {
     <div className="container py-10 m:max-w-[700px] m-auto">
       {/* Hero Section */}
       <section className="mb-12">
-        <h1 className="text-4xl font-bold mb-6">Contact</h1>
+        <h1 className="mb-6">Contact</h1>
         <p>
           Cel mai simplu mod de a intra în contact cu noi este să ne trimiți un email la adresa de mai jos. Îndată ce
           primim mesajul tău, un reprezentant al echipei noastre va lua legătura cu tine pentru a discuta mai multe

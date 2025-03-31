@@ -54,7 +54,7 @@ export const SupportOptionCard = ({ option, isSelected, onSelect }: SupportOptio
       )}
 
       {/* Title */}
-      <h3 className="text-2xl font-bold">{option.title}</h3>
+      <h3>{option.title}</h3>
 
       {/* Amount */}
       <div className="my-5">

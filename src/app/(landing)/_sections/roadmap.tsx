@@ -33,7 +33,7 @@ const RoadmapCard: React.FC<RoadmapItem> = ({ period, title, features, icon: Ico
     {/* Content */}
     <div className="flex-1 bg-white rounded-xl p-6 shadow-sm relative">
       <div>
-        <h3 className="text-2xl text-left mb-4">{title}</h3>
+        <h3 className=" text-left mb-4">{title}</h3>
         {status === 'current' && (
           <div className="absolute top-5 right-5 border border-orange-700 rounded-full p-2 w-[100px] text-sm">
             În desfășurare
@@ -120,7 +120,7 @@ export const RoadMap = () => {
 
       {/* CTA */}
       <div className="text-center">
-        <h3 className="text-2xl mb-6">Fii parte din această transformare încă de la început</h3>
+        <h3 className="mb-6">Fii parte din această transformare încă de la început</h3>
         <Button
           variant="link"
           className="bg-primary text-white rounded-lg hover:bg-orange-700 transition-colors font-medium hover:no-underline"

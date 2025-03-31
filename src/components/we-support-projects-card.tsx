@@ -49,7 +49,7 @@ export const WeSupportProjectsCard = ({
               <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent m:bg-gradient-to-r"></div>
 
               <div className="absolute bottom-0 left-0 p-6 m:hidden">
-                <h3 className="text-2xl font-bold text-white mb-2">{displayTitle}</h3>
+                <h3 className="text-white mb-2">{displayTitle}</h3>
                 <p className="text-white/90 text-sm">{displaySubtitle}</p>
               </div>
             </div>
@@ -66,7 +66,7 @@ export const WeSupportProjectsCard = ({
           {/* Right side - Content */}
           <div className="p-6 flex flex-col">
             <div className="hidden m:block mb-4">
-              <h3 className="text-2xl font-bold mb-2">{displayTitle}</h3>
+              <h3 className="mb-2">{displayTitle}</h3>
               <p className="text-orange-700 font-medium">{displaySubtitle}</p>
             </div>
 

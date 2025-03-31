@@ -56,7 +56,7 @@ export default async function CampaignPage(props: { params: { campaignId: string
           Înapoi
         </Link>
       </Button>
-      <h1 className="text-4xl font-bold mb-6">Campanie {campaignAthlete.name}</h1>
+      <h1 className="mb-6">Campanie {campaignAthlete.name}</h1>
 
       <HeroCampaign
         athlete={campaignAthlete}

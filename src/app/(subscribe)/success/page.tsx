@@ -27,7 +27,7 @@ function PageContent() {
             Înapoi la campanii
           </Link>
         </Button>
-        <h1 className="text-4xl font-bold mb-6">Mulțumim pentru susținere</h1>
+        <h1 className="mb-6">Mulțumim pentru susținere</h1>
         <p className="mb-2">
           Plata ta a fost procesată cu succes.
           {athleteName && (
@@ -39,17 +39,17 @@ function PageContent() {
         <p>Contribuția ta tocmai a adus un sportiv mai aproape de visul său. 🏆</p>
       </section>
       <section className="mb-12">
-        <h3 className="text-2xl font-bold mb-4">Impactul susținerii tale</h3>
+        <h3 className="mb-4">Impactul susținerii tale</h3>
         <ul className="list-disc pl-8">
           <li>80% din sumă merge direct către sportivul pe care l-ai susținut</li>
           <li>Contribui la construirea unui ecosistem sportiv transparent în România</li>
         </ul>
       </section>
       <section className="mb-5">
-        <h2 className="text-3xl font-bold">Următorii pași</h2>
+        <h2>Următorii pași</h2>
       </section>
       <section className="mb-12">
-        <h3 className="text-2xl font-bold mb-4">Sistem de beneficii în dezvoltare</h3>
+        <h3 className="mb-4">Sistem de beneficii în dezvoltare</h3>
         <p>
           Sistemul complet de beneficii (certificat digital, updates, video personalizat, invitații la competiții, etc.)
           va fi implementat în următoarele iterații ale platformei. Lucrăm la:
@@ -66,7 +66,7 @@ function PageContent() {
         </ul>
       </section>
       <section className="mb-12">
-        <h3 className="text-2xl font-bold mb-4">Rămâi conectat cu noi</h3>
+        <h3 className="mb-4">Rămâi conectat cu noi</h3>
         <a
           href="https://www.linkedin.com/company/athlete-path"
           target="_blank"

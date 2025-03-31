@@ -85,10 +85,6 @@ export const calculateDaysRemaining = (campaign: Campaing) => {
     const diffTime = endDate.getTime() - today.getTime()
     const diffDays = Math.floor(diffTime / (1000 * 60 * 60 * 24))
 
-    console.log('End date:', endDate.toISOString())
-    console.log('Today:', today.toISOString())
-    console.log('Days remaining:', diffDays)
-
     return Math.max(0, diffDays) // Ensure we don't return negative days
   }
 

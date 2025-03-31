@@ -36,7 +36,7 @@ const TrustPoint: React.FC<TrustPointProps> = ({ iconSrc, title, description }) 
     <div className="mb-4">
       <Image src={iconSrc} alt={title} width={100} height={100} className="transition-all" />
     </div>
-    <h3 className="text-2xl mb-2">{title}</h3>
+    <h3 className="mb-2">{title}</h3>
     <p>{description}</p>
   </div>
 )

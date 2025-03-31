@@ -18,7 +18,7 @@ export default function TeamPage() {
     <div className="container py-10 m:max-w-[1000px] m-auto">
       {/* Hero Section */}
       <section className="mb-12">
-        <h1 className="text-4xl font-bold mb-6">Echipă</h1>
+        <h1 className="mb-6">Echipă</h1>
         <p className="mb-2">
           Suntem o echipă în creștere, formată din profesioniști pasionați de sport și tehnologie. Căutăm oameni
           talentați care împărtășesc viziunea noastră de a transforma modul în care sportivii își pot atinge potențialul
@@ -49,7 +49,7 @@ export default function TeamPage() {
               {/* Name and Role */}
               <div className="mb-4">
                 <p className="text-lg">{member.name}</p>
-                <h3 className="text-2xl">{member.role}</h3>
+                <h3>{member.role}</h3>
                 {member.linkedInProfileUrl && (
                   <a
                     href={member.linkedInProfileUrl}
@@ -70,7 +70,7 @@ export default function TeamPage() {
       </section>
 
       {/* Open Roles */}
-      <h3 className="mb-10 mt-20 text-center text-2xl">Roluri Disponibile</h3>
+      <h3 className="mb-10 mt-20 text-center ">Roluri Disponibile</h3>
       <section className="grid grid-cols-1 m:grid-cols-2 gap-8 m:gap-12">
         {OPEN_ROLES.map((member, index) => (
           <div key={index} className="bg-white rounded-xl shadow-md p-6 flex flex-col items-center text-center h-full">
@@ -86,7 +86,7 @@ export default function TeamPage() {
               {/* Name and Role */}
               <div className="mb-4">
                 <p className="text-lg">{member.name}</p>
-                <h3 className="text-2xl">{member.role}</h3>
+                <h3>{member.role}</h3>
               </div>
 
               {/* Status Badge */}

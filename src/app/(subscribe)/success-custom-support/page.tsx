@@ -30,7 +30,7 @@ function CustomSupportContent() {
             Înapoi
           </Link>
         </Button>
-        <h1 className="text-4xl font-bold mb-6">Îți mulțumim pentru contribuție!</h1>
+        <h1 className="mb-6">Îți mulțumim pentru contribuție!</h1>
         <p className="mb-2">
           Tocmai ai făcut un pas important pentru viitorul sportului românesc. Contribuția ta ne ajută să construim
           produsul Athlete Path într-un mod optim, sustenabil și cu viziune pe termen lung.
@@ -41,7 +41,7 @@ function CustomSupportContent() {
         </p>
       </section>
       <section className="mb-12">
-        <h3 className="text-2xl font-bold mb-4">Rămâi conectat cu noi</h3>
+        <h3 className="mb-4">Rămâi conectat cu noi</h3>
         <a
           href="https://www.linkedin.com/company/athlete-path"
           target="_blank"

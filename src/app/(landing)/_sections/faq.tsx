@@ -16,7 +16,7 @@ interface FAQSectionProps {
 const FAQAccordion: React.FC<FAQSectionProps> = ({ title, data }) => (
   <div className="bg-white rounded-xl p-6 md:p-8">
     <div className="flex items-center gap-3 mb-2">
-      <h3 className="text-2xl text-primary">{title}</h3>
+      <h3 className="text-primary">{title}</h3>
     </div>
 
     <Accordion type="single" collapsible className="w-full">
@@ -25,7 +25,7 @@ const FAQAccordion: React.FC<FAQSectionProps> = ({ title, data }) => (
           <AccordionTrigger className="text-left py-4 hover:text-orange-700 transition-colors">
             {faq.question}
           </AccordionTrigger>
-          <AccordionContent className="text-left text-[18px] pb-4 whitespace-pre-line">
+          <AccordionContent className="text-left  pb-4 whitespace-pre-line">
             {faq.isHTML ? <div dangerouslySetInnerHTML={{ __html: faq.answer }} /> : faq.answer}
             {faq.component && <div className="mt-4">{faq.component}</div>}
           </AccordionContent>
@@ -53,7 +53,7 @@ export const FaqSection: FC<FaqSectionProps> = ({ sections }) => {
 
       {/* Optional: Contact CTA */}
       <div className="mt-12 text-center">
-        <h3 className="text-2xl mb-4">Nu ai găsit răspunsul căutat?</h3>
+        <h3 className="mb-4">Nu ai găsit răspunsul căutat?</h3>
         <p>
           Ne poți trimite un email pe adresa
           <a
