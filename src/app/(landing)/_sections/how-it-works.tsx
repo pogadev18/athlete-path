@@ -160,11 +160,11 @@ export const HowItWorksSection = () => {
             title="Beneficii program fondator"
             groups={[
               {
-                title: 'Susținători (5/15):',
+                title: 'Susținători (0/15):',
                 benefits: ['Badge special Founding Supporter', 'Beneficii exclusive']
               },
               {
-                title: 'Sportivi (3/15):',
+                title: 'Sportivi (5/15):',
                 benefits: ['Expunere către primii susținători', 'Suport în crearea profilului']
               }
             ]}
