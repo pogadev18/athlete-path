@@ -33,13 +33,14 @@ const config = {
         ring: 'hsl(var(--ring))',
         background: 'hsl(var(--background))',
         foreground: 'hsl(var(--foreground))',
+        flashWhite: 'var(--flashWhite)',
         primary: {
           DEFAULT: 'hsl(var(--primary))',
           foreground: 'hsl(var(--primary-foreground))'
         },
-        primaryDark: {
-          DEFAULT: 'hsl(var(--primary-dark))'
-        },
+        primaryOrange: 'var(--primaryOrange)',
+        primaryDark: 'var(--primaryDark)',
+        primaryTurcoaz: 'var(--primaryTurcoaz)',
         secondary: {
           DEFAULT: 'hsl(var(--secondary))',
           foreground: 'hsl(var(--secondary-foreground))'
@@ -99,12 +100,10 @@ const config = {
         'accordion-up': 'accordion-up 0.2s ease-out'
       },
       fontSize: {
-        base: '18px'
+        base: '16px'
       },
       fontFamily: {
-        sans: ['var(--font-roboto)', 'sans-serif'],
-        oswald: ['var(--font-oswald)'],
-        roboto: ['var(--font-roboto)']
+        funnel: ['var(--font-funnel)']
       }
     }
   },
@@ -113,10 +112,25 @@ const config = {
     function addBase({ addBase, theme }: PluginAPI) {
       addBase({
         body: {
-          fontFamily: theme('fontFamily.sans'),
           fontSize: theme('fontSize.base')
+          // letterSpacing: '0px'
         },
-        'h1, h2, h3, h4, h5, h6': { fontFamily: theme('fontFamily.oswald') }
+        'h1, h2, h3, h4, h5, h6': {
+          letterSpacing: '-1px'
+        },
+        h1: {
+          fontSize: '3rem',
+          fontWeight: 'bold',
+          lineHeight: '3rem'
+        },
+        h2: {
+          fontSize: '2.25rem'
+          // marginBottom: '1rem'
+        },
+        h3: {
+          fontSize: '1.5em'
+          // marginBottom: '1.5rem'
+        }
       })
     }
   ]

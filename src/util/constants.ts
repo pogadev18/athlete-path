@@ -249,7 +249,7 @@ export const FAQS_MVP = {
     {
       question: 'Cum mă pot alătura ca sportiv?',
       answer:
-        'În această etapă, selectăm primii 15 sportivi pentru Programul Fondator. Dacă ești interesat(ă), completează <a href="https://forms.gle/AQrafQpCb5KPoSzH7" target="_blank" class="text-orange-700 underline hover:text-orange-800">acest formular</a> (durează mai puțin de 2 minute).',
+        'În această etapă, selectăm primii 15 sportivi pentru Programul Fondator. Dacă ești interesat(ă), completează <a href="https://forms.gle/AQrafQpCb5KPoSzH7" target="_blank" class="text-primaryOrange underline hover:text-orange-700">acest formular</a> (durează mai puțin de 2 minute).',
       isHTML: true
     },
     {

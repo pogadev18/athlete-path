@@ -30,18 +30,16 @@ const ExpenseList = () => {
   return (
     <div className="w-full hidden l:block m:w-[620px] m:m-auto 2l:w-[640px] p-4 sm:p-6 bg-white rounded-lg shadow-md">
       {/* Main Title */}
-      <h3 className="text-left text-2xl leading-relaxed font-bold mb-4 text-orange-700">
-        Adina | Atletă - Campioană națională
-      </h3>
+      <h3 className="text-left font-bold mb-4 text-primaryOrange">Adina | Atletă - Campioană națională</h3>
 
       {/* Expenses List */}
-      <div className="space-y-4">
+      <div className="space-y-2">
         {expenses.map((expense, index) => (
           <div key={index} className="grid grid-cols-[auto,1fr,auto] items-center">
-            <span className="text-orange-700">
+            <span className="text-primaryOrange">
               <Dot />
             </span>
-            <p className="leading-tight text-left">{expense.title}</p>
+            <p className="text-left">{expense.title}</p>
             <p className="whitespace-nowrap">{expense.amount}€</p>
           </div>
         ))}
@@ -52,21 +50,19 @@ const ExpenseList = () => {
 
       {/* Total */}
       <div className="flex justify-between items-center mb-4">
-        <h3 className="text-2xl leading-relaxed font-bold text-orange-700">Total Necesar</h3>
-        <span className="text-base sm:text-lg text-orange-700 whitespace-nowrap font-bold">
-          {totalNeeded.toLocaleString()}€
-        </span>
+        <h3 className="font-bold text-primaryOrange">Total Necesar</h3>
+        <span className="text-primaryOrange whitespace-nowrap font-bold">{totalNeeded.toLocaleString()}€</span>
       </div>
 
       {/* Progress Section */}
       <div className="bg-orange-50/50 rounded-lg p-3 sm:p-4">
         <div className="flex justify-between mb-2">
           <p>Progres</p>
-          <span className="text-orange-700">{progressPercentage.toFixed(0)}%</span>
+          <span className="text-primaryOrange">{progressPercentage.toFixed(0)}%</span>
         </div>
         <div className="h-2 bg-gray-300 rounded-full mb-2">
           <div
-            className="h-full bg-orange-700 rounded-full transition-all duration-500"
+            className="h-full bg-primaryOrange rounded-full transition-all duration-500"
             style={{ width: `${progressPercentage}%` }}
           />
         </div>
@@ -88,7 +84,7 @@ const SocialProof = () => {
           <Tooltip>
             <TooltipTrigger asChild>
               <div className="flex items-center gap-2">
-                <InfoIcon size={16} className="text-orange-700" />
+                <InfoIcon size={16} className="text-primaryOrange" />
                 <p className="font-bold text-sm">Program Fondator </p>
               </div>
             </TooltipTrigger>
@@ -97,11 +93,11 @@ const SocialProof = () => {
         </TooltipProvider>
 
         <div className="flex items-center gap-2 text-sm">
-          <Users size={16} className="text-orange-700" />
+          <Users size={16} className="text-primaryOrange" />
           <span>5 / 15 Atleți</span>
         </div>
         <div className="flex items-center gap-2 text-sm">
-          <Heart size={16} className="text-orange-700" />
+          <Heart size={16} className="text-primaryOrange" />
           <span>0 / 15 Susținători</span>
         </div>
       </div>
@@ -118,7 +114,7 @@ const SocialProof = () => {
 export const HeroSection = () => {
   return (
     <section
-      className="relative py-10 2l:py-0 hero 2l:h-screen flex justify-center items-center bg-gradient-to-r from-slate-50 to-slate-200"
+      className="relative py-10 2l:py-0 hero 2l:h-screen flex justify-center items-center bg-flashWhite"
       id="hero"
     >
       <div className="container">
@@ -134,7 +130,7 @@ export const HeroSection = () => {
             />
             {/* Texts (title, USP, CTAs) */}
             <div className="hero-text text-center 2l:text-left max-w-2xl">
-              <h1 className="text-3xl m:text-5xl font-bold l:!leading-[60px]">
+              <h1 className="text-4xl m:text-5xl">
                 De la pasiune la glorie: construim următoarea generație de campioni
               </h1>
 
@@ -144,28 +140,29 @@ export const HeroSection = () => {
                   Transformăm modul în care
                   <span className="inline-block m:inline relative px-1 mx-1">
                     <span className="relative z-10">sportivii</span>
-                    <span className="absolute bottom-[-2px] left-0 w-full h-[4px] bg-orange-400/60"></span>
+                    <span className="absolute bottom-[-2px] left-0 w-full h-[4px] bg-primaryOrange"></span>
                   </span>
                   își ating potențialul maxim, prin crearea primului
                   <span className="inline-block m:inline relative px-1 mx-1">
                     <span className="relative z-10">ecosistem,</span>
-                    <span className="absolute bottom-[-2px] left-0 w-full h-[4px] bg-orange-400/60"></span>
+                    <span className="absolute bottom-[-2px] left-0 w-full h-[4px] bg-primaryOrange"></span>
                   </span>
                   de tip crowdfunding, care unește suportul financiar cu
                   <span className="inline-block m:inline relative px-1 mx-1">
                     <span className="relative z-10">dezvoltarea completă</span>
-                    <span className="absolute bottom-[-2px] left-0 w-full h-[4px] bg-orange-400/60"></span>
+                    <span className="absolute bottom-[-2px] left-0 w-full h-[4px] bg-primaryOrange"></span>
                   </span>
                   a carierei lor.
                 </p>
               </div>
 
-              <h2 className="text-2xl font-light m:text-4xl mb-10 2l:!leading-[54px]">
-                Transformă viitorii campioni prin susținerea ta.
+              <h2 className="font-light mb-10 leading-[40px]">
+                Transformă viitorii campioni <br className="hidden m:block" />
+                prin susținerea ta.
               </h2>
               <div className="buttons flex flex-col 2l:flex-row justify-center 2l:justify-start items-center gap-4">
                 <Button
-                  className="bg-primary hover:bg-orange-600 w-[315px] l:w-[200px] inline-flex items-center"
+                  className="bg-primaryOrange hover:bg-primaryOrange w-[315px] l:w-[200px] inline-flex items-center"
                   asChild
                 >
                   <Link href="/#athletes">Susține un atlet</Link>

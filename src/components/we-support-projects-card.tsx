@@ -49,14 +49,14 @@ export const WeSupportProjectsCard = ({
               <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent m:bg-gradient-to-r"></div>
 
               <div className="absolute bottom-0 left-0 p-6 m:hidden">
-                <h3 className="text-2xl font-bold text-white mb-2">{displayTitle}</h3>
+                <h3 className="text-white mb-2">{displayTitle}</h3>
                 <p className="text-white/90 text-sm">{displaySubtitle}</p>
               </div>
             </div>
 
             <div className="absolute top-4 left-4 flex flex-wrap gap-2">
               {tags.map((tag, index) => (
-                <Badge key={index} className="bg-orange-700 text-white border-0">
+                <Badge key={index} className="bg-primaryOrange text-white border-0">
                   {tag}
                 </Badge>
               ))}
@@ -66,8 +66,8 @@ export const WeSupportProjectsCard = ({
           {/* Right side - Content */}
           <div className="p-6 flex flex-col">
             <div className="hidden m:block mb-4">
-              <h3 className="text-2xl font-bold mb-2">{displayTitle}</h3>
-              <p className="text-orange-700 font-medium">{displaySubtitle}</p>
+              <h3 className="mb-2">{displayTitle}</h3>
+              <p className="text-primaryOrange font-medium">{displaySubtitle}</p>
             </div>
 
             <div className="space-y-4 flex-grow overflow-auto max-h-[400px] pr-2 leading-relaxed">
@@ -76,11 +76,11 @@ export const WeSupportProjectsCard = ({
 
               {benefits.length > 0 && (
                 <div className="bg-orange-100 p-4 rounded-lg border">
-                  <p className="font-bold text-orange-700 mb-2">Impact direct:</p>
+                  <p className="font-bold text-primaryOrange mb-2">Impact direct:</p>
                   <ul className="space-y-2">
                     {benefits.map((benefit, i) => (
                       <li key={i} className="flex items-start gap-2">
-                        <Heart className="h-5 w-5 text-orange-700 mt-0.5 flex-shrink-0" />
+                        <Heart className="h-5 w-5 text-primaryOrange mt-0.5 flex-shrink-0" />
                         <span>{benefit}</span>
                       </li>
                     ))}
@@ -99,7 +99,7 @@ export const WeSupportProjectsCard = ({
                   <ExternalLink className="h-4 w-4" /> {visitText}
                 </a>
               </Button>
-              <Button className="gap-2 bg-orange-700 hover:bg-amber-500 border-0" asChild>
+              <Button className="gap-2 bg-primaryOrange hover:bg-orange-700 border-0" asChild>
                 <a href={ctaLink}>
                   {ctaText} <ArrowRight className="h-4 w-4" />
                 </a>

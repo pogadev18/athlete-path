@@ -201,7 +201,7 @@ export const HeroCampaign: React.FC<HeroCampaignProps> = ({
                 ) : (
                   <Button
                     disabled={campaignState.buttonDisabled}
-                    className="w-full bg-primary text-white rounded-lg hover:bg-orange-600 transition-colors font-medium"
+                    className="w-full bg-primaryOrange text-white rounded-lg hover:bg-orange-700 transition-colors font-medium"
                     onClick={() => onAthleteSelect(athlete)}
                   >
                     Susține acum

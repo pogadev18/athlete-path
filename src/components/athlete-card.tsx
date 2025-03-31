@@ -133,7 +133,7 @@ export const AthleteCard: FC<AthleteCardProps> = async ({
             <Button
               asChild
               className={clsx(
-                '2s:w-1/2 w-full bg-primary text-white rounded-lg hover:bg-orange-600 transition-colors font-medium',
+                '2s:w-1/2 w-full bg-primaryOrange text-white rounded-lg hover:bg-orange-700 transition-colors font-medium',
                 {
                   'opacity-30 cursor-not-allowed pointer-events-none':
                     !campaign.isRunning || campaignState.buttonDisabled

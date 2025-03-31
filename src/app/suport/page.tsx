@@ -16,14 +16,17 @@ export default function SupportPage() {
     <div className="container py-10  m:max-w-[700px] m-auto">
       {/* Hero Section */}
       <section className="mb-5">
-        <h1 className="text-4xl font-bold mb-6">Susține viitorul sportului românesc</h1>
+        <h1 className="mb-6">Susține viitorul sportului românesc</h1>
 
         <ul className="list-disc pl-7">
           <li>Suport pentru costuri operaționale și dezvoltare</li>
           <li>Construirea unei comunități în jurul sportivilor tineri</li>
           <li>Ecosistem complet de dezvoltare sportivă </li>
         </ul>
-        <Link href="/#roadmap" className="flex gap-2 items-center text-primary underline mt-5">
+        <Link
+          href="/#roadmap"
+          className="flex gap-2 items-center text-primaryOrange hover:text-orange-700 underline mt-5"
+        >
           Vezi roadmap-ul nostru
           <ChevronRight />
         </Link>

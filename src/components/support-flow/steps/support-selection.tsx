@@ -257,7 +257,7 @@ export const SupportSelection = ({ athlete }: SupportSelectionProps) => {
           campaignId={athlete.campaign.id}
           isDisabled={isButtonDisabled()}
           customAmount={getEffectiveAmount().toString()}
-          className="w-full bg-orange-500 hover:bg-orange-600 text-white disabled:bg-gray-300"
+          className="w-full bg-primaryOrange hover:bg-orange-700 text-white disabled:bg-gray-300"
         >
           Continuă cu {getDisplayAmount()}€
         </CheckoutCampaignButton>

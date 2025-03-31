@@ -8,7 +8,7 @@ export function LoaderButton({ children, isLoading, className, ...props }: Butto
       disabled={isLoading}
       type="submit"
       {...props}
-      className={cn('flex gap-2 justify-center px-3 bg-primary hover:bg-orange-700', className)}
+      className={cn('flex gap-2 justify-center px-3 bg-primary hover:bg-primaryOrange', className)}
     >
       {isLoading && <Loader2Icon className="animate-spin w-4 h-4" />}
       {children}

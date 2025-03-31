@@ -36,7 +36,7 @@ const TrustPoint: React.FC<TrustPointProps> = ({ iconSrc, title, description }) 
     <div className="mb-4">
       <Image src={iconSrc} alt={title} width={100} height={100} className="transition-all" />
     </div>
-    <h3 className="text-2xl mb-2">{title}</h3>
+    <h3 className="mb-2">{title}</h3>
     <p>{description}</p>
   </div>
 )
@@ -54,15 +54,15 @@ export const TrustAndTransparency: FC = () => {
       {/* Additional trust indicators */}
       <div className="flex flex-wrap justify-center items-center gap-8 pt-8 border-t border-gray-200">
         <div className="flex items-center gap-2">
-          <ShieldCheck className="w-5 h-5 text-orange-700" />
+          <ShieldCheck className="w-5 h-5 text-primaryOrange" />
           <span className="text-sm">Verified by Stripe</span>
         </div>
         <div className="flex items-center gap-2">
-          <ShieldCheck className="w-5 h-5 text-orange-700" />
+          <ShieldCheck className="w-5 h-5 text-primaryOrange" />
           <span className="text-sm">SSL Secure Payment</span>
         </div>
         <div className="flex items-center gap-2">
-          <ShieldCheck className="w-5 h-5 text-orange-700" />
+          <ShieldCheck className="w-5 h-5 text-primaryOrange" />
           <span className="text-sm">GDPR Compliant</span>
         </div>
       </div>

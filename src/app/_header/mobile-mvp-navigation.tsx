@@ -21,9 +21,9 @@ export const MobileMvpNavigation = () => {
         onClick={() => setIsMenuOpen(true)}
         variant="ghost"
         size="icon"
-        className="hover:bg-transparent hover:text-orange-700 w-full "
+        className="hover:bg-transparent hover:text-primaryOrange w-full "
       >
-        <MenuIcon className="text-black hover:text-orange-700" size="lg" strokeWidth={2} variant="minimal" />
+        <MenuIcon className="text-black hover:text-primaryOrange" size="lg" strokeWidth={2} variant="minimal" />
       </Button>
 
       <Sheet open={isMenuOpen} onOpenChange={() => setIsMenuOpen(false)}>
@@ -41,7 +41,7 @@ export const MobileMvpNavigation = () => {
                           onClick={() => setIsMenuOpen(false)}
                           variant="link"
                           asChild
-                          className="p-0 text-black hover:text-primary text-[18px]"
+                          className="p-0 text-black hover:text-primary "
                         >
                           <Link href={link.href || ''}>{link.title}</Link>
                         </Button>
@@ -55,8 +55,8 @@ export const MobileMvpNavigation = () => {
                           onClick={() => setIsMenuOpen(false)}
                           variant="link"
                           asChild
-                          className={clsx('p-0 text-black hover:text-primary text-[18px]', {
-                            'bg-primary text-white px-4 hover:bg-orange-700 hover:text-white hover:no-underline mt-2':
+                          className={clsx('p-0 text-black hover:text-primary', {
+                            'bg-primaryOrange text-white px-4 hover:bg-primaryOrange hover:text-white hover:no-underline mt-2':
                               link.isCTA
                           })}
                         >
@@ -75,7 +75,7 @@ export const MobileMvpNavigation = () => {
                   className="relative rounded-t-md m-auto my-3"
                   src="/logo_black.svg"
                   alt="Logo Image"
-                  width={60}
+                  width={100}
                   height={100}
                   priority
                 />
