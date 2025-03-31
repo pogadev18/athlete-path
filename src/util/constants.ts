@@ -1,98 +1,86 @@
 import { SquarePen, Video, Brush, Users, Trophy } from 'lucide-react'
 
-// export const ACTIVE_ATHLETES = [
-// {
-//   name: 'Paul & Mircea Popoacă',
-//   imageSrc: '/paul_mircea.png',
-//   imageAlt: 'Paul și Mircea',
-//   club: 'Dinamo',
-//   age: '16',
-//   sport: 'Tennis',
-//   dream: 'Ne dorim să jucăm la un turneu ITF, pe lună, în străinătate, pentru acumulare de experiență și puncte.',
-//   objective: 'Participarea turnee ITF',
-//   needs: [
-//     { title: 'Deplasare la turneu', amount: 600 },
-//     { title: 'Cazare pentru turneu', amount: 1000 }
-//   ],
-//   amountRaised: 0,
-//   buttonText: 'Susține performanța lui Paul și Mircea',
-//   campaignId: 'paul-mircea',
-//   camapaignRunning: true
-// }
-// ]
+import { env } from '@/env'
 
-export const ACTIVE_ATHLETES = []
-
-export const COMING_SOON_ATHLETES = [
+export const ACTIVE_ATHLETES = [
   {
-    name: 'Paul & Mircea Popoacă',
-    imageSrc: '/paul_mircea.png',
+    name: 'Paul și Mircea Popoacă',
+    imageSrc: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/paul_mircea/6.jpeg`,
     imageAlt: 'Paul și Mircea',
     club: 'Dinamo',
     age: '16',
     sport: 'Tennis',
     dream: 'Ne dorim să jucăm la un turneu ITF, pe lună, în străinătate, pentru acumulare de experiență și puncte.',
-    objective: 'Participarea turnee ITF',
-    needs: [
-      { title: 'Deplasare la turneu', amount: 600 },
-      { title: 'Cazare pentru turneu', amount: 1000 }
-    ],
-    amountRaised: 0,
     buttonText: 'Susține performanța lui Paul și Mircea',
-    campaignId: 'paul-mircea',
-    camapaignRunning: false
-  },
+    campaign: {
+      id: 'paul-mircea',
+      amountRaised: 0,
+      isRunning: true,
+      endDate: '2025-04-01', // YYYY-MM-DD
+      objective: 'Participarea turnee ITF',
+      needs: [
+        { title: 'Deplasare la turneu', amount: 600 },
+        { title: 'Cazare pentru turneu', amount: 1000 }
+      ]
+    }
+  }
+]
+
+export const COMING_SOON_ATHLETES = [
   {
     name: 'Alexandra Hudea',
-    imageSrc: '/alexandra_hudea.png',
+    imageSrc: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/alexandra_hudea/alexandra_hudea.png`,
     imageAlt: 'Alexandra Hudea',
     age: '18',
     sport: 'Atletism',
-    // specialty: '100m & 200m',
+    specialty: '100m & 200m',
     dream: 'Vreau să ajung la Jocurile Olimpice și să câștig o medalie.',
-    objective: 'Calificare Campionat European U20',
-    needs: [
-      { title: 'Pregătire specializată', amount: 400 },
-      { title: 'Pantofi alergare pistă', amount: 350 }
-    ],
-    amountRaised: 0,
     buttonText: 'Susține performanța Alexandrei',
-    camapaignRunning: false,
-    campaignId: 'alexandra-hudea'
-  },
-  {
-    name: 'Pleș Maia',
-    imageSrc: '/ples_maia.png',
-    imageAlt: 'Pleș Maia',
-    age: '12',
-    sport: 'Baschet',
-    dream: 'Visez să reprezint România și să inspir alte generații!',
-    objective: 'Turneu internațional cu echipa națională.',
-    needs: [
-      { title: 'Cantonament de pregătire intensivă ', amount: 700 },
-      { title: 'Program nutrițional specializat', amount: 400 }
-    ],
-    amountRaised: 0,
-    buttonText: 'Susține performanța Maiei',
-    camapaignRunning: false,
-    campaignId: 'ples-maia'
-  },
-  {
-    name: 'Alexandru Cernea',
-    imageSrc: '/alexandru_cernea.png',
-    imageAlt: 'Alexandru Cernea',
-    age: '12',
-    sport: 'Baschet',
-    dream: 'Îmi doresc să joc la un nivel cât mai înalt și să mă dezvolt continuu.',
-    objective: 'Campionatul Balcanic',
-    needs: [
-      { title: 'Program mobilitate și agilitate', amount: 400 },
-      { title: 'Pregătire tehnică individuală', amount: 500 }
-    ],
-    amountRaised: 0,
-    buttonText: 'Susține performanța lui Alexandru',
-    camapaignRunning: false
+    campaign: {
+      id: 'alexandra-hudea',
+      amountRaised: 0,
+      isRunning: false,
+      endDate: '2025-09-16',
+      objective: 'Calificare Campionat European U20',
+      needs: [
+        { title: 'Pregătire specializată', amount: 400 },
+        { title: 'Pantofi alergare pistă', amount: 350 }
+      ]
+    }
   }
+  // {
+  //   name: 'Pleș Maia',
+  //   imageSrc: '/ples_maia.png',
+  //   imageAlt: 'Pleș Maia',
+  //   age: '12',
+  //   sport: 'Baschet',
+  //   dream: 'Visez să reprezint România și să inspir alte generații!',
+  //   objective: 'Turneu internațional cu echipa națională.',
+  //   needs: [
+  //     { title: 'Cantonament de pregătire intensivă ', amount: 700 },
+  //     { title: 'Program nutrițional specializat', amount: 400 }
+  //   ],
+  //   amountRaised: 0,
+  //   buttonText: 'Susține performanța Maiei',
+  //   camapaignRunning: false,
+  //   campaignId: 'ples-maia'
+  // },
+  // {
+  //   name: 'Alexandru Cernea',
+  //   imageSrc: '/alexandru_cernea.png',
+  //   imageAlt: 'Alexandru Cernea',
+  //   age: '12',
+  //   sport: 'Baschet',
+  //   dream: 'Îmi doresc să joc la un nivel cât mai înalt și să mă dezvolt continuu.',
+  //   objective: 'Campionatul Balcanic',
+  //   needs: [
+  //     { title: 'Program mobilitate și agilitate', amount: 400 },
+  //     { title: 'Pregătire tehnică individuală', amount: 500 }
+  //   ],
+  //   amountRaised: 0,
+  //   buttonText: 'Susține performanța lui Alexandru',
+  //   camapaignRunning: false
+  // }
 ]
 
 export const TESTIMONIALS = [
@@ -128,7 +116,7 @@ export const SUPPORTED_PROJECTS = {
     subtitile: 'Hrană pentru performanță, fonduri pentru viitorul sportului',
     content:
       'În lumea sportului românesc, talentul adesea nu este suficient. Ionuț Adrian Munteanu, sportiv și instructor de kickboxing, a trăit personal această realitate dureroasă. La 15 ani, în loc să-și dedice timpul perfecționării tehnicii, a fost nevoit să muncească pentru a-și susține pasiunea. Visul său de performanță a fost umbrit de realitățile financiare, o poveste mult prea comună în sportul românesc.  Din această experiență s-a născut "Bucătăria Sportivilor", un concept care transformă o masă delicioasă într-un act de susținere pentru tinerii sportivi. Acest restaurant tip fast-food nu este doar un loc unde poți savura preparate gustoase gătite la jar, ci un motor de schimbare pentru comunitatea sportivă.  Modelul lor de business este remarcabil prin transparență și generozitate: după acoperirea cheltuielilor de operare și asigurarea unor salarii decente pentru echipă, TOATE profiturile sunt direcționate către: antrenamente gratuite pentru copiii din familii cu posibilități limitate, organizarea de competiții de kickboxing accesibile tuturor, acoperirea abonamentelor pentru tinerii pasionați care altfel ar abandona sportul.  Ce admirăm cel mai mult la Bucătăria Sportivilor este angajamentul pentru transparență totală. Prin grupul lor de Facebook, Ionuț și echipa sa împărtășesc regulat rapoarte financiare și actualizări despre impactul fondurilor generate. Această inițiativă demonstrează perfect că afacerile sociale pot crea modele sustenabile de sprijin pentru sport, o viziune pe care o împărtășim și la Athlete Path.  Te invităm să descoperi Bucătăria Sportivilor și să te alături acestei mișcări care transformă o simplă masă într-o investiție în viitorul sportului românesc.',
-    imageSrc: '/bucataria_sportivilor.jpg',
+    imageSrc: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/misc/bucataria_sportivilor.jpg`,
     tags: ['Nutriție', 'Fundraising', 'Kickboxing'],
     benefits: [
       'Antrenamente gratuite pentru copiii din familii cu posibilități limitate',
@@ -147,21 +135,21 @@ export const TEAM_MEMBERS = [
   {
     name: 'Bogdan Pogăcean',
     role: 'Fondator & CEO',
-    image: '/bogdan.jpeg',
+    image: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/team/bogdan.jpeg`,
     description: `După 12 ani de baschet, Bogdan este acum programator și fondatorul Athlete Path, un proiect de suflet prin care ajută sportivii să-și atingă potențialul maxim.`,
     linkedInProfileUrl: 'https://www.linkedin.com/in/pogadev/'
   },
   {
     name: 'Nikolina Ount',
     role: 'Co-Founder & Product Manager',
-    image: '/nikolina.jpeg',
+    image: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/team/nikolina.jpeg`,
     description: `Nikolina aduce o experiență de peste 5 ani în managementul produselor digitale și este pasionată de sport, tehnologie și dezvoltarea personală.`,
     linkedInProfileUrl: 'https://www.linkedin.com/in/nikolina-ount-208737b0/'
   },
   {
     name: 'Ioana Stupariu',
     role: 'Advisor - Legal & Operations',
-    image: '/ioana_stupariu.jpeg',
+    image: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/team/ioana_stupariu.jpeg`,
     description:
       'Jurist de profesie, Ioana lucrează îndeaproape cu startup-uri europene de 8 ani, ca advisor, mentor, sau co-fondator. Pentru ea, Athlete Path e îmbinarea perfectă dintre sport, mentorat, performanță și startupuri, arii pentru care a avut mereu un interes aparte.',
     linkedInProfileUrl: 'https://www.linkedin.com/in/ioanastupariu/'
@@ -169,7 +157,7 @@ export const TEAM_MEMBERS = [
   {
     name: 'Adina Săniuță',
     role: 'Advisor - Marketing & Business',
-    image: '/adina.png',
+    image: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/team/adina.png`,
     description:
       'Adina este lector universitar în domeniul managementului și marketingului. Ea are peste 15 ani de experiență în marketing, acumulată în diverse industrii, inclusiv Retail, IT&C, FMCG, Construcții și politici publice.',
     linkedInProfileUrl: 'https://www.linkedin.com/in/adina-saniuta/'
@@ -290,12 +278,12 @@ const FIRST_CAMPAIGN_FAQS = {
         'Lucrăm la implementarea sistemului complet de beneficii pentru Q3 2025. Te vom anunța pe email imediat ce acesta va fi disponibil.'
     },
     {
-      question: 'Cum pot urmări progresul sportivului susținut?',
+      question: 'Cum pot urmări progresul sportivului susținut și a platformei?',
       answer:
         'Până la implementarea platformei complete, vei primi actualizări periodice pe email despre evoluția sportivului și rezultatele obținute.'
     },
     {
-      question: 'Pot face o altă donație?',
+      question: 'Pot contribui cu o altă susținere?',
       answer: 'Absolut! Poți susține același sportiv sau alți sportivi oricând prin pagina noastră de campanii.'
     }
   ]

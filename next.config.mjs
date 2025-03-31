@@ -25,6 +25,10 @@ const nextConfig = {
         hostname: 'avatars.githubusercontent.com',
         port: '',
         pathname: '**'
+      },
+      {
+        protocol: 'https',
+        hostname: 'assets.athletepath.pro'
       }
     ]
   }

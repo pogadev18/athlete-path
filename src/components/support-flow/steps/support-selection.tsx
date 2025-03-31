@@ -6,7 +6,7 @@ import type { Athlete } from './athletes-grid'
 import { CustomAmmountSelection } from '../components/custom-ammount-selection'
 import { AthleteAvatarProfile } from '../components/athlete-avatar-profile'
 import { env } from '@/env'
-import { CheckoutCampaignButton } from '@/components/stripe/upgrade-button/checkout-campaign-button'
+import { CheckoutCampaignButton } from '@/components/stripe/campaign-button/checkout-campaign-button'
 import { getPriceIdForAmount } from '@/util/stripe/price-id-utilities'
 
 export const supportOptions: SupportOption[] = [
@@ -41,7 +41,7 @@ type SupportSelectionProps = {
   onContinue: (option: SupportOption | null, amount: number) => void
 }
 
-export const SupportSelection = ({ athlete, onBack, onContinue }: SupportSelectionProps) => {
+export const SupportSelection = ({ athlete }: SupportSelectionProps) => {
   const [selectedOption, setSelectedOption] = useState<SupportOption | null>(null)
   const [customAmount, setCustomAmount] = useState<string>('')
   const [validationError, setValidationError] = useState<ValidationError | null>(null)
@@ -201,10 +201,6 @@ export const SupportSelection = ({ athlete, onBack, onContinue }: SupportSelecti
     <div className="flex flex-col h-full">
       {/* Fixed Header */}
       <div className="sticky top-0 bg-white py-5 border-b">
-        <div className="w-full text-right">
-          <span className="text-sm">Pasul 1 din 2</span>
-        </div>
-
         {/* Athlete Mini Profile */}
         <AthleteAvatarProfile
           imageSrc={athlete.imageSrc}
@@ -258,7 +254,7 @@ export const SupportSelection = ({ athlete, onBack, onContinue }: SupportSelecti
         <CheckoutCampaignButton
           athleteName={athlete.name}
           priceId={getCheckoutPriceId()}
-          campaignId={athlete.campaignId}
+          campaignId={athlete.campaign.id}
           isDisabled={isButtonDisabled()}
           customAmount={getEffectiveAmount().toString()}
           className="w-full bg-orange-500 hover:bg-orange-600 text-white disabled:bg-gray-300"

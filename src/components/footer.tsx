@@ -58,7 +58,7 @@ export const Footer = () => {
             <FooterLink href="/about">Despre Noi</FooterLink>
             <FooterLink href="/team">Echipă</FooterLink>
             <FooterLink href="/manifest">Manifest</FooterLink>
-            <FooterLink href="/initiative-sustinute">Inițiative susținute</FooterLink>
+            <FooterLink href="/suport">Susține Athlete Path</FooterLink>
             <FooterLink href="/contact">Contact</FooterLink>
           </FooterSection>
 
@@ -79,7 +79,7 @@ export const Footer = () => {
 
         {/* Bottom Bar */}
         <div className="text-center text-gray-400 text-sm">
-          © 2025 Athlete Path. Construim viitorul sportului românesc.
+          © 2025 Athlete Path S.R.L | Construim viitorul sportului românesc.
         </div>
       </div>
     </footer>

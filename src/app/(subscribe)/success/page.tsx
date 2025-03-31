@@ -66,8 +66,7 @@ function PageContent() {
         </ul>
       </section>
       <section className="mb-12">
-        <h3 className="text-2xl font-bold mb-4">Împărtășește impactul</h3>
-        <p>Ajută-ne să extindem comunitatea Athlete Path și să susținem mai mulți sportivi talentați:</p>
+        <h3 className="text-2xl font-bold mb-4">Rămâi conectat cu noi</h3>
         <a
           href="https://www.linkedin.com/company/athlete-path"
           target="_blank"

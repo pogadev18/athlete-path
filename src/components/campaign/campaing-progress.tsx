@@ -24,7 +24,6 @@ export const CampaignProgress: FC<CampaignProgressProps> = ({
 }) => {
   // Ensure percentage is between 0-100
   const boundedProgress = Math.min(Math.max(progressPercentage, 0), 100)
-
   // Calculate the additional amount needed due to platform fees
   const platformFeePercentage = 20 // 20%
 
@@ -79,9 +78,11 @@ export const CampaignProgress: FC<CampaignProgressProps> = ({
       {!isOnHomePage && (
         <div className="flex items-center gap-5 mt-3">
           <p>
-            {supporterCount} {supporterCount === 1 ? 'susținător' : 'susținători'}
+            {supporterCount} {Number(supporterCount) === 1 ? 'susținător' : 'susținători'}
           </p>
-          <p>{daysRemaining} zile rămase</p>
+          <p>
+            {daysRemaining} {Number(daysRemaining) === 1 ? 'zi rămasă' : 'zile rămase'}
+          </p>
         </div>
       )}
     </div>
