@@ -28,6 +28,11 @@ export type Athlete = {
   dream: string
   buttonText: string
   campaign: Campaing
+  objective: string
+  needs: { title: string; amount: number }[]
+  amountRaised: number
+  camapaignRunning: boolean
+  campaignId: string
 }
 
 export const AthletesGrid = () => {

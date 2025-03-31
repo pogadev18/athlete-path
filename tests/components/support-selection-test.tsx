@@ -2,9 +2,8 @@ import { SupportSelection } from '@/components/support-flow/steps/support-select
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it, vi } from 'vitest'
-import { CheckoutCampaignButton } from '@/components/stripe/campaign-button/checkout-campaign-button'
 import { ReactNode } from 'react'
-import { object } from 'zod'
+
 
 // Mock the CheckoutCampaignButton component
 vi.mock('@/components/stripe/upgrade-button/checkout-campaign-button', () => ({

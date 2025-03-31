@@ -34,6 +34,14 @@ export default async function Home() {
     // const user = await getCurrentUser()
     // const hasSubscription = user ? (await getUserPlanUseCase(user.id)) !== 'free' : false
 
+    {
+      /* TODO:
+      - calculate stripe commisions and the platform comissions when showing the progress of the campaign
+      - fix the html inside the FAQS on home page
+      - add tests for the payment process
+      */
+    }
+
     return (
       <div>
         <HeroSection />

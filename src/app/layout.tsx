@@ -1,5 +1,4 @@
 import '@/app/globals.css'
-
 import type { Metadata } from 'next'
 import NextTopLoader from 'nextjs-toploader'
 import { Toaster } from '@/components/ui/toaster'
@@ -11,7 +10,6 @@ import PostHogPageView from '@/components/posthog-page-view'
 import { Header } from '@/app/_header/header'
 import localFont from 'next/font/local'
 
-import { Oswald, Roboto_Condensed } from 'next/font/google'
 import { BreakpointOverlay } from '@/components/breakpoint-overlay'
 import { Footer } from '@/components/footer'
 import { BackToTopArrow } from './(landing)/back-to-top-arrow'

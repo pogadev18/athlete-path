@@ -24,6 +24,7 @@ export const CampaignProgress: FC<CampaignProgressProps> = ({
 }) => {
   // Ensure percentage is between 0-100
   const boundedProgress = Math.min(Math.max(progressPercentage, 0), 100)
+
   // Calculate the additional amount needed due to platform fees
   const platformFeePercentage = 20 // 20%
 

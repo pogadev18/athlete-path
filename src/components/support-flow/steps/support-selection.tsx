@@ -6,7 +6,7 @@ import type { Athlete } from './athletes-grid'
 import { CustomAmmountSelection } from '../components/custom-ammount-selection'
 import { AthleteAvatarProfile } from '../components/athlete-avatar-profile'
 import { env } from '@/env'
-import { CheckoutCampaignButton } from '@/components/stripe/campaign-button/checkout-campaign-button'
+import { CheckoutCampaignButton } from '@/components/stripe/upgrade-button/checkout-campaign-button'
 import { getPriceIdForAmount } from '@/util/stripe/price-id-utilities'
 
 export const supportOptions: SupportOption[] = [

@@ -13,11 +13,13 @@ export default function TermsAndConditions() {
     <div className="container py-10 m:max-w-[700px] m-auto">
       <section className="mb-12">
         <h1 className="mb-6">Termeni și Condiții</h1>
+
         <p className="text-gray-500 mb-8">Ultima actualizare: 29.01.2025</p>
       </section>
 
       <section id="acceptare" className="mb-8">
         <h2 className="font-semibold mb-4">1. Acceptarea termenilor</h2>
+
         <p className="mb-4">
           Prin accesarea și utilizarea platformei AthletePath ("Platforma"), accepți să respecți și să fii obligat de
           acești Termeni și Condiții. Dacă nu ești de acord cu acești termeni, te rugăm să nu folosești Platforma.
@@ -26,6 +28,7 @@ export default function TermsAndConditions() {
 
       <section id="descriere" className="mb-8">
         <h2 className=" font-semibold mb-4">2. Descrierea Serviciului</h2>
+
         <p className="mb-2">AthletePath este o platformă care facilitează:</p>
         <ul className="list-disc pl-6 mb-4 space-y-2">
           <li>Conectarea între sportivi și susținători</li>
@@ -38,6 +41,7 @@ export default function TermsAndConditions() {
 
         <div className="mb-6">
           <h3 className=" font-medium mb-3">Pentru utilizatori generali și susținători:</h3>
+
           <ul className="list-disc pl-6 mb-4 space-y-2">
             <li>Trebuie să ai cel puțin 18 ani</li>
             <li>Să deții capacitate juridică deplină</li>
@@ -47,6 +51,7 @@ export default function TermsAndConditions() {
 
         <div className="mb-6">
           <h3 className="font-medium mb-3">Pentru sportivi minori:</h3>
+
           <p className="mb-3">
             Poți avea un cont pe platformă doar cu acordul explicit și verificat al părintelui sau tutorelui legal
           </p>
@@ -64,6 +69,7 @@ export default function TermsAndConditions() {
 
         <div className="mb-6">
           <h3 className=" font-medium mb-3">Documentele necesare pentru verificare:</h3>
+
           <ul className="list-disc pl-6 mb-4 space-y-2">
             <li>Copie carte identitate părinte/tutore legal</li>
             <li>Certificat de naștere sportiv minor</li>
@@ -74,6 +80,7 @@ export default function TermsAndConditions() {
 
         <div className="mb-4">
           <h3 className=" font-medium mb-3">Procesul de verificare:</h3>
+
           <ul className="list-disc pl-6 mb-4 space-y-2">
             <li>Toate documentele sunt verificate manual de echipa noastră</li>
             <li>Contul nu devine activ până la finalizarea procesului de verificare</li>
@@ -87,6 +94,7 @@ export default function TermsAndConditions() {
 
         <div className="mb-6">
           <h3 className=" font-medium mb-3">Pentru Sportivi:</h3>
+
           <ul className="list-disc pl-6 mb-4 space-y-2">
             <li>Trebuie să furnizezi informații reale despre cariera ta sportivă</li>
             <li>Ești responsabil pentru actualitatea și acuratețea informațiilor</li>
@@ -96,6 +104,7 @@ export default function TermsAndConditions() {
 
         <div className="mb-4">
           <h3 className=" font-medium mb-3">Pentru Susținători:</h3>
+
           <ul className="list-disc pl-6 mb-4 space-y-2">
             <li>Ești responsabil pentru securitatea contului tău</li>
             <li>Toate tranzacțiile sunt finale și nerambursabile</li>
@@ -109,6 +118,7 @@ export default function TermsAndConditions() {
 
         <div className="mb-6">
           <h3 className=" font-medium mb-3">Pentru Sportivi:</h3>
+
           <ul className="list-disc pl-6 mb-4 space-y-2">
             <li>Deții drepturile asupra conținutului pe care îl publici</li>
             <li>Acorzi AthletePath dreptul de a distribui conținutul tău pe platformă</li>
@@ -118,6 +128,7 @@ export default function TermsAndConditions() {
 
         <div className="mb-4">
           <h3 className=" font-medium mb-3">Pentru Susținători:</h3>
+
           <ul className="list-disc pl-6 mb-4 space-y-2">
             <li>Nu ai dreptul să redistribui conținutul exclusiv</li>
             <li>Nu poți folosi conținutul în scopuri comerciale</li>
@@ -127,6 +138,7 @@ export default function TermsAndConditions() {
 
       <section id="limitare" className="mb-8">
         <h2 className=" font-semibold mb-4">6. Limitarea Răspunderii</h2>
+
         <p className="mb-2">AthletePath:</p>
         <ul className="list-disc pl-6 mb-4 space-y-2">
           <li>Nu garantează succesul sportivilor</li>
@@ -137,6 +149,7 @@ export default function TermsAndConditions() {
 
       <section id="modificari" className="mb-8">
         <h2 className=" font-semibold mb-4">7. Modificări</h2>
+
         <p className="mb-4">
           Ne rezervăm dreptul de a modifica acești termeni oricând. Modificările vor fi anunțate prin platformă și vor
           intra în vigoare la data publicării.
@@ -145,6 +158,7 @@ export default function TermsAndConditions() {
 
       <section id="incetare" className="mb-8">
         <h2 className=" font-semibold mb-4">8. Încetare</h2>
+
         <p className="mb-2">Putem suspenda sau închide conturi care:</p>
         <ul className="list-disc pl-6 mb-4 space-y-2">
           <li>Încalcă acești termeni</li>
@@ -155,6 +169,7 @@ export default function TermsAndConditions() {
 
       <section id="lege" className="mb-8">
         <h2 className=" font-semibold mb-4">9. Legea Aplicabilă</h2>
+
         <p className="mb-4">
           Acești termeni sunt guvernați de legile României și orice dispută va fi soluționată în instanțele competente
           din România.
@@ -163,6 +178,7 @@ export default function TermsAndConditions() {
 
       <section id="contact" className="mb-8">
         <h2 className=" font-semibold mb-4">10. Contact</h2>
+
         <p className="mb-2">Pentru orice întrebări despre termenii și condițiile platformei, ne poți contacta la:</p>
         <ul className="list-disc pl-6 mb-4">
           <li>

@@ -1,9 +1,10 @@
 import { beforeAll, afterAll, afterEach, describe, expect, it, vi } from 'vitest'
 import { setupServer } from 'msw/node'
 import { http, HttpResponse } from 'msw'
-import { generateStripeActionForCampaign } from '@/components/stripe/campaign-button/actions'
+
+import { generateStripeActionForCampaign } from '@/components/stripe/upgrade-button/actions'
+
 import { env } from '@/env'
-import { PublicError } from '@/use-cases/errors'
 
 // Mock dependencies before importing the module under test
 vi.mock('server-only', () => ({}))
