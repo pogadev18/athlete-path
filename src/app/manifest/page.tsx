@@ -63,7 +63,7 @@ export default function ManifestPage() {
 
         <figure className="max-w-screen-md mx-auto text-center mb-6">
           <svg
-            className="w-10 h-10 mx-auto mb-3 text-primary "
+            className="w-10 h-10 mx-auto mb-3 text-primaryOrange"
             aria-hidden="true"
             xmlns="http://www.w3.org/2000/svg"
             fill="currentColor"
