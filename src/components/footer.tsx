@@ -57,7 +57,7 @@ export const Footer = () => {
             <FooterLink href="/about">Despre Noi</FooterLink>
             <FooterLink href="/team">Echipă</FooterLink>
             <FooterLink href="/manifest">Manifest</FooterLink>
-            <FooterLink href="/suport">Susține Athlete Path</FooterLink>
+            {/* <FooterLink href="/suport">Susține Athlete Path</FooterLink> */}
             <FooterLink href="/contact">Contact</FooterLink>
           </FooterSection>
 
