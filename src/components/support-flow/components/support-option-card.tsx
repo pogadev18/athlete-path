@@ -48,7 +48,7 @@ export const SupportOptionCard = ({ option, isSelected, onSelect }: SupportOptio
     >
       {/* Selected indicator */}
       {isSelected && (
-        <div className="absolute top-3 right-3 w-6 h-6 bg-orange-500 rounded-full flex items-center justify-center">
+        <div className="absolute top-3 right-3 w-6 h-6 bg-primaryOrange rounded-full flex items-center justify-center">
           <Check className="w-4 h-4 text-white" />
         </div>
       )}
@@ -58,7 +58,7 @@ export const SupportOptionCard = ({ option, isSelected, onSelect }: SupportOptio
 
       {/* Amount */}
       <div className="my-5">
-        <div className="text-4xl font-bold text-orange-600">{option.price}€</div>
+        <div className="text-4xl font-bold text-primaryOrange">{option.price}€</div>
       </div>
 
       {/* Benefits */}
@@ -74,7 +74,7 @@ export const SupportOptionCard = ({ option, isSelected, onSelect }: SupportOptio
       </ul>
 
       {/* Bottom selected indicator/message - optional enhancement */}
-      {isSelected && <div className="mt-4 text-center text-sm font-medium text-orange-600">Opțiune selectată</div>}
+      {isSelected && <div className="mt-4 text-center text-sm font-medium text-primaryOrange">Opțiune selectată</div>}
     </motion.div>
   )
 }

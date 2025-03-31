@@ -67,13 +67,16 @@ export const Testimonials = () => {
                 ${i === 0 ? '' : 'hidden md:block'}`}
             >
               <div className="bg-gradient-to-br from-white to-orange-50 p-6 rounded-xl relative border-2 border-orange-500 shadow-lg h-full">
-                <div className="absolute -top-4 -left-4 bg-orange-700 rounded-full p-2 shadow-md">
+                <div
+                  className="absolute -top-4 -left-4 bg-primaryOrange
+                 rounded-full p-2 shadow-md"
+                >
                   <Quote size={24} className="text-white" />
                 </div>
                 <blockquote className="text-gray-800 m:pt-4 m:pl-4 italic">
                   <p className="mb-4 leading-relaxed">{TESTIMONIALS[slideIndex].content}</p>
                   <footer className="text-right mt-2 border-t border-orange-100 pt-2">
-                    <span className="text-lg font-bold text-orange-700 inline-block">
+                    <span className="text-lg font-bold text-primaryOrange inline-block">
                       {TESTIMONIALS[slideIndex].author}
                     </span>
                     {TESTIMONIALS[slideIndex].title && (
@@ -89,7 +92,7 @@ export const Testimonials = () => {
         {/* Navigation buttons */}
         <button
           onClick={prevSlide}
-          className="absolute top-1/2 -left-4 -translate-y-1/2 bg-orange-700 text-white p-2 rounded-full hover:bg-orange-600 transition-colors z-10 shadow-md hidden md:block"
+          className="absolute top-1/2 -left-4 -translate-y-1/2 bg-primaryOrange text-white p-2 rounded-full hover:bg-orange-700 transition-colors z-10 shadow-md hidden md:block"
           disabled={isTransitioning}
           aria-label="Previous testimonial"
         >
@@ -98,7 +101,7 @@ export const Testimonials = () => {
 
         <button
           onClick={nextSlide}
-          className="absolute top-1/2 -right-4 -translate-y-1/2 bg-orange-700 text-white p-2 rounded-full hover:bg-orange-600 transition-colors z-10 shadow-md hidden md:block"
+          className="absolute top-1/2 -right-4 -translate-y-1/2 bg-primaryOrange text-white p-2 rounded-full hover:bg-orange-700 transition-colors z-10 shadow-md hidden md:block"
           disabled={isTransitioning}
           aria-label="Next testimonial"
         >
@@ -109,7 +112,7 @@ export const Testimonials = () => {
         <div className="flex justify-center gap-4 mt-6 m:hidden">
           <button
             onClick={prevSlide}
-            className="bg-orange-700 text-white p-2 rounded-full hover:bg-orange-600 transition-colors"
+            className="bg-primaryOrange text-white p-2 rounded-full hover:bg-orange-700 transition-colors"
             disabled={isTransitioning}
             aria-label="Previous testimonial"
           >
@@ -118,7 +121,7 @@ export const Testimonials = () => {
 
           <button
             onClick={nextSlide}
-            className="bg-orange-700 text-white p-2 rounded-full hover:bg-orange-600 transition-colors"
+            className="bg-primaryOrange text-white p-2 rounded-full hover:bg-orange-700 transition-colors"
             disabled={isTransitioning}
             aria-label="Next testimonial"
           >
@@ -139,7 +142,7 @@ export const Testimonials = () => {
                 }
               }}
               className={`w-3 h-3 rounded-full transition-colors ${
-                activeIndex === index ? 'bg-orange-700' : 'bg-orange-300'
+                activeIndex === index ? 'bg-primaryOrange' : 'bg-orange-300'
               }`}
               aria-label={`Go to testimonial ${index + 1}`}
             />

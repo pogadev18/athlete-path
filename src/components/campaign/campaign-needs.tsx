@@ -8,7 +8,7 @@ type CampaignNeedProps = {
 export const CampaignNeeds: FC<CampaignNeedProps> = ({ needs }) => {
   return needs.map((need, index) => (
     <div key={index} className="text-[18px] flex text-left">
-      <span className="text-orange-700">
+      <span className="text-primaryOrange">
         <Dot />
       </span>
       <p className="flex justify-between w-full">

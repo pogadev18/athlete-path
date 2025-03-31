@@ -20,7 +20,7 @@ function PageContent() {
       <section className="mb-12">
         <Button
           variant="link"
-          className="p-0 mb-5 text-primary rounded-lg hover:text-orange-700 transition-colors font-medium hover:no-underline"
+          className="p-0 mb-5 text-primary rounded-lg hover:text-primaryOrange transition-colors font-medium hover:no-underline"
         >
           <Link href="/#athletes" className="flex items-center text-[16px]">
             <ChevronLeft />
@@ -90,7 +90,7 @@ function PageContent() {
         <FaqSection sections={SUCCESS_PAGE_FAQS_SECTION} />
         <Button
           variant="link"
-          className="block m-auto bg-primary text-white rounded-lg hover:bg-orange-700 transition-colors font-medium hover:no-underline"
+          className="block m-auto bg-primary text-white rounded-lg hover:bg-primaryOrange transition-colors font-medium hover:no-underline"
         >
           <Link href="/#athletes">Înapoi la campanii</Link>
         </Button>

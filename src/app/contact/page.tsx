@@ -20,26 +20,29 @@ export default function ContactPage() {
           primim mesajul tău, un reprezentant al echipei noastre va lua legătura cu tine pentru a discuta mai multe
           detalii.
         </p>
-        <a href="mailto:contact@athletepath.pro" className="underline text-primary flex items-center gap-2 mt-4">
-          <MailIcon className="text-primary" />
+        <a
+          href="mailto:contact@athletepath.pro"
+          className="underline text-primaryOrange hover:text-orange-700 flex items-center gap-2 mt-4"
+        >
+          <MailIcon className="text-primaryOrange" />
           contact@athletepath.pro
         </a>
         <a
           href="https://www.linkedin.com/company/athlete-path"
           target="_blank"
           rel="noopener noreferrer"
-          className="underline text-primary flex items-center gap-2 mt-4"
+          className="underline text-primaryOrange hover:text-orange-700 flex items-center gap-2 mt-4"
         >
-          <LinkedinIcon className="text-primary" />
+          <LinkedinIcon className="text-primaryOrange" />
           LinkedIn
         </a>
         <a
           href="https://www.instagram.com/athletepath.pro/"
           target="_blank"
           rel="noopener noreferrer"
-          className="underline text-primary flex items-center gap-2 mt-4"
+          className="underline text-primaryOrange hover:text-orange-700 flex items-center gap-2 mt-4"
         >
-          <InstagramIcon className="text-primary" />
+          <InstagramIcon className="text-primaryOrange" />
           Instagram
         </a>
       </section>

@@ -18,7 +18,7 @@ const FooterLink: React.FC<{ href: string; children: React.ReactNode }> = ({ hre
 
 export const Footer = () => {
   return (
-    <footer className="bg-gray-900 text-white">
+    <footer className="bg-primaryDark text-white">
       <div className="container pt-10 m:pt-5 pb-14 m:pb-5">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 mb-12">
           {/* Logo & Social */}
@@ -46,7 +46,7 @@ export const Footer = () => {
             </div>
             <a
               href="mailto:contact@athletepath.pro"
-              className="text-gray-300 hover:text-white underline transition-colors block mt-5"
+              className="text-primaryOrange hover:text-white underline transition-colors block mt-5"
             >
               contact@athletepath.pro
             </a>

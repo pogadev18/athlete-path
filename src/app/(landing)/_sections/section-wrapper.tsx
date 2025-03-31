@@ -24,7 +24,7 @@ export const SectionWrapper: FC<SectionProps> = ({
     <section
       id={id}
       className={cn('relative py-10 text-center flex justify-center items-center', {
-        'bg-gradient-to-r from-slate-50 to-slate-200': bgGradient,
+        'bg-flashWhite': bgGradient,
         'h-auto m:h-screen': fullHeightOnDesktop
       })}
     >

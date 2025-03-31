@@ -27,7 +27,7 @@ export default function TeamPage() {
         </p>
         <p>
           Pentru oportunitățile disponibile și mai multe detalii, ne puteți contacta la&nbsp;
-          <a href="mailto:contact@athletepath.pro" className="underline text-primary">
+          <a href="mailto:contact@athletepath.pro" className="underline text-primaryOrange hover:text-orange-700">
             contact@athletepath.pro
           </a>
         </p>
@@ -55,7 +55,7 @@ export default function TeamPage() {
                     href={member.linkedInProfileUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-primary block my-2"
+                    className="text-primaryOrange block my-2"
                   >
                     <LinkedinIcon className="w-6 h-6 inline-block" />
                   </a>
@@ -95,8 +95,8 @@ export default function TeamPage() {
                   <span
                     className={clsx('px-3 py-1 text-sm font-medium rounded-full', {
                       'bg-gray-100 text-gray-600': member.status === 'soon',
-                      'bg-primary text-white': member.status === 'open',
-                      'bg-orange-700 text-white': member.status === 'advisor'
+                      'bg-orange-700 text-white': member.status === 'open',
+                      'bg-primaryOrange text-white': member.status === 'advisor'
                     })}
                   >
                     {member.status === 'open' && 'Rol Disponibil'}

@@ -23,7 +23,10 @@ export default function SupportPage() {
           <li>Construirea unei comunități în jurul sportivilor tineri</li>
           <li>Ecosistem complet de dezvoltare sportivă </li>
         </ul>
-        <Link href="/#roadmap" className="flex gap-2 items-center text-primary underline mt-5">
+        <Link
+          href="/#roadmap"
+          className="flex gap-2 items-center text-primaryOrange hover:text-orange-700 underline mt-5"
+        >
           Vezi roadmap-ul nostru
           <ChevronRight />
         </Link>

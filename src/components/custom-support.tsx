@@ -75,7 +75,7 @@ export const CustomSupport = () => {
           <div
             className={`
             flex items-center border-2 rounded-md overflow-hidden transition-all 
-            ${isFocused ? 'border-orange-500 ring-2 ring-orange-200' : 'border-orange-700'} 
+            ${isFocused ? 'border-orange-700 ring-2 ring-orange-400' : 'border-primaryOrange'} 
             ${!isValid ? 'border-red-500 ' : ''}
           `}
           >
@@ -113,7 +113,7 @@ export const CustomSupport = () => {
             type="button"
             onClick={() => setAmount(quickAmount.toString())}
             className={`
-              px-4 py-2 rounded-md border transition-all hover:bg-transparent hover:text-orange-700
+              px-4 py-2 rounded-md border transition-all hover:bg-transparent hover:text-primaryOrange
               ${parseInt(amount) === quickAmount ? 'bg-green-600 text-white hover:bg-green-600 hover:text-white' : 'border-orange-600 bg-white text-black'}
             `}
           >
@@ -125,7 +125,7 @@ export const CustomSupport = () => {
       {/* Support Button */}
       <div className="mt-6">
         <CustomSupportButton
-          className="w-full py-4 text-lg bg-primary text-white transition-colors"
+          className="w-full py-4 text-lg bg-primaryOrange hover:bg-orange-700 text-white transition-colors"
           isDisabled={!isValid}
           customAmount={amount}
         >

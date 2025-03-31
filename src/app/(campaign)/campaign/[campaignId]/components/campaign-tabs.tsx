@@ -15,26 +15,26 @@ export const CampaignTabs: React.FC<CampaignTabsProps> = ({ campaignId, defaultT
         <TabsList className="flex-col justify-start items-start m:flex-row w-full border-b rounded-none bg-transparent h-auto p-0">
           <TabsTrigger
             value="story"
-            className="m:text-lg w-full justify-start m:justify-center py-2 m:py-4 px-6 data-[state=active]:border-b-2 data-[state=active]:border-primary rounded-none"
+            className="m:text-lg w-full justify-start m:justify-center py-2 m:py-4 px-6 data-[state=active]:border-b-2 data-[state=active]:border-primaryOrange rounded-none"
           >
             Povestea noastră
           </TabsTrigger>
           <TabsTrigger
             value="achievements"
-            className="m:text-lg w-full justify-start m:justify-center py-2 m:py-4 px-6 data-[state=active]:border-b-2 data-[state=active]:border-primary rounded-none"
+            className="m:text-lg w-full justify-start m:justify-center py-2 m:py-4 px-6 data-[state=active]:border-b-2 data-[state=active]:border-primaryOrange rounded-none"
           >
             Realizări
           </TabsTrigger>
           <TabsTrigger
             value="objectives"
-            className="m:text-lg w-full justify-start m:justify-center py-2 m:py-4 px-6 data-[state=active]:border-b-2 data-[state=active]:border-primary rounded-none"
+            className="m:text-lg w-full justify-start m:justify-center py-2 m:py-4 px-6 data-[state=active]:border-b-2 data-[state=active]:border-primaryOrange rounded-none"
           >
             Obiective
           </TabsTrigger>
 
           <TabsTrigger
             value="media"
-            className="m:text-lg w-full justify-start m:justify-center py-2 m:py-4 px-6 data-[state=active]:border-b-2 data-[state=active]:border-primary rounded-none"
+            className="m:text-lg w-full justify-start m:justify-center py-2 m:py-4 px-6 data-[state=active]:border-b-2 data-[state=active]:border-primaryOrange rounded-none"
           >
             Media
           </TabsTrigger>

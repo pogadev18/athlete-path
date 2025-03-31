@@ -19,10 +19,7 @@ export async function Header() {
   const user = await getCurrentUser()
 
   return (
-    <header
-      id="top"
-      className="z-40 sticky top-0 left-0 right-0 bg-gradient-to-r from-slate-50 to-slate-200  py-4 transition-all duration-500 shadow-md"
-    >
+    <header id="top" className="z-40 sticky top-0 left-0 right-0 bg-white  py-4 transition-all duration-500 shadow-md">
       <div className="desktop-header container py-2">
         <div className="flex w-full justify-between">
           <Link href="/" className="flex items-center gap-2">

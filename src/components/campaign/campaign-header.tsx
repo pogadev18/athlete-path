@@ -13,7 +13,7 @@ export const CampaignHeader: FC<CampaignHeaderProps> = ({ age, name, sport, spec
       <h3 className="mb-2">
         {name} <span className="">| {age} ani</span>
       </h3>
-      <p className="text-orange-700 mt-1 text-sm s:text-base">
+      <p className="text-primaryOrange mt-1 text-sm s:text-base">
         {sport}
         {specialty && <span> • {specialty}</span>}
       </p>

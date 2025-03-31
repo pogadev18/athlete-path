@@ -33,14 +33,14 @@ export const CampaignProgress: FC<CampaignProgressProps> = ({
       <div className="flex justify-between mb-2">
         <p>Progres</p>
         <div className="flex items-center">
-          <span className="text-orange-700">{boundedProgress.toFixed(2)}%</span>
+          <span className="text-primaryOrange">{boundedProgress.toFixed(2)}%</span>
         </div>
       </div>
 
       {/* Progress bar */}
       <div className="h-2 bg-gray-300 rounded-full mb-2">
         <div
-          className="h-full bg-orange-700 rounded-full transition-all duration-500"
+          className="h-full bg-primaryOrange rounded-full transition-all duration-500"
           style={{ width: `${boundedProgress}%` }}
         />
       </div>

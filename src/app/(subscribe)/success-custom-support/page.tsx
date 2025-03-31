@@ -23,7 +23,7 @@ function CustomSupportContent() {
       <section className="mb-12">
         <Button
           variant="link"
-          className="p-0 mb-5 text-primary rounded-lg hover:text-orange-700 transition-colors font-medium hover:no-underline"
+          className="p-0 mb-5 text-primary rounded-lg hover:text-primaryOrange transition-colors font-medium hover:no-underline"
         >
           <Link href="/suport" className="flex items-center text-[16px]">
             <ChevronLeft />

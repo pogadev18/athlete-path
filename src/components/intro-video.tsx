@@ -114,7 +114,7 @@ export const IntroVideo = () => {
       <Button
         onClick={() => setIsVideoOpen(true)}
         variant="outline"
-        className="bg-transparent border-black w-[315px] inline-flex items-center"
+        className="bg-primaryTurcoaz text-white  inline-flex items-center"
       >
         <Tv2Icon className="mr-2" /> Descoperă povestea din spatele Athlete Path
       </Button>

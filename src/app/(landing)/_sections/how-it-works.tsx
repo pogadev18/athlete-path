@@ -68,7 +68,7 @@ const StepCard: FC<StepCardProps> = ({ title, subtitle, steps, iconSrc, children
     <ul className="space-y-4 mb-8 relative">
       {steps.map((step, index) => (
         <li key={index} className="flex gap-4 text-left">
-          <div className="flex-shrink-0 w-6 h-6 rounded-full bg-orange-700/10 text-orange-700 flex items-center justify-center text-sm font-medium">
+          <div className="flex-shrink-0 w-6 h-6 rounded-full bg-primaryOrange/10 text-primaryOrange flex items-center justify-center text-sm font-medium">
             {index + 1}
           </div>
           <p>
@@ -101,7 +101,7 @@ const BenefitsCard: FC<BenefitsCardProps> = ({ title, groups, iconSrc }) => (
           <ul className="space-y-2">
             {group.benefits.map((benefit, i) => (
               <li key={i} className="flex items-start gap-2">
-                <div className="flex-shrink-0 w-5 h-5 rounded-full bg-orange-700/10 text-orange-700 flex items-center justify-center mt-0.5">
+                <div className="flex-shrink-0 w-5 h-5 rounded-full bg-primaryOrange/10 text-primaryOrange flex items-center justify-center mt-0.5">
                   <Star className="w-3 h-3" />
                 </div>
                 {benefit}

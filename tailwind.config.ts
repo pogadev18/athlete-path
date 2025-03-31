@@ -33,13 +33,14 @@ const config = {
         ring: 'hsl(var(--ring))',
         background: 'hsl(var(--background))',
         foreground: 'hsl(var(--foreground))',
+        flashWhite: 'var(--flashWhite)',
         primary: {
           DEFAULT: 'hsl(var(--primary))',
           foreground: 'hsl(var(--primary-foreground))'
         },
-        primaryDark: {
-          DEFAULT: 'hsl(var(--primary-dark))'
-        },
+        primaryOrange: 'var(--primaryOrange)',
+        primaryDark: 'var(--primaryDark)',
+        primaryTurcoaz: 'var(--primaryTurcoaz)',
         secondary: {
           DEFAULT: 'hsl(var(--secondary))',
           foreground: 'hsl(var(--secondary-foreground))'

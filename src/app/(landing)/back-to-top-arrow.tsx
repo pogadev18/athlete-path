@@ -34,7 +34,7 @@ export const BackToTopArrow: FC = () => {
       })}
     >
       <Button
-        className="w-[40px] h-[40px] m:w-[60px] m:h-[60px] p-0 rounded-full bg-primary hover:bg-orange-700"
+        className="w-[40px] h-[40px] m:w-[60px] m:h-[60px] p-0 rounded-full bg-primaryOrange hover:bg-orange-700"
         variant="ghost"
         onClick={scrollToTop}
       >

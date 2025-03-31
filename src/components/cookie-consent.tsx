@@ -54,7 +54,7 @@ export const CookieConsent: FC<CookieConsentProps> = ({ onAccept, onDecline }) =
           <Button variant="outline" onClick={onDecline}>
             Nu sunt de acord
           </Button>
-          <Button className="bg-primary hover:bg-orange-700" onClick={onAccept}>
+          <Button className="bg-primary hover:bg-primaryOrange" onClick={onAccept}>
             Sunt de acord
           </Button>
         </DialogFooter>

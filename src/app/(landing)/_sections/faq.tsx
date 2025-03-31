@@ -16,13 +16,13 @@ interface FAQSectionProps {
 const FAQAccordion: React.FC<FAQSectionProps> = ({ title, data }) => (
   <div className="bg-white rounded-xl p-6 md:p-8">
     <div className="flex items-center gap-3 mb-2">
-      <h3 className="text-primary">{title}</h3>
+      <h3 className="text-primaryOrange">{title}</h3>
     </div>
 
     <Accordion type="single" collapsible className="w-full">
       {data?.map((faq, index) => (
         <AccordionItem key={index} value={`${title}-faq-${index}`} className="border-b border-gray-200 last:border-0">
-          <AccordionTrigger className="text-left py-4 hover:text-orange-700 transition-colors">
+          <AccordionTrigger className="text-left py-4 hover:text-primaryOrange transition-colors">
             {faq.question}
           </AccordionTrigger>
           <AccordionContent className="text-left  pb-4 whitespace-pre-line">
@@ -58,7 +58,7 @@ export const FaqSection: FC<FaqSectionProps> = ({ sections }) => {
           Ne poți trimite un email pe adresa
           <a
             href="mailto:contact@athletepath.pro"
-            className="text-orange-700 underline inline-block mx-2 transition-colors hover:text-orange-800"
+            className="text-primaryOrange underline inline-block mx-2 transition-colors hover:text-orange-700"
           >
             contact@athletepath.pro
           </a>

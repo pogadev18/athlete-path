@@ -21,8 +21,8 @@ const RoadmapCard: React.FC<RoadmapItem> = ({ period, title, features, icon: Ico
     <div className="flex md:flex-col items-center gap-4 md:w-16">
       <div
         className={cn('w-14 h-14 rounded-full flex items-center justify-center', {
-          'bg-orange-700 text-white': status === 'current',
-          'bg-orange-700/10 text-orange-700': status === 'upcoming'
+          'bg-primaryOrange text-white': status === 'current',
+          'bg-primaryOrange/10 text-primaryOrange': status === 'upcoming'
         })}
       >
         <Icon className="w-6 h-6" />
@@ -35,7 +35,7 @@ const RoadmapCard: React.FC<RoadmapItem> = ({ period, title, features, icon: Ico
       <div>
         <h3 className=" text-left mb-4">{title}</h3>
         {status === 'current' && (
-          <div className="absolute top-5 right-5 border border-orange-700 rounded-full p-2 w-[100px] text-sm">
+          <div className="absolute top-5 right-5 border border-primaryOrange rounded-full p-2 w-[120px] text-sm">
             În desfășurare
           </div>
         )}
@@ -43,7 +43,7 @@ const RoadmapCard: React.FC<RoadmapItem> = ({ period, title, features, icon: Ico
       <ul className="space-y-3">
         {features.map((feature, index) => (
           <li key={index} className="flex text-left items-start m:items-center">
-            <span className="text-orange-700">
+            <span className="text-primaryOrange">
               <Dot />
             </span>
             {feature}
@@ -123,7 +123,7 @@ export const RoadMap = () => {
         <h3 className="mb-6">Fii parte din această transformare încă de la început</h3>
         <Button
           variant="link"
-          className="bg-primary text-white rounded-lg hover:bg-orange-700 transition-colors font-medium hover:no-underline"
+          className="bg-primaryOrange hover:bg-orange-700 text-white rounded-lg transition-colors font-medium hover:no-underline"
         >
           <Link href="/#athletes">Susține un sportiv</Link>
         </Button>
