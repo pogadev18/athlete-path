@@ -13,10 +13,10 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default function ManifestPage() {
   return (
-    <div className="container py-10 m:py-24 m:max-w-[1000px] m-auto">
+    <div className="container py-10 m:max-w-[1000px] m-auto">
       {/* Hero Section */}
       <section className="mb-12">
-        <h1 className="text-4xl font-bold mb-6 leading-relaxed">
+        <h1 className="text-4xl mb-6 ">
           Bogdan Pogăcean, de la sportiv de performanță la programator: "M-am săturat să fie un miracol performanța
           sportivă în România."
         </h1>
@@ -36,7 +36,7 @@ export default function ManifestPage() {
       </section>
 
       {/* Manifesto Content */}
-      <article className="leading-relaxed text-[20px]">
+      <article className="leading-relaxed text-[17px]">
         <p className="mb-6">
           Această propoziție mă bântuie de ani buni. Am simțit-o pe pielea mea - generații întregi de sportivi talentați
           care s-au pierdut în negura uitării. Tineri extraordinari care au renunțat la visurile lor nu din lipsă de
@@ -63,7 +63,7 @@ export default function ManifestPage() {
 
         <figure className="max-w-screen-md mx-auto text-center mb-6">
           <svg
-            className="w-10 h-10 mx-auto mb-3 text-primary "
+            className="w-10 h-10 mx-auto mb-3 text-primaryOrange"
             aria-hidden="true"
             xmlns="http://www.w3.org/2000/svg"
             fill="currentColor"

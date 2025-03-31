@@ -34,14 +34,14 @@ export const CampaignProgress: FC<CampaignProgressProps> = ({
       <div className="flex justify-between mb-2">
         <p>Progres</p>
         <div className="flex items-center">
-          <span className="text-orange-700">{boundedProgress.toFixed(2)}%</span>
+          <span className="text-primaryOrange">{boundedProgress.toFixed(2)}%</span>
         </div>
       </div>
 
       {/* Progress bar */}
       <div className="h-2 bg-gray-300 rounded-full mb-2">
         <div
-          className="h-full bg-orange-700 rounded-full transition-all duration-500"
+          className="h-full bg-primaryOrange rounded-full transition-all duration-500"
           style={{ width: `${boundedProgress}%` }}
         />
       </div>
@@ -79,9 +79,11 @@ export const CampaignProgress: FC<CampaignProgressProps> = ({
       {!isOnHomePage && (
         <div className="flex items-center gap-5 mt-3">
           <p>
-            {supporterCount} {supporterCount === 1 ? 'susținător' : 'susținători'}
+            {supporterCount} {Number(supporterCount) === 1 ? 'susținător' : 'susținători'}
           </p>
-          <p>{daysRemaining} zile rămase</p>
+          <p>
+            {daysRemaining} {Number(daysRemaining) === 1 ? 'zi rămasă' : 'zile rămase'}
+          </p>
         </div>
       )}
     </div>

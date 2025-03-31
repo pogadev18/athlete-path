@@ -8,6 +8,10 @@ html {
 
 @layer base {
   :root {
+    --flashWhite: #f3f7f8;
+    --primaryOrange: #e84b31;
+    --primaryDark: #181916;
+    --primaryTurcoaz: #4497a0;
     --background: 0 0% 100%;
     --foreground: 20 14.3% 4.1%;
     --card: 0 0% 100%;

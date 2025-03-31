@@ -50,6 +50,11 @@ export const PAGE_LINKS = [
     title: 'Contact',
     href: '/contact'
   }
+  // {
+  //   title: 'Susține Athlete Path',
+  //   href: '/suport',
+  //   isCTA: true
+  // }
 ]
 
 export function HeaderLinks({ isAuthenticated }: { isAuthenticated: boolean }) {
@@ -84,7 +89,7 @@ export function HeaderLinks({ isAuthenticated }: { isAuthenticated: boolean }) {
       )}
 
       {(isLandingPage || !isAuthenticated) && (
-        <div className="hidden 3l:flex items-center gap-10">
+        <div className="hidden items-center gap-10">
           <div className="hidden l:flex gap-4">
             {MVP_LINKS.map((link, index) => (
               <Button key={index} variant="link" asChild className="p-0 text-black hover:text-primary">

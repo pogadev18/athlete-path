@@ -109,7 +109,7 @@ export const PaymentMethod = ({ athlete, supportDetails, onBack, onContinue }: P
             </div>
             <div
               className={cn('w-5 h-5 rounded-full border-2 transition-all duration-200 border-gray-300', {
-                'border-orange-500 bg-orange-500': selectedMethod === 'card'
+                'border-orange-500 bg-primaryOrange': selectedMethod === 'card'
               })}
             >
               {selectedMethod === 'card' && <div className="w-full h-full rounded-full bg-white scale-[0.4]" />}
@@ -135,7 +135,7 @@ export const PaymentMethod = ({ athlete, supportDetails, onBack, onContinue }: P
             </div>
             <div
               className={cn('w-5 h-5 rounded-full border-2 transition-all duration-200', {
-                'border-orange-500 bg-orange-500': selectedMethod === 'paypal'
+                'border-orange-500 bg-primaryOrange': selectedMethod === 'paypal'
               })}
             >
               {selectedMethod === 'paypal' && <div className="w-full h-full rounded-full bg-white scale-[0.4]" />}
@@ -144,7 +144,7 @@ export const PaymentMethod = ({ athlete, supportDetails, onBack, onContinue }: P
         </div>
 
         <p className="text-2xl mt-6 font-bold">
-          Suma aleasă: <span className="text-orange-700">{supportDetails.amount.toLocaleString()}€</span>
+          Suma aleasă: <span className="text-primaryOrange">{supportDetails.amount.toLocaleString()}€</span>
         </p>
       </div>
 
@@ -153,7 +153,7 @@ export const PaymentMethod = ({ athlete, supportDetails, onBack, onContinue }: P
         <Button
           onClick={handleContinue}
           disabled={!selectedMethod}
-          className="w-full bg-orange-500 hover:bg-orange-600 text-white"
+          className="w-full bg-primaryOrange hover:bg-orange-700 text-white"
         >
           {selectedMethod === 'card' ? 'Continuă cu Card Bancar' : 'Continuă cu PayPal'}
         </Button>

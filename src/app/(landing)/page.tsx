@@ -51,7 +51,6 @@ export default async function Home() {
         <RoadMap />
         <RevenueModel />
         <FaqSection sections={HOME_FAQS_SECTIONS} />
-        <BackToTopArrow sectionLink="#hero" />
       </div>
     )
   }

@@ -30,7 +30,7 @@ const CHART_DATA: Record<(typeof DATA_IDS)[keyof typeof DATA_IDS], ChartData> = 
 const CHART_CONFIG: ChartConfig = {
   data: {
     label: 'Procent',
-    color: '#d3600d',
+    color: '#e84b31',
     icon: Percent
   }
 }

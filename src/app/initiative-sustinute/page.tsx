@@ -14,9 +14,9 @@ export default function InitiativeSustinute() {
   const { bucatariaSportivilor } = SUPPORTED_PROJECTS
 
   return (
-    <div className="container py-10 m:py-24 m:max-w-[1000px] m-auto">
+    <div className="container py-10 m:max-w-[1000px] m-auto">
       <section className="mb-12">
-        <h1 className="text-4xl font-bold mb-6">Inițiative susținute</h1>
+        <h1 className="mb-6">Inițiative susținute</h1>
         <p className="mb-4">
           La Athlete Path credem în puterea comunității și în impactul eforturilor colective. Pe această pagină,
           celebrăm și susținem inițiativele care împărtășesc viziunea noastră de a transforma sportul românesc.
@@ -33,7 +33,7 @@ export default function InitiativeSustinute() {
       </section>
 
       <section className="space-y-12">
-        <h3 className="text-2xl font-bold mb-4">Proiecte pe care le susținem</h3>
+        <h3 className="mb-4">Proiecte pe care le susținem</h3>
 
         <WeSupportProjectsCard
           title={bucatariaSportivilor.title}

@@ -8,21 +8,15 @@ import { Providers } from '@/providers/providers'
 import { applicationName, appConfig } from '@/app-config'
 import PostHogPageView from '@/components/posthog-page-view'
 import { Header } from '@/app/_header/header'
+import localFont from 'next/font/local'
 
-import { Oswald, Roboto_Condensed } from 'next/font/google'
 import { BreakpointOverlay } from '@/components/breakpoint-overlay'
 import { Footer } from '@/components/footer'
+import { BackToTopArrow } from './(landing)/back-to-top-arrow'
 
-const oswalad = Oswald({
-  subsets: ['latin'],
-  display: 'swap',
-  variable: '--font-oswald'
-})
-
-const roboto = Roboto_Condensed({
-  subsets: ['latin'],
-  display: 'swap',
-  variable: '--font-roboto'
+const funnel_sans = localFont({
+  src: [{ path: '../../public/fonts/FunnelSans-VariableFont_wght.ttf' }],
+  variable: '--font-funnel'
 })
 
 export const metadata: Metadata = {
@@ -55,7 +49,7 @@ export default async function RootLayout({
   children: ReactNode
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning className={`${oswalad.variable} ${roboto.variable} !scroll-smooth`}>
+    <html lang="en" suppressHydrationWarning className={`${funnel_sans.variable} !scroll-smooth`}>
       <body className={cn('min-h-screen antialiased')}>
         <Providers>
           <Suspense>
@@ -64,7 +58,10 @@ export default async function RootLayout({
           <NextTopLoader />
           <div className="flex flex-col w-full">
             {appConfig.mode === 'live' && <Header />}
-            <div>{children}</div>
+            <div>
+              {children}
+              <BackToTopArrow />
+            </div>
             {appConfig.mode === 'comingSoon' ? null : <Footer />}
           </div>
         </Providers>
