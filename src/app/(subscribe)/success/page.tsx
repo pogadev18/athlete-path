@@ -16,6 +16,7 @@ function PageContent() {
 
   const athleteName = searchParams.get('athleteName')
 
+  const numberOfAthletes = athleteName?.includes('și') ? 2 : 1
   return (
     <div className="container py-10 m:py-10 m:max-w-[1000px] m-auto">
       <section className="mb-12">
@@ -48,7 +49,16 @@ function PageContent() {
       </section>
       <section className="mb-12">
         <h3 className="mb-4">Certificatul tău de susținere</h3>
-        <CanvasCertificate athleteName={athleteName || ''} initialSupporterName="" />
+        <p className="mb-6">
+          Personalizează-ți certificatul adăugând numele tău în câmpul de mai jos și descarcă-l (.png). Distribuie-l
+          apoi pe rețelele tale sociale pentru a inspira și alți susținători. Fiecare share crește vizibilitatea
+          sportivilor noștri și le oferă șansa unui viitor mai bun în sport!
+        </p>
+        <CanvasCertificate
+          numberOfAthletes={numberOfAthletes}
+          athleteName={athleteName || ''}
+          initialSupporterName=""
+        />
       </section>
       <section className="mb-5">
         <h2>Următorii pași</h2>

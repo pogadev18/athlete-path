@@ -1,8 +1,10 @@
 import React, { useRef, useState, useEffect } from 'react'
 import { Download, Check, Edit2 } from 'lucide-react'
+import { Button } from './ui/button'
 
 export const CanvasCertificate = ({
   initialSupporterName = '',
+  numberOfAthletes = 1,
   athleteName = 'Mircea Popoacă',
   supportDate = new Date().toLocaleDateString('ro-RO'),
   certificateId = 'AP-' + Math.floor(100000 + Math.random() * 900000)
@@ -172,7 +174,8 @@ export const CanvasCertificate = ({
       // More text - continues the sequence with appropriate spacing
       ctx.fillStyle = '#000000'
       ctx.font = '50px FunnelSans, Arial, sans-serif'
-      ctx.fillText('a contribuit la susținerea sportivului', canvas.width / 2, textStartY + 150)
+      const singleOrMoreAthletesString = numberOfAthletes === 2 ? 'sportivilor' : 'sportivului'
+      ctx.fillText(`a contribuit la susținerea ${singleOrMoreAthletesString}`, canvas.width / 2, textStartY + 150)
 
       // Athlete name
       ctx.fillStyle = '#e84b31'
@@ -299,21 +302,21 @@ export const CanvasCertificate = ({
           <div className="relative bg-gray-100 p-2 rounded-lg mb-4">
             <img src={certificateImage} alt="Certificat AthletePath" className="w-full h-auto rounded-md shadow-md" />
           </div>
-          <div className="flex gap-4">
-            <button
+          <div className="flex-col m:flex-row flex gap-4">
+            <Button
               onClick={downloadCertificate}
               className="flex items-center gap-2 bg-primaryOrange hover:bg-orange-700 text-white px-4 py-2 rounded-md transition-colors"
             >
               <Download size={20} />
               Descarcă certificatul
-            </button>
-            <button
+            </Button>
+            <Button
               onClick={handleEditAgain}
               className="flex items-center gap-2 bg-gray-200 hover:bg-gray-300 text-gray-800 px-4 py-2 rounded-md transition-colors"
             >
               <Edit2 size={20} />
               Editează din nou
-            </button>
+            </Button>
           </div>
         </div>
       ) : (
@@ -341,7 +344,7 @@ export const CanvasCertificate = ({
               <div className="flex-1 flex flex-col justify-center my-6">
                 <h3 className="">Acest certificat atestă că</h3>
                 <h3 className="font-bold text-primaryOrange mb-4">{supporterName || '...............'}</h3>
-                <h3 className="">a contribuit la susținerea sportivului</h3>
+                <h3>{`a contribuit la susținerea ${numberOfAthletes === 2 ? 'sportivilor' : 'sportivului'}`}</h3>
                 <h3 className="font-bold text-primaryOrange mb-4">{athleteName}</h3>
                 <p className="my-2">
                   Felicitări pentru susținerea sportului românesc! Acest certificat reprezintă recunoștința noastră
@@ -367,7 +370,7 @@ export const CanvasCertificate = ({
 
           {/* Generate Button */}
           <div className="flex gap-4 mb-8">
-            <button
+            <Button
               onClick={generateCertificate}
               disabled={isGenerating || !assetsReady || !supporterName}
               className={`flex items-center gap-2 ${
@@ -379,7 +382,7 @@ export const CanvasCertificate = ({
             >
               <Download size={20} />
               {isGenerating ? 'Se generează...' : !assetsReady ? 'Se încarcă fonturile...' : 'Generează certificatul'}
-            </button>
+            </Button>
           </div>
         </>
       )}
