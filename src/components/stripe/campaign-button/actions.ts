@@ -40,7 +40,6 @@ export const generateStripeActionForCampaign = unauthenticatedAction
   .input(campaignSchema)
   .handler(async ({ input: { priceId, athleteName, customAmount, campaignId } }) => {
     console.log('🔍 Server Action Started:', { priceId, athleteName, customAmount })
-
     if (!athleteName) {
       console.error('❌ Missing athlete name')
       throw new PublicError('Athlete name is required')
@@ -126,6 +125,11 @@ export const generateStripeActionForCampaign = unauthenticatedAction
 
       console.log('🔄 Creating Stripe checkout session...')
 
+      const baseSuccessUrl = `${env.HOST_NAME}/success?payment_success=true`
+      const successUrlParams = new URLSearchParams()
+      successUrlParams.append('athleteName', athleteName)
+      const successUrl = `${baseSuccessUrl}&${successUrlParams.toString()}`
+
       const sessionConfig = {
         mode: 'payment',
         line_items: lineItems,
@@ -136,7 +140,7 @@ export const generateStripeActionForCampaign = unauthenticatedAction
           }
         },
         payment_method_types: ['card'],
-        success_url: `${env.HOST_NAME}/success?payment_success&athleteName=${encodeURIComponent(athleteName)}`,
+        success_url: successUrl,
         cancel_url: `${env.HOST_NAME}/campaign/${campaignId}`,
         custom_fields: [
           {

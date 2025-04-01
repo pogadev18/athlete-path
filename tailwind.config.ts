@@ -105,7 +105,7 @@ const config = {
       fontFamily: {
         funnel: ['var(--font-funnel)']
       }
-  }
+    }
   },
   plugins: [
     require('tailwindcss-animate'),
@@ -113,7 +113,6 @@ const config = {
       addBase({
         body: {
           fontSize: theme('fontSize.base')
-          // letterSpacing: '0px'
         },
         'h1, h2, h3, h4, h5, h6': {
           letterSpacing: '-1px'
@@ -127,13 +126,11 @@ const config = {
           fontSize: '2.25rem',
           fontWeight: '500',
           lineHeight: '2.5rem'
-          // marginBottom: '1rem'
         },
         h3: {
           fontSize: '1.5em',
-          lineHeight: '2rem'
-
-          // marginBottom: '1.5rem'
+          lineHeight: '2rem',
+          fontWeight: '500'
         }
       })
     }

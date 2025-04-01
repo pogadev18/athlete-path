@@ -63,7 +63,7 @@ export const CampaignProgress: FC<CampaignProgressProps> = ({
 
           {/* Always visible explanation */}
           <p className="text-gray-700 ml-4">
-            Această sumă reprezintă ce primește sportivul după deducerea comisionului platformei (
+            Această sumă reprezintă ceea ce primește sportivul după deducerea comisionului platformei (
             {platformFeePercentage}%).
           </p>
 
