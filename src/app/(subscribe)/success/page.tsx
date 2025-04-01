@@ -9,7 +9,7 @@ import Link from 'next/link'
 import { LinkedinIcon, InstagramIcon, ChevronLeft } from 'lucide-react'
 import { FaqSection } from '@/app/(landing)/_sections/faq'
 import { SUCCESS_PAGE_FAQS_SECTION } from '@/util/constants'
-import { SupportCertificate } from '@/components/digital-support-certificate'
+import { CanvasCertificate } from '@/components/digital-support-certificate'
 
 function PageContent() {
   const searchParams = useSearchParams()
@@ -48,7 +48,7 @@ function PageContent() {
       </section>
       <section className="mb-12">
         <h3 className="mb-4">Certificatul tău de susținere</h3>
-        <SupportCertificate athleteName={athleteName || ''} initialSupporterName="" />
+        <CanvasCertificate athleteName={athleteName || ''} initialSupporterName="" />
       </section>
       <section className="mb-5">
         <h2>Următorii pași</h2>
