@@ -110,17 +110,12 @@ export const CanvasCertificate = ({
       ctx.fillRect(0, 0, canvas.width, canvas.height)
 
       // Draw border
-      ctx.strokeStyle = '#e84b31' // primaryOrange
-      ctx.lineWidth = 24
-      ctx.strokeRect(12, 12, canvas.width - 24, canvas.height - 24)
-
-      // Draw background pattern
       ctx.globalAlpha = 0.1
       try {
         // Try to create pattern with the loaded image
         const pattern = ctx.createPattern(assets.background, 'no-repeat')
         ctx.fillStyle = pattern
-        ctx.fillRect(0, 0, canvas.width, canvas.height)
+        ctx.fillRect(0, 80, canvas.width, canvas.height)
       } catch (error) {
         console.error('Error creating pattern:', error)
         // Fallback pattern - diagonal stripes
@@ -132,23 +127,28 @@ export const CanvasCertificate = ({
       }
       ctx.globalAlpha = 1.0
 
-      // Draw logo
-      const logoWidth = 400
+      const logoWidth = 650
       const logoHeight = 80
+      const logoY = 220 // This is the current Y position (from top)
+
       try {
-        ctx.drawImage(assets.logo, (canvas.width - logoWidth) / 2, 180, logoWidth, logoHeight)
+        // Draw the logo a bit higher to create more space below it
+        ctx.drawImage(assets.logo, (canvas.width - logoWidth) / 2, logoY, logoWidth, logoHeight)
+
+        // Note: The space below the logo is determined by what comes after
+        // You don't need to explicitly add margin, just position the next elements further down
       } catch (error) {
         console.error('Error drawing logo:', error)
-        // Fallback logo text
+        // Fallback logo text - also position this higher
         ctx.fillStyle = '#000000'
         ctx.font = 'bold 60px FunnelSans, Arial, sans-serif'
         ctx.textAlign = 'center'
-        ctx.fillText('ATHLETE PATH', canvas.width / 2, 220)
+        ctx.fillText('ATHLETE PATH', canvas.width / 2, logoY + 40) // Adjust text position to align with logo
       }
 
       // Title - use FunnelSans with fallback to system fonts
       ctx.fillStyle = '#000000'
-      ctx.font = 'bold 50px FunnelSans, Arial, sans-serif'
+      ctx.font = 'bold 70px FunnelSans, Arial, sans-serif'
       ctx.textAlign = 'center'
       ctx.fillText('Certificat de susținere', canvas.width / 2, 120)
 
