@@ -114,9 +114,9 @@ export const IntroVideo = () => {
       <Button
         onClick={() => setIsVideoOpen(true)}
         variant="outline"
-        className="bg-primaryTurcoaz text-white  inline-flex items-center"
+        className="bg-transparent border border-primaryTurcoaz hover:bg-slate-200 w-[280px] inline-flex items-center"
       >
-        <Tv2Icon className="mr-2" /> Descoperă povestea din spatele Athlete Path
+        <Tv2Icon className="mr-2" /> Vezi povestea din spate
       </Button>
 
       <VideoPopup isOpen={isVideoOpen} onClose={() => setIsVideoOpen(false)} videoId="K13iOI1QveM" />
