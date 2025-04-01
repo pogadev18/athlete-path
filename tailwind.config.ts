@@ -105,7 +105,7 @@ const config = {
       fontFamily: {
         funnel: ['var(--font-funnel)']
       }
-    }
+  }
   },
   plugins: [
     require('tailwindcss-animate'),
@@ -124,11 +124,15 @@ const config = {
           lineHeight: '3rem'
         },
         h2: {
-          fontSize: '2.25rem'
+          fontSize: '2.25rem',
+          fontWeight: '500',
+          lineHeight: '2.5rem'
           // marginBottom: '1rem'
         },
         h3: {
-          fontSize: '1.5em'
+          fontSize: '1.5em',
+          lineHeight: '2rem'
+
           // marginBottom: '1.5rem'
         }
       })

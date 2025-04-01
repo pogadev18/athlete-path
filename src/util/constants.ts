@@ -42,7 +42,7 @@ export const COMING_SOON_ATHLETES = [
       id: 'paul-mircea',
       amountRaised: 0,
       isRunning: false,
-      endDate: '2025-04-01', // YYYY-MM-DD
+      endDate: '2025-04-22', // YYYY-MM-DD
       objective: 'Participarea turnee ITF',
       needs: [
         { title: 'Deplasare la turneu', amount: 600 },

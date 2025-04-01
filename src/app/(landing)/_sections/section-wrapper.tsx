@@ -30,7 +30,7 @@ export const SectionWrapper: FC<SectionProps> = ({
     >
       <div className="container">
         <div className="h-full">
-          <h2>{title}</h2>
+          <h2 className="mb-6">{title}</h2>
           <h3 className="mb-6">{subtitle}</h3>
           <p className="m:w-[700px] mx-auto mb-10">{motto}</p>
           {children}

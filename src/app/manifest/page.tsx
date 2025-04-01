@@ -1,9 +1,9 @@
 import type { Metadata } from 'next'
 
-import { appConfig, applicationName } from '@/app-config'
+import { applicationName } from '@/app-config'
 import Image from 'next/image'
 import { Calendar } from 'lucide-react'
-import NotFound from '../not-found'
+import { env } from '@/env'
 
 export async function generateMetadata(): Promise<Metadata> {
   return {
@@ -31,7 +31,12 @@ export default function ManifestPage() {
           </div>
         </div>
         <div className=" relative rounded-md overflow-hidden mb-4 shadow-xl">
-          <Image src="/bogdan.jpeg" alt="Bogdan Pogacean" width={1000} height={500} />
+          <Image
+            src={`${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/team/bogdan.jpeg`}
+            alt="Bogdan Pogacean"
+            width={1000}
+            height={500}
+          />
         </div>
       </section>
 

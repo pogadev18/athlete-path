@@ -157,14 +157,10 @@ export const HeroSection = () => {
               </div>
 
               <h2 className="font-light mb-10 leading-[40px]">
-                Transformă viitorii campioni <br className="hidden m:block" />
-                prin susținerea ta.
+                Transformă viitorii campioni <br /> prin susținerea ta.
               </h2>
               <div className="buttons flex flex-col 2l:flex-row justify-center 2l:justify-start items-center gap-4">
-                <Button
-                  className="bg-primaryOrange hover:bg-primaryOrange w-[315px] l:w-[200px] inline-flex items-center"
-                  asChild
-                >
+                <Button className="bg-primaryOrange hover:bg-orange-700 w-[280px]  inline-flex items-center" asChild>
                   <Link href="/#athletes">Susține un atlet</Link>
                 </Button>
                 <IntroVideo />

@@ -73,7 +73,7 @@ export const Testimonials = () => {
                 >
                   <Quote size={24} className="text-white" />
                 </div>
-                <blockquote className="text-gray-800 m:pt-4 m:pl-4 italic">
+                <blockquote className="text-gray-800 m:pt-4 m:pl-4">
                   <p className="mb-4 leading-relaxed">{TESTIMONIALS[slideIndex].content}</p>
                   <footer className="text-right mt-2 border-t border-orange-100 pt-2">
                     <span className="text-lg font-bold text-primaryOrange inline-block">
