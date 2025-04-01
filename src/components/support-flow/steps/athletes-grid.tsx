@@ -1,7 +1,7 @@
 import { AthleteCard } from '@/components/athlete-card'
 import { cn } from '@/lib/utils'
 
-import { COMING_SOON_ATHLETES } from '@/util/constants'
+import { ACTIVE_ATHLETES, COMING_SOON_ATHLETES } from '@/util/constants'
 
 export type Need = {
   title: string
@@ -41,11 +41,11 @@ export const AthletesGrid = () => {
         transformarea sportului românesc.
       </p>
 
-      {/* <div className="flex flex-col my-10">
+      <div className="flex flex-col my-10">
         {ACTIVE_ATHLETES.map((athlete, index) => (
           <AthleteCard key={index} {...athlete} />
         ))}
-      </div> */}
+      </div>
       <hr />
       <h2 className="text-4xl mt-10 leading-snug">Campanii viitoare</h2>
       <div className="flex flex-col my-10">

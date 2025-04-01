@@ -108,7 +108,7 @@ export const AthleteCard: FC<AthleteCardProps> = async ({
           {/* Campaign status message for completed/expired campaigns */}
           {!campaignState.isActive && (
             <div className={`text-sm mb-3 text-${campaignState.statusColor} flex items-center gap-1`}>
-              {campaignState.isCompleted ? <CheckCircleIcon className="h-4 w-4" /> : <ClockIcon className="h-4 w-4" />}
+              {campaignState.isCompleted && <CheckCircleIcon className="h-4 w-4" />}
               {campaignState.statusMessage}
             </div>
           )}
@@ -123,7 +123,7 @@ export const AthleteCard: FC<AthleteCardProps> = async ({
           ) : campaignState.isExpired ? (
             <Button
               variant="outline"
-              className="w-full bg-white border-2 border-red-600 text-red-600 py-2 px-4 rounded-lg text-center"
+              className="w-full bg-white border-2 border-red-600 text-red-600 py-2 px-4 rounded-md text-center"
             >
               <Link className="block w-full h-full" href={`/campaign/${campaign.id}`}>
                 Vezi detalii campanie
@@ -133,7 +133,7 @@ export const AthleteCard: FC<AthleteCardProps> = async ({
             <Button
               asChild
               className={clsx(
-                '2s:w-1/2 w-full bg-primaryOrange text-white rounded-lg hover:bg-orange-700 transition-colors font-medium',
+                '2s:w-1/2 w-full bg-primaryOrange text-white rounded-md hover:bg-orange-700 transition-colors font-medium',
                 {
                   'opacity-30 cursor-not-allowed pointer-events-none':
                     !campaign.isRunning || campaignState.buttonDisabled
