@@ -62,6 +62,7 @@ export const CanvasCertificate = ({
       })
     ])
       .then(() => {
+        // @ts-ignore
         setAssets((prev) => ({
           ...prev,
           logo,
@@ -109,7 +110,7 @@ export const CanvasCertificate = ({
       ctx.fillStyle = '#FFFFFF'
       ctx.fillRect(0, 0, canvas.width, canvas.height)
 
-      // Draw border
+      // Add diagonal stripes background pattern with vertical offset
       ctx.globalAlpha = 0.1
       try {
         // Try to create pattern with the loaded image
@@ -127,25 +128,6 @@ export const CanvasCertificate = ({
       }
       ctx.globalAlpha = 1.0
 
-      const logoWidth = 650
-      const logoHeight = 80
-      const logoY = 220 // This is the current Y position (from top)
-
-      try {
-        // Draw the logo a bit higher to create more space below it
-        ctx.drawImage(assets.logo, (canvas.width - logoWidth) / 2, logoY, logoWidth, logoHeight)
-
-        // Note: The space below the logo is determined by what comes after
-        // You don't need to explicitly add margin, just position the next elements further down
-      } catch (error) {
-        console.error('Error drawing logo:', error)
-        // Fallback logo text - also position this higher
-        ctx.fillStyle = '#000000'
-        ctx.font = 'bold 60px FunnelSans, Arial, sans-serif'
-        ctx.textAlign = 'center'
-        ctx.fillText('ATHLETE PATH', canvas.width / 2, logoY + 40) // Adjust text position to align with logo
-      }
-
       // Title - use FunnelSans with fallback to system fonts
       ctx.fillStyle = '#000000'
       ctx.font = 'bold 70px FunnelSans, Arial, sans-serif'
@@ -156,56 +138,78 @@ export const CanvasCertificate = ({
       ctx.fillStyle = '#e84b31'
       ctx.fillRect((canvas.width - 200) / 2, 140, 200, 4)
 
-      // Main text
-      ctx.fillStyle = '#000000'
-      ctx.font = '36px FunnelSans, Arial, sans-serif'
-      ctx.fillText('Acest certificat atestă că', canvas.width / 2, 320)
+      // Draw logo
+      const logoWidth = 650
+      const logoHeight = 80
+      const logoY = 220 // Logo vertical position
 
-      // Supporter name
+      try {
+        ctx.drawImage(assets.logo, (canvas.width - logoWidth) / 2, logoY, logoWidth, logoHeight)
+      } catch (error) {
+        console.error('Error drawing logo:', error)
+        ctx.fillStyle = '#000000'
+        ctx.font = 'bold 60px FunnelSans, Arial, sans-serif'
+        ctx.textAlign = 'center'
+        ctx.fillText('ATHLETE PATH', canvas.width / 2, logoY + 40)
+      }
+
+      // *** ADJUSTED SPACING: Moved down all text content that follows the logo ***
+
+      // Calculate vertical offset from logo
+      const logoBottom = logoY + logoHeight
+      const textStartY = logoBottom + 150 // Add 100px space after logo before text starts
+
+      // Main text - moved down by adjusting Y position
+      ctx.fillStyle = '#000000'
+      ctx.font = '50px FunnelSans, Arial, sans-serif'
+      ctx.fillText('Acest certificat atestă că', canvas.width / 2, textStartY)
+
+      // Supporter name - positions are now relative to textStartY
       ctx.fillStyle = '#e84b31'
       ctx.font = 'bold 50px FunnelSans, Arial, sans-serif'
-      ctx.fillText(supporterName, canvas.width / 2, 380)
+      ctx.fillText(supporterName, canvas.width / 2, textStartY + 60)
 
-      // More text
+      // More text - continues the sequence with appropriate spacing
       ctx.fillStyle = '#000000'
-      ctx.font = '36px FunnelSans, Arial, sans-serif'
-      ctx.fillText('a contribuit la susținerea sportivului', canvas.width / 2, 450)
+      ctx.font = '50px FunnelSans, Arial, sans-serif'
+      ctx.fillText('a contribuit la susținerea sportivului', canvas.width / 2, textStartY + 150)
 
       // Athlete name
       ctx.fillStyle = '#e84b31'
       ctx.font = 'bold 50px FunnelSans, Arial, sans-serif'
-      ctx.fillText(athleteName, canvas.width / 2, 510)
+      ctx.fillText(athleteName, canvas.width / 2, textStartY + 210)
 
-      // Description
+      // Description - also positioned relative to textStartY
       ctx.fillStyle = '#000000'
-      ctx.font = '30px FunnelSans, Arial, sans-serif'
+      ctx.font = '35px FunnelSans, Arial, sans-serif'
       const description1 =
         'Felicitări pentru susținerea sportului românesc! Acest certificat reprezintă recunoștința noastră'
       const description2 =
         'pentru contribuția dumneavoastră la construirea unui ecosistem sportiv transparent în România.'
-      ctx.fillText(description1, canvas.width / 2, 600)
-      ctx.fillText(description2, canvas.width / 2, 640)
+      ctx.fillText(description1, canvas.width / 2, textStartY + 320)
+      ctx.fillText(description2, canvas.width / 2, textStartY + 370)
 
-      // Additional info
+      // Additional info - also positioned relative to textStartY
       ctx.fillText(
         '80% din sumă merge direct către sportiv, ajutându-l să-și atingă potențialul maxim.',
         canvas.width / 2,
-        700
+        textStartY + 450
       )
 
+      // Footer positions remain the same (at bottom of certificate)
       // Footer - Left side
       ctx.textAlign = 'left'
-      ctx.font = 'bold 24px FunnelSans, Arial, sans-serif'
+      ctx.font = 'bold 30px FunnelSans, Arial, sans-serif'
       ctx.fillText(`Data: ${supportDate}`, 80, 1100)
-      ctx.font = '20px FunnelSans, Arial, sans-serif'
+      ctx.font = '25px FunnelSans, Arial, sans-serif'
       ctx.fillText(`Certificat ID: ${certificateId}`, 80, 1130)
 
       // Footer - Right side
       ctx.textAlign = 'right'
-      ctx.font = 'bold 24px FunnelSans, Arial, sans-serif'
+      ctx.font = 'bold 30px FunnelSans, Arial, sans-serif'
       ctx.fillText('© 2025 Athlete Path S.R.L', canvas.width - 80, 1100)
-      ctx.font = '20px FunnelSans, Arial, sans-serif'
-      ctx.fillText('Construim viitorul sportului românesc.', canvas.width - 80, 1130)
+      ctx.font = '25px FunnelSans, Arial, sans-serif'
+      ctx.fillText('Construim viitorul sportului românesc. | www.athletepath.pro', canvas.width - 80, 1130)
 
       // Convert to image
       const dataURL = canvas.toDataURL('image/png')
@@ -316,7 +320,7 @@ export const CanvasCertificate = ({
         <>
           {/* Certificate Preview UI */}
           <div
-            className="relative w-full bg-white border-8 border-double border-primaryOrange rounded-md p-8 mb-6 shadow-xl"
+            className="relative w-full bg-white border-8 border-[#f1f2f4] rounded-md p-8 mb-6 shadow-xl"
             style={{ aspectRatio: '1.414/1' }}
           >
             {/* This is just a visual preview for the user - the actual certificate is generated on canvas */}
