@@ -18,9 +18,31 @@ export const CanvasCertificate = ({
   const [assets, setAssets] = useState({
     logo: null,
     background: null,
-    loaded: false
+    fontLoaded: false,
+    imagesLoaded: false
   })
 
+  // Load custom font for canvas
+  useEffect(() => {
+    // Create a custom font face
+    const customFont = new FontFace('FunnelSans', 'url(/fonts/FunnelSans-VariableFont_wght.ttf)')
+
+    // Load the font and add it to the document
+    customFont
+      .load()
+      .then((font) => {
+        document.fonts.add(font)
+        setAssets((prev) => ({ ...prev, fontLoaded: true }))
+        console.log('Font loaded successfully')
+      })
+      .catch((error) => {
+        console.error('Error loading font:', error)
+        // Set fontLoaded to true anyway to allow fallback to system fonts
+        setAssets((prev) => ({ ...prev, fontLoaded: true }))
+      })
+  }, [])
+
+  // Preload images
   useEffect(() => {
     // Preload logo and background
     const logo = new Image()
@@ -38,17 +60,25 @@ export const CanvasCertificate = ({
       new Promise((resolve) => {
         background.onload = resolve
       })
-    ]).then(() => {
-      setAssets({
-        logo,
-        background,
-        loaded: true
+    ])
+      .then(() => {
+        setAssets((prev) => ({
+          ...prev,
+          logo,
+          background,
+          imagesLoaded: true
+        }))
       })
-    })
+      .catch((error) => {
+        console.error('Error loading images:', error)
+      })
   }, [])
 
+  // Assets are ready when both font and images are loaded
+  const assetsReady = assets.fontLoaded && assets.imagesLoaded
+
   // Handle name input submission
-  const handleNameSubmit = (e) => {
+  const handleNameSubmit = (e: any) => {
     e.preventDefault()
     if (inputName.trim()) {
       setSupporterName(inputName.trim())
@@ -63,7 +93,7 @@ export const CanvasCertificate = ({
   // Function to generate certificate
   const generateCertificate = async () => {
     // Don't allow generation if there's no supporter name
-    if (!supporterName || !assets.loaded || !canvasRef.current) return
+    if (!supporterName || !assetsReady || !canvasRef.current) return
 
     setIsGenerating(true)
 
@@ -86,19 +116,39 @@ export const CanvasCertificate = ({
 
       // Draw background pattern
       ctx.globalAlpha = 0.1
-      const pattern = ctx.createPattern(assets.background, 'no-repeat')
-      ctx.fillStyle = pattern
-      ctx.fillRect(0, 0, canvas.width, canvas.height)
+      try {
+        // Try to create pattern with the loaded image
+        const pattern = ctx.createPattern(assets.background, 'no-repeat')
+        ctx.fillStyle = pattern
+        ctx.fillRect(0, 0, canvas.width, canvas.height)
+      } catch (error) {
+        console.error('Error creating pattern:', error)
+        // Fallback pattern - diagonal stripes
+        for (let i = -canvas.width; i < canvas.width * 2; i += 200) {
+          ctx.fillStyle = '#e84b31'
+          ctx.globalAlpha = 0.05
+          ctx.fillRect(i, -canvas.height, 100, canvas.height * 3)
+        }
+      }
       ctx.globalAlpha = 1.0
 
       // Draw logo
       const logoWidth = 400
       const logoHeight = 80
-      ctx.drawImage(assets.logo, (canvas.width - logoWidth) / 2, 180, logoWidth, logoHeight)
+      try {
+        ctx.drawImage(assets.logo, (canvas.width - logoWidth) / 2, 180, logoWidth, logoHeight)
+      } catch (error) {
+        console.error('Error drawing logo:', error)
+        // Fallback logo text
+        ctx.fillStyle = '#000000'
+        ctx.font = 'bold 60px FunnelSans, Arial, sans-serif'
+        ctx.textAlign = 'center'
+        ctx.fillText('ATHLETE PATH', canvas.width / 2, 220)
+      }
 
-      // Title
+      // Title - use FunnelSans with fallback to system fonts
       ctx.fillStyle = '#000000'
-      ctx.font = 'bold 50px Arial'
+      ctx.font = 'bold 50px FunnelSans, Arial, sans-serif'
       ctx.textAlign = 'center'
       ctx.fillText('Certificat de susținere', canvas.width / 2, 120)
 
@@ -108,27 +158,27 @@ export const CanvasCertificate = ({
 
       // Main text
       ctx.fillStyle = '#000000'
-      ctx.font = '36px Arial'
+      ctx.font = '36px FunnelSans, Arial, sans-serif'
       ctx.fillText('Acest certificat atestă că', canvas.width / 2, 320)
 
       // Supporter name
       ctx.fillStyle = '#e84b31'
-      ctx.font = 'bold 50px Arial'
+      ctx.font = 'bold 50px FunnelSans, Arial, sans-serif'
       ctx.fillText(supporterName, canvas.width / 2, 380)
 
       // More text
       ctx.fillStyle = '#000000'
-      ctx.font = '36px Arial'
+      ctx.font = '36px FunnelSans, Arial, sans-serif'
       ctx.fillText('a contribuit la susținerea sportivului', canvas.width / 2, 450)
 
       // Athlete name
       ctx.fillStyle = '#e84b31'
-      ctx.font = 'bold 50px Arial'
+      ctx.font = 'bold 50px FunnelSans, Arial, sans-serif'
       ctx.fillText(athleteName, canvas.width / 2, 510)
 
       // Description
       ctx.fillStyle = '#000000'
-      ctx.font = '30px Arial'
+      ctx.font = '30px FunnelSans, Arial, sans-serif'
       const description1 =
         'Felicitări pentru susținerea sportului românesc! Acest certificat reprezintă recunoștința noastră'
       const description2 =
@@ -145,16 +195,16 @@ export const CanvasCertificate = ({
 
       // Footer - Left side
       ctx.textAlign = 'left'
-      ctx.font = 'bold 24px Arial'
+      ctx.font = 'bold 24px FunnelSans, Arial, sans-serif'
       ctx.fillText(`Data: ${supportDate}`, 80, 1100)
-      ctx.font = '20px Arial'
+      ctx.font = '20px FunnelSans, Arial, sans-serif'
       ctx.fillText(`Certificat ID: ${certificateId}`, 80, 1130)
 
       // Footer - Right side
       ctx.textAlign = 'right'
-      ctx.font = 'bold 24px Arial'
+      ctx.font = 'bold 24px FunnelSans, Arial, sans-serif'
       ctx.fillText('© 2025 Athlete Path S.R.L', canvas.width - 80, 1100)
-      ctx.font = '20px Arial'
+      ctx.font = '20px FunnelSans, Arial, sans-serif'
       ctx.fillText('Construim viitorul sportului românesc.', canvas.width - 80, 1130)
 
       // Convert to image
@@ -315,16 +365,16 @@ export const CanvasCertificate = ({
           <div className="flex gap-4 mb-8">
             <button
               onClick={generateCertificate}
-              disabled={isGenerating || !assets.loaded || !supporterName}
+              disabled={isGenerating || !assetsReady || !supporterName}
               className={`flex items-center gap-2 ${
-                isGenerating || !assets.loaded || !supporterName
+                isGenerating || !assetsReady || !supporterName
                   ? 'bg-gray-400 cursor-not-allowed'
                   : 'bg-primaryOrange hover:bg-orange-700'
               } text-white px-4 py-2 rounded-md transition-colors`}
               title={!supporterName ? 'Adaugă numele tău pentru a genera certificatul' : ''}
             >
               <Download size={20} />
-              {isGenerating ? 'Se generează...' : 'Generează certificatul'}
+              {isGenerating ? 'Se generează...' : !assetsReady ? 'Se încarcă fonturile...' : 'Generează certificatul'}
             </button>
           </div>
         </>
