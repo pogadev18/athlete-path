@@ -19,8 +19,8 @@ export const ACTIVE_ATHLETES = []
 //       id: 'paul-mircea',
 //       amountRaised: 0,
 //       isRunning: true,
-//       endDate: '2025-04-28', // YYYY-MM-DD
-//       objective: 'Participare turneu Timișoara (29 Aprilie - 4 Mai 2025)',
+//       endDate: '2025-04-30', // YYYY-MM-DD
+//       objective: 'Participarea turnee ITF',
 //       needs: [
 //         { title: 'Cazare', amount: 240 },
 //         { title: 'Transport', amount: 160 },
