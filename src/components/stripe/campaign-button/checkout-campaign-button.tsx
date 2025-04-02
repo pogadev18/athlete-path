@@ -53,8 +53,8 @@ export function CheckoutCampaignButton({
   return (
     <form onSubmit={handleSubmit}>
       {isError && (
-        <p className="text-center text-sm text-red-500 font-semibold mb-2">
-          Ceva nu a funcționat. Te rog încearcă din nou!
+        <p className="text-center text-sm text-red-700 font-semibold mb-2">
+          Ceva nu a funcționat. Te rog încearcă din nou.
         </p>
       )}
       <LoaderButton isLoading={isPending} className={className} disabled={isDisabled || isPending}>

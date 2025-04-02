@@ -18,7 +18,7 @@ export const ACTIVE_ATHLETES = []
 //       id: 'paul-mircea',
 //       amountRaised: 0,
 //       isRunning: true,
-//       endDate: '2025-04-01', // YYYY-MM-DD
+//       endDate: '2025-04-30', // YYYY-MM-DD
 //       objective: 'Participarea turnee ITF',
 //       needs: [
 //         { title: 'Deplasare la turneu', amount: 600 },

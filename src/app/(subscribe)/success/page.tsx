@@ -9,12 +9,14 @@ import Link from 'next/link'
 import { LinkedinIcon, InstagramIcon, ChevronLeft } from 'lucide-react'
 import { FaqSection } from '@/app/(landing)/_sections/faq'
 import { SUCCESS_PAGE_FAQS_SECTION } from '@/util/constants'
+import { CanvasCertificate } from '@/components/digital-support-certificate'
 
 function PageContent() {
   const searchParams = useSearchParams()
 
   const athleteName = searchParams.get('athleteName')
 
+  const numberOfAthletes = athleteName?.includes('și') ? 2 : 1
   return (
     <div className="container py-10 m:py-10 m:max-w-[1000px] m-auto">
       <section className="mb-12">
@@ -45,14 +47,27 @@ function PageContent() {
           <li>Contribui la construirea unui ecosistem sportiv transparent în România</li>
         </ul>
       </section>
+      <section className="mb-12">
+        <h3 className="mb-4">Certificatul tău de susținere</h3>
+        <p className="mb-6">
+          Personalizează-ți certificatul adăugând numele tău în câmpul de mai jos și descarcă-l (.png). Distribuie-l
+          apoi pe rețelele tale sociale pentru a inspira și alți susținători. Fiecare share crește vizibilitatea
+          sportivilor noștri și le oferă șansa unui viitor mai bun în sport!
+        </p>
+        <CanvasCertificate
+          numberOfAthletes={numberOfAthletes}
+          athleteName={athleteName || ''}
+          initialSupporterName=""
+        />
+      </section>
       <section className="mb-5">
         <h2>Următorii pași</h2>
       </section>
       <section className="mb-12">
         <h3 className="mb-4">Sistem de beneficii în dezvoltare</h3>
         <p>
-          Sistemul complet de beneficii (certificat digital, updates, video personalizat, invitații la competiții, etc.)
-          va fi implementat în următoarele iterații ale platformei. Lucrăm la:
+          Sistemul complet de beneficii (updates, video personalizat, invitații la competiții, etc.) va fi implementat
+          în următoarele iterații ale platformei. Lucrăm la:
         </p>
         <ul className="list-disc pl-8 mb-4">
           <li>Crearea conturilor personalizate pentru susținători</li>
