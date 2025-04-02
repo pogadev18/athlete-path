@@ -2,6 +2,34 @@ import React, { useRef, useState, useEffect } from 'react'
 import { Download, Check, Edit2 } from 'lucide-react'
 import { Button } from './ui/button'
 
+const drawDiagonalStripes = (ctx: any, width: number, height: number) => {
+  // Save current state
+  ctx.save()
+
+  // Set color and opacity for stripes
+  ctx.fillStyle = '#e84b31'
+  ctx.globalAlpha = 0.05
+
+  // Calculate stripe properties
+  const stripeWidth = width * 0.15
+  const stripeSpacing = width * 0.2
+  const angle = (-15 * Math.PI) / 180 // -15 degrees in radians
+
+  // Rotate canvas for diagonal pattern
+  ctx.translate(width / 2, height / 2)
+  ctx.rotate(angle)
+  ctx.translate(-width / 2, -height / 2)
+
+  // Draw the stripes
+  for (let x = -width; x < width * 2; x += stripeSpacing) {
+    ctx.fillRect(x, -height, stripeWidth, height * 3)
+  }
+
+  // Restore canvas state
+  ctx.restore()
+  ctx.globalAlpha = 1.0
+}
+
 export const CanvasCertificate = ({
   initialSupporterName = '',
   numberOfAthletes = 1,
@@ -115,18 +143,24 @@ export const CanvasCertificate = ({
       // Add diagonal stripes background pattern with vertical offset
       ctx.globalAlpha = 0.1
       try {
-        // Try to create pattern with the loaded image
-        const pattern = ctx.createPattern(assets.background, 'no-repeat')
-        ctx.fillStyle = pattern
-        ctx.fillRect(0, 80, canvas.width, canvas.height)
+        // First try the image pattern
+        if (assets.background) {
+          const pattern = ctx.createPattern(assets.background, 'no-repeat')
+          if (pattern) {
+            ctx.fillStyle = pattern
+            ctx.fillRect(0, 80, canvas.width, canvas.height)
+          } else {
+            // If pattern creation fails, use manual stripes
+            drawDiagonalStripes(ctx, canvas.width, canvas.height)
+          }
+        } else {
+          // Fallback if background image isn't available
+          drawDiagonalStripes(ctx, canvas.width, canvas.height)
+        }
       } catch (error) {
         console.error('Error creating pattern:', error)
-        // Fallback pattern - diagonal stripes
-        for (let i = -canvas.width; i < canvas.width * 2; i += 200) {
-          ctx.fillStyle = '#e84b31'
-          ctx.globalAlpha = 0.05
-          ctx.fillRect(i, -canvas.height, 100, canvas.height * 3)
-        }
+        // Use manual stripes as fallback
+        drawDiagonalStripes(ctx, canvas.width, canvas.height)
       }
       ctx.globalAlpha = 1.0
 
@@ -322,13 +356,10 @@ export const CanvasCertificate = ({
       ) : (
         <>
           {/* Certificate Preview UI */}
-          <div
-            className="relative w-full bg-white border-8 border-[#f1f2f4] rounded-md p-8 mb-6 shadow-xl"
-            style={{ aspectRatio: '1.414/1' }}
-          >
+          <div className="relative w-full bg-white border-8 border-[#f1f2f4] rounded-md p-8 mb-6 shadow-xl ">
             {/* This is just a visual preview for the user - the actual certificate is generated on canvas */}
             <div className="absolute inset-0 opacity-10 pointer-events-none">
-              <div className="h-full w-full bg-[url('/icon.svg')] bg-no-repeat bg-center"></div>
+              <div className="h-full w-full bg-[url('/icon.svg')] bg-no-repeat bg-center" />
             </div>
 
             <div className="relative z-10 flex flex-col items-center justify-between h-full text-center">
@@ -354,7 +385,7 @@ export const CanvasCertificate = ({
               </div>
 
               <div className="mt-auto w-full">
-                <div className="flex justify-between items-end">
+                <div className="flex-col m:flex-row justify-center items-center flex m:justify-between m:items-end">
                   <div className="text-left">
                     <p className="font-semibold">Data: {supportDate}</p>
                     <p className="text-sm text-gray-600">Certificat ID: {certificateId}</p>
