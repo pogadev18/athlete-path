@@ -2,9 +2,33 @@ import { SquarePen, Video, Brush, Users, Trophy } from 'lucide-react'
 
 import { env } from '@/env'
 
-// export const ACTIVE_ATHLETES = []
+export const ACTIVE_ATHLETES = []
 
-export const ACTIVE_ATHLETES = [
+// export const ACTIVE_ATHLETES = [
+//   {
+//     name: 'Paul și Mircea Popoacă',
+//     imageSrc: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/paul_mircea/6.jpeg`,
+//     imageAlt: 'Paul și Mircea',
+//     club: 'Dinamo',
+//     age: '16',
+//     sport: 'Tennis',
+//     dream: 'Ne dorim să jucăm la un turneu ITF, pe lună, în străinătate, pentru acumulare de experiență și puncte.',
+//     buttonText: 'Susține performanța lui Paul și Mircea',
+//     campaign: {
+//       id: 'paul-mircea',
+//       amountRaised: 0,
+//       isRunning: true,
+//       endDate: '2025-04-30', // YYYY-MM-DD
+//       objective: 'Participarea turnee ITF',
+//       needs: [
+//         { title: 'Deplasare la turneu', amount: 600 },
+//         { title: 'Cazare pentru turneu', amount: 1000 }
+//       ]
+//     }
+//   }
+// ]
+
+export const COMING_SOON_ATHLETES = [
   {
     name: 'Paul și Mircea Popoacă',
     imageSrc: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/paul_mircea/6.jpeg`,
@@ -17,39 +41,15 @@ export const ACTIVE_ATHLETES = [
     campaign: {
       id: 'paul-mircea',
       amountRaised: 0,
-      isRunning: true,
-      endDate: '2025-04-30', // YYYY-MM-DD
+      isRunning: false,
+      endDate: '2025-04-22', // YYYY-MM-DD
       objective: 'Participarea turnee ITF',
       needs: [
         { title: 'Deplasare la turneu', amount: 600 },
         { title: 'Cazare pentru turneu', amount: 1000 }
       ]
     }
-  }
-]
-
-export const COMING_SOON_ATHLETES = [
-  // {
-  //   name: 'Paul și Mircea Popoacă',
-  //   imageSrc: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/paul_mircea/6.jpeg`,
-  //   imageAlt: 'Paul și Mircea',
-  //   club: 'Dinamo',
-  //   age: '16',
-  //   sport: 'Tennis',
-  //   dream: 'Ne dorim să jucăm la un turneu ITF, pe lună, în străinătate, pentru acumulare de experiență și puncte.',
-  //   buttonText: 'Susține performanța lui Paul și Mircea',
-  //   campaign: {
-  //     id: 'paul-mircea',
-  //     amountRaised: 0,
-  //     isRunning: false,
-  //     endDate: '2025-04-22', // YYYY-MM-DD
-  //     objective: 'Participarea turnee ITF',
-  //     needs: [
-  //       { title: 'Deplasare la turneu', amount: 600 },
-  //       { title: 'Cazare pentru turneu', amount: 1000 }
-  //     ]
-  //   }
-  // },
+  },
   {
     name: 'Alexandra Hudea',
     imageSrc: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/alexandra_hudea/alexandra_hudea.png`,
