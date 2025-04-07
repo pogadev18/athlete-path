@@ -17,7 +17,7 @@ export const CampaignTabs: React.FC<CampaignTabsProps> = ({ campaignId, defaultT
             value="story"
             className="m:text-lg w-full justify-start m:justify-center py-2 m:py-4 px-6 data-[state=active]:border-b-2 data-[state=active]:border-primaryOrange rounded-none"
           >
-            Povestea noastră
+            Poveste
           </TabsTrigger>
           <TabsTrigger
             value="achievements"
@@ -26,10 +26,10 @@ export const CampaignTabs: React.FC<CampaignTabsProps> = ({ campaignId, defaultT
             Realizări
           </TabsTrigger>
           <TabsTrigger
-            value="objectives"
+            value="costs"
             className="m:text-lg w-full justify-start m:justify-center py-2 m:py-4 px-6 data-[state=active]:border-b-2 data-[state=active]:border-primaryOrange rounded-none"
           >
-            Obiective
+            Costuri pentru performanță
           </TabsTrigger>
 
           <TabsTrigger
@@ -58,8 +58,8 @@ export const AchievementsTab: React.FC<{ children: React.ReactNode }> = ({ child
   </TabsContent>
 )
 
-export const ObjectivesTab: React.FC<{ children: React.ReactNode }> = ({ children }) => (
-  <TabsContent value="objectives" className="pt-6">
+export const CostsTab: React.FC<{ children: React.ReactNode }> = ({ children }) => (
+  <TabsContent value="costs" className="pt-6">
     {children}
   </TabsContent>
 )

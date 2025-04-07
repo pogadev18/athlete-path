@@ -49,12 +49,12 @@ export const PAGE_LINKS = [
   {
     title: 'Contact',
     href: '/contact'
+  },
+  {
+    title: 'Susține Athlete Path',
+    href: '/suport',
+    isCTA: true
   }
-  // {
-  //   title: 'Susține Athlete Path',
-  //   href: '/suport',
-  //   isCTA: true
-  // }
 ]
 
 export function HeaderLinks({ isAuthenticated }: { isAuthenticated: boolean }) {

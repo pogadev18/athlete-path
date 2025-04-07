@@ -4,7 +4,6 @@ import { applicationName } from '@/app-config'
 import { CustomSupport } from '@/components/custom-support'
 import Link from 'next/link'
 import { ChevronRight } from 'lucide-react'
-import { redirect } from 'next/navigation'
 
 export async function generateMetadata(): Promise<Metadata> {
   return {
@@ -13,7 +12,6 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default function SupportPage() {
-  redirect('/')
   return (
     <div className="container py-10  m:max-w-[700px] m-auto">
       {/* Hero Section */}

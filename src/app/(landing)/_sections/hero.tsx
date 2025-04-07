@@ -30,7 +30,7 @@ const ExpenseList = () => {
   return (
     <div className="w-full hidden l:block m:w-[620px] m:m-auto 2l:w-[640px] p-4 sm:p-6 bg-white rounded-lg shadow-md">
       {/* Main Title */}
-      <h3 className="text-left font-bold mb-4 text-primaryOrange">Adina | Atletă - Campioană națională</h3>
+      <h3 className="text-left mb-4 text-primaryOrange">Adina | Atletă - Campioană națională</h3>
 
       {/* Expenses List */}
       <div className="space-y-2">
@@ -50,8 +50,8 @@ const ExpenseList = () => {
 
       {/* Total */}
       <div className="flex justify-between items-center mb-4">
-        <h3 className="font-bold text-primaryOrange">Total Necesar</h3>
-        <span className="text-primaryOrange whitespace-nowrap font-bold">{totalNeeded.toLocaleString()}€</span>
+        <h3 className="text-primaryOrange">Total Necesar</h3>
+        <span className="text-primaryOrange whitespace-nowrap">{totalNeeded.toLocaleString()}€</span>
       </div>
 
       {/* Progress Section */}

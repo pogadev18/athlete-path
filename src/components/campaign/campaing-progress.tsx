@@ -1,5 +1,6 @@
 import React, { FC } from 'react'
 import { InfoIcon } from 'lucide-react'
+import { CampaignStats } from './campaign-stats'
 
 type CampaignProgressProps = {
   progressPercentage: number
@@ -77,13 +78,8 @@ export const CampaignProgress: FC<CampaignProgressProps> = ({
 
       {/* Footer stats */}
       {!isOnHomePage && (
-        <div className="flex items-center gap-5 mt-3">
-          <p>
-            {supporterCount} {Number(supporterCount) === 1 ? 'susținător' : 'susținători'}
-          </p>
-          <p>
-            {daysRemaining} {Number(daysRemaining) === 1 ? 'zi rămasă' : 'zile rămase'}
-          </p>
+        <div className="mt-5">
+          <CampaignStats daysRemaining={Number(daysRemaining)} supporters={Number(supporterCount)} />
         </div>
       )}
     </div>

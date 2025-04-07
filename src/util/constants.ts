@@ -12,17 +12,21 @@ export const ACTIVE_ATHLETES = []
 //     club: 'Dinamo',
 //     age: '16',
 //     sport: 'Tennis',
-//     dream: 'Ne dorim să jucăm la un turneu ITF, pe lună, în străinătate, pentru acumulare de experiență și puncte.',
+//     dream:
+//       'Ne dorim să devenim „dublul de aur al României”, să participăm la un turneu Grand Slam și să ne reprezentăm țara la competiții internaționale.',
 //     buttonText: 'Susține performanța lui Paul și Mircea',
 //     campaign: {
 //       id: 'paul-mircea',
 //       amountRaised: 0,
 //       isRunning: true,
-//       endDate: '2025-04-30', // YYYY-MM-DD
-//       objective: 'Participarea turnee ITF',
+//       endDate: '2025-04-28', // YYYY-MM-DD
+//       objective: 'Participare turneu Timișoara (29 Aprilie - 4 Mai 2025)',
 //       needs: [
-//         { title: 'Deplasare la turneu', amount: 600 },
-//         { title: 'Cazare pentru turneu', amount: 1000 }
+//         { title: 'Cazare', amount: 240 },
+//         { title: 'Transport', amount: 160 },
+//         { title: 'Masă', amount: 220 },
+//         { title: 'Racordaj rachete', amount: 60 },
+//         { title: 'Taxă înscriere turneu', amount: 130 }
 //       ]
 //     }
 //   }
@@ -36,17 +40,21 @@ export const COMING_SOON_ATHLETES = [
     club: 'Dinamo',
     age: '16',
     sport: 'Tennis',
-    dream: 'Ne dorim să jucăm la un turneu ITF, pe lună, în străinătate, pentru acumulare de experiență și puncte.',
+    dream:
+      'Ne dorim să devenim „dublul de aur al României”, să participăm la un turneu Grand Slam și să ne reprezentăm țara la competiții internaționale.',
     buttonText: 'Susține performanța lui Paul și Mircea',
     campaign: {
       id: 'paul-mircea',
       amountRaised: 0,
       isRunning: false,
-      endDate: '2025-04-22', // YYYY-MM-DD
-      objective: 'Participarea turnee ITF',
+      endDate: '2025-04-28', // YYYY-MM-DD
+      objective: 'Participare turneu Timișoara (29 Aprilie - 4 Mai 2025)',
       needs: [
-        { title: 'Deplasare la turneu', amount: 600 },
-        { title: 'Cazare pentru turneu', amount: 1000 }
+        { title: 'Cazare', amount: 240 },
+        { title: 'Transport', amount: 160 },
+        { title: 'Masă', amount: 220 },
+        { title: 'Racordaj rachete', amount: 60 },
+        { title: 'Taxă înscriere turneu', amount: 130 }
       ]
     }
   },
