@@ -22,7 +22,7 @@ function PageContent() {
       <section className="mb-12">
         <Button
           variant="link"
-          className="p-0 mb-5 text-primary rounded-lg hover:text-primaryOrange transition-colors font-medium hover:no-underline"
+          className="p-0 mb-5 text-primaryOrange rounded-lg hover:text-orange-700 transition-colors font-medium hover:no-underline"
         >
           <Link href="/#athletes" className="flex items-center text-[16px]">
             <ChevronLeft />
@@ -86,18 +86,18 @@ function PageContent() {
           href="https://www.linkedin.com/company/athlete-path"
           target="_blank"
           rel="noopener noreferrer"
-          className="underline text-primary flex items-center gap-2 mt-4"
+          className="underline text-primaryOrange flex items-center gap-2 mt-4"
         >
-          <LinkedinIcon className="text-primary" />
+          <LinkedinIcon className="text-primaryOrange" />
           LinkedIn
         </a>
         <a
           href="https://www.instagram.com/athletepath.pro/"
           target="_blank"
           rel="noopener noreferrer"
-          className="underline text-primary flex items-center gap-2 mt-4"
+          className="underline text-primaryOrange flex items-center gap-2 mt-4"
         >
-          <InstagramIcon className="text-primary" />
+          <InstagramIcon className="text-primaryOrange" />
           Instagram
         </a>
       </section>
@@ -105,7 +105,7 @@ function PageContent() {
         <FaqSection sections={SUCCESS_PAGE_FAQS_SECTION} />
         <Button
           variant="link"
-          className="block m-auto bg-primary text-white rounded-lg hover:bg-primaryOrange transition-colors font-medium hover:no-underline"
+          className="block m-auto bg-primaryOrange text-white rounded-lg hover:bg-orange-700 transition-colors font-medium hover:no-underline"
         >
           <Link href="/#athletes">Înapoi la campanii</Link>
         </Button>
