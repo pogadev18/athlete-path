@@ -18,7 +18,6 @@ function PageContent() {
   const athleteName = searchParams.get('athleteName')
 
   const numberOfAthletes = athleteName?.includes('și') ? 2 : 1
-
   return (
     <div className="container py-10 m:py-10 m:max-w-[1000px] m-auto">
       <section className="mb-12">
