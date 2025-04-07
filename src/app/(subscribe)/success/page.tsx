@@ -2,6 +2,7 @@
 
 import { useSearchParams } from 'next/navigation'
 import { Suspense } from 'react'
+import { SubstackSubscribe } from '@/components/substack-subscribe'
 
 import Confetti from '@/components/confetti'
 import { Button } from '@/components/ui/button'
@@ -34,7 +35,8 @@ function PageContent() {
           Plata ta a fost procesată cu succes.
           {athleteName && (
             <span>
-              <span className="font-bold">&nbsp;{athleteName}</span> îți mulțumește pentru susținere!
+              <span className="font-bold">&nbsp;{athleteName}</span> îți{' '}
+              {numberOfAthletes === 2 ? 'mulțumesc' : 'mulțumește'} pentru susținere!
             </span>
           )}
         </p>
@@ -43,7 +45,10 @@ function PageContent() {
       <section className="mb-12">
         <h3 className="mb-4">Impactul susținerii tale</h3>
         <ul className="list-disc pl-8">
-          <li>80% din sumă merge direct către sportivul pe care l-ai susținut</li>
+          <li>
+            80% din sumă merge direct către {numberOfAthletes === 2 ? 'sportivii' : 'sportivul'} pe care{' '}
+            {numberOfAthletes === 2 ? 'i-ai' : 'l-ai'} susținut
+          </li>
           <li>Contribui la construirea unui ecosistem sportiv transparent în România</li>
         </ul>
       </section>
@@ -80,6 +85,16 @@ function PageContent() {
           <li>Dezvoltarea platformei și noile funcționalități</li>
         </ul>
       </section>
+
+      {/* Newsletter */}
+      <div className="border-t border-gray-800 py-8">
+        <h3 className="text-center mb-4">Te poti abona la newsletter aici</h3>
+
+        <div className="max-w-md mx-auto text-center">
+          <p className="font-bold mb-4">Fii la curent cu ultimele noutăți</p>
+          <SubstackSubscribe bgWhite={false} />
+        </div>
+      </div>
       <section className="mb-12">
         <h3 className="mb-4">Rămâi conectat cu noi</h3>
         <a

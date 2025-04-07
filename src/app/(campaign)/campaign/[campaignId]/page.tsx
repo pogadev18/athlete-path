@@ -1,6 +1,6 @@
 import { redirect } from 'next/navigation'
 import { HeroCampaign } from './components/hero-campaign'
-import { CampaignTabs, StoryTab, AchievementsTab, MediaTab, ObjectivesTab } from './components/campaign-tabs'
+import { CampaignTabs, StoryTab, AchievementsTab, MediaTab, CostsTab } from './components/campaign-tabs'
 import { ACTIVE_ATHLETES } from '@/util/constants'
 import { cachedCampaignProgress } from '@/components/campaign/actions'
 import { Athlete } from '@/components/support-flow/steps/athletes-grid'
@@ -10,6 +10,8 @@ import { ChevronLeft } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { AchievementsTabContent } from './components/achievements-tab-content'
 import { MediaTabContent } from './components/media-tab-content'
+import { CampaignCostsContent } from './components/campaign-costs-content'
+import { CampaignStoryContent } from './components/campaign-story-content'
 
 const getMockCampaignData = (campaignId: string) => {
   return ACTIVE_ATHLETES.find((athlete: Athlete) => athlete.campaign.id === campaignId) as unknown as Athlete
@@ -68,21 +70,14 @@ export default async function CampaignPage(props: { params: { campaignId: string
       {/* Tabs Navigation */}
       <CampaignTabs campaignId={campaign.id}>
         <StoryTab>
-          <div className="space-y-6">
-            <p>
-              Suntem doi frați pasionați de tenis și ne dorim să ajungem la un nivel competitiv internațional. Fiecare
-              turneu ITF reprezintă o oportunitate de a ne îmbunătăți jocul și de a acumula puncte valoroase pentru
-              clasamentele internaționale.
-            </p>
-            <p>{dream}</p>
-          </div>
+          <CampaignStoryContent />
         </StoryTab>
         <AchievementsTab>
           <AchievementsTabContent />
         </AchievementsTab>
-        <ObjectivesTab>
-          <p>obiective</p>
-        </ObjectivesTab>
+        <CostsTab>
+          <CampaignCostsContent needs={campaign.needs} objective={campaign.objective} />
+        </CostsTab>
         <MediaTab>
           <MediaTabContent campaignId={campaign.id} />
         </MediaTab>

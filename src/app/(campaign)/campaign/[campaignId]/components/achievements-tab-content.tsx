@@ -15,6 +15,47 @@ type TournamentResult = {
   isDouble?: boolean
 }
 
+// Helper function to convert Romanian month names to numbers
+const getMonthNumber = (monthName: string): number => {
+  const months: { [key: string]: number } = {
+    ianuarie: 1,
+    februarie: 2,
+    martie: 3,
+    aprilie: 4,
+    mai: 5,
+    iunie: 6,
+    iulie: 7,
+    august: 8,
+    septembrie: 9,
+    octombrie: 10,
+    noiembrie: 11,
+    decembrie: 12
+  }
+
+  return months[monthName.toLowerCase()] || 0
+}
+
+// Helper function to sort tournament results by date (most recent first)
+const sortTournamentsByDate = (tournaments: TournamentResult[]): TournamentResult[] => {
+  return [...tournaments].sort((a, b) => {
+    const [aMonth, aYear] = a.date.split(' ')
+    const [bMonth, bYear] = b.date.split(' ')
+
+    const aYearNum = parseInt(aYear)
+    const bYearNum = parseInt(bYear)
+
+    // Compare years first
+    if (aYearNum !== bYearNum) {
+      return bYearNum - aYearNum // Most recent year first
+    }
+
+    // If same year, compare months
+    const aMonthNum = getMonthNumber(aMonth)
+    const bMonthNum = getMonthNumber(bMonth)
+    return bMonthNum - aMonthNum // Most recent month first
+  })
+}
+
 // Separate component for player rankings
 const PlayerRankings = ({ player, rank18, rankSenior }: { player: string; rank18: number; rankSenior: number }) => (
   <div className="bg-white rounded-md shadow-sm p-4 border border-gray-100">
@@ -102,6 +143,12 @@ export const AchievementsTabContent: React.FC = () => {
 
   // Singles tournament results
   const paulSingles: TournamentResult[] = [
+    {
+      tournamentName: 'Cupa Agronomia 2025',
+      date: 'Aprilie 2025',
+      place: 'LOCUL II',
+      category: '18 ani M'
+    },
     {
       tournamentName: 'Cupa LIBRA 2022',
       date: 'Aprilie 2022',
@@ -201,15 +248,21 @@ export const AchievementsTabContent: React.FC = () => {
     }
   ]
 
+  // Pre-sort the arrays by date (most recent first)
+  const sortedPaulSingles = sortTournamentsByDate(paulSingles)
+  const sortedMirceaSingles = sortTournamentsByDate(mirceaSingles)
+  const sortedDoubles = sortTournamentsByDate(doubles)
+
   // Filter results based on selected player
   const getVisibleSingles = () => {
-    if (activePlayer === 'paul') return paulSingles
-    if (activePlayer === 'mircea') return mirceaSingles
-    return [...paulSingles, ...mirceaSingles]
+    if (activePlayer === 'paul') return sortedPaulSingles
+    if (activePlayer === 'mircea') return sortedMirceaSingles
+    // When both players are selected, combine and sort their results
+    return sortTournamentsByDate([...paulSingles, ...mirceaSingles])
   }
 
   const getVisibleDoubles = () => {
-    return doubles
+    return sortedDoubles
   }
 
   return (

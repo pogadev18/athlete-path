@@ -5,5 +5,5 @@ type CampaignDreamProps = {
 }
 
 export const CampaignDream: FC<CampaignDreamProps> = ({ dream }) => {
-  return <blockquote className="italic mb-4 text-sm s:text-base">"{dream}"</blockquote>
+  return <blockquote className="mb-4 text-sm s:text-base">"{dream}"</blockquote>
 }
