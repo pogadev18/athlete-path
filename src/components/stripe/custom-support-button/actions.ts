@@ -84,8 +84,16 @@ export const generateStripeActionForCustomSupport = unauthenticatedAction
         },
         payment_method_types: ['card'],
         success_url: `${env.HOST_NAME}/success-custom-support?payment_success=true`,
-        cancel_url: `${env.HOST_NAME}/support`,
-
+        cancel_url: `${env.HOST_NAME}/suport`,
+        consent_collection: {
+          terms_of_service: 'required'
+        },
+        custom_text: {
+          terms_of_service_acceptance: {
+            message:
+              'Confirm că am citit și sunt de acord cu Termenii și Condițiile platformei și că am luat la cunoștință Politica privind protecția datelor cu caracter personal. [Termene și Condiții](https://athletepath.pro/terms-of-service)'
+          }
+        },
         payment_intent_data: {
           metadata: {
             info: 'Sustinere platforma',

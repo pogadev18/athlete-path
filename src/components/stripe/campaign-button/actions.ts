@@ -142,6 +142,15 @@ export const generateStripeActionForCampaign = unauthenticatedAction
         payment_method_types: ['card'],
         success_url: successUrl,
         cancel_url: `${env.HOST_NAME}/campaign/${campaignId}`,
+        consent_collection: {
+          terms_of_service: 'required'
+        },
+        custom_text: {
+          terms_of_service_acceptance: {
+            message:
+              'Confirm că am citit și sunt de acord cu Termenii și Condițiile platformei și că am luat la cunoștință Politica privind protecția datelor cu caracter personal. [Termene și Condiții](https://athletepath.pro/terms-of-service)'
+          }
+        },
         custom_fields: [
           {
             key: 'subscribed_to_newsletter',
