@@ -27,7 +27,7 @@ export default async function CampaignPage(props: { params: { campaignId: string
   const { campaign, dream } = campaignAthlete
   // Calculate total needed amount
   const totalNeeded = campaign.needs.reduce((sum, need) => sum + need.amount, 0)
-  console.log('Total needed:', totalNeeded)
+
   // Fetch campaign progress data
   const campaignProgressFromDB = await cachedCampaignProgress({
     campaignId: campaign.id,
@@ -41,7 +41,6 @@ export default async function CampaignPage(props: { params: { campaignId: string
 
   // Determine if campaign should be shown based on its state
   const campaignState = getCampaignState(campaignProgressData, daysRemaining)
-  console.log('Campaign state:', campaignState)
 
   // If campaign is marked as not running and it's not a completed campaign, redirect
   if (campaign.isRunning === false && !campaignState.isCompleted) {
