@@ -14,7 +14,7 @@ export const MediaTabContent: React.FC<{ campaignId: string }> = ({ campaignId }
       src: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/paul_mircea/1.jpeg`,
       thumbnail: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/paul_mircea/1.jpeg`,
       alt: 'Paul și Mircea jucând tenis',
-      title: 'ITF J30 București'
+      title: 'Turneu U18 București'
     },
     {
       id: '2',
@@ -22,7 +22,7 @@ export const MediaTabContent: React.FC<{ campaignId: string }> = ({ campaignId }
       src: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/paul_mircea/2.jpeg`,
       thumbnail: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/paul_mircea/2.jpeg`,
       alt: 'Paul și Mircea jucând tenis',
-      title: 'ITF J30 București'
+      title: 'Turneu U18 București'
     },
     {
       id: '3',
@@ -30,7 +30,7 @@ export const MediaTabContent: React.FC<{ campaignId: string }> = ({ campaignId }
       src: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/paul_mircea/3.jpeg`,
       thumbnail: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/paul_mircea/3.jpeg`,
       alt: 'Paul și Mircea jucând tenis',
-      title: 'ITF J30 București'
+      title: 'Turneu U18 București'
     },
     {
       id: '4',
@@ -38,7 +38,7 @@ export const MediaTabContent: React.FC<{ campaignId: string }> = ({ campaignId }
       src: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/paul_mircea/4.jpeg`,
       thumbnail: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/paul_mircea/4.jpeg`,
       alt: 'Paul și Mircea jucând tenis',
-      title: 'ITF J30 București'
+      title: 'Turneu U18 București'
     },
     {
       id: '5',
@@ -46,7 +46,7 @@ export const MediaTabContent: React.FC<{ campaignId: string }> = ({ campaignId }
       src: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/paul_mircea/5.jpeg`,
       thumbnail: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/paul_mircea/5.jpeg`,
       alt: 'Paul și Mircea jucând tenis',
-      title: 'ITF J30 București'
+      title: 'Turneu U18 București'
     },
     {
       id: '6',
@@ -54,7 +54,7 @@ export const MediaTabContent: React.FC<{ campaignId: string }> = ({ campaignId }
       src: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/paul_mircea/6.jpeg`,
       thumbnail: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/paul_mircea/6.jpeg`,
       alt: 'Paul și Mircea jucând tenis',
-      title: 'ITF J30 București'
+      title: 'Turneu U18 București'
     },
     {
       id: '7',
@@ -62,7 +62,7 @@ export const MediaTabContent: React.FC<{ campaignId: string }> = ({ campaignId }
       src: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/paul_mircea/7.jpeg`,
       thumbnail: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/paul_mircea/7.jpeg`,
       alt: 'Paul și Mircea jucând tenis',
-      title: 'ITF J30 București'
+      title: 'Turneu U18 București'
     },
     {
       id: '8',
@@ -70,7 +70,7 @@ export const MediaTabContent: React.FC<{ campaignId: string }> = ({ campaignId }
       src: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/paul_mircea/8.jpeg`,
       thumbnail: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/paul_mircea/8.jpeg`,
       alt: 'Paul și Mircea jucând tenis',
-      title: 'ITF J30 București'
+      title: 'Turneu U18 București'
     }
   ]
 
