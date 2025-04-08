@@ -1,4 +1,7 @@
 import { redirect } from 'next/navigation'
+import type { Metadata } from 'next'
+import { applicationName } from '@/app-config'
+
 import { HeroCampaign } from './components/hero-campaign'
 import { CampaignTabs, StoryTab, AchievementsTab, MediaTab, CostsTab } from './components/campaign-tabs'
 import { ACTIVE_ATHLETES } from '@/util/constants'
@@ -15,6 +18,21 @@ import { CampaignStoryContent } from './components/campaign-story-content'
 
 const getMockCampaignData = (campaignId: string) => {
   return ACTIVE_ATHLETES.find((athlete: Athlete) => athlete.campaign.id === campaignId) as unknown as Athlete
+}
+
+export async function generateMetadata({ params }: { params: { campaignId: string } }): Promise<Metadata> {
+  const campaignAthlete = getMockCampaignData(params.campaignId)
+
+  if (!campaignAthlete) {
+    return {
+      title: 'Campanie inexistentă'
+    }
+  }
+
+  return {
+    title: `${applicationName} | Campanie ${campaignAthlete.name}`,
+    description: `Campania ${campaignAthlete.name} - ${campaignAthlete.dream}`
+  }
 }
 
 export default async function CampaignPage(props: { params: { campaignId: string } }) {

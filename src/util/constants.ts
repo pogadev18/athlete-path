@@ -2,37 +2,9 @@ import { SquarePen, Video, Brush, Users, Trophy } from 'lucide-react'
 
 import { env } from '@/env'
 
-export const ACTIVE_ATHLETES = []
+// export const ACTIVE_ATHLETES = []
 
-// export const ACTIVE_ATHLETES = [
-//   {
-//     name: 'Paul și Mircea Popoacă',
-//     imageSrc: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/paul_mircea/6.jpeg`,
-//     imageAlt: 'Paul și Mircea',
-//     club: 'Dinamo',
-//     age: '16',
-//     sport: 'Tennis',
-//     dream:
-//       'Ne dorim să devenim „dublul de aur al României”, să participăm la un turneu Grand Slam și să ne reprezentăm țara la competiții internaționale.',
-//     buttonText: 'Susține performanța lui Paul și Mircea',
-//     campaign: {
-//       id: 'paul-mircea',
-//       amountRaised: 0,
-//       isRunning: true,
-//       endDate: '2025-05-18', // YYYY-MM-DD
-//       objective: 'Participare turneu Republica Moldova J30 (19 Mai - 23 Mai 2025)',
-//       needs: [
-//         { title: 'Cazare', amount: 300 },
-//         { title: 'Transport', amount: 160 },
-//         { title: 'Masă', amount: 220 },
-//         { title: 'Racordaj rachete', amount: 60 },
-//         { title: 'Taxă înscriere turneu', amount: 130 }
-//       ]
-//     }
-//   }
-// ]
-
-export const COMING_SOON_ATHLETES = [
+export const ACTIVE_ATHLETES = [
   {
     name: 'Paul și Mircea Popoacă',
     imageSrc: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/paul_mircea/6.jpeg`,
@@ -46,7 +18,7 @@ export const COMING_SOON_ATHLETES = [
     campaign: {
       id: 'paul-mircea',
       amountRaised: 0,
-      isRunning: false,
+      isRunning: true,
       endDate: '2025-05-18', // YYYY-MM-DD
       objective: 'Participare turneu Republica Moldova J30 (19 Mai - 23 Mai 2025)',
       needs: [
@@ -57,7 +29,35 @@ export const COMING_SOON_ATHLETES = [
         { title: 'Taxă înscriere turneu', amount: 130 }
       ]
     }
-  },
+  }
+]
+
+export const COMING_SOON_ATHLETES = [
+  // {
+  //   name: 'Paul și Mircea Popoacă',
+  //   imageSrc: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/paul_mircea/6.jpeg`,
+  //   imageAlt: 'Paul și Mircea',
+  //   club: 'Dinamo',
+  //   age: '16',
+  //   sport: 'Tennis',
+  //   dream:
+  //     'Ne dorim să devenim „dublul de aur al României”, să participăm la un turneu Grand Slam și să ne reprezentăm țara la competiții internaționale.',
+  //   buttonText: 'Susține performanța lui Paul și Mircea',
+  //   campaign: {
+  //     id: 'paul-mircea',
+  //     amountRaised: 0,
+  //     isRunning: false,
+  //     endDate: '2025-05-18', // YYYY-MM-DD
+  //     objective: 'Participare turneu Republica Moldova J30 (19 Mai - 23 Mai 2025)',
+  //     needs: [
+  //       { title: 'Cazare', amount: 300 },
+  //       { title: 'Transport', amount: 160 },
+  //       { title: 'Masă', amount: 220 },
+  //       { title: 'Racordaj rachete', amount: 60 },
+  //       { title: 'Taxă înscriere turneu', amount: 130 }
+  //     ]
+  //   }
+  // },
   {
     name: 'Alexandra Hudea',
     imageSrc: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/alexandra_hudea/alexandra_hudea.png`,
