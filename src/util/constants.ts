@@ -1,6 +1,119 @@
 import { SquarePen, Video, Brush, Users, Trophy } from 'lucide-react'
 import { env } from '@/env'
 
+
+// export const ACTIVE_ATHLETES = []
+
+export const ACTIVE_ATHLETES = [
+  {
+    name: 'Paul și Mircea Popoacă',
+    imageSrc: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/paul_mircea/6.jpeg`,
+    imageAlt: 'Paul și Mircea',
+    club: 'Dinamo',
+    age: '16',
+    sport: 'Tennis',
+    dream:
+      'Ne dorim să devenim „dublul de aur al României”, să participăm la un turneu Grand Slam și să ne reprezentăm țara la competiții internaționale.',
+    buttonText: 'Susține performanța lui Paul și Mircea',
+    campaign: {
+      id: 'paul-mircea',
+      amountRaised: 0,
+      isRunning: true,
+      endDate: '2025-05-18', // YYYY-MM-DD
+      objective: 'Participare turneu Republica Moldova J30 (19 Mai - 23 Mai 2025)',
+      needs: [
+        { title: 'Cazare', amount: 300 },
+        { title: 'Transport', amount: 160 },
+        { title: 'Masă', amount: 220 },
+        { title: 'Racordaj rachete', amount: 60 },
+        { title: 'Taxă înscriere turneu', amount: 130 }
+      ]
+    }
+  }
+]
+
+export const COMING_SOON_ATHLETES = [
+  // {
+  //   name: 'Paul și Mircea Popoacă',
+  //   imageSrc: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/paul_mircea/6.jpeg`,
+  //   imageAlt: 'Paul și Mircea',
+  //   club: 'Dinamo',
+  //   age: '16',
+  //   sport: 'Tennis',
+  //   dream:
+  //     'Ne dorim să devenim „dublul de aur al României”, să participăm la un turneu Grand Slam și să ne reprezentăm țara la competiții internaționale.',
+  //   buttonText: 'Susține performanța lui Paul și Mircea',
+  //   campaign: {
+  //     id: 'paul-mircea',
+  //     amountRaised: 0,
+  //     isRunning: false,
+  //     endDate: '2025-05-18', // YYYY-MM-DD
+  //     objective: 'Participare turneu Republica Moldova J30 (19 Mai - 23 Mai 2025)',
+  //     needs: [
+  //       { title: 'Cazare', amount: 300 },
+  //       { title: 'Transport', amount: 160 },
+  //       { title: 'Masă', amount: 220 },
+  //       { title: 'Racordaj rachete', amount: 60 },
+  //       { title: 'Taxă înscriere turneu', amount: 130 }
+  //     ]
+  //   }
+  // },
+  {
+    name: 'Alexandra Hudea',
+    imageSrc: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/alexandra_hudea/alexandra_hudea.png`,
+    imageAlt: 'Alexandra Hudea',
+    age: '18',
+    sport: 'Atletism',
+    specialty: '100m & 200m',
+    dream: 'Vreau să ajung la Jocurile Olimpice și să câștig o medalie.',
+    buttonText: 'Susține performanța Alexandrei',
+    campaign: {
+      id: 'alexandra-hudea',
+      amountRaised: 0,
+      isRunning: false,
+      endDate: '2025-09-16',
+      objective: 'Calificare Campionat European U20',
+      needs: [
+        { title: 'Pregătire specializată', amount: 400 },
+        { title: 'Pantofi alergare pistă', amount: 350 }
+      ]
+    }
+  }
+  // {
+  //   name: 'Pleș Maia',
+  //   imageSrc: '/ples_maia.png',
+  //   imageAlt: 'Pleș Maia',
+  //   age: '12',
+  //   sport: 'Baschet',
+  //   dream: 'Visez să reprezint România și să inspir alte generații!',
+  //   objective: 'Turneu internațional cu echipa națională.',
+  //   needs: [
+  //     { title: 'Cantonament de pregătire intensivă ', amount: 700 },
+  //     { title: 'Program nutrițional specializat', amount: 400 }
+  //   ],
+  //   amountRaised: 0,
+  //   buttonText: 'Susține performanța Maiei',
+  //   camapaignRunning: false,
+  //   campaignId: 'ples-maia'
+  // },
+  // {
+  //   name: 'Alexandru Cernea',
+  //   imageSrc: '/alexandru_cernea.png',
+  //   imageAlt: 'Alexandru Cernea',
+  //   age: '12',
+  //   sport: 'Baschet',
+  //   dream: 'Îmi doresc să joc la un nivel cât mai înalt și să mă dezvolt continuu.',
+  //   objective: 'Campionatul Balcanic',
+  //   needs: [
+  //     { title: 'Program mobilitate și agilitate', amount: 400 },
+  //     { title: 'Pregătire tehnică individuală', amount: 500 }
+  //   ],
+  //   amountRaised: 0,
+  //   buttonText: 'Susține performanța lui Alexandru',
+  //   camapaignRunning: false
+  // }
+]
+
 export const TESTIMONIALS = [
   {
     author: 'Alina Dițu',
@@ -77,7 +190,6 @@ export const TEAM_MEMBERS = [
       'Jurist de profesie, Ioana lucrează îndeaproape cu startup-uri europene de 8 ani, ca advisor, mentor, sau co-fondator. Pentru ea, Athlete Path e îmbinarea perfectă dintre sport, mentorat, performanță și startupuri, arii pentru care a avut mereu un interes aparte.',
     linkedInProfileUrl: 'https://www.linkedin.com/in/ioanastupariu/'
   },
-
   {
     name: 'Cristian Boiangiu',
     role: 'Advisor - Partnerships',
