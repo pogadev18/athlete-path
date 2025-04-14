@@ -107,6 +107,27 @@ export const HowItWorksSection = () => {
           </Button>
         </StepCard>
       </div>
+      <div className="mt-14">
+        <h3 className="mb-6">Program Fondator - Locuri Limitate</h3>
+        <div className="flex justify-center">
+          {/* Benefits Card */}
+          <BenefitsCard
+            iconSrc={`${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/svg/icons/benefits.svg`}
+            title="Beneficii program fondator"
+            groups={[
+              {
+                title: 'Susținători (0/15):',
+                benefits: ['Badge special Founding Supporter', 'Beneficii exclusive']
+              },
+              {
+                title: 'Sportivi (2/15):',
+                benefits: ['Expunere către primii susținători', 'Suport în crearea profilului']
+              }
+            ]}
+            buttonText="Află mai multe"
+          />
+        </div>
+      </div>
     </SectionWrapper>
   )
 }
