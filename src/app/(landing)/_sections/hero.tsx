@@ -5,7 +5,26 @@ import { IntroVideo } from '@/components/intro-video'
 import { ACTIVE_ATHLETES } from '@/util/athletes'
 import { AthleteCard } from '@/components/athlete-card'
 
+import { CampaignProgressWithData } from '@/components/campaign'
+import { cachedCampaignProgress } from '@/components/campaign/actions'
+import { ACTIVE_ATHLETES } from '@/util/constants'
+import { AthleteCard } from '@/components/athlete-card'
+
 export const HeroSection = async () => {
+
+
+
+
+export const HeroSection = async () => {
+  const campaign = ACTIVE_ATHLETES[0].campaign
+  const totalNeeded = campaign.needs.reduce((sum, need) => sum + need.amount, 0)
+  const campaignProgressFromDB = await cachedCampaignProgress({
+    campaignId: campaign.id,
+    totalNeeded
+  })
+
+  const campaignProgressData = campaignProgressFromDB[0]
+
   return (
     <section
       className="relative py-10 2l:py-0 hero 2l:h-screen flex justify-center items-center bg-flashWhite"
@@ -53,9 +72,13 @@ export const HeroSection = async () => {
               </div>
             </div>
 
+            {/* ExpenseList, etc...*/}
             <div className="w-full hero-expenses">
               {/* Progress Section */}
               <AthleteCard {...ACTIVE_ATHLETES[0]} className="mt-10" isOnHero buttonText="Vezi detalii" />
+              <div className="mt-5">
+                <SocialProof />
+              </div>
             </div>
           </div>
         </div>
