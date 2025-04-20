@@ -186,14 +186,14 @@ export const TEAM_MEMBERS = [
       'Jurist de profesie, Ioana lucrează îndeaproape cu startup-uri europene de 8 ani, ca advisor, mentor, sau co-fondator. Pentru ea, Athlete Path e îmbinarea perfectă dintre sport, mentorat, performanță și startupuri, arii pentru care a avut mereu un interes aparte.',
     linkedInProfileUrl: 'https://www.linkedin.com/in/ioanastupariu/'
   },
-  {
-    name: 'Adina Săniuță',
-    role: 'Advisor - Marketing & Business',
-    image: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/team/adina.png`,
-    description:
-      'Adina este lector universitar în domeniul managementului și marketingului. Ea are peste 15 ani de experiență în marketing, acumulată în diverse industrii, inclusiv Retail, IT&C, FMCG, Construcții și politici publice.',
-    linkedInProfileUrl: 'https://www.linkedin.com/in/adina-saniuta/'
-  },
+  // {
+  //   name: 'Adina Săniuță',
+  //   role: 'Advisor - Marketing & Business',
+  //   image: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/team/adina.png`,
+  //   description:
+  //     'Adina este lector universitar în domeniul managementului și marketingului. Ea are peste 15 ani de experiență în marketing, acumulată în diverse industrii, inclusiv Retail, IT&C, FMCG, Construcții și politici publice.',
+  //   linkedInProfileUrl: 'https://www.linkedin.com/in/adina-saniuta/'
+  // },
   {
     name: 'Cristian Boiangiu',
     role: 'Advisor - Partnerships',
