@@ -91,9 +91,43 @@ export const generateStripeActionForCustomSupport = unauthenticatedAction
         custom_text: {
           terms_of_service_acceptance: {
             message:
-              'Confirm că am citit și sunt de acord cu Termenii și Condițiile platformei și că am luat la cunoștință Politica privind protecția datelor cu caracter personal. [Termene și Condiții](https://athletepath.pro/terms-of-service)'
+              'Confirm că am citit și sunt de acord cu [Termenii și Condițiile](https://athletepath.pro/terms-of-service) platformei și că am luat la cunoștință [Politica](https://athletepath.pro/privacy) privind protecția datelor cu caracter personal.'
           }
         },
+        custom_fields: [
+          {
+            key: 'subscribed_to_newsletter',
+            label: {
+              type: 'custom',
+              custom: 'Vrei să rămâi la curent cu Athlete Path?'
+            },
+            type: 'dropdown',
+            dropdown: {
+              default_value: 'yes',
+              options: [
+                { label: 'Da', value: 'yes' },
+                { label: 'Nu', value: 'no' }
+              ]
+            },
+            optional: true
+          },
+          {
+            key: 'address_county',
+            label: {
+              type: 'custom',
+              custom: 'Județ'
+            },
+            type: 'text'
+          },
+          {
+            key: 'address_city',
+            label: {
+              type: 'custom',
+              custom: 'Oraș'
+            },
+            type: 'text'
+          }
+        ],
         payment_intent_data: {
           metadata: {
             info: 'Sustinere platforma',
