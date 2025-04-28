@@ -1,0 +1,67 @@
+// MiniAthleteCard.tsx
+import React, { FC } from 'react'
+import Image from 'next/image'
+import { Button } from './ui/button'
+import { cn } from '@/lib/utils'
+import Link from 'next/link'
+import type { Athlete } from './support-flow/steps/athletes-grid'
+
+type AthleteCardProps = {
+  className?: string
+} & Athlete
+
+export const MiniAthleteCard: FC<AthleteCardProps> = ({
+  className,
+  name,
+  id,
+  age,
+  sport,
+  specialty = null,
+  dream,
+  imageSrc,
+  imageAlt,
+  buttonText
+}) => {
+  return (
+    <div
+      className={cn(
+        'bg-white rounded-lg shadow-md overflow-hidden h-full flex flex-col transition-transform hover:shadow-lg',
+        className
+      )}
+    >
+      {/* Image Container - Full width with aspect ratio */}
+      <div className="relative w-full aspect-square">
+        <Image
+          src={imageSrc}
+          alt={imageAlt || `${name} photo`}
+          fill
+          className="object-cover"
+          sizes="(max-width: 640px) 100vw, (max-width: 768px) 50vw, (max-width: 1024px) 33vw, 25vw"
+        />
+      </div>
+
+      {/* Content Container */}
+      <div className="p-4 flex-grow flex flex-col">
+        {/* Athlete Details */}
+        <div className="mb-2">
+          <h3 className="line-clamp-1">{name}</h3>
+          <p>
+            {age && `${age} ani`} • {sport}
+            {specialty && ` • ${specialty}`}
+          </p>
+        </div>
+
+        {/* Dream Quote - Limited height with ellipsis */}
+        <p className="text-sm mb-4 line-clamp-3 flex-grow">"{dream}"</p>
+
+        {/* Button */}
+        <Button
+          asChild
+          className="w-full bg-primaryOrange text-white rounded-md hover:bg-orange-700 transition-colors mt-auto"
+        >
+          <Link href={`/athlete/${id}`}>{buttonText}</Link>
+        </Button>
+      </div>
+    </div>
+  )
+}

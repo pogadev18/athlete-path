@@ -16,6 +16,7 @@ vi.mock('@/components/stripe/upgrade-button/checkout-campaign-button', () => ({
 
 describe('SupportSelection', () => {
   const mockAthlete = {
+    id: 'paul-mircea-athlete',
     name: 'Paul și Mircea Popoacă',
     imageSrc: '/paul_mircea.png',
     imageAlt: 'Paul și Mircea',

@@ -18,6 +18,7 @@ export type Campaing = {
 }
 
 export type Athlete = {
+  id: string
   name: string
   imageSrc: string
   imageAlt: string

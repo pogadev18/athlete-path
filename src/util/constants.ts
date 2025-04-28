@@ -7,6 +7,7 @@ import { desc } from 'drizzle-orm'
 
 export const ACTIVE_ATHLETES = [
   {
+    id: 'paul-mircea-athlete',
     name: 'Paul și Mircea Popoacă',
     imageSrc: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/paul_mircea/6.jpeg`,
     imageAlt: 'Paul și Mircea',

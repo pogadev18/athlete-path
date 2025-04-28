@@ -1,11 +1,9 @@
 import React from 'react'
 import { Button } from '@/components/ui/button'
 import Link from 'next/link'
-import Image from 'next/image'
-import { Users, Heart, Dot, InfoIcon } from 'lucide-react'
+import { Users, Heart, InfoIcon } from 'lucide-react'
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip'
 import { IntroVideo } from '@/components/intro-video'
-import { CampaignProgressWithData } from '@/components/campaign'
 import { cachedCampaignProgress } from '@/components/campaign/actions'
 import { ACTIVE_ATHLETES } from '@/util/constants'
 import { AthleteCard } from '@/components/athlete-card'
@@ -97,7 +95,7 @@ export const HeroSection = async () => {
               </h2>
               <div className="buttons flex flex-col 2l:flex-row justify-center 2l:justify-start items-center gap-4">
                 <Button className="bg-primaryOrange hover:bg-orange-700 w-[280px]  inline-flex items-center" asChild>
-                  <Link href="/#athletes">Susține un atlet</Link>
+                  <Link href="/athletes">Susține un atlet</Link>
                 </Button>
                 <IntroVideo />
               </div>
