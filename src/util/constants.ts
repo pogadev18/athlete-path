@@ -1,6 +1,7 @@
 import { SquarePen, Video, Brush, Users, Trophy } from 'lucide-react'
 
 import { env } from '@/env'
+import { desc } from 'drizzle-orm'
 
 // export const ACTIVE_ATHLETES = []
 
@@ -185,13 +186,21 @@ export const TEAM_MEMBERS = [
       'Jurist de profesie, Ioana lucrează îndeaproape cu startup-uri europene de 8 ani, ca advisor, mentor, sau co-fondator. Pentru ea, Athlete Path e îmbinarea perfectă dintre sport, mentorat, performanță și startupuri, arii pentru care a avut mereu un interes aparte.',
     linkedInProfileUrl: 'https://www.linkedin.com/in/ioanastupariu/'
   },
+  // {
+  //   name: 'Adina Săniuță',
+  //   role: 'Advisor - Marketing & Business',
+  //   image: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/team/adina.png`,
+  //   description:
+  //     'Adina este lector universitar în domeniul managementului și marketingului. Ea are peste 15 ani de experiență în marketing, acumulată în diverse industrii, inclusiv Retail, IT&C, FMCG, Construcții și politici publice.',
+  //   linkedInProfileUrl: 'https://www.linkedin.com/in/adina-saniuta/'
+  // },
   {
-    name: 'Adina Săniuță',
-    role: 'Advisor - Marketing & Business',
-    image: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/team/adina.png`,
+    name: 'Cristian Boiangiu',
+    role: 'Advisor - Partnerships',
+    image: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/team/cristian.jpeg`,
     description:
-      'Adina este lector universitar în domeniul managementului și marketingului. Ea are peste 15 ani de experiență în marketing, acumulată în diverse industrii, inclusiv Retail, IT&C, FMCG, Construcții și politici publice.',
-    linkedInProfileUrl: 'https://www.linkedin.com/in/adina-saniuta/'
+      'Cu o vastă experiență în management sportiv național (Divizia A) și turism internațional (job-uri în SUA, Singapore și în prezent Germania), Cristian luptă să obțină cele mai bune parteneriate pentru sportivii Athlete Path, fiind convins că infrastructura și expunerea globală sunt esențiale pentru performanța sportivă românească de top.',
+    linkedInProfileUrl: 'https://www.linkedin.com/in/boiangiu/'
   }
 ]
 

@@ -1,22 +1,27 @@
+'use client'
+
+import { useState } from 'react'
 import type { FC } from 'react'
-import { Dot } from 'lucide-react'
+import { Dot, ChevronDown, ChevronUp } from 'lucide-react'
 
 type CampaignNeedProps = {
   needs: { title: string; amount: number }[]
 }
 
 export const CampaignNeeds: FC<CampaignNeedProps> = ({ needs }) => {
-  // Store the original needs length
+  const [isExpanded, setIsExpanded] = useState(false)
   const totalNeeds = needs.length
 
-  // Create a new array with the first 2 needs
-  const visibleNeeds = needs.slice(0, 2)
+  // If expanded, show all needs; otherwise, show only the first 2
+  const visibleNeeds = isExpanded ? needs : needs.slice(0, 2)
+  const hasMoreNeeds = totalNeeds > 2
 
-  // Calculate remaining needs
-  const remainingNeeds = totalNeeds - 2
+  const toggleExpand = () => {
+    setIsExpanded(!isExpanded)
+  }
 
   return (
-    <>
+    <div className="w-full">
       {visibleNeeds.map((need, index) => (
         <div key={index} className="text-[18px] flex text-left">
           <span className="text-primaryOrange">
@@ -29,17 +34,15 @@ export const CampaignNeeds: FC<CampaignNeedProps> = ({ needs }) => {
         </div>
       ))}
 
-      {remainingNeeds > 0 && (
-        <div className="flex text-left  font-bold">
-          <p className="flex justify-between w-full mt-3">
-            <span>
-              Plus încă {remainingNeeds} {remainingNeeds === 1 ? 'cost' : 'costuri'} pentru performanță pe pagina
-              campaniei
-            </span>
-            <span></span>
-          </p>
-        </div>
+      {hasMoreNeeds && (
+        <button
+          onClick={toggleExpand}
+          className="flex items-center mt-3 text-primaryOrange font-medium hover:underline w-full"
+        >
+          <span>{isExpanded ? 'Arată mai puțin' : `Arată toate costurile (${totalNeeds})`}</span>
+          {isExpanded ? <ChevronUp className="ml-1 h-4 w-4" /> : <ChevronDown className="ml-1 h-4 w-4" />}
+        </button>
       )}
-    </>
+    </div>
   )
 }

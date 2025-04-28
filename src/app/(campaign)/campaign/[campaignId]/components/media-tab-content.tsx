@@ -74,7 +74,44 @@ export const MediaTabContent: React.FC<{ campaignId: string }> = ({ campaignId }
     }
   ]
 
-  const videos: MediaItem[] = []
+  const videos: MediaItem[] = [
+    {
+      id: '1',
+      type: 'video',
+      src: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/videos/paul-mircea/video_1.mp4`,
+      thumbnail: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/paul_mircea/2.jpeg`,
+      alt: 'Moment din turneul ITF J30, Subotica, Serbia',
+      title: 'ITF J30, Subotica, Serbia',
+      description: 'Moment din turneul din Serbia'
+    },
+    {
+      id: '2',
+      type: 'video',
+      src: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/videos/paul-mircea/video_2.mp4`,
+      thumbnail: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/paul_mircea/1.jpeg`,
+      alt: 'Moment din turneul ITF J30, Subotica, Serbia',
+      title: 'ITF J30, Subotica, Serbia',
+      description: 'Moment din turneul din Serbia'
+    },
+    {
+      id: '3',
+      type: 'video',
+      src: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/videos/paul-mircea/video_3.mp4`,
+      thumbnail: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/paul_mircea/3.jpeg`,
+      alt: 'Moment din turneul ITF J30, Subotica, Serbia',
+      title: 'ITF J30, Subotica, Serbia',
+      description: 'Moment din turneul din Serbia'
+    },
+    {
+      id: '4',
+      type: 'video',
+      src: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/videos/paul-mircea/video_4.mp4`,
+      thumbnail: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/paul_mircea/4.jpeg`,
+      alt: 'Moment din turneul ITF J30, Subotica, Serbia',
+      title: 'ITF J30, Subotica, Serbia',
+      description: 'Moment din turneul din Serbia'
+    }
+  ]
 
   const demoImages: MediaItem[] = images.map((img, index) => ({
     ...img

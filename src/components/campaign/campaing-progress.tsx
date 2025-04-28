@@ -49,7 +49,7 @@ export const CampaignProgress: FC<CampaignProgressProps> = ({
 
       {/* Amounts raised and needed */}
       <div className="flex justify-between text-sm">
-        <span>{amountRaised.toLocaleString()}€ strânși</span>
+        <span>{netAmountForAthlete && netAmountForAthlete.toLocaleString()}€ strânși</span>
         <span className="whitespace-nowrap">din {totalNeeded.toLocaleString()}€</span>
       </div>
 
@@ -73,6 +73,11 @@ export const CampaignProgress: FC<CampaignProgressProps> = ({
             Progresul arată raportul dintre suma netă ({netAmountForAthlete.toLocaleString()}€) și obiectivul
             sportivului ({totalNeeded.toLocaleString()}€).
           </p>
+
+          <div className="flex items-center gap-1 text-gray-700 my-3">
+            <InfoIcon className="h-3.5 w-3.5" />
+            <span className="font-medium">Suma brută strânsă: {amountRaised.toLocaleString()}€</span>
+          </div>
         </div>
       )}
 

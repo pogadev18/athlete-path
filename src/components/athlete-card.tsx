@@ -3,7 +3,7 @@ import Image from 'next/image'
 import { Button } from './ui/button'
 import clsx from 'clsx'
 import { Badge } from './ui/badge'
-import { CheckCircleIcon, ClockIcon, XCircleIcon } from 'lucide-react'
+import { CheckCircleIcon, XCircleIcon, ChevronRight } from 'lucide-react'
 
 import type { Athlete } from './support-flow/steps/athletes-grid'
 import { cn } from '@/lib/utils'
@@ -14,6 +14,7 @@ import { getCampaignState, calculateDaysRemaining } from '@/util/campaign/campai
 
 type AthleteCardProps = {
   className?: string
+  isOnHero?: boolean
 } & Athlete
 
 export const AthleteCard: FC<AthleteCardProps> = async ({
@@ -26,6 +27,7 @@ export const AthleteCard: FC<AthleteCardProps> = async ({
   imageSrc,
   imageAlt,
   buttonText,
+  isOnHero = false,
   campaign
 }) => {
   const totalNeeded = campaign.needs.reduce((sum, need) => sum + need.amount, 0)
@@ -64,7 +66,11 @@ export const AthleteCard: FC<AthleteCardProps> = async ({
         </div>
 
         {/* Image */}
-        <div className="relative w-full m:w-2/5 aspect-square m:aspect-[4/5]">
+        <div
+          className={clsx('relative w-full m:w-2/5 aspect-square m:aspect-[4/5]', {
+            hidden: isOnHero
+          })}
+        >
           {/* Gray overlay for expired campaigns */}
           {campaignState.isExpired && (
             <div className="absolute inset-0 bg-gray-800 bg-opacity-40 z-10 flex items-center justify-center">
@@ -82,7 +88,12 @@ export const AthleteCard: FC<AthleteCardProps> = async ({
         </div>
 
         {/* Content */}
-        <div className="p-4 s:p-6 w-full m:w-3/5">
+        <div
+          className={clsx('p-4 s:p-6 w-full ', {
+            'w-full': isOnHero,
+            'm:w-3/5': !isOnHero
+          })}
+        >
           {/* Header */}
           <div className="mb-4">
             <CampaignHeader name={name} age={age} sport={sport} specialty={specialty} />
@@ -136,11 +147,14 @@ export const AthleteCard: FC<AthleteCardProps> = async ({
                 '2s:w-1/2 w-full bg-primaryOrange text-white rounded-md hover:bg-orange-700 transition-colors font-medium',
                 {
                   'opacity-30 cursor-not-allowed pointer-events-none':
-                    !campaign.isRunning || campaignState.buttonDisabled
+                    !campaign.isRunning || campaignState.buttonDisabled,
+                  'bg-transpare text-black hover:bg-transparent hover:underline': isOnHero
                 }
               )}
             >
-              <Link href={`/campaign/${campaign.id}`}>{buttonText}</Link>
+              <Link href={`/campaign/${campaign.id}`}>
+                {buttonText} {isOnHero && <ChevronRight />}
+              </Link>
             </Button>
           )}
         </div>
