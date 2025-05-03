@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import { SupportOptionCard, type SupportOption } from '../components/support-option-card'
-import type { Athlete } from './athletes-grid'
+import type { Athlete } from '@/util/campaign/campaign-utils'
 import { CustomAmmountSelection } from '../components/custom-ammount-selection'
 import { AthleteAvatarProfile } from '../components/athlete-avatar-profile'
 import { env } from '@/env'

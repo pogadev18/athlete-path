@@ -3,12 +3,11 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { Card } from '@/components/ui/card'
 
 interface CampaignTabsProps {
-  campaignId: string
   defaultTab?: string
   children: React.ReactNode
 }
 
-export const CampaignTabs: React.FC<CampaignTabsProps> = ({ campaignId, defaultTab = 'story', children }) => {
+export const CampaignTabs: React.FC<CampaignTabsProps> = ({ defaultTab = 'story', children }) => {
   return (
     <Card className="w-full border-0 shadow-sm mt-8">
       <Tabs defaultValue={defaultTab} className="w-full">

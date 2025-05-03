@@ -25,7 +25,7 @@ export const MiniAthleteCard: FC<AthleteCardProps> = ({
   return (
     <div
       className={cn(
-        'bg-white rounded-lg shadow-md overflow-hidden h-full flex flex-col transition-transform hover:shadow-lg',
+        'bg-white rounded-md shadow-md overflow-hidden h-full flex flex-col transition-transform hover:shadow-lg',
         className
       )}
     >
@@ -59,7 +59,7 @@ export const MiniAthleteCard: FC<AthleteCardProps> = ({
           asChild
           className="w-full bg-primaryOrange text-white rounded-md hover:bg-orange-700 transition-colors mt-auto"
         >
-          <Link href={`/athlete/${id}`}>{buttonText}</Link>
+          <Link href={`/athletes/${id}`}>{buttonText}</Link>
         </Button>
       </div>
     </div>

@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 
 import { applicationName } from '@/app-config'
+import { env } from '@/env'
 
 import { ACTIVE_ATHLETES } from '@/util/constants'
 
@@ -141,7 +142,6 @@ export async function generateMetadata(): Promise<Metadata> {
 export default function AthletesPage() {
   return (
     <div className="container py-10 m:max-w-[1000px] m-auto">
-      {/* Hero Section */}
       <section className="mb-12">
         <h1 className="mb-6">Atleți</h1>
         <p className="mb-2">
@@ -150,7 +150,7 @@ export default function AthletesPage() {
         </p>
       </section>
       <section>
-        <div className="grid grid-cols-1 2s:grid-cols-2 m:grid-cols-3 l:grid-cols-4 gap-4">
+        <div className="grid grid-cols-1 2s:grid-cols-2 m:grid-cols-3 gap-4">
           {ACTIVE_ATHLETES.map((athlete, index) => (
             <MiniAthleteCard key={index} {...athlete} buttonText="Vezi detalii" />
           ))}

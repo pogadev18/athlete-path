@@ -122,11 +122,17 @@ export const MediaTabContent: React.FC<{ campaignId: string }> = ({ campaignId }
   }))
 
   return (
-    <div className="space-y-6">
-      <h3>Media</h3>
-      <p>Imagini și videoclipuri din activitatea noastră sportivă</p>
+    <div>
+      <h3 className="mb-2">Media</h3>
+      <p className="mb-2">Imagini și videoclipuri din activitatea noastră sportivă.</p>
+      <p className="mb-2">
+        Pe lângă conținutul de aici, poți vedea extra imagini și filmulețe pe pagina de Instagram&nbsp;
+        <a href="https://www.instagram.com/athletepath.pro/" className="text-primaryOrange underline" target="_blank">
+          @athletepath.pro
+        </a>
+      </p>
 
-      <Tabs defaultValue="photos" className="w-full">
+      <Tabs defaultValue="photos" className="w-full mt-10">
         <TabsList className="mb-6">
           <TabsTrigger value="photos" className="px-6">
             Fotografii ({demoImages.length})

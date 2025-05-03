@@ -5,7 +5,6 @@ import Image from 'next/image'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
 import { CampaignDream, CampaignHeader, CampaignProgress, CampaignObjective } from '@/components/campaign'
-import type { Athlete } from '@/components/support-flow/steps/athletes-grid'
 
 import { captureEvent } from '@/lib/posthog'
 import { getCampaignState } from '@/util/campaign/campaign-utils'
@@ -18,15 +17,30 @@ import type { SupportOption } from '@/components/support-flow/components/support
 import { SupportSelection } from '@/components/support-flow/steps/support-selection'
 import type { CampaignProgressData } from '@/use-cases/campaign-payments'
 
+export type AthleteInfo = {
+  athleteName: string
+  athleteId: string
+  athleteSport: string
+  athleteClub: string
+  athleteAge: string
+  athleteImageSrc: string
+  athleteImageAlt: string
+  objective: string
+  dream: string
+}
+
 type HeroCampaignProps = {
-  athlete: Athlete
+  athlete: {
+    campaign: any
+    info: AthleteInfo
+  }
   totalNeeded: number
   campaignProgressData: CampaignProgressData | null
   daysRemaining: number
 }
 
 export type SelectedAthlete = {
-  athlete: Athlete
+  athlete: AthleteInfo
   step: number
   selectedSupport?: {
     option: SupportOption | null
@@ -41,7 +55,7 @@ export const HeroCampaign: React.FC<HeroCampaignProps> = ({
   campaignProgressData,
   daysRemaining
 }) => {
-  const { name, age, sport, dream, campaign, imageSrc } = athlete
+  const { athleteName, athleteAge, athleteSport, dream, objective, athleteImageSrc } = athlete.info
   const [selectedAthlete, setSelectedAthlete] = useState<SelectedAthlete | null>(null)
 
   // Determine campaign state
@@ -64,7 +78,7 @@ export const HeroCampaign: React.FC<HeroCampaignProps> = ({
     }
   }
 
-  const onAthleteSelect = async (athlete: Athlete) => {
+  const onAthleteSelect = async (athlete: AthleteInfo) => {
     if (campaignState.buttonDisabled) return
 
     setSelectedAthlete({ athlete, step: 1 })
@@ -72,7 +86,7 @@ export const HeroCampaign: React.FC<HeroCampaignProps> = ({
     await captureEvent('support_started', {
       actionType: 'click',
       component: 'support_flow',
-      athleteName: athlete.name,
+      athleteName: athlete.athleteName,
       step: 1,
       description: 'User selected an athlete to support and can now see the payment options'
     })
@@ -167,8 +181,8 @@ export const HeroCampaign: React.FC<HeroCampaignProps> = ({
                 </div>
               )}
               <Image
-                src={imageSrc}
-                alt={name}
+                src={athleteImageSrc}
+                alt={athleteName}
                 fill
                 className={`object-cover ${campaignState.isExpired ? 'filter grayscale' : ''}`}
                 priority
@@ -178,13 +192,13 @@ export const HeroCampaign: React.FC<HeroCampaignProps> = ({
             {/* Right side - Athlete Info */}
             <div className="p-6 flex flex-col justify-center">
               <div className="space-y-6">
-                <CampaignHeader name={name} age={age} sport={sport} />
+                <CampaignHeader name={athleteName} age={athleteAge} sport={athleteSport} />
                 <CampaignDream dream={dream} />
                 <hr />
 
                 {/* Objective section */}
                 <div className="mb-10">
-                  <CampaignObjective objective={campaign.objective} />
+                  <CampaignObjective objective={objective} />
                 </div>
 
                 {renderCampaignProgress()}

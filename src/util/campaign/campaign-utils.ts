@@ -2,7 +2,32 @@ import type { CampaignProgressData } from '@/use-cases/campaign-payments'
 
 export type CampaignState = 'active' | 'completed' | 'expired'
 
-import type { Campaing } from '@/components/support-flow/steps/athletes-grid'
+export type Need = {
+  title: string
+  amount: number
+}
+export type Campaing = {
+  id: string
+  amountRaised: number
+  isRunning: boolean
+  endDate: string
+  objective: string
+  needs: Need[]
+}
+
+export type Athlete = {
+  id: string
+  name: string
+  imageSrc: string
+  imageAlt: string
+  club?: string
+  age: string
+  sport: string
+  specialty?: string
+  dream: string
+  buttonText: string
+  campaign: Campaing[]
+}
 
 export interface CampaignStateData {
   state: CampaignState

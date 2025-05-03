@@ -1,13 +1,128 @@
 import { SquarePen, Video, Brush, Users, Trophy } from 'lucide-react'
 
+import type { AthleteStoryData } from '@/app/athletes/[id]/campaigns/components/campaign-story-content'
+
 import { env } from '@/env'
-import { desc } from 'drizzle-orm'
 
 // export const ACTIVE_ATHLETES = []
 
+// Example story data for Paul and Mircea
+export const PAUL_MIRCEA_STORY: AthleteStoryData = {
+  id: 'paul-mircea',
+  name: 'Paul și Mircea',
+  title: 'Cum transformi joaca în performanță? Povestea lui Paul și Mircea',
+  sections: [
+    {
+      title: 'Doi frați, o singură pasiune',
+      content: [
+        {
+          type: 'paragraph',
+          text: 'Când Paul și Mircea au intrat prima dată pe terenul de tenis, nici nu împliniseră încă trei ani. Părinții lor, pasionați de sport, îi luau deseori pe teren, iar cei doi frați alergau în jurul fileului și priveau fascinați mingile care zburau peste teren. Primul lor antrenor, Cristi Bănică, i-a remarcat imediat și le-a propus părinților să formeze o grupă de „pitici".'
+        },
+        {
+          type: 'quote',
+          text: 'La început eram cam bezmetici pe teren, vă dați seama, patru-cinci copii de trei ani coordonați de un antrenor. Făceam multe jocuri de coordonare și mișcare. La trei ani nu era tenis, era joacă și acomodare cu mediul. Dar ne-a plăcut.',
+          author: 'Paul'
+        },
+        {
+          type: 'paragraph',
+          text: 'Mircea păstrează și astăzi aceeași bucurie a jocului de atunci: **„Încă mă joc cu mingea în fiecare zi și mă bucur enorm de asta!"**'
+        },
+        {
+          type: 'divider'
+        }
+      ]
+    },
+    {
+      title: 'Drumul spre performanță și alegerile conștiente',
+      content: [
+        {
+          type: 'paragraph',
+          text: 'În spatele acestei bucurii constante se ascunde un drum plin de sacrificii și disciplină. Paul și Mircea au înțeles repede că, pentru a atinge performanța, este nevoie de alegeri conștiente.'
+        },
+        {
+          type: 'quote',
+          text: 'Când faci sport de performanță, viața ta e împărțită între școală și antrenamente sau turnee. Nu prea mai este timp pentru altceva – petreceri, ieșiri în oraș, nimic. Ocazional mai ieșim cu prietenii la un film sau la fotbal, în weekendurile când nu avem turnee.',
+          author: 'Mircea'
+        },
+        {
+          type: 'highlight',
+          text: 'Paul nu privește aceste lucruri ca pe sacrificii, ci ca pe alegeri asumate: „Prietenii noștri aleg să meargă în club, noi alegem să ne culcăm devreme pentru a fi odihniți a doua zi. Nu e cu supărare, e alegerea noastră."'
+        },
+        {
+          type: 'paragraph',
+          text: '**„Dacă suntem obosiți, nu facem față pe teren a doua zi și asta e și mai supărător."**'
+        },
+        {
+          type: 'paragraph',
+          text: 'Chiar și alegerile mici contează mult. **„Alegem să bem doar apă. Normal că ne plac sucurile, sunt dulci, bune. Dar dacă începi să bei Fanta sau Cola, e greu să te oprești. Deci alegi apa. E o alegere conștientă"**, povestește Mircea.'
+        },
+        {
+          type: 'divider'
+        }
+      ]
+    },
+    {
+      title: 'Lecții despre perseverență',
+      content: [
+        {
+          type: 'paragraph',
+          text: 'Paul recunoaște că tenisul i-a oferit o perspectivă sănătoasă asupra eșecului:'
+        },
+        {
+          type: 'quote',
+          text: 'La tenis am învățat că nu e o dramă să pierzi sau să greșești. Întotdeauna există a doua șansă – ai greșit primul serviciu, e ok, mai ai unul la dispoziție.',
+          author: 'Paul'
+        },
+        {
+          type: 'paragraph',
+          text: 'Pentru Mircea, presiunea cea mai mare vine din interior:'
+        },
+        {
+          type: 'quote',
+          text: 'Când sunt pe teren, mă simt liber. Dar mă și enervez repede, cam ca Medvedev. E o luptă continuă cu emoțiile mele.',
+          author: 'Mircea'
+        },
+        {
+          type: 'paragraph',
+          text: 'În momentele dificile, frații își amintesc că nu sunt singuri. Mircea povestește cu emoție despre un moment dificil când antrenoarea lui, Lia Ungur, l-a susținut necondiționat:'
+        },
+        {
+          type: 'highlight',
+          text: '„N-o să te las la greu, Mircea! Reușim împreună!"'
+        },
+        {
+          type: 'paragraph',
+          text: 'Paul completează: **"Oricât de mici ar fi reușitele, vreau să le împărtășesc cu echipa mea – familia, antrenorii și toți cei care ne susțin."**'
+        },
+        {
+          type: 'divider'
+        }
+      ]
+    },
+    {
+      title: 'Drumul spre visuri mari începe acum',
+      content: [
+        {
+          type: 'paragraph',
+          text: 'Paul își dorește să reprezinte România în competițiile internaționale. Pentru el, tenisul înseamnă lecții de viață, maturizare și perseverență.'
+        },
+        {
+          type: 'highlight',
+          text: 'Mircea visează ca peste câțiva ani să formeze alături de Paul „dublul de aur" al României: „Frații Bryan made in RO", spune el râzând.'
+        },
+        {
+          type: 'paragraph',
+          text: 'Dar până acolo știe că trebuie să-și gestioneze emoțiile și să-și păstreze concentrarea pe fiecare punct jucat. **„Victoria nu este obiectivul meu principal, pentru că nu e ceva ce pot controla mereu. În schimb, îmi propun să rămân calm și să-mi controlez emoțiile și sunt fericit să spun la finalul unui meci important: «Am reușit!» "**'
+        }
+      ]
+    }
+  ]
+}
+
 export const ACTIVE_ATHLETES = [
   {
-    id: 'paul-mircea-athlete',
+    id: 'paul-mircea-popoaca',
     name: 'Paul și Mircea Popoacă',
     imageSrc: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/paul_mircea/6.jpeg`,
     imageAlt: 'Paul și Mircea',
@@ -17,20 +132,22 @@ export const ACTIVE_ATHLETES = [
     dream:
       'Ne dorim să devenim „dublul de aur al României”, să participăm la un turneu Grand Slam și să ne reprezentăm țara la competiții internaționale.',
     buttonText: 'Susține performanța lui Paul și Mircea',
-    campaign: {
-      id: 'paul-mircea',
-      amountRaised: 0,
-      isRunning: true,
-      endDate: '2025-05-18', // YYYY-MM-DD
-      objective: 'Participare turneu Republica Moldova J30 (19 Mai - 23 Mai 2025)',
-      needs: [
-        { title: 'Cazare', amount: 300 },
-        { title: 'Transport', amount: 160 },
-        { title: 'Masă', amount: 220 },
-        { title: 'Racordaj rachete', amount: 60 },
-        { title: 'Taxă înscriere turneu', amount: 130 }
-      ]
-    }
+    campaign: [
+      {
+        id: 'paul-mircea',
+        amountRaised: 0,
+        isRunning: true,
+        endDate: '2025-05-18', // YYYY-MM-DD
+        objective: 'Participare turneu Republica Moldova J30 (19 Mai - 23 Mai 2025)',
+        needs: [
+          { title: 'Cazare', amount: 300 },
+          { title: 'Transport', amount: 160 },
+          { title: 'Masă', amount: 220 },
+          { title: 'Racordaj rachete', amount: 60 },
+          { title: 'Taxă înscriere turneu', amount: 130 }
+        ]
+      }
+    ]
   }
 ]
 

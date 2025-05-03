@@ -45,15 +45,6 @@ const SocialProof = () => {
 }
 
 export const HeroSection = async () => {
-  const campaign = ACTIVE_ATHLETES[0].campaign
-  const totalNeeded = campaign.needs.reduce((sum, need) => sum + need.amount, 0)
-  const campaignProgressFromDB = await cachedCampaignProgress({
-    campaignId: campaign.id,
-    totalNeeded
-  })
-
-  const campaignProgressData = campaignProgressFromDB[0]
-
   return (
     <section
       className="relative py-10 2l:py-0 hero 2l:h-screen flex justify-center items-center bg-flashWhite"

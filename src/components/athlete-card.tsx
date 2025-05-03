@@ -30,15 +30,16 @@ export const AthleteCard: FC<AthleteCardProps> = async ({
   isOnHero = false,
   campaign
 }) => {
-  const totalNeeded = campaign.needs.reduce((sum, need) => sum + need.amount, 0)
+  const runningCampaigns = campaign.filter((c) => c.isRunning)
+  const totalNeeded = runningCampaigns[0].needs.reduce((sum, need) => sum + need.amount, 0)
 
   const campaignProgressFromDB = await cachedCampaignProgress({
-    campaignId: campaign.id,
+    campaignId: runningCampaigns[0].id,
     totalNeeded
   })
 
   const campaignProgressData = campaignProgressFromDB[0]
-  const daysRemaining = calculateDaysRemaining(campaign)
+  const daysRemaining = calculateDaysRemaining(runningCampaigns[0])
   const campaignState = getCampaignState(campaignProgressData, daysRemaining)
 
   return (
@@ -106,11 +107,11 @@ export const AthleteCard: FC<AthleteCardProps> = async ({
           <div className="border-t border-gray-300 my-4"></div>
 
           {/* Objective */}
-          <CampaignObjective objective={campaign.objective} />
+          <CampaignObjective objective={runningCampaigns[0].objective} />
 
           {/* Needs */}
           <div className="space-y-2 mb-6">
-            <CampaignNeeds needs={campaign.needs} />
+            <CampaignNeeds needs={runningCampaigns[0].needs} />
           </div>
 
           {/* Progress Section */}
@@ -127,7 +128,7 @@ export const AthleteCard: FC<AthleteCardProps> = async ({
           {/* Button */}
           {campaignState.isCompleted ? (
             <Button className="w-full" variant="outline">
-              <Link className="block w-full h-full" href={`/campaign/${campaign.id}`}>
+              <Link className="block w-full h-full" href={`/campaign/${runningCampaigns[0].id}`}>
                 Vezi campania finalizată
               </Link>
             </Button>
@@ -136,7 +137,7 @@ export const AthleteCard: FC<AthleteCardProps> = async ({
               variant="outline"
               className="w-full bg-white border-2 border-red-600 text-red-600 py-2 px-4 rounded-md text-center"
             >
-              <Link className="block w-full h-full" href={`/campaign/${campaign.id}`}>
+              <Link className="block w-full h-full" href={`/campaign/${runningCampaigns[0].id}`}>
                 Vezi detalii campanie
               </Link>
             </Button>
@@ -147,12 +148,12 @@ export const AthleteCard: FC<AthleteCardProps> = async ({
                 '2s:w-1/2 w-full bg-primaryOrange text-white rounded-md hover:bg-orange-700 transition-colors font-medium',
                 {
                   'opacity-30 cursor-not-allowed pointer-events-none':
-                    !campaign.isRunning || campaignState.buttonDisabled,
+                    !runningCampaigns[0].isRunning || campaignState.buttonDisabled,
                   'bg-transpare text-black hover:bg-transparent hover:underline': isOnHero
                 }
               )}
             >
-              <Link href={`/campaign/${campaign.id}`}>
+              <Link href={`/campaign/${runningCampaigns[0].id}`}>
                 {buttonText} {isOnHero && <ChevronRight />}
               </Link>
             </Button>
