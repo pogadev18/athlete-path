@@ -4,7 +4,7 @@ import Image from 'next/image'
 import { Button } from './ui/button'
 import { cn } from '@/lib/utils'
 import Link from 'next/link'
-import type { Athlete } from './support-flow/steps/athletes-grid'
+import type { Athlete } from '@/util/campaign/campaign-utils'
 
 type AthleteCardProps = {
   className?: string

@@ -4,7 +4,7 @@ import clsx from 'clsx'
 import { Badge } from './ui/badge'
 import { CheckCircleIcon, XCircleIcon, ChevronRight } from 'lucide-react'
 
-import type { Athlete } from './support-flow/steps/athletes-grid'
+import type { Athlete } from '@/util/campaign/campaign-utils'
 import { cn } from '@/lib/utils'
 import Link from 'next/link'
 import { CampaignProgressWithData } from './campaign'
