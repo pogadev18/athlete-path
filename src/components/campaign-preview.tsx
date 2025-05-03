@@ -66,7 +66,7 @@ export const CampaignPreview: FC<AthleteCardProps> = async ({ className, id, cam
           {/* Button */}
           {campaignState.isCompleted ? (
             <Button className="w-full" variant="outline">
-              <Link className="block w-full h-full" href={`/campaign/${runningCampaigns[0].id}`}>
+              <Link className="block w-full h-full" href={`/athletes/${id}/campaigns/${runningCampaigns[0].id}`}>
                 Vezi campania finalizată
               </Link>
             </Button>

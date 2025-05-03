@@ -2,6 +2,8 @@ import type { Metadata } from 'next'
 import { ChevronLeft } from 'lucide-react'
 import Link from 'next/link'
 import Image from 'next/image'
+import clsx from 'clsx'
+import { ChevronRight } from 'lucide-react'
 
 import { applicationName } from '@/app-config'
 import { ACTIVE_ATHLETES } from '@/util/constants'
@@ -14,7 +16,7 @@ import { AchievementsTab, GeneralInfoTabs, MediaTab, StoryTab } from './componen
 import { CampaignStoryContent } from './campaigns/components/campaign-story-content'
 import { AchievementsTabContent } from './campaigns/components/achievements-tab-content'
 import { MediaTabContent } from './campaigns/components/media-tab-content'
-import type { Campaing, Athlete } from '@/util/campaign/campaign-utils'
+import { type Campaing, type Athlete, calculateCampaignDateNotExpired } from '@/util/campaign/campaign-utils'
 
 const athleteStories = {
   'paul-mircea-popoaca': PAUL_MIRCEA_STORY
@@ -39,6 +41,16 @@ export async function generateMetadata({ params }: { params: { id: string } }): 
   }
 }
 
+/*
+  TODO:
+  - add a page where you list all the campaings that have expired (with success or not)
+  - only one campaign can be active at a time
+  - add multiple atheltes with multiple campaigns and test
+
+  - daca exista o campanie in derulare (doar una poate sa fie), afiseaza preview-ul campaniei
+  - daca nu exista campanie in derulare, afiseaza un mesaj ca nu exista campanii in derulare
+*/
+
 export default async function AthletesPage(props: { params: { id: string } }) {
   const athlete = getMockAthlete(props.params.id)
 
@@ -49,6 +61,9 @@ export default async function AthletesPage(props: { params: { id: string } }) {
   const athleteStory = athleteStories[athlete.id as keyof typeof athleteStories]
   const runningCampaigns = athlete.campaign.filter((campaign: Campaing) => campaign.isRunning)
 
+  const isValidEndDate = calculateCampaignDateNotExpired(athlete.campaign[0])
+
+  console.log('isValidEndDate', isValidEndDate)
   return (
     <div className="container py-10 m:max-w-[1000px] m-auto">
       <Button
@@ -97,6 +112,17 @@ export default async function AthletesPage(props: { params: { id: string } }) {
                   <CampaignPreview {...athlete} />
                 </div>
               ))}
+
+            {runningCampaigns.length === 0 && (
+              <div>
+                <h3 className="mb-2">Vezi campanii trecute</h3>
+                <p>Momentan nu există campanii în derulare. Poți să vezi, în schimb, campanii care s-au încheiat.</p>
+                <Button variant="link" className={clsx('text-black underline p-0 m-0', {})}>
+                  <Link href={`/athletes/${props.params.id}/campaigns/`}>Vezi detalii</Link>{' '}
+                  <ChevronRight className="inline h-4 w-4" />
+                </Button>
+              </div>
+            )}
           </div>
         </div>
       </div>

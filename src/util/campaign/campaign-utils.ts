@@ -116,3 +116,11 @@ export const calculateDaysRemaining = (campaign: Campaing) => {
   // Fallback to a default value
   return 0
 }
+
+export const calculateCampaignDateNotExpired = (campaign: Campaing) => {
+  const today = new Date()
+  const endDate = new Date(campaign.endDate)
+
+  // Check if the end date is in the future
+  return endDate > today
+}
