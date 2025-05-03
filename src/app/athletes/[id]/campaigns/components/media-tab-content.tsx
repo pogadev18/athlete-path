@@ -5,7 +5,7 @@ import { env } from '@/env'
 import React from 'react'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 
-export const MediaTabContent: React.FC<{ campaignId: string }> = ({ campaignId }) => {
+export const MediaTabContent: React.FC = () => {
   // In a real implementation, you would fetch these from your backend based on the campaignId
   const images: MediaItem[] = [
     {

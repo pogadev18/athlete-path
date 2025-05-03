@@ -11,7 +11,6 @@ import { Button } from '@/components/ui/button'
 import { PAUL_MIRCEA_STORY } from '@/util/constants'
 
 import { redirect } from 'next/navigation'
-import { CampaignPreview } from '@/components/campaign-preview'
 import { AchievementsTab, GeneralInfoTabs, MediaTab, StoryTab } from './components/general-info-tabs'
 import { CampaignStoryContent } from './campaigns/components/campaign-story-content'
 import { AchievementsTabContent } from './campaigns/components/achievements-tab-content'
@@ -51,7 +50,7 @@ export async function generateMetadata({ params }: { params: { id: string } }): 
   - daca nu exista campanie in derulare, afiseaza un mesaj ca nu exista campanii in derulare
 */
 
-export default async function AthletesPage(props: { params: { id: string } }) {
+export default async function AthletePage(props: { params: { id: string } }) {
   const athlete = getMockAthlete(props.params.id)
 
   if (!athlete) {
@@ -59,11 +58,8 @@ export default async function AthletesPage(props: { params: { id: string } }) {
   }
 
   const athleteStory = athleteStories[athlete.id as keyof typeof athleteStories]
-  const runningCampaigns = athlete.campaign.filter((campaign: Campaing) => campaign.isRunning)
+  const runningCampaigns = athlete.campaigns.filter((campaign: Campaing) => campaign.isRunning)
 
-  const isValidEndDate = calculateCampaignDateNotExpired(athlete.campaign[0])
-
-  console.log('isValidEndDate', isValidEndDate)
   return (
     <div className="container py-10 m:max-w-[1000px] m-auto">
       <Button
@@ -104,31 +100,29 @@ export default async function AthletesPage(props: { params: { id: string } }) {
 
             <blockquote className="border-l-4 border-primaryOrange pl-4 mb-6">{athlete.dream}</blockquote>
 
-            {/* Campaign Preview Card (if exists) */}
-            {runningCampaigns.length > 0 &&
-              runningCampaigns.map(() => (
-                <div>
-                  <h3 className="mb-2">Campanie activă</h3>
-                  <CampaignPreview {...athlete} />
-                </div>
-              ))}
-
-            {runningCampaigns.length === 0 && (
-              <div>
-                <h3 className="mb-2">Vezi campanii trecute</h3>
-                <p>Momentan nu există campanii în derulare. Poți să vezi, în schimb, campanii care s-au încheiat.</p>
-                <Button variant="link" className={clsx('text-black underline p-0 m-0', {})}>
-                  <Link href={`/athletes/${props.params.id}/campaigns/`}>Vezi detalii</Link>{' '}
-                  <ChevronRight className="inline h-4 w-4" />
+            {/* Quick access to active campaing (if exists) or to all campaings */}
+            <div className="flex flex-col 2s:flex-row m:items-center">
+              {runningCampaigns.length > 0 && (
+                <Button className="w-[200px] bg-primaryOrange hover:bg-orange-700  text-white rounded-md text-center">
+                  <Link
+                    className="block w-full h-full"
+                    href={`/athletes/${athlete.id}/campaigns/${runningCampaigns[0].id}`}
+                  >
+                    Susține campania activă
+                  </Link>
                 </Button>
-              </div>
-            )}
+              )}
+              <Button variant="link" className={clsx('text-black hover:underline p-0 m-0 w-[200px]', {})}>
+                <Link href={`/athletes/${props.params.id}/campaigns/`}>Vezi toate campaniile</Link>{' '}
+                <ChevronRight className="inline h-4 w-4" />
+              </Button>
+            </div>
           </div>
         </div>
       </div>
 
       {/* Tabs Navigation */}
-      <GeneralInfoTabs defaultTab="story" campaignId={runningCampaigns[0]?.id}>
+      <GeneralInfoTabs defaultTab="story">
         <StoryTab>
           <CampaignStoryContent athleteStory={athleteStory} />
         </StoryTab>
@@ -136,7 +130,7 @@ export default async function AthletesPage(props: { params: { id: string } }) {
           <AchievementsTabContent />
         </AchievementsTab>
         <MediaTab>
-          <MediaTabContent campaignId={runningCampaigns[0]?.id} />
+          <MediaTabContent />
         </MediaTab>
       </GeneralInfoTabs>
     </div>

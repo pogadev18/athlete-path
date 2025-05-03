@@ -16,9 +16,7 @@ const getMockCampaignData = (campaignId: string) => {
   // Look through all athletes to find matching campaign
   for (const athlete of ACTIVE_ATHLETES) {
     // Find the specific running campaign with matching ID
-    const matchingCampaign = athlete.campaign.find(
-      (campaign) => campaign.id === campaignId && campaign.isRunning === true
-    )
+    const matchingCampaign = athlete.campaigns.find((campaign) => campaign.id === campaignId)
 
     // If found, return the campaign with athlete info
     if (matchingCampaign) {
@@ -58,9 +56,8 @@ export default async function CampaignPage(props: { params: { campaignId: string
   const campaign = getMockCampaignData(props.params.campaignId)
 
   if (!campaign) {
-    redirect('/')
+    redirect('/athletes')
   }
-
   // Calculate total needed amount
   const totalNeeded = campaign.needs.reduce((sum, need) => sum + need.amount, 0)
 
@@ -74,14 +71,6 @@ export default async function CampaignPage(props: { params: { campaignId: string
 
   // Calculate days remaining for this campaign
   const daysRemaining = calculateDaysRemaining(campaign)
-
-  // Determine if campaign should be shown based on its state
-  const campaignState = getCampaignState(campaignProgressData, daysRemaining)
-
-  // If campaign is marked as not running and it's not a completed campaign, redirect
-  if (campaign.isRunning === false && !campaignState.isCompleted) {
-    redirect('/')
-  }
 
   return (
     <div className="container py-10 m:max-w-[1000px] mx-auto">

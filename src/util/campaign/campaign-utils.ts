@@ -26,7 +26,7 @@ export type Athlete = {
   specialty?: string
   dream: string
   buttonText: string
-  campaign: Campaing[]
+  campaigns: Campaing[]
 }
 
 export interface CampaignStateData {

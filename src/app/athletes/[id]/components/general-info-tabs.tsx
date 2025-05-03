@@ -3,7 +3,6 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { Card } from '@/components/ui/card'
 
 interface CampaignTabsProps {
-  campaignId: string
   defaultTab?: string
   children: React.ReactNode
 }

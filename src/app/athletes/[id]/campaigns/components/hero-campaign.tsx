@@ -184,7 +184,7 @@ export const HeroCampaign: React.FC<HeroCampaignProps> = ({
                   </p>
                 ) : campaignState.isExpired ? (
                   <p className="text-center p-3 border-2 border-red-600 text-red-600 rounded-md">
-                    Campanie încheiată. Obiectiv neatins.
+                    Obiectiv neatins - timpul a expirat.
                   </p>
                 ) : (
                   <Button

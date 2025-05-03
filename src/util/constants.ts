@@ -132,11 +132,12 @@ export const ACTIVE_ATHLETES = [
     dream:
       'Ne dorim să devenim „dublul de aur al României”, să participăm la un turneu Grand Slam și să ne reprezentăm țara la competiții internaționale.',
     buttonText: 'Susține performanța lui Paul și Mircea',
-    campaign: [
+    campaigns: [
       {
         id: 'paul-mircea',
         amountRaised: 0,
         isRunning: true,
+        createdAt: '2024-04-08',
         endDate: '2025-05-18', // YYYY-MM-DD
         objective: 'Particiare turneu Republica Moldova J30 (19 Mai - 23 Mai 2025)',
         needs: [
