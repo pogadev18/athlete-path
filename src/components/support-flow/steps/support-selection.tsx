@@ -2,12 +2,12 @@
 
 import { useState } from 'react'
 import { SupportOptionCard, type SupportOption } from '../components/support-option-card'
-import type { Athlete } from '@/util/campaign/campaign-utils'
 import { CustomAmmountSelection } from '../components/custom-ammount-selection'
 import { AthleteAvatarProfile } from '../components/athlete-avatar-profile'
 import { env } from '@/env'
 import { CheckoutCampaignButton } from '@/components/stripe/campaign-button/checkout-campaign-button'
 import { getPriceIdForAmount } from '@/util/stripe/price-id-utilities'
+import { AthleteInfo } from '@/app/athletes/[id]/campaigns/components/hero-campaign'
 
 export const supportOptions: SupportOption[] = [
   {
@@ -36,12 +36,12 @@ type ValidationError = {
 }
 
 type SupportSelectionProps = {
-  athlete: Athlete
+  campaign: AthleteInfo
   onBack: () => void
   onContinue: (option: SupportOption | null, amount: number) => void
 }
 
-export const SupportSelection = ({ athlete }: SupportSelectionProps) => {
+export const SupportSelection = ({ campaign }: SupportSelectionProps) => {
   const [selectedOption, setSelectedOption] = useState<SupportOption | null>(null)
   const [customAmount, setCustomAmount] = useState<string>('')
   const [validationError, setValidationError] = useState<ValidationError | null>(null)
@@ -203,10 +203,10 @@ export const SupportSelection = ({ athlete }: SupportSelectionProps) => {
       <div className="sticky top-0 bg-white py-5 border-b">
         {/* Athlete Mini Profile */}
         <AthleteAvatarProfile
-          imageSrc={athlete.imageSrc}
-          imageAlt={athlete.imageAlt}
-          name={athlete.name}
-          sport={athlete.sport}
+          imageSrc={campaign.athleteImageSrc}
+          imageAlt={campaign.athleteImageAlt}
+          name={campaign.athleteName}
+          sport={campaign.athleteSport}
         />
       </div>
 
@@ -252,9 +252,9 @@ export const SupportSelection = ({ athlete }: SupportSelectionProps) => {
       {/* Fixed Footer */}
       <div className="sticky bottom-0 px-6 py-5 bg-white border-t border-gray-300">
         <CheckoutCampaignButton
-          athleteName={athlete.name}
+          athleteName={campaign.athleteName}
           priceId={getCheckoutPriceId()}
-          campaignId={athlete.campaign.id}
+          campaignId={campaign.id}
           isDisabled={isButtonDisabled()}
           customAmount={getEffectiveAmount().toString()}
           className="w-full bg-primaryOrange hover:bg-orange-700 text-white disabled:bg-gray-300"

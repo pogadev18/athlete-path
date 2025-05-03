@@ -84,12 +84,12 @@ export default async function CampaignPage(props: { params: { campaignId: string
   }
 
   return (
-    <div className="container py-10 m:py-16 m:max-w-[1000px] mx-auto">
+    <div className="container py-10 m:max-w-[1000px] mx-auto">
       <Button
         variant="link"
         className="p-0 mb-5 text-primaryOrange rounded-lg hover:text-orange-700 transition-colors font-medium hover:no-underline"
       >
-        <Link href="/#athletes" className="flex items-center text-[16px]">
+        <Link href={`/athletes/${campaign.athleteId}`} className="flex items-center text-[16px]">
           <ChevronLeft />
           Înapoi
         </Link>
@@ -97,13 +97,15 @@ export default async function CampaignPage(props: { params: { campaignId: string
       <h1 className="mb-6">Campanie {campaign.athleteName}</h1>
 
       <HeroCampaign
-        athlete={campaign}
+        campaign={campaign} // athlete and campaing info in the same object
         totalNeeded={totalNeeded}
         campaignProgressData={campaignProgressData}
         daysRemaining={daysRemaining}
       />
 
-      <CampaignCostsContent needs={campaign.needs} objective={campaign.objective} />
+      <div className="mt-10">
+        <CampaignCostsContent needs={campaign.needs} objective={campaign.objective} />
+      </div>
     </div>
   )
 }

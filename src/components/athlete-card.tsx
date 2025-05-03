@@ -5,7 +5,7 @@ import clsx from 'clsx'
 import { Badge } from './ui/badge'
 import { CheckCircleIcon, XCircleIcon, ChevronRight } from 'lucide-react'
 
-import type { Athlete } from './support-flow/steps/athletes-grid'
+import type { Athlete } from '@/util/campaign/campaign-utils'
 import { cn } from '@/lib/utils'
 import Link from 'next/link'
 import { CampaignHeader, CampaignDream, CampaignObjective, CampaignNeeds, CampaignProgressWithData } from './campaign'
@@ -19,6 +19,7 @@ type AthleteCardProps = {
 
 export const AthleteCard: FC<AthleteCardProps> = async ({
   className,
+  id,
   name,
   age,
   sport,
@@ -153,7 +154,7 @@ export const AthleteCard: FC<AthleteCardProps> = async ({
                 }
               )}
             >
-              <Link href={`/campaign/${runningCampaigns[0].id}`}>
+              <Link href={`/athletes/${id}/campaigns/${runningCampaigns[0].id}`}>
                 {buttonText} {isOnHero && <ChevronRight />}
               </Link>
             </Button>

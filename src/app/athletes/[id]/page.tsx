@@ -5,7 +5,6 @@ import Image from 'next/image'
 
 import { applicationName } from '@/app-config'
 import { ACTIVE_ATHLETES } from '@/util/constants'
-import type { Athlete } from '@/components/support-flow/steps/athletes-grid'
 import { Button } from '@/components/ui/button'
 import { PAUL_MIRCEA_STORY } from '@/util/constants'
 
@@ -15,6 +14,7 @@ import { AchievementsTab, GeneralInfoTabs, MediaTab, StoryTab } from './componen
 import { CampaignStoryContent } from './campaigns/components/campaign-story-content'
 import { AchievementsTabContent } from './campaigns/components/achievements-tab-content'
 import { MediaTabContent } from './campaigns/components/media-tab-content'
+import type { Campaing, Athlete } from '@/util/campaign/campaign-utils'
 
 const athleteStories = {
   'paul-mircea-popoaca': PAUL_MIRCEA_STORY
@@ -47,7 +47,7 @@ export default async function AthletesPage(props: { params: { id: string } }) {
   }
 
   const athleteStory = athleteStories[athlete.id as keyof typeof athleteStories]
-  const runningCampaigns = athlete.campaign.filter((campaign) => campaign.isRunning)
+  const runningCampaigns = athlete.campaign.filter((campaign: Campaing) => campaign.isRunning)
 
   return (
     <div className="container py-10 m:max-w-[1000px] m-auto">
@@ -91,7 +91,7 @@ export default async function AthletesPage(props: { params: { id: string } }) {
 
             {/* Campaign Preview Card (if exists) */}
             {runningCampaigns.length > 0 &&
-              runningCampaigns.map((campaing) => (
+              runningCampaigns.map(() => (
                 <div>
                   <h3 className="mb-2">Campanie activă</h3>
                   <CampaignPreview {...athlete} />

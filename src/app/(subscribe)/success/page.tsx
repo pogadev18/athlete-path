@@ -25,9 +25,9 @@ function PageContent() {
           variant="link"
           className="p-0 mb-5 text-primaryOrange rounded-lg hover:text-orange-700 transition-colors font-medium hover:no-underline"
         >
-          <Link href="/#athletes" className="flex items-center text-[16px]">
+          <Link href="/athletes" className="flex items-center text-[16px]">
             <ChevronLeft />
-            Înapoi la campanii
+            Înapoi la atleți
           </Link>
         </Button>
         <h1 className="mb-6">Mulțumim pentru susținere</h1>

@@ -393,10 +393,11 @@ export const FAQS_MVP = {
     },
     {
       question: 'Ce beneficii primesc ca susținător?',
-      answer: `Ca membru al Programului Fondator, vei primi:
-      • Badge special "Founding Supporter".
+      answer: `Ca susținător, vei primi:
       • Update-uri exclusive de la sportivii susținuți.
-      • Beneficii permanente pe platformă.`
+      • Certificat digital Athlete Path.
+      • Echipamente semntate de la sportivi (în viitor).
+      • Alte beneficii pe care urmează să le anunțăm.`
     },
     {
       question: 'Când se lansează platforma?',
