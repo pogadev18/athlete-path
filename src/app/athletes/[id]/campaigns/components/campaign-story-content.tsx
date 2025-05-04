@@ -120,6 +120,9 @@ interface CampaignStoryContentProps {
 }
 
 export const CampaignStoryContent = ({ athleteStory }: CampaignStoryContentProps) => {
+  if (!athleteStory) {
+    return <div className="text-center">Nu există detalii despre această campanie.</div>
+  }
   return (
     <div className="space-y-6">
       <h3 className="text-center mb-8">{athleteStory.title}</h3>

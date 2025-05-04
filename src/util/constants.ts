@@ -149,6 +149,32 @@ export const ACTIVE_ATHLETES = [
         ]
       }
     ]
+  },
+  {
+    id: 'remus-florin',
+    name: 'Daicu Remus Florin',
+    imageSrc: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/remus_florin/1.jpeg`,
+    imageAlt: 'Remus Florin',
+    club: 'Tornado Fight Gym',
+    age: '18',
+    sport: 'Kickboxing / MMA',
+    dream:
+      'Visez să reușesc, să ajung la un nivel cât mai înalt în sportul pe care-l practic. Vreau să fiu o motivație pentru cei care îmi vor auzi povestea carierei mele.',
+    buttonText: 'Susține performanța lui Remus',
+    campaigns: [
+      {
+        id: 'remus-1',
+        amountRaised: 0,
+        isRunning: true,
+        createdAt: '2024-05-15',
+        endDate: '2025-06-15', // YYYY-MM-DD
+        objective: 'Abonament la club pentru 1 an și echipament sportiv',
+        needs: [
+          { title: 'Abonament 1 an', amount: 485 },
+          { title: 'Echipament sportiv (mănuși)', amount: 165 }
+        ]
+      }
+    ]
   }
 ]
 

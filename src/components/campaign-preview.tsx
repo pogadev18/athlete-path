@@ -14,10 +14,16 @@ import { getCampaignState, calculateDaysRemaining } from '@/util/campaign/campai
 type CampaignPreviewProps = {
   className?: string
   campaign: Campaing
+  isOnCamapaignsPage?: boolean
   athlete: Athlete
 }
 
-export const CampaignPreview: FC<CampaignPreviewProps> = async ({ className, athlete, campaign }) => {
+export const CampaignPreview: FC<CampaignPreviewProps> = async ({
+  className,
+  athlete,
+  campaign,
+  isOnCamapaignsPage
+}) => {
   const totalNeeded = campaign.needs.reduce((sum, need) => sum + need.amount, 0)
 
   const campaignProgressFromDB = await cachedCampaignProgress({
@@ -29,11 +35,23 @@ export const CampaignPreview: FC<CampaignPreviewProps> = async ({ className, ath
   const daysRemaining = calculateDaysRemaining(campaign)
   const campaignState = getCampaignState(campaignProgressData, daysRemaining)
 
+  console.log('Campaign State:', campaignState)
+
   return (
-    <div className={cn('bg-white rounded-md overflow-hidden', className)}>
-      <div className="flex flex-col s:flex-col m:flex-row">
+    <div
+      className={clsx('bg-white rounded-md overflow-hidden', {
+        'border border-1 p-3': isOnCamapaignsPage, // Add shadow effect
+        className
+      })}
+    >
+      <div className="">
         {/* Campaign Status Badge (positioned top-right) */}
-        <div className="absolute top-2 right-2 z-10">
+        <div
+          className={clsx('top-2 right-2 z-10', {
+            'static mb-2': isOnCamapaignsPage,
+            absolute: !isOnCamapaignsPage
+          })}
+        >
           {!campaignState.isActive && (
             <Badge variant={campaignState.isCompleted ? 'default' : 'destructive'} className="gap-1">
               {campaignState.isCompleted && (
@@ -42,13 +60,24 @@ export const CampaignPreview: FC<CampaignPreviewProps> = async ({ className, ath
                   Obiectiv atins
                 </>
               )}
+            </Badge>
+          )}
 
-              {campaignState.isExpired && (
-                <>
-                  <XCircleIcon className="h-3 w-3" />
-                  Timp expirat
-                </>
-              )}
+          {campaignState.isExpired && (
+            <Badge variant={campaignState.isCompleted ? 'default' : 'destructive'} className="gap-1">
+              <div className="flex items-center gap-1">
+                <XCircleIcon className="h-3 w-3" />
+                Timp expirat
+              </div>
+            </Badge>
+          )}
+
+          {campaignState.isActive && (
+            <Badge variant="default" className="gap-1">
+              <div className="flex items-center gap-1">
+                <XCircleIcon className="h-3 w-3" />
+                Campanie activă
+              </div>
             </Badge>
           )}
         </div>

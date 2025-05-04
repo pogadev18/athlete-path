@@ -5,7 +5,6 @@ import Link from 'next/link'
 import { applicationName } from '@/app-config'
 import { ACTIVE_ATHLETES } from '@/util/constants'
 import { Button } from '@/components/ui/button'
-import { PAUL_MIRCEA_STORY } from '@/util/constants'
 
 import { redirect } from 'next/navigation'
 import { CampaignPreview } from '@/components/campaign-preview'
@@ -51,14 +50,16 @@ export default async function CampaignsPage(props: { params: { id: string } }) {
 
       <section>
         <h1 className="mb-5">Campanii {athlete.name}</h1>
-        Aici se pot vedea toate campaniile din trecut care au fost create de acest atlet. Indiferent dacă au fost
-        finalizate cu succes sau nu, toate campaniile sunt importante pentru a înțelege parcursul acestui atlet și
-        pentru a aprecia eforturile depuse în atingerea visului său. Fiecare campanie reprezintă o etapă în călătoria sa
-        sportivă și contribuie la povestea sa unică.
+        <p className="mb-10">
+          Aici se pot vedea toate campaniile din trecut care au fost create de acest atlet. Indiferent dacă au fost
+          finalizate cu succes sau nu, toate campaniile sunt importante pentru a înțelege parcursul acestui atlet și
+          pentru a aprecia eforturile depuse în atingerea visului său. Fiecare campanie reprezintă o etapă în călătoria
+          sa sportivă și contribuie la povestea sa unică.
+        </p>
         <div className="grid grid-cols-1 2s:grid-cols-2 m:grid-cols-3 gap-4">
           {athlete.campaigns.length > 0 &&
             athlete.campaigns.map((campaign: Campaing) => {
-              return <CampaignPreview key={campaign.id} athlete={athlete} campaign={campaign} />
+              return <CampaignPreview isOnCamapaignsPage key={campaign.id} athlete={athlete} campaign={campaign} />
             })}
         </div>
         {athlete.campaigns.length === 0 && (
