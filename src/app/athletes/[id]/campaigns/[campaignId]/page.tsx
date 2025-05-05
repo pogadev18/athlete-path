@@ -3,7 +3,7 @@ import type { Metadata } from 'next'
 import { applicationName } from '@/app-config'
 
 import { HeroCampaign } from '../components/hero-campaign'
-import { ACTIVE_ATHLETES } from '@/util/constants'
+import { ACTIVE_ATHLETES } from '@/util/athletes'
 import { cachedCampaignProgress } from '@/components/campaign/actions'
 import { getCampaignState, calculateDaysRemaining } from '@/util/campaign/campaign-utils'
 import Link from 'next/link'

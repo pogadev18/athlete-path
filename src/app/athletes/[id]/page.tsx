@@ -6,9 +6,9 @@ import clsx from 'clsx'
 import { ChevronRight } from 'lucide-react'
 
 import { applicationName } from '@/app-config'
-import { ACTIVE_ATHLETES } from '@/util/constants'
+import { ACTIVE_ATHLETES } from '@/util/athletes'
 import { Button } from '@/components/ui/button'
-import { PAUL_MIRCEA_STORY } from '@/util/constants'
+import { PAUL_MIRCEA_STORY } from '@/util/athletes'
 
 import { redirect } from 'next/navigation'
 import { AchievementsTab, GeneralInfoTabs, MediaTab, StoryTab } from './components/general-info-tabs'

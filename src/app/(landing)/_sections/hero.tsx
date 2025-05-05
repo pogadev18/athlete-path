@@ -2,7 +2,7 @@ import React from 'react'
 import { Button } from '@/components/ui/button'
 import Link from 'next/link'
 import { IntroVideo } from '@/components/intro-video'
-import { ACTIVE_ATHLETES } from '@/util/constants'
+import { ACTIVE_ATHLETES } from '@/util/athletes'
 import { AthleteCard } from '@/components/athlete-card'
 
 export const HeroSection = async () => {

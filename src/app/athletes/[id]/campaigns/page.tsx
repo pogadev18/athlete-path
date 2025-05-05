@@ -3,7 +3,7 @@ import { ChevronLeft } from 'lucide-react'
 import Link from 'next/link'
 
 import { applicationName } from '@/app-config'
-import { ACTIVE_ATHLETES } from '@/util/constants'
+import { ACTIVE_ATHLETES } from '@/util/athletes'
 import { Button } from '@/components/ui/button'
 
 import { redirect } from 'next/navigation'

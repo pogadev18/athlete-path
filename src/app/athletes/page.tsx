@@ -3,7 +3,7 @@ import type { Metadata } from 'next'
 import { applicationName } from '@/app-config'
 import { env } from '@/env'
 
-import { ACTIVE_ATHLETES } from '@/util/constants'
+import { ACTIVE_ATHLETES } from '@/util/athletes'
 
 import { MiniAthleteCard } from '@/components/mini-athlete-card'
 
