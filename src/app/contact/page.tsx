@@ -1,4 +1,4 @@
-import { MailIcon, LinkedinIcon, InstagramIcon } from 'lucide-react'
+import { MailIcon, LinkedinIcon, InstagramIcon, YoutubeIcon } from 'lucide-react'
 import type { Metadata } from 'next'
 
 import { applicationName } from '@/app-config'
@@ -44,6 +44,15 @@ export default function ContactPage() {
         >
           <InstagramIcon className="text-primaryOrange" />
           Instagram
+        </a>
+        <a
+          href="https://youtube.com/@athletepathpro"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="underline text-primaryOrange hover:text-orange-700 flex items-center gap-2 mt-4"
+        >
+          <YoutubeIcon className="text-primaryOrange" />
+          YouTube
         </a>
       </section>
     </div>

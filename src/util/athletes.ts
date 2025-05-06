@@ -660,12 +660,13 @@ export const ACTIVE_ATHLETES = [
         id: 'remus-florin-c-1',
         amountRaised: 0,
         isRunning: true,
-        createdAt: '2024-05-15',
-        endDate: '2025-06-15', // YYYY-MM-DD
-        objective: 'Abonament la clubul sportiv pentru 1 an și echipament',
+        createdAt: '2024-05-07',
+        endDate: '2025-06-07', // YYYY-MM-DD
+        objective: 'Sprijin pentru antrenamente, echipament și pregătire mentală',
         needs: [
           { title: 'Abonament 1 an pentru antrenamente la clubul sportiv', amount: 485 },
-          { title: 'Echipament - mănuși', amount: 165 }
+          { title: 'Echipament (mănuși)', amount: 165 },
+          { title: 'Ședință individuală de psihologie sportivă', amount: 60 }
         ]
       }
     ],
