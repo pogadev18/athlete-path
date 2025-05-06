@@ -13,7 +13,6 @@ interface MediaTabContentProps {
 export const MediaTabContent: React.FC<MediaTabContentProps> = ({ athleteId }) => {
   // Get athleteId from props or URL params
   const params = useParams<{ id: string }>()
-  console.log('params', params)
   const id = athleteId || params.id
 
   // Get athlete media data

@@ -250,6 +250,189 @@ export const ACTIVE_ATHLETES = [
     dream:
       'Ne dorim să devenim „dublul de aur al României”, să participăm la un turneu Grand Slam și să ne reprezentăm țara la competiții internaționale.',
     buttonText: 'Susține performanța lui Paul și Mircea',
+    // Sport-specific data for achievements tab
+    sportInfo: {
+      type: 'tennis',
+      hasIndividualPlayers: true,
+      players: [
+        {
+          id: 'paul',
+          name: 'Paul Popoacă',
+          rankings: [
+            { category: 'U18', value: 50 },
+            { category: 'seniori', value: 113 }
+          ]
+        },
+        {
+          id: 'mircea',
+          name: 'Mircea Popoacă',
+          rankings: [
+            { category: 'U18', value: 65 },
+            { category: 'seniori', value: 202 }
+          ]
+        }
+      ],
+      rankingCategories: [
+        { name: 'U18', value: 50, label: 'Paul - Clasament U18' },
+        { name: 'seniori', value: 113, label: 'Paul - Clasament seniori' },
+        { name: 'U18', value: 65, label: 'Mircea - Clasament U18' },
+        { name: 'seniori', value: 202, label: 'Mircea - Clasament seniori' }
+      ],
+      achievementTypes: [
+        { id: 'all', name: 'Toate' },
+        { id: 'singles', name: 'Turnee simplu' },
+        { id: 'doubles', name: 'Turnee dublu' }
+      ]
+    },
+    // Achievements data
+    achievements: [
+      // Singles tournament results for Paul
+      {
+        id: 'paul-agronomia-2025',
+        playerId: 'paul',
+        title: 'Cupa Agronomia 2025',
+        date: 'Aprilie 2025',
+        place: 'LOCUL II',
+        category: '18 ani M',
+        type: 'singles'
+      },
+      {
+        id: 'paul-libra-2022',
+        playerId: 'paul',
+        title: 'Cupa LIBRA 2022',
+        date: 'Aprilie 2022',
+        place: 'LOCUL II',
+        category: '14 ani M',
+        type: 'singles'
+      },
+      {
+        id: 'paul-botcu-2022',
+        playerId: 'paul',
+        title: 'Memorialul « Ionuț Cătălin Botcu »',
+        date: 'Iunie 2022',
+        place: 'LOCUL III',
+        category: '16 ani M',
+        type: 'singles'
+      },
+      {
+        id: 'paul-gree-2024',
+        playerId: 'paul',
+        title: 'Cupa GREE by TENNIS ZONE',
+        date: 'Aprilie 2024',
+        place: 'LOCUL II',
+        category: '16 ani M',
+        type: 'singles'
+      },
+      {
+        id: 'paul-tch-2024',
+        playerId: 'paul',
+        title: 'Cupa TCH',
+        date: 'Iulie 2024',
+        place: 'LOCUL II',
+        category: '18 ani M',
+        type: 'singles'
+      },
+
+      // Singles tournament results for Mircea
+      {
+        id: 'mircea-galaxy-2021',
+        playerId: 'mircea',
+        title: 'Cupa GALAXY',
+        date: 'Iulie 2021',
+        place: 'LOCUL III',
+        category: '14 ani M',
+        type: 'singles'
+      },
+      {
+        id: 'mircea-libra-2022',
+        playerId: 'mircea',
+        title: 'Cupa LIBRA 2022',
+        date: 'Aprilie 2022',
+        place: 'LOCUL III',
+        category: '14 ani M',
+        type: 'singles'
+      },
+      {
+        id: 'mircea-tennis-perf-2022',
+        playerId: 'mircea',
+        title: 'Trofeul TENNIS PERFORMANCE',
+        date: 'Mai 2022',
+        place: 'LOCUL II',
+        category: '14 ani M',
+        type: 'singles'
+      },
+      {
+        id: 'mircea-galaxy-2024',
+        playerId: 'mircea',
+        title: 'Cupa GALAXY',
+        date: 'Ianuarie 2024',
+        place: 'LOCUL II',
+        category: '16 ani M',
+        type: 'singles'
+      },
+
+      // Doubles tournament results (shared)
+      {
+        id: 'doubles-elite-2022',
+        playerId: 'both',
+        title: 'Cupa ELITE',
+        date: 'Iunie 2022',
+        place: 'LOCUL I',
+        category: '14 ani M',
+        type: 'doubles',
+        isTeam: true
+      },
+      {
+        id: 'doubles-croatia-2023',
+        playerId: 'both',
+        title: 'CHAMPIONS BOWL FINALS CROATIA',
+        date: 'Septembrie 2023',
+        place: 'LOCUL II',
+        category: '16 ani M',
+        type: 'doubles',
+        isTeam: true
+      },
+      {
+        id: 'doubles-frt-2023',
+        playerId: 'both',
+        title: 'Campionatul National FRT',
+        date: 'Decembrie 2023',
+        place: 'LOCUL III',
+        category: '16 ani M',
+        type: 'doubles',
+        isTeam: true
+      },
+      {
+        id: 'doubles-itf-2024',
+        playerId: 'both',
+        title: 'ITF J30 BUCUREȘTI',
+        date: 'August 2024',
+        place: 'Sfert de finală',
+        category: 'U18 M',
+        type: 'doubles',
+        isTeam: true
+      },
+      {
+        id: 'doubles-tcb-2024',
+        playerId: 'both',
+        title: 'Trofeul TCB U18',
+        date: 'Noiembrie 2024',
+        place: 'LOCUL II',
+        category: '18 ani M',
+        type: 'doubles',
+        isTeam: true
+      },
+      {
+        id: 'doubles-libra-2025',
+        playerId: 'both',
+        title: 'Cupa LIBRA',
+        date: 'Ianuarie 2025',
+        place: 'LOCUL I',
+        category: '18 ani M',
+        type: 'doubles',
+        isTeam: true
+      }
+    ],
     campaigns: [
       {
         id: 'paul-mircea',
@@ -385,6 +568,93 @@ export const ACTIVE_ATHLETES = [
     dream:
       'Visez să reușesc, să ajung la un nivel cât mai înalt în sportul pe care-l practic. Vreau să fiu o motivație pentru cei care îmi vor auzi povestea carierei mele.',
     buttonText: 'Susține performanța lui Remus',
+    // Sport-specific data for achievements tab
+    sportInfo: {
+      type: 'kickboxing',
+      rankingCategories: [],
+      achievementTypes: [
+        { id: 'all', name: 'Toate' },
+        { id: 'tournament', name: 'Competiții' },
+        { id: 'special', name: 'Realizări speciale' }
+      ]
+    },
+    // Achievements data for kickboxing
+    achievements: [
+      {
+        id: 'remus-prietenie-2024',
+        title: 'Cupa prieteniei',
+        date: 'Martie 2024',
+        place: 'LOCUL I',
+        category: 'Kickboxing Senior',
+        type: 'tournament'
+      },
+      {
+        id: 'remus-stefan-cel-mare-2024',
+        title: 'Cupa Ștefan Cel Mare',
+        date: 'Mai 2024',
+        place: 'LOCUL I',
+        category: 'Kickboxing Senior',
+        type: 'tournament'
+      },
+      {
+        id: 'remus-vikingi-2024',
+        title: 'Cupa Vikingilor Pașcani',
+        date: 'Iulie 2024',
+        place: 'LOCUL I',
+        category: 'Kickboxing Senior',
+        type: 'tournament'
+      },
+      {
+        id: 'remus-tomesti-2024',
+        title: 'Competiție sportivă Tomești',
+        date: 'Septembrie 2024',
+        place: 'LOCUL I',
+        category: 'Kickboxing Senior',
+        type: 'tournament'
+      },
+      {
+        id: 'remus-tomesti-2023',
+        title: 'Competiție sportivă Tomești',
+        date: 'Octombrie 2023',
+        place: 'LOCUL I',
+        category: 'Kickboxing Senior',
+        type: 'tournament'
+      },
+      {
+        id: 'remus-lespezi-2024',
+        title: 'Competiție sportivă Lespezi',
+        date: 'Aprilie 2024',
+        place: 'LOCUL I',
+        category: 'Kickboxing Senior',
+        type: 'tournament'
+      },
+      {
+        id: 'remus-harlau-2023',
+        title: 'Competiție sportivă Hârlău',
+        date: 'August 2023',
+        place: 'LOCUL I',
+        category: 'Kickboxing Senior',
+        type: 'tournament'
+      },
+      {
+        id: 'remus-vaslui-2023',
+        title: 'Competiție sportivă Vaslui',
+        date: 'Iunie 2023',
+        place: 'LOCUL I',
+        category: 'Kickboxing Senior',
+        type: 'tournament'
+      },
+      {
+        id: 'remus-voievod',
+        title: 'Championship Voievod - R. Moldova',
+        date: 'Noiembrie 2024',
+        place: 'Participant',
+        category: 'Semi-Pro',
+        type: 'special',
+        isSpecial: true,
+        description: 'Două meciuri disputate la nivel Semi-Pro'
+      }
+    ],
     campaigns: [
       {
         id: 'remus-florin-c-1',
@@ -530,7 +800,7 @@ export const ACTIVE_ATHLETES = [
 // Function to get athlete media data by ID
 export const getAthleteMediaById = (athleteId: string) => {
   const athlete = ACTIVE_ATHLETES.find((athlete) => athlete.id === athleteId)
-  console.log('athlete', athlete)
+
   if (!athlete) {
     // Default empty values if athlete not found
     return {

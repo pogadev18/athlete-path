@@ -62,8 +62,6 @@ export default async function AthletePage(props: { params: { id: string } }) {
   const runningCampaigns = athlete.campaigns.filter((campaign: Campaing) => campaign.isRunning)
   const isCampaignExpired = calculateCampaignDateNotExpired(runningCampaigns[0])
 
-  console.log('isCampaignExpired:', isCampaignExpired)
-
   return (
     <div className="container py-10 m:max-w-[1000px] m-auto">
       <Button
@@ -131,7 +129,7 @@ export default async function AthletePage(props: { params: { id: string } }) {
           <CampaignStoryContent athleteStory={athleteStory} />
         </StoryTab>
         <AchievementsTab>
-          <AchievementsTabContent />
+          <AchievementsTabContent athleteId={athlete.id} />
         </AchievementsTab>
         <MediaTab>
           <MediaTabContent />
