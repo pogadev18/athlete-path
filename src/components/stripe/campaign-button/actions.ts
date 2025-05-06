@@ -9,6 +9,7 @@ import { PublicError } from '@/use-cases/errors'
 import { redirect } from 'next/navigation'
 import { z } from 'zod'
 import { getAmountInCentsFromPriceId, getPackageNameFromPriceId } from '@/util/stripe/price-id-utilities'
+import { a } from 'vitest/dist/chunks/suite.d.FvehnV49.js'
 
 const campaignSchema = z
   .object({
@@ -21,6 +22,7 @@ const campaignSchema = z
       ])
       .optional(),
     athleteName: z.string(),
+    athleteId: z.string(),
     customAmount: z.string().optional(),
     campaignId: z.string()
   })
@@ -38,7 +40,7 @@ const campaignSchema = z
 export const generateStripeActionForCampaign = unauthenticatedAction
   .createServerAction()
   .input(campaignSchema)
-  .handler(async ({ input: { priceId, athleteName, customAmount, campaignId } }) => {
+  .handler(async ({ input: { priceId, athleteName, customAmount, campaignId, athleteId } }) => {
     console.log('🔍 Server Action Started:', { priceId, athleteName, customAmount })
     if (!athleteName) {
       console.error('❌ Missing athlete name')
@@ -141,7 +143,7 @@ export const generateStripeActionForCampaign = unauthenticatedAction
         },
         payment_method_types: ['card'],
         success_url: successUrl,
-        cancel_url: `${env.HOST_NAME}/campaign/${campaignId}`,
+        cancel_url: `${env.HOST_NAME}/athletes/${athleteId}/campaigns/${campaignId}`,
         consent_collection: {
           terms_of_service: 'required'
         },

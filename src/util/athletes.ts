@@ -117,6 +117,127 @@ export const PAUL_MIRCEA_STORY: AthleteStoryData = {
   ]
 }
 
+export const REMUS_DAICU_STORY: AthleteStoryData = {
+  id: 'remus-daicu-florin',
+  name: 'Daicu Remus Florin',
+  title: 'Lupta cu destinul și drumul către succes',
+  sections: [
+    {
+      title: 'O accidentare care schimbă totul',
+      content: [
+        {
+          type: 'paragraph',
+          text: 'Remus avea doar câteva luni de MMA când a urcat în ring pentru primul său meci. În loc să fie momentul triumfului, a fost începutul celei mai mari provocări din viața lui. O accidentare gravă, o claviculă fracturată – un eveniment care pentru mulți ar fi fost sfârșitul drumului în sport.'
+        },
+        {
+          type: 'paragraph',
+          text: 'Dar pentru Remus, acel moment dificil a fost începutul visului său adevărat:'
+        },
+        {
+          type: 'quote',
+          text: 'În seara aceea, în ciuda durerii, s-a aprins flacăra în mine. Din clipa aceea, am știut că vreau asta mai mult decât orice altceva.',
+          author: 'Remus'
+        },
+        {
+          type: 'divider'
+        }
+      ]
+    },
+    {
+      title: 'Puterea de a merge mai departe',
+      content: [
+        {
+          type: 'paragraph',
+          text: 'Remus a înțeles rapid că sportul pe care îl alesese – kickboxing-ul – nu este doar despre forță fizică, ci mai ales despre forță mentală. El și-a construit o mentalitate solidă, bazată pe un adevăr simplu și puternic:'
+        },
+        {
+          type: 'quote',
+          text: 'Totul ține de psihic. Nimic din exterior nu îți poate afecta interiorul dacă tu nu permiți asta.',
+          author: 'Remus'
+        },
+        {
+          type: 'highlight',
+          text: 'A trebuit să facă sacrificii mari pentru visul lui: prieteni, familie, timp liber și chiar unele plăceri simple ale vieții de zi cu zi, cum ar fi ieșirile sau mâncarea preferată. Însă Remus nu vede aceste renunțări ca sacrificii, ci ca decizii necesare pe drumul către performanță.'
+        },
+        {
+          type: 'quote',
+          text: 'Prieteni, frați, părinți, școală, fast-food, sucuri – toate aceste lucruri au trebuit puse pe plan secund pentru visul meu.',
+          author: 'Remus'
+        }
+      ]
+    },
+    {
+      title: 'Învață din eșec, respectă adversarul',
+      content: [
+        {
+          type: 'paragraph',
+          text: 'El a învățat devreme că înfrângerea nu înseamnă sfârșit, ci o lecție importantă. El spune:'
+        },
+        {
+          type: 'quote',
+          text: 'Respectul e cea mai frumoasă lecție pe care mi-a oferit-o sportul. Majoritatea prietenilor mei mi-au fost adversari cândva.',
+          author: 'Remus'
+        },
+        {
+          type: 'paragraph',
+          text: 'Aceste cuvinte reflectă maturitatea și înțelepciunea unui tânăr care a înțeles profund ce înseamnă sportul dincolo de lupta propriu-zisă.'
+        },
+        {
+          type: 'divider'
+        }
+      ]
+    },
+    {
+      title: 'Visuri care inspiră',
+      content: [
+        {
+          type: 'paragraph',
+          text: 'Remus visează cu ochii deschiși la succesul pe care îl poate atinge într-o zi. Se vede deja spunând cu lacrimi de fericire în ochi: „Am reușit!”, având alături iubita sa și amintindu-și fiecare obstacol depășit împreună.'
+        },
+        {
+          type: 'highlight',
+          text: 'Când privește spre sportivii pe care îi admiră, Remus nu se întreabă cum să obțină faima, ci cum să devină mai înțelept și să-și păstreze dorința de succes mereu aprinsă.'
+        }
+      ]
+    },
+    {
+      title: 'Mai puternic decât obstacolele',
+      content: [
+        {
+          type: 'paragraph',
+          text: 'Pentru Remus, obstacolele nu sunt o piedică, ci oportunitatea de a deveni mai puternic. Mesajul lui pentru cei care cred că obstacolele sunt prea mari este simplu și direct:'
+        },
+        {
+          type: 'quote',
+          text: 'Crede în tine! Totul ține de tine, nimeni nu va veni să te salveze.',
+          author: 'Remus'
+        },
+        {
+          type: 'paragraph',
+          text: 'El își dorește să lase în urma lui mai mult decât reușitele personale - vrea să inspire dorința de a reuși și să devină o motivație vie pentru cei care îi vor afla povestea.'
+        }
+      ]
+    },
+    {
+      title: 'Susține-l pe Remus în drumul spre visul său',
+      content: [
+        {
+          type: 'paragraph',
+          text: 'Astăzi, Remus are nevoie de susținerea ta pentru a-și continua drumul spre performanță. El vrea să îți arate cât de mult contează implicarea fiecărui susținător, oferindu-ți acces la antrenamentele sale, progresul pregătirilor și momentele care îi marchează viața de sportiv.'
+        },
+        {
+          type: 'paragraph',
+          text: 'Contribuie la cariera lui Remus și fii parte din povestea unui luptător adevărat!'
+        },
+        {
+          type: 'paragraph',
+          text: 'Împreună putem transforma visurile în realitate.'
+        }
+      ]
+    }
+  ]
+}
+
 export const ACTIVE_ATHLETES = [
   {
     id: 'paul-mircea-popoaca',
@@ -254,7 +375,7 @@ export const ACTIVE_ATHLETES = [
     }
   },
   {
-    id: 'remus-florin',
+    id: 'remus-daicu-florin',
     name: 'Daicu Remus Florin',
     imageSrc: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/remus_florin/1.jpeg`,
     imageAlt: 'Remus Florin',
@@ -266,15 +387,15 @@ export const ACTIVE_ATHLETES = [
     buttonText: 'Susține performanța lui Remus',
     campaigns: [
       {
-        id: 'remus-1',
+        id: 'remus-florin-c-1',
         amountRaised: 0,
         isRunning: true,
         createdAt: '2024-05-15',
         endDate: '2025-06-15', // YYYY-MM-DD
-        objective: 'Abonament la club pentru 1 an și echipament sportiv',
+        objective: 'Abonament la clubul sportiv pentru 1 an și echipament',
         needs: [
-          { title: 'Abonament 1 an pentru antrenamente la club', amount: 485 },
-          { title: 'Echipament sportiv (mănuși)', amount: 165 }
+          { title: 'Abonament 1 an pentru antrenamente la clubul sportiv', amount: 485 },
+          { title: 'Echipament - mănuși', amount: 165 }
         ]
       }
     ],
@@ -306,6 +427,34 @@ export const ACTIVE_ATHLETES = [
           type: 'image',
           src: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/remus_florin/4.jpeg`,
           thumbnail: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/remus_florin/4.jpeg`,
+          alt: 'Remus Florin în ring'
+        },
+        {
+          id: 'rm-5',
+          type: 'image',
+          src: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/remus_florin/5.jpeg`,
+          thumbnail: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/remus_florin/5.jpeg`,
+          alt: 'Remus Florin în ring'
+        },
+        {
+          id: 'rm-6',
+          type: 'image',
+          src: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/remus_florin/6.jpeg`,
+          thumbnail: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/remus_florin/6.jpeg`,
+          alt: 'Remus Florin în ring'
+        },
+        {
+          id: 'rm-7',
+          type: 'image',
+          src: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/remus_florin/7.jpeg`,
+          thumbnail: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/remus_florin/7.jpeg`,
+          alt: 'Remus Florin în ring'
+        },
+        {
+          id: 'rm-8',
+          type: 'image',
+          src: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/remus_florin/8.jpeg`,
+          thumbnail: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/remus_florin/8.jpeg`,
           alt: 'Remus Florin în ring'
         }
       ],

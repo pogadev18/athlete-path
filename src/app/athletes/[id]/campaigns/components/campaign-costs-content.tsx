@@ -13,7 +13,7 @@ export const CampaignCostsContent: React.FC<CampaignCostsProps> = ({ needs }) =>
     <div className="mb-10">
       <div className="mb-2">
         <h3 className="mb-2">Costurile necesare pentru performanță</h3>
-        <p>Pentru a atinge obiectivul propus, avem următoarelor costuri esențiale:</p>
+        <p>Pentru a atinge obiectivul propus, următoarelor costuri sunt esențiale:</p>
       </div>
 
       <div className="p-4 mb-10">
@@ -36,7 +36,7 @@ export const CampaignCostsContent: React.FC<CampaignCostsProps> = ({ needs }) =>
       </div>
 
       <div className="mt-4 text-sm ">
-        <p>Fiecare contribuție ne ajută să ne apropiem de obiectivul nostru.</p>
+        <p>Fiecare contribuție ajută să îndeplinim obiectivul.</p>
       </div>
     </div>
   )

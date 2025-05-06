@@ -253,6 +253,7 @@ export const SupportSelection = ({ campaign }: SupportSelectionProps) => {
       <div className="sticky bottom-0 px-6 py-5 bg-white border-t border-gray-300">
         <CheckoutCampaignButton
           athleteName={campaign.athleteName}
+          athleteId={campaign.athleteId}
           priceId={getCheckoutPriceId()}
           campaignId={campaign.id}
           isDisabled={isButtonDisabled()}

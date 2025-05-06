@@ -34,9 +34,7 @@ export const CampaignPreview: FC<CampaignPreviewProps> = async ({
   const campaignProgressData = campaignProgressFromDB[0]
   const daysRemaining = calculateDaysRemaining(campaign)
   const campaignState = getCampaignState(campaignProgressData, daysRemaining)
-
   console.log('Campaign State:', campaignState)
-
   return (
     <div
       className={clsx('bg-white rounded-md overflow-hidden', {
@@ -44,7 +42,7 @@ export const CampaignPreview: FC<CampaignPreviewProps> = async ({
         className
       })}
     >
-      <div className="">
+      <div>
         {/* Campaign Status Badge (positioned top-right) */}
         <div
           className={clsx('top-2 right-2 z-10', {
@@ -52,14 +50,12 @@ export const CampaignPreview: FC<CampaignPreviewProps> = async ({
             absolute: !isOnCamapaignsPage
           })}
         >
-          {!campaignState.isActive && (
+          {!campaignState.isActive && campaignState.isCompleted && (
             <Badge variant={campaignState.isCompleted ? 'default' : 'destructive'} className="gap-1">
-              {campaignState.isCompleted && (
-                <>
-                  <CheckCircleIcon className="h-3 w-3" />
-                  Obiectiv atins
-                </>
-              )}
+              <>
+                <CheckCircleIcon className="h-3 w-3" />
+                Obiectiv atins
+              </>
             </Badge>
           )}
 

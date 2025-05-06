@@ -8,7 +8,7 @@ import { ChevronRight } from 'lucide-react'
 import { applicationName } from '@/app-config'
 import { ACTIVE_ATHLETES } from '@/util/athletes'
 import { Button } from '@/components/ui/button'
-import { PAUL_MIRCEA_STORY } from '@/util/athletes'
+import { PAUL_MIRCEA_STORY, REMUS_DAICU_STORY } from '@/util/athletes'
 
 import { redirect } from 'next/navigation'
 import { AchievementsTab, GeneralInfoTabs, MediaTab, StoryTab } from './components/general-info-tabs'
@@ -18,7 +18,8 @@ import { MediaTabContent } from './campaigns/components/media-tab-content'
 import { type Campaing, type Athlete, calculateCampaignDateNotExpired } from '@/util/campaign/campaign-utils'
 
 const athleteStories = {
-  'paul-mircea-popoaca': PAUL_MIRCEA_STORY
+  'paul-mircea-popoaca': PAUL_MIRCEA_STORY,
+  'remus-daicu-florin': REMUS_DAICU_STORY
 }
 
 const getMockAthlete = (id: string): Athlete => {
@@ -59,6 +60,9 @@ export default async function AthletePage(props: { params: { id: string } }) {
 
   const athleteStory = athleteStories[athlete.id as keyof typeof athleteStories]
   const runningCampaigns = athlete.campaigns.filter((campaign: Campaing) => campaign.isRunning)
+  const isCampaignExpired = calculateCampaignDateNotExpired(runningCampaigns[0])
+
+  console.log('isCampaignExpired:', isCampaignExpired)
 
   return (
     <div className="container py-10 m:max-w-[1000px] m-auto">
@@ -102,7 +106,7 @@ export default async function AthletePage(props: { params: { id: string } }) {
 
             {/* Quick access to active campaing (if exists) or to all campaings */}
             <div className="flex flex-col 2s:flex-row m:items-center">
-              {runningCampaigns.length > 0 && (
+              {runningCampaigns.length > 0 && !isCampaignExpired && (
                 <Button className="w-[200px] bg-primaryOrange hover:bg-orange-700  text-white rounded-md text-center">
                   <Link
                     className="block w-full h-full"

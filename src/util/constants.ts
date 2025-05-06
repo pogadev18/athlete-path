@@ -3,6 +3,11 @@ import { env } from '@/env'
 
 export const TESTIMONIALS = [
   {
+    author: 'Alina Ditu',
+    content: `Aleg să susțin această inițiativă deoarece cred în importanța sportului și a disciplinei în educația tinerilor și înțeleg cât de mult contează susținerea financiară când vine vorba de performanță. Sper ca acest proiect să ajungă în atenția cât mai multor sponsori pentru ca tinerii să aibă șansa de a-și atinge potențialul maxim.`,
+    title: 'Susținătoare a sportivilor de pe Athlete Path'
+  },
+  {
     author: 'Alex Zamfir',
     content: `Performanța, în orice domeniu, se face cu investiții majore. Când vine vorba de copii și juniori sportivi, în afara părinților nu prea mai vrea nimeni să se implice financiar, iar părinții au și ei limitele lor. Cred și sper ca această platformă să faciliteze accesul sportivilor către susținerea de care au nevoie și mai sper ca în câțiva ani această susținere, pornită aici, să dea roade.`,
     title: 'General Manager at THE FUNNY BRAND'

@@ -122,5 +122,5 @@ export const calculateCampaignDateNotExpired = (campaign: Campaing) => {
   const endDate = new Date(campaign.endDate)
 
   // Check if the end date is in the future
-  return endDate > today
+  return endDate < today
 }

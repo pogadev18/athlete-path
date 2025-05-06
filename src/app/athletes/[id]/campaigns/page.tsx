@@ -9,6 +9,7 @@ import { Button } from '@/components/ui/button'
 import { redirect } from 'next/navigation'
 import { CampaignPreview } from '@/components/campaign-preview'
 import { type Campaing, type Athlete, calculateCampaignDateNotExpired } from '@/util/campaign/campaign-utils'
+import { at } from 'lodash'
 
 const getMockedAthlete = (id: string): Athlete => {
   return ACTIVE_ATHLETES.find((athlete: Athlete) => athlete.id === id) as unknown as Athlete
@@ -51,10 +52,10 @@ export default async function CampaignsPage(props: { params: { id: string } }) {
       <section>
         <h1 className="mb-5">Campanii {athlete.name}</h1>
         <p className="mb-10">
-          Aici se pot vedea toate campaniile din trecut care au fost create de acest atlet. Indiferent dacă au fost
-          finalizate cu succes sau nu, toate campaniile sunt importante pentru a înțelege parcursul acestui atlet și
-          pentru a aprecia eforturile depuse în atingerea visului său. Fiecare campanie reprezintă o etapă în călătoria
-          sa sportivă și contribuie la povestea sa unică.
+          Aici se pot vedea toate campaniile care au fost create de {athlete.name}. Indiferent dacă sunt active sau au
+          fost finalizate, ele sunt importante pentru a înțelege parcursul acestui atlet și pentru a aprecia eforturile
+          depuse în atingerea visului său. Fiecare campanie reprezintă o etapă în călătoria sa sportivă și contribuie la
+          povestea sa unică.
         </p>
         <div className="grid grid-cols-1 2s:grid-cols-2 m:grid-cols-3 gap-4">
           {athlete.campaigns.length > 0 &&
