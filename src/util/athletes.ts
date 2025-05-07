@@ -671,10 +671,10 @@ export const ACTIVE_ATHLETES = [
         amountRaised: 0,
         isRunning: true,
         createdAt: '2024-05-07',
-        endDate: '2025-06-07', // YYYY-MM-DD
+        endDate: '2025-06-08', // YYYY-MM-DD
         objective: 'Sprijin pentru antrenamente, echipament și pregătire mentală',
         needs: [
-          { title: 'Abonament 1 an pentru antrenamente la clubul sportiv', amount: 485 },
+          { title: 'Abonament 1 an pentru antrenamente', amount: 485 },
           { title: 'Echipament (mănuși)', amount: 165 },
           { title: 'Ședință individuală de psihologie sportivă', amount: 60 }
         ]
