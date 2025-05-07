@@ -9,6 +9,7 @@ import { PublicError } from '@/use-cases/errors'
 import { redirect } from 'next/navigation'
 import { z } from 'zod'
 import { getAmountInCentsFromPriceId, getPackageNameFromPriceId } from '@/util/stripe/price-id-utilities'
+import { a } from 'vitest/dist/chunks/suite.d.FvehnV49.js'
 
 const campaignSchema = z
   .object({
@@ -21,6 +22,7 @@ const campaignSchema = z
       ])
       .optional(),
     athleteName: z.string(),
+    athleteId: z.string(),
     customAmount: z.string().optional(),
     campaignId: z.string()
   })
@@ -38,7 +40,7 @@ const campaignSchema = z
 export const generateStripeActionForCampaign = unauthenticatedAction
   .createServerAction()
   .input(campaignSchema)
-  .handler(async ({ input: { priceId, athleteName, customAmount, campaignId } }) => {
+  .handler(async ({ input: { priceId, athleteName, customAmount, campaignId, athleteId } }) => {
     console.log('🔍 Server Action Started:', { priceId, athleteName, customAmount })
     if (!athleteName) {
       console.error('❌ Missing athlete name')
@@ -141,14 +143,14 @@ export const generateStripeActionForCampaign = unauthenticatedAction
         },
         payment_method_types: ['card'],
         success_url: successUrl,
-        cancel_url: `${env.HOST_NAME}/campaign/${campaignId}`,
+        cancel_url: `${env.HOST_NAME}/athletes/${athleteId}/campaigns/${campaignId}`,
         consent_collection: {
           terms_of_service: 'required'
         },
         custom_text: {
           terms_of_service_acceptance: {
             message:
-              'Confirm că am citit și sunt de acord cu Termenii și Condițiile platformei și că am luat la cunoștință Politica privind protecția datelor cu caracter personal. [Termene și Condiții](https://athletepath.pro/terms-of-service)'
+              'Confirm că am citit și sunt de acord cu [Termenii și Condițiile](https://athletepath.pro/terms-of-service) platformei și că am luat la cunoștință [Politica](https://athletepath.pro/privacy) privind protecția datelor cu caracter personal.'
           }
         },
         custom_fields: [
@@ -167,6 +169,22 @@ export const generateStripeActionForCampaign = unauthenticatedAction
               ]
             },
             optional: true
+          },
+          {
+            key: 'address_county',
+            label: {
+              type: 'custom',
+              custom: 'Județ'
+            },
+            type: 'text'
+          },
+          {
+            key: 'address_city',
+            label: {
+              type: 'custom',
+              custom: 'Oraș'
+            },
+            type: 'text'
           }
         ],
         payment_intent_data: {

@@ -56,7 +56,8 @@ describe('generateStripeActionForCampaign', () => {
     const result = await generateStripeActionForCampaign({
       priceId: env.NEXT_PUBLIC_PRICE_ID_SUPORTER,
       athleteName: 'Test Athlete',
-      campaignId: 'test-id'
+      campaignId: 'test-id',
+      athleteId: 'test-athlete-id'
     })
 
     // The function should succeed (not throw an error)
@@ -68,7 +69,8 @@ describe('generateStripeActionForCampaign', () => {
     const result = await generateStripeActionForCampaign({
       customAmount: '25',
       athleteName: 'Test Athlete',
-      campaignId: 'test-id'
+      campaignId: 'test-id',
+      athleteId: 'test-athlete-id'
     })
 
     // The function should succeed
@@ -80,7 +82,8 @@ describe('generateStripeActionForCampaign', () => {
     const result = await generateStripeActionForCampaign({
       priceId: env.NEXT_PUBLIC_PRICE_ID_SUPORTER,
       athleteName: '',
-      campaignId: 'test-id'
+      campaignId: 'test-id',
+      athleteId: 'test-athlete-id'
     })
 
     // Should return error structure
@@ -94,7 +97,8 @@ describe('generateStripeActionForCampaign', () => {
     const result = await generateStripeActionForCampaign({
       athleteName: 'Test Athlete',
       campaignId: '',
-      priceId: ''
+      priceId: '',
+      athleteId: 'test-athlete-id'
     })
 
     // Should return error structure
@@ -109,7 +113,8 @@ describe('generateStripeActionForCampaign', () => {
     const result1 = await generateStripeActionForCampaign({
       customAmount: '10', // Matches Suporter package
       athleteName: 'Test Athlete',
-      campaignId: 'test-id'
+      campaignId: 'test-id',
+      athleteId: 'test-athlete-id'
     })
     expect(result1[0]).not.toBeNull()
     expect(result1[1]).toBeNull()
@@ -118,7 +123,8 @@ describe('generateStripeActionForCampaign', () => {
     const result2 = await generateStripeActionForCampaign({
       customAmount: 'invalid',
       athleteName: 'Test Athlete',
-      campaignId: 'test-id'
+      campaignId: 'test-id',
+      athleteId: 'test-athlete-id'
     })
     expect(result2[0]).toBeNull()
     expect(result2[1]).toHaveProperty('code', 'ERROR')

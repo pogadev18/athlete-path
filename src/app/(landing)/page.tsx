@@ -5,7 +5,6 @@ import { applicationName, appConfig } from '@/app-config'
 import { HeroSection } from '@/app/(landing)/_sections/hero'
 
 import { Maintenance } from '../maintenance'
-import { AthletesSection } from './_sections/athletes'
 import { HowItWorksSection } from './_sections/how-it-works'
 import { TrustAndTransparency } from './_sections/trust-and-transparency'
 import { FaqSection } from './_sections/faq'
@@ -13,6 +12,7 @@ import { RevenueModel } from './_sections/revenue-model'
 import { RoadMap } from './_sections/roadmap'
 
 import { HOME_FAQS_SECTIONS } from '@/util/constants'
+import { Testimonials } from '@/components/support-flow/components/testimonials'
 
 export async function generateMetadata(): Promise<Metadata> {
   return {
@@ -36,8 +36,8 @@ export default async function Home() {
     return (
       <div>
         <HeroSection />
-        <AthletesSection />
         <HowItWorksSection />
+        <Testimonials />
         <TrustAndTransparency />
         <RoadMap />
         <RevenueModel />
