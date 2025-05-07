@@ -48,6 +48,7 @@ export type CampaignProgressData = {
   netAmountForAthlete: number
   progressPercentage: number
   supporterCount: number
+  averageAmountCents: number
   totalNeeded: number
 }
 
@@ -66,6 +67,7 @@ export async function getCampaignProgressUseCase(
       netAmountForAthlete: 0,
       progressPercentage: 0,
       supporterCount: 0,
+      averageAmountCents: 0,
       totalNeeded
     }
   }
@@ -81,10 +83,10 @@ export async function getCampaignProgressUseCase(
 
   // Calculate progress percentage, capped at 100%
   const progressPercentage = Math.min((netAmountForAthlete / totalNeeded) * 100, 100)
-
   return {
     amountRaised,
     netAmountForAthlete,
+    averageAmountCents: (stats.averageAmountCents as number) || 0,
     progressPercentage,
     supporterCount: (stats.supporterCount as number) || 0,
     totalNeeded

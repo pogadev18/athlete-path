@@ -21,6 +21,7 @@ export function CampaignProgressWithData({
         progressPercentage={0}
         amountRaised={0}
         totalNeeded={totalNeeded}
+        averageAmountCents={0}
         netAmountForAthlete={0}
         supporterCount={0}
         showNetAmount={showNetAmount}
@@ -33,6 +34,7 @@ export function CampaignProgressWithData({
       progressPercentage={campaignProgressData.progressPercentage || 0}
       amountRaised={campaignProgressData.amountRaised || 0}
       totalNeeded={totalNeeded}
+      averageAmountCents={campaignProgressData.averageAmountCents}
       netAmountForAthlete={campaignProgressData.netAmountForAthlete}
       supporterCount={campaignProgressData.supporterCount}
       showNetAmount={showNetAmount}

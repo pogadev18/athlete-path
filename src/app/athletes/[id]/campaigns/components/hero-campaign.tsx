@@ -95,6 +95,7 @@ export const HeroCampaign: React.FC<HeroCampaignProps> = ({
         <CampaignProgress
           progressPercentage={0}
           amountRaised={0}
+          averageAmountCents={0}
           totalNeeded={totalNeeded}
           daysRemaining={daysRemaining}
           supporterCount={0}
@@ -109,6 +110,7 @@ export const HeroCampaign: React.FC<HeroCampaignProps> = ({
       <CampaignProgress
         progressPercentage={progressPercentage || 0}
         amountRaised={amountRaised || 0}
+        averageAmountCents={campaignProgressData.averageAmountCents}
         totalNeeded={totalNeeded}
         netAmountForAthlete={netAmountForAthlete}
         daysRemaining={daysRemaining}

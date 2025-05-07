@@ -11,6 +11,7 @@ export type CampaignProgressData = {
   amountRaised: number
   netAmountForAthlete: number
   progressPercentage: number
+  averageAmountCents: number
   supporterCount: number
   totalNeeded: number
 }
@@ -37,6 +38,7 @@ export const getCampaignProgress = unauthenticatedAction
       return {
         amountRaised: 0,
         netAmountForAthlete: 0,
+        averageAmountCents: 0,
         progressPercentage: 0,
         supporterCount: 0,
         totalNeeded
