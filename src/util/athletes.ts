@@ -585,7 +585,7 @@ export const ACTIVE_ATHLETES = [
         title: 'Cupa prieteniei',
         date: 'Martie 2024',
         place: 'LOCUL I',
-        category: 'Kickboxing Senior',
+        category: 'Senior (61kg)',
         type: 'tournament'
       },
       {
@@ -593,7 +593,7 @@ export const ACTIVE_ATHLETES = [
         title: 'Cupa Ștefan Cel Mare',
         date: 'Mai 2024',
         place: 'LOCUL I',
-        category: 'Kickboxing Senior',
+        category: 'Senior (61kg)',
         type: 'tournament'
       },
       {
@@ -601,7 +601,7 @@ export const ACTIVE_ATHLETES = [
         title: 'Cupa Vikingilor Pașcani',
         date: 'Iulie 2024',
         place: 'LOCUL I',
-        category: 'Kickboxing Senior',
+        category: 'Senior (61kg)',
         type: 'tournament'
       },
       {
@@ -609,7 +609,7 @@ export const ACTIVE_ATHLETES = [
         title: 'Competiție sportivă Tomești',
         date: 'Septembrie 2024',
         place: 'LOCUL I',
-        category: 'Kickboxing Senior',
+        category: 'Senior (61kg)',
         type: 'tournament'
       },
       {
@@ -617,7 +617,7 @@ export const ACTIVE_ATHLETES = [
         title: 'Competiție sportivă Tomești',
         date: 'Octombrie 2023',
         place: 'LOCUL I',
-        category: 'Kickboxing Senior',
+        category: 'Senior (61kg)',
         type: 'tournament'
       },
       {
@@ -625,7 +625,7 @@ export const ACTIVE_ATHLETES = [
         title: 'Competiție sportivă Lespezi',
         date: 'Aprilie 2024',
         place: 'LOCUL I',
-        category: 'Kickboxing Senior',
+        category: 'Senior (61kg)',
         type: 'tournament'
       },
       {
@@ -633,7 +633,7 @@ export const ACTIVE_ATHLETES = [
         title: 'Competiție sportivă Hârlău',
         date: 'August 2023',
         place: 'LOCUL I',
-        category: 'Kickboxing Senior',
+        category: 'Senior (61kg)',
         type: 'tournament'
       },
       {
@@ -641,15 +641,25 @@ export const ACTIVE_ATHLETES = [
         title: 'Competiție sportivă Vaslui',
         date: 'Iunie 2023',
         place: 'LOCUL I',
-        category: 'Kickboxing Senior',
+        category: 'Senior (61kg)',
         type: 'tournament'
       },
       {
-        id: 'remus-voievod',
+        id: 'remus-voievod-2023',
+        title: 'Championship Voievod - R. Moldova',
+        date: 'Noiembrie 2023',
+        place: 'Participant',
+        category: 'Semi-Pro (65kg)',
+        type: 'special',
+        isSpecial: true,
+        description: 'Două meciuri disputate la nivel Semi-Pro'
+      },
+      {
+        id: 'remus-voievod-2024',
         title: 'Championship Voievod - R. Moldova',
         date: 'Noiembrie 2024',
         place: 'Participant',
-        category: 'Semi-Pro',
+        category: 'Semi-Pro (65kg)',
         type: 'special',
         isSpecial: true,
         description: 'Două meciuri disputate la nivel Semi-Pro'

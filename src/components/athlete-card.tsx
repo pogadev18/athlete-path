@@ -92,7 +92,7 @@ export const AthleteCard: FC<AthleteCardProps> = async ({
 
         {/* Content */}
         <div
-          className={clsx('p-4 s:p-6 w-full', {
+          className={clsx('p-4 s:p-6 w-full ', {
             'w-full': isOnHero,
             'm:w-3/5': !isOnHero
           })}
@@ -153,9 +153,8 @@ export const AthleteCard: FC<AthleteCardProps> = async ({
               className={clsx(
                 '2s:w-1/2 w-full bg-primaryOrange text-white rounded-md hover:bg-orange-700 transition-colors font-medium',
                 {
-                  'opacity-30 cursor-not-allowed pointer-events-none':
-                    !campaign.isRunning || campaignState.buttonDisabled,
-                  'bg-transparet text-black hover:bg-transparent hover:underline': isOnHero
+                  'opacity-30 cursor-not-allowed pointer-events-none': campaignState.buttonDisabled,
+                  'bg-transpare text-black hover:bg-transparent hover:underline': isOnHero
                 }
               )}
             >
