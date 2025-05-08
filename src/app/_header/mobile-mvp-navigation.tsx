@@ -57,7 +57,7 @@ export const MobileMvpNavigation = () => {
                           asChild
                           className={clsx('p-0 text-black hover:text-primary', {
                             'bg-primaryOrange text-white px-4 hover:bg-primaryOrange hover:text-white hover:no-underline mt-2':
-                            link.isCTA
+                              link.isCTA
                           })}
                         >
                           <Link href={link.href || ''}>{link.title}</Link>

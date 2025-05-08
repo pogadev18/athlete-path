@@ -21,15 +21,16 @@ export async function Header() {
   return (
     <header id="top" className="z-40 sticky top-0 left-0 right-0 bg-white  py-4 transition-all duration-500 shadow-md">
       <div className="desktop-header container py-2">
-        <div className="flex w-full justify-between">
+        <div className="flex w-full gap-5 items-center relative">
+          <div>
+            {/* Desktop menu - TODO: change component name */}
+            <HeaderLinks isAuthenticated={!!user} />
+            {/* visible below 767px */}
+            <MobileMvpNavigation />
+          </div>
           <Link href="/" className="flex items-center gap-2">
             <Image src="/logo_black.svg" alt="Group Finder Logo" width={160} height={40} />
           </Link>
-
-          {/* Desktop menu - TODO: change component name */}
-          <HeaderLinks isAuthenticated={!!user} />
-          {/* visible below 767px */}
-          <MobileMvpNavigation />
         </div>
 
         {/* <div className="flex items-center justify-between gap-5">
