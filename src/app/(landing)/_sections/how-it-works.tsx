@@ -107,6 +107,7 @@ export const HowItWorksSection = () => {
           </Button>
         </StepCard>
       </div>
+      
     </SectionWrapper>
   )
 }
