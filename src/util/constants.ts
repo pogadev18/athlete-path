@@ -1,121 +1,12 @@
 import { SquarePen, Video, Brush, Users, Trophy } from 'lucide-react'
-
 import { env } from '@/env'
-import { desc } from 'drizzle-orm'
-
-// export const ACTIVE_ATHLETES = []
-
-export const ACTIVE_ATHLETES = [
-  {
-    name: 'Paul și Mircea Popoacă',
-    imageSrc: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/paul_mircea/6.jpeg`,
-    imageAlt: 'Paul și Mircea',
-    club: 'Dinamo',
-    age: '16',
-    sport: 'Tennis',
-    dream:
-      'Ne dorim să devenim „dublul de aur al României”, să participăm la un turneu Grand Slam și să ne reprezentăm țara la competiții internaționale.',
-    buttonText: 'Susține performanța lui Paul și Mircea',
-    campaign: {
-      id: 'paul-mircea',
-      amountRaised: 0,
-      isRunning: true,
-      endDate: '2025-05-18', // YYYY-MM-DD
-      objective: 'Participare turneu Republica Moldova J30 (19 Mai - 23 Mai 2025)',
-      needs: [
-        { title: 'Cazare', amount: 300 },
-        { title: 'Transport', amount: 160 },
-        { title: 'Masă', amount: 220 },
-        { title: 'Racordaj rachete', amount: 60 },
-        { title: 'Taxă înscriere turneu', amount: 130 }
-      ]
-    }
-  }
-]
-
-export const COMING_SOON_ATHLETES = [
-  // {
-  //   name: 'Paul și Mircea Popoacă',
-  //   imageSrc: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/paul_mircea/6.jpeg`,
-  //   imageAlt: 'Paul și Mircea',
-  //   club: 'Dinamo',
-  //   age: '16',
-  //   sport: 'Tennis',
-  //   dream:
-  //     'Ne dorim să devenim „dublul de aur al României”, să participăm la un turneu Grand Slam și să ne reprezentăm țara la competiții internaționale.',
-  //   buttonText: 'Susține performanța lui Paul și Mircea',
-  //   campaign: {
-  //     id: 'paul-mircea',
-  //     amountRaised: 0,
-  //     isRunning: false,
-  //     endDate: '2025-05-18', // YYYY-MM-DD
-  //     objective: 'Participare turneu Republica Moldova J30 (19 Mai - 23 Mai 2025)',
-  //     needs: [
-  //       { title: 'Cazare', amount: 300 },
-  //       { title: 'Transport', amount: 160 },
-  //       { title: 'Masă', amount: 220 },
-  //       { title: 'Racordaj rachete', amount: 60 },
-  //       { title: 'Taxă înscriere turneu', amount: 130 }
-  //     ]
-  //   }
-  // },
-  {
-    name: 'Alexandra Hudea',
-    imageSrc: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/alexandra_hudea/alexandra_hudea.png`,
-    imageAlt: 'Alexandra Hudea',
-    age: '18',
-    sport: 'Atletism',
-    specialty: '100m & 200m',
-    dream: 'Vreau să ajung la Jocurile Olimpice și să câștig o medalie.',
-    buttonText: 'Susține performanța Alexandrei',
-    campaign: {
-      id: 'alexandra-hudea',
-      amountRaised: 0,
-      isRunning: false,
-      endDate: '2025-09-16',
-      objective: 'Calificare Campionat European U20',
-      needs: [
-        { title: 'Pregătire specializată', amount: 400 },
-        { title: 'Pantofi alergare pistă', amount: 350 }
-      ]
-    }
-  }
-  // {
-  //   name: 'Pleș Maia',
-  //   imageSrc: '/ples_maia.png',
-  //   imageAlt: 'Pleș Maia',
-  //   age: '12',
-  //   sport: 'Baschet',
-  //   dream: 'Visez să reprezint România și să inspir alte generații!',
-  //   objective: 'Turneu internațional cu echipa națională.',
-  //   needs: [
-  //     { title: 'Cantonament de pregătire intensivă ', amount: 700 },
-  //     { title: 'Program nutrițional specializat', amount: 400 }
-  //   ],
-  //   amountRaised: 0,
-  //   buttonText: 'Susține performanța Maiei',
-  //   camapaignRunning: false,
-  //   campaignId: 'ples-maia'
-  // },
-  // {
-  //   name: 'Alexandru Cernea',
-  //   imageSrc: '/alexandru_cernea.png',
-  //   imageAlt: 'Alexandru Cernea',
-  //   age: '12',
-  //   sport: 'Baschet',
-  //   dream: 'Îmi doresc să joc la un nivel cât mai înalt și să mă dezvolt continuu.',
-  //   objective: 'Campionatul Balcanic',
-  //   needs: [
-  //     { title: 'Program mobilitate și agilitate', amount: 400 },
-  //     { title: 'Pregătire tehnică individuală', amount: 500 }
-  //   ],
-  //   amountRaised: 0,
-  //   buttonText: 'Susține performanța lui Alexandru',
-  //   camapaignRunning: false
-  // }
-]
 
 export const TESTIMONIALS = [
+  {
+    author: 'Alina Dițu',
+    content: `Aleg să susțin această inițiativă deoarece cred în importanța sportului și a disciplinei în educația tinerilor și înțeleg cât de mult contează susținerea financiară când vine vorba de performanță. Sper ca acest proiect să ajungă în atenția cât mai multor sponsori pentru ca tinerii să aibă șansa de a-și atinge potențialul maxim.`,
+    title: 'Susținătoare a sportivilor de pe Athlete Path'
+  },
   {
     author: 'Alex Zamfir',
     content: `Performanța, în orice domeniu, se face cu investiții majore. Când vine vorba de copii și juniori sportivi, în afara părinților nu prea mai vrea nimeni să se implice financiar, iar părinții au și ei limitele lor. Cred și sper ca această platformă să faciliteze accesul sportivilor către susținerea de care au nevoie și mai sper ca în câțiva ani această susținere, pornită aici, să dea roade.`,
@@ -186,14 +77,6 @@ export const TEAM_MEMBERS = [
       'Jurist de profesie, Ioana lucrează îndeaproape cu startup-uri europene de 8 ani, ca advisor, mentor, sau co-fondator. Pentru ea, Athlete Path e îmbinarea perfectă dintre sport, mentorat, performanță și startupuri, arii pentru care a avut mereu un interes aparte.',
     linkedInProfileUrl: 'https://www.linkedin.com/in/ioanastupariu/'
   },
-  // {
-  //   name: 'Adina Săniuță',
-  //   role: 'Advisor - Marketing & Business',
-  //   image: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/team/adina.png`,
-  //   description:
-  //     'Adina este lector universitar în domeniul managementului și marketingului. Ea are peste 15 ani de experiență în marketing, acumulată în diverse industrii, inclusiv Retail, IT&C, FMCG, Construcții și politici publice.',
-  //   linkedInProfileUrl: 'https://www.linkedin.com/in/adina-saniuta/'
-  // },
   {
     name: 'Cristian Boiangiu',
     role: 'Advisor - Partnerships',
@@ -275,21 +158,18 @@ export const FAQS_MVP = {
     },
     {
       question: 'Ce beneficii primesc ca susținător?',
-      answer: `Ca membru al Programului Fondator, vei primi:
-      • Badge special "Founding Supporter".
+      answer: `Ca susținător, vei primi:
       • Update-uri exclusive de la sportivii susținuți.
-      • Beneficii permanente pe platformă.`
-    },
-    {
-      question: 'Când se lansează platforma?',
-      answer: `Suntem entuziasmați să anunțăm că platforma Athlete Path își deschide porțile pentru prima campanie oficială în data de 8 Aprilie, 2025.`
+      • Certificat digital Athlete Path.
+      • Echipamente semntate de la sportivi (în viitor).
+      • Alte beneficii pe care urmează să le anunțăm.`
     }
   ],
   sportivi: [
     {
       question: 'Cum mă pot alătura ca sportiv?',
       answer:
-        'În această etapă, selectăm primii 15 sportivi pentru Programul Fondator. Dacă ești interesat(ă), completează <a href="https://forms.gle/AQrafQpCb5KPoSzH7" target="_blank" class="text-primaryOrange underline hover:text-orange-700">acest formular</a> (durează mai puțin de 2 minute).',
+        'Dacă ești interesat(ă), completează <a href="https://forms.gle/AQrafQpCb5KPoSzH7" target="_blank" class="text-primaryOrange underline hover:text-orange-700">acest formular</a> (durează mai puțin de 2 minute).',
       isHTML: true
     },
     {

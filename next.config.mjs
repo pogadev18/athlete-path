@@ -29,6 +29,10 @@ const nextConfig = {
       {
         protocol: 'https',
         hostname: 'assets.athletepath.pro'
+      },
+      {
+        protocol: 'https',
+        hostname: 'i.pravatar.cc'
       }
     ]
   }

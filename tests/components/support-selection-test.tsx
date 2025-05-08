@@ -4,7 +4,6 @@ import userEvent from '@testing-library/user-event'
 import { describe, expect, it, vi } from 'vitest'
 import { ReactNode } from 'react'
 
-
 // Mock the CheckoutCampaignButton component
 vi.mock('@/components/stripe/upgrade-button/checkout-campaign-button', () => ({
   CheckoutCampaignButton: ({ children, isDisabled }: { children: ReactNode; isDisabled: boolean }) => (
@@ -16,39 +15,41 @@ vi.mock('@/components/stripe/upgrade-button/checkout-campaign-button', () => ({
 
 describe('SupportSelection', () => {
   const mockAthlete = {
-    name: 'Paul și Mircea Popoacă',
-    imageSrc: '/paul_mircea.png',
-    imageAlt: 'Paul și Mircea',
-    club: 'Dinamo',
-    age: '16',
-    sport: 'Tennis',
-    dream: 'Ne dorim să jucăm la un turneu ITF, pe lună, în străinătate, pentru acumulare de experiență și puncte.',
-    buttonText: 'Susține performanța lui Paul și Mircea',
-    campaign: {
-      id: 'paul-mircea',
-      amountRaised: 0,
-      isRunning: true,
-      endDate: '2025-04-01', // YYYY-MM-DD
-      objective: 'Participarea turnee ITF',
-      needs: [
-        { title: 'Deplasare la turneu', amount: 600 },
-        { title: 'Cazare pentru turneu', amount: 1000 }
-      ]
-    }
+    id: 'paul-mircea',
+    amountRaised: 0,
+    isRunning: true,
+    endDate: '2025-05-18',
+    objective: 'Participare turneu Republica Moldova J30 (19 Mai - 23 Mai 2025)',
+    needs: [
+      { title: 'Cazare', amount: 300 },
+      { title: 'Transport', amount: 160 },
+      { title: 'Masă', amount: 220 },
+      { title: 'Racordaj rachete', amount: 60 },
+      { title: 'Taxă înscriere turneu', amount: 130 }
+    ],
+    athleteName: 'Paul și Mircea Popoacă',
+    athleteId: 'paul-mircea-popoaca',
+    athleteSport: 'Tennis',
+    athleteClub: 'Dinamo',
+    athleteAge: '16',
+    athleteImageSrc: 'https://assets.athletepath.pro/images/athletes/paul_mircea/6.jpeg',
+    athleteImageAlt: 'Paul și Mircea',
+    dream:
+      'Ne dorim să devenim „dublul de aur al României”, să participăm la un turneu Grand Slam și să ne reprezentăm țara la competiții internaționale.'
   }
 
   const mockOnBack = vi.fn()
   const mockOnContinue = vi.fn()
 
   it('starts with disabled button', () => {
-    render(<SupportSelection athlete={mockAthlete} onBack={mockOnBack} onContinue={mockOnContinue} />)
+    render(<SupportSelection campaign={mockAthlete} onBack={mockOnBack} onContinue={mockOnContinue} />)
 
     const button = screen.getByTestId('checkout-button')
     expect(button).toHaveProperty('disabled', true)
   })
 
   it('enables button when a package is selected', async () => {
-    render(<SupportSelection athlete={mockAthlete} onBack={mockOnBack} onContinue={mockOnContinue} />)
+    render(<SupportSelection campaign={mockAthlete} onBack={mockOnBack} onContinue={mockOnContinue} />)
 
     // Initially disabled
     expect(screen.getByTestId('checkout-button')).toHaveProperty('disabled', true)
@@ -64,7 +65,7 @@ describe('SupportSelection', () => {
   })
 
   it('enables button with valid custom amount', async () => {
-    render(<SupportSelection athlete={mockAthlete} onBack={mockOnBack} onContinue={mockOnContinue} />)
+    render(<SupportSelection campaign={mockAthlete} onBack={mockOnBack} onContinue={mockOnContinue} />)
 
     // Find the custom amount input and enter a value
     const input = screen.getByPlaceholderText(/ex: "12€"/i)
@@ -77,7 +78,7 @@ describe('SupportSelection', () => {
   })
 
   it('shows error for invalid amount', async () => {
-    render(<SupportSelection athlete={mockAthlete} onBack={mockOnBack} onContinue={mockOnContinue} />)
+    render(<SupportSelection campaign={mockAthlete} onBack={mockOnBack} onContinue={mockOnContinue} />)
 
     // Enter invalid amount
     const input = screen.getByPlaceholderText(/ex: "12€"/i)

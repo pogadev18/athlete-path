@@ -41,18 +41,6 @@ type StepCardProps = {
   children: React.ReactNode
 }
 
-type BenefitGroup = {
-  title: string
-  benefits: string[]
-}
-
-type BenefitsCardProps = {
-  title: string
-  groups: BenefitGroup[]
-  buttonText: string
-  iconSrc: string
-}
-
 const StepCard: FC<StepCardProps> = ({ title, subtitle, steps, iconSrc, children }) => (
   <div className="bg-white rounded-xl shadow-md p-8 hover:shadow-md transition-shadow relative overflow-hidden group">
     {/* Icon and Title */}
@@ -83,41 +71,9 @@ const StepCard: FC<StepCardProps> = ({ title, subtitle, steps, iconSrc, children
   </div>
 )
 
-const BenefitsCard: FC<BenefitsCardProps> = ({ title, groups, iconSrc }) => (
-  <div className="bg-white rounded-xl w-full m:w-[368px] shadow-md p-8 hover:shadow-md transition-shadow relative overflow-hidden group">
-    {/* Icon and Title */}
-    <div className="relative">
-      <div className="inline-flex items-center justify-center mb-6">
-        <Image src={iconSrc} alt={title} width={150} height={100} className="transition-all" />
-      </div>
-      <h3 className="mb-6">{title}</h3>
-    </div>
-
-    {/* Benefits Groups */}
-    <div className="space-y-6 mb-8">
-      {groups.map((group, index) => (
-        <div key={index}>
-          <p className="font-bold mb-2 text-left">{group.title}</p>
-          <ul className="space-y-2">
-            {group.benefits.map((benefit, i) => (
-              <li key={i} className="flex items-start gap-2">
-                <div className="flex-shrink-0 w-5 h-5 rounded-full bg-primaryOrange/10 text-primaryOrange flex items-center justify-center mt-0.5">
-                  <Star className="w-3 h-3" />
-                </div>
-                {benefit}
-              </li>
-            ))}
-          </ul>
-        </div>
-      ))}
-    </div>
-  </div>
-)
-
 export const HowItWorksSection = () => {
   return (
     <SectionWrapper
-      bgGradient
       id="howItWorks"
       title="Cum funcționează Athlete Path?"
       subtitle="Simplu, transparent și cu impact direct în dezvoltarea completă a sportivilor."
@@ -144,34 +100,14 @@ export const HowItWorksSection = () => {
           buttonText="Descoperă sportivii"
         >
           <Button className="p-0 w-full bg-white transition-colors group hover:no-underline" variant="outline">
-            <Link href="#athletes" className="w-full h-full flex items-center justify-center gap-2">
+            <Link href="/athletes" className="w-full h-full flex items-center justify-center gap-2">
               Descoperă sportivii
               <ChevronRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
             </Link>
           </Button>
         </StepCard>
       </div>
-      <div className="mt-14">
-        <h3 className="mb-6">Program Fondator - Locuri Limitate</h3>
-        <div className="flex justify-center">
-          {/* Benefits Card */}
-          <BenefitsCard
-            iconSrc={`${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/svg/icons/benefits.svg`}
-            title="Beneficii program fondator"
-            groups={[
-              {
-                title: 'Susținători (0/15):',
-                benefits: ['Badge special Founding Supporter', 'Beneficii exclusive']
-              },
-              {
-                title: 'Sportivi (2/15):',
-                benefits: ['Expunere către primii susținători', 'Suport în crearea profilului']
-              }
-            ]}
-            buttonText="Află mai multe"
-          />
-        </div>
-      </div>
+      
     </SectionWrapper>
   )
 }

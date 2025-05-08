@@ -2,7 +2,32 @@ import type { CampaignProgressData } from '@/use-cases/campaign-payments'
 
 export type CampaignState = 'active' | 'completed' | 'expired'
 
-import type { Campaing } from '@/components/support-flow/steps/athletes-grid'
+export type Need = {
+  title: string
+  amount: number
+}
+export type Campaing = {
+  id: string
+  amountRaised: number
+  isRunning: boolean
+  endDate: string
+  objective: string
+  needs: Need[]
+}
+
+export type Athlete = {
+  id: string
+  name: string
+  imageSrc: string
+  imageAlt: string
+  club?: string
+  age: string
+  sport: string
+  specialty?: string
+  dream: string
+  buttonText: string
+  campaigns: Campaing[]
+}
 
 export interface CampaignStateData {
   state: CampaignState
@@ -90,4 +115,12 @@ export const calculateDaysRemaining = (campaign: Campaing) => {
 
   // Fallback to a default value
   return 0
+}
+
+export const calculateCampaignDateNotExpired = (campaign: Campaing) => {
+  const today = new Date()
+  const endDate = new Date(campaign.endDate)
+
+  // Check if the end date is in the future
+  return endDate < today
 }

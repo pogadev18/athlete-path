@@ -7,6 +7,7 @@ type CampaignProgressProps = {
   amountRaised: number
   totalNeeded: number
   netAmountForAthlete?: number
+  averageAmountCents?: number
   showNetAmount?: boolean
   daysRemaining?: number
   supporterCount?: number
@@ -17,6 +18,7 @@ export const CampaignProgress: FC<CampaignProgressProps> = ({
   amountRaised,
   progressPercentage,
   totalNeeded,
+  averageAmountCents,
   netAmountForAthlete,
   showNetAmount = true,
   daysRemaining,
@@ -56,6 +58,11 @@ export const CampaignProgress: FC<CampaignProgressProps> = ({
       {/* Net amount - always visible */}
       {!isOnHomePage && showNetAmount && netAmountForAthlete !== undefined && (
         <div className="mt-3 text-[13px] border-t pt-2 border-gray-200">
+          <div className="flex items-center gap-1 text-gray-700 my-3">
+            <InfoIcon className="h-3.5 w-3.5" />
+            <span className="font-medium">Suma brută strânsă: {amountRaised.toLocaleString()}€</span>
+          </div>
+
           {/* Net amount with icon */}
           <div className="flex items-center gap-1 text-gray-700 mb-1">
             <InfoIcon className="h-3.5 w-3.5" />
@@ -74,10 +81,20 @@ export const CampaignProgress: FC<CampaignProgressProps> = ({
             sportivului ({totalNeeded.toLocaleString()}€).
           </p>
 
-          <div className="flex items-center gap-1 text-gray-700 my-3">
-            <InfoIcon className="h-3.5 w-3.5" />
-            <span className="font-medium">Suma brută strânsă: {amountRaised.toLocaleString()}€</span>
-          </div>
+          {averageAmountCents && (
+            <>
+              <div className="flex items-center gap-1 text-gray-700 mt-3">
+                <InfoIcon className="h-3.5 w-3.5" />
+                <span className="font-medium">
+                  Susținere medie per persoană: {(averageAmountCents / 100)?.toLocaleString()}€
+                </span>
+              </div>
+              {/* Always visible explanation */}
+              <p className="text-gray-700 ml-4">
+                Această sumă reprezintă valoarea medie a unei susțineri în această campanie.
+              </p>
+            </>
+          )}
         </div>
       )}
 

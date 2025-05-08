@@ -3,7 +3,7 @@
 import { useState } from 'react'
 import { ChevronLeft, CreditCard, User } from 'lucide-react'
 import { Button } from '@/components/ui/button'
-import type { Athlete } from './athletes-grid'
+import type { Athlete } from '@/util/campaign/campaign-utils'
 import type { SupportOption } from '../components/support-option-card'
 import { cn } from '@/lib/utils'
 import { captureEvent } from '@/lib/posthog'

@@ -33,12 +33,12 @@ const RoadmapCard: React.FC<RoadmapItem> = ({ period, title, features, icon: Ico
     {/* Content */}
     <div className="flex-1 bg-white rounded-xl p-6 shadow-sm relative">
       <div>
-        <h3 className=" text-left mb-4">{title}</h3>
         {status === 'current' && (
-          <div className="absolute top-5 right-5 border border-primaryOrange rounded-full p-2 w-[120px] text-sm">
+          <div className="static 2s:absolute top-5 right-5 border border-primaryOrange rounded-full p-2 w-[120px] text-sm">
             În desfășurare
           </div>
         )}
+        <h3 className=" text-left mb-4">{title}</h3>
       </div>
       <ul className="space-y-3">
         {features.map((feature, index) => (
@@ -125,7 +125,7 @@ export const RoadMap = () => {
           variant="link"
           className="bg-primaryOrange hover:bg-orange-700 text-white rounded-lg transition-colors font-medium hover:no-underline"
         >
-          <Link href="/#athletes">Susține un sportiv</Link>
+          <Link href="/athletes">Susține un sportiv</Link>
         </Button>
       </div>
     </SectionWrapper>

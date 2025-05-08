@@ -60,13 +60,14 @@ export async function getCampaignStats(campaignId: string) {
   const result = await database
     .select({
       totalAmountCents: sql`SUM(${campaignPayments.amountCents})`,
-      supporterCount: sql`COUNT(DISTINCT ${campaignPayments.customerEmail})`
+      supporterCount: sql`COUNT(DISTINCT ${campaignPayments.customerEmail})`,
+      averageAmountCents: sql`ROUND(AVG(${campaignPayments.amountCents}))`
     })
     .from(campaignPayments)
     .where(eq(campaignPayments.campaignId, campaignId))
     .groupBy(campaignPayments.campaignId)
 
-  return result[0] || { totalAmountCents: 0, supporterCount: 0 }
+  return result[0] || { totalAmountCents: 0, supporterCount: 0, averageAmountCents: 0 }
 }
 
 /**

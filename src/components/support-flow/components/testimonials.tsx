@@ -4,6 +4,7 @@ import React, { useState } from 'react'
 import { Quote, ChevronLeft, ChevronRight } from 'lucide-react'
 
 import { TESTIMONIALS } from '@/util/constants'
+import { SectionWrapper } from '@/app/(landing)/_sections/section-wrapper'
 
 export const Testimonials = () => {
   const [activeIndex, setActiveIndex] = useState(0)
@@ -52,9 +53,7 @@ export const Testimonials = () => {
   const visibleSlides = getVisibleSlides()
 
   return (
-    <div className="py-8 px-4">
-      <h3>Ce spune lumea</h3>
-
+    <SectionWrapper id="testimonials" title="Ce spun alții despre noi">
       {/* Slider container */}
       <div className="relative m:w-full mx-auto">
         {/* Testimonials container */}
@@ -149,6 +148,6 @@ export const Testimonials = () => {
           ))}
         </div>
       </div>
-    </div>
+    </SectionWrapper>
   )
 }

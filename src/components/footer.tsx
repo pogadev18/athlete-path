@@ -1,4 +1,4 @@
-import { Linkedin, InstagramIcon } from 'lucide-react'
+import { Linkedin, InstagramIcon, YoutubeIcon } from 'lucide-react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { SubstackSubscribe } from './substack-subscribe'
@@ -42,6 +42,14 @@ export const Footer = () => {
                 className="text-gray-300 hover:text-white transition-colors"
               >
                 <InstagramIcon className="w-5 h-5" />
+              </a>
+              <a
+                href="https://youtube.com/@athletepathpro"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-gray-300 hover:text-white transition-colors"
+              >
+                <YoutubeIcon className="w-5 h-5 " />
               </a>
             </div>
             <a

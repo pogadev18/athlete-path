@@ -1,11 +1,9 @@
 'use client'
 
 import { useState } from 'react'
-import Image from 'next/image'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
-import { CampaignDream, CampaignHeader, CampaignProgress, CampaignObjective } from '@/components/campaign'
-import type { Athlete } from '@/components/support-flow/steps/athletes-grid'
+import { CampaignProgress, CampaignObjective } from '@/components/campaign'
 
 import { captureEvent } from '@/lib/posthog'
 import { getCampaignState } from '@/util/campaign/campaign-utils'
@@ -17,16 +15,29 @@ import type { SupportOption } from '@/components/support-flow/components/support
 
 import { SupportSelection } from '@/components/support-flow/steps/support-selection'
 import type { CampaignProgressData } from '@/use-cases/campaign-payments'
+import type { Campaing } from '@/util/campaign/campaign-utils'
+
+export type AthleteInfo = {
+  athleteName: string
+  athleteId: string
+  athleteSport: string
+  athleteClub: string
+  athleteAge: string
+  athleteImageSrc: string
+  athleteImageAlt: string
+  objective: string
+  dream: string
+} & Campaing
 
 type HeroCampaignProps = {
-  athlete: Athlete
+  campaign: AthleteInfo
   totalNeeded: number
   campaignProgressData: CampaignProgressData | null
   daysRemaining: number
 }
 
 export type SelectedAthlete = {
-  athlete: Athlete
+  athlete: AthleteInfo
   step: number
   selectedSupport?: {
     option: SupportOption | null
@@ -36,12 +47,12 @@ export type SelectedAthlete = {
 }
 
 export const HeroCampaign: React.FC<HeroCampaignProps> = ({
-  athlete,
+  campaign,
   totalNeeded,
   campaignProgressData,
   daysRemaining
 }) => {
-  const { name, age, sport, dream, campaign, imageSrc } = athlete
+  const { objective } = campaign
   const [selectedAthlete, setSelectedAthlete] = useState<SelectedAthlete | null>(null)
 
   // Determine campaign state
@@ -54,7 +65,7 @@ export const HeroCampaign: React.FC<HeroCampaignProps> = ({
       case 1:
         return (
           <SupportSelection
-            athlete={selectedAthlete.athlete}
+            campaign={selectedAthlete.athlete} // this has all the campaign info
             onBack={() => setSelectedAthlete(null)}
             onContinue={(option, amount) =>
               setSelectedAthlete((prev) => (prev ? { ...prev, step: 2, selectedSupport: { option, amount } } : null))
@@ -64,7 +75,7 @@ export const HeroCampaign: React.FC<HeroCampaignProps> = ({
     }
   }
 
-  const onAthleteSelect = async (athlete: Athlete) => {
+  const onAthleteSelect = async (athlete: AthleteInfo) => {
     if (campaignState.buttonDisabled) return
 
     setSelectedAthlete({ athlete, step: 1 })
@@ -72,7 +83,7 @@ export const HeroCampaign: React.FC<HeroCampaignProps> = ({
     await captureEvent('support_started', {
       actionType: 'click',
       component: 'support_flow',
-      athleteName: athlete.name,
+      athleteName: athlete.athleteName,
       step: 1,
       description: 'User selected an athlete to support and can now see the payment options'
     })
@@ -84,6 +95,7 @@ export const HeroCampaign: React.FC<HeroCampaignProps> = ({
         <CampaignProgress
           progressPercentage={0}
           amountRaised={0}
+          averageAmountCents={0}
           totalNeeded={totalNeeded}
           daysRemaining={daysRemaining}
           supporterCount={0}
@@ -98,6 +110,7 @@ export const HeroCampaign: React.FC<HeroCampaignProps> = ({
       <CampaignProgress
         progressPercentage={progressPercentage || 0}
         amountRaised={amountRaised || 0}
+        averageAmountCents={campaignProgressData.averageAmountCents}
         totalNeeded={totalNeeded}
         netAmountForAthlete={netAmountForAthlete}
         daysRemaining={daysRemaining}
@@ -132,7 +145,7 @@ export const HeroCampaign: React.FC<HeroCampaignProps> = ({
 
       <Card className="w-full border-0 shadow-md overflow-hidden">
         <CardContent className="p-0">
-          <div className="grid grid-cols-1 m:grid-cols-2 gap-6">
+          <div className="grid grid-cols-1">
             {/* Campaign status overlay for completed/expired campaigns */}
             {!campaignState.isActive && (
               <div className="absolute top-0 left-0 m-4 z-10">
@@ -156,35 +169,12 @@ export const HeroCampaign: React.FC<HeroCampaignProps> = ({
               </div>
             )}
 
-            {/* Left side - Athlete Image */}
-            <div className="relative w-full h-[400px] m:h-full overflow-hidden">
-              {/* Apply overlay filter for expired campaigns */}
-              {campaignState.isExpired && (
-                <div className="absolute inset-0 bg-gray-900 bg-opacity-50 z-10 flex flex-col items-center justify-center">
-                  <XCircleIcon className="h-16 w-16 text-white mb-2" />
-                  <p className="text-white text-xl font-semibold">Campanie încheiată</p>
-                  <p className="text-white text-center max-w-xs">Timpul alocat campaniei s-a încheiat</p>
-                </div>
-              )}
-              <Image
-                src={imageSrc}
-                alt={name}
-                fill
-                className={`object-cover ${campaignState.isExpired ? 'filter grayscale' : ''}`}
-                priority
-              />
-            </div>
-
             {/* Right side - Athlete Info */}
             <div className="p-6 flex flex-col justify-center">
               <div className="space-y-6">
-                <CampaignHeader name={name} age={age} sport={sport} />
-                <CampaignDream dream={dream} />
-                <hr />
-
                 {/* Objective section */}
                 <div className="mb-10">
-                  <CampaignObjective objective={campaign.objective} />
+                  <CampaignObjective objective={objective} />
                 </div>
 
                 {renderCampaignProgress()}
@@ -196,13 +186,13 @@ export const HeroCampaign: React.FC<HeroCampaignProps> = ({
                   </p>
                 ) : campaignState.isExpired ? (
                   <p className="text-center p-3 border-2 border-red-600 text-red-600 rounded-md">
-                    Campanie încheiată. Obiectiv neatins.
+                    Obiectiv neatins - timpul a expirat.
                   </p>
                 ) : (
                   <Button
                     disabled={campaignState.buttonDisabled}
-                    className="w-full bg-primaryOrange text-white rounded-lg hover:bg-orange-700 transition-colors font-medium"
-                    onClick={() => onAthleteSelect(athlete)}
+                    className=" bg-primaryOrange text-white rounded-lg hover:bg-orange-700 transition-colors font-medium"
+                    onClick={() => onAthleteSelect(campaign)}
                   >
                     Susține acum
                   </Button>

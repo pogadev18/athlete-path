@@ -3,12 +3,11 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { Card } from '@/components/ui/card'
 
 interface CampaignTabsProps {
-  campaignId: string
   defaultTab?: string
   children: React.ReactNode
 }
 
-export const CampaignTabs: React.FC<CampaignTabsProps> = ({ campaignId, defaultTab = 'story', children }) => {
+export const GeneralInfoTabs: React.FC<CampaignTabsProps> = ({ defaultTab = 'story', children }) => {
   return (
     <Card className="w-full border-0 shadow-sm mt-8">
       <Tabs defaultValue={defaultTab} className="w-full">
@@ -24,12 +23,6 @@ export const CampaignTabs: React.FC<CampaignTabsProps> = ({ campaignId, defaultT
             className="m:text-lg w-full justify-start m:justify-center py-2 m:py-4 px-6 data-[state=active]:border-b-2 data-[state=active]:border-primaryOrange rounded-none"
           >
             Realizări
-          </TabsTrigger>
-          <TabsTrigger
-            value="costs"
-            className="m:text-lg w-full justify-start m:justify-center py-2 m:py-4 px-6 data-[state=active]:border-b-2 data-[state=active]:border-primaryOrange rounded-none"
-          >
-            Costuri pentru performanță
           </TabsTrigger>
 
           <TabsTrigger
@@ -54,12 +47,6 @@ export const StoryTab: React.FC<{ children: React.ReactNode }> = ({ children }) 
 
 export const AchievementsTab: React.FC<{ children: React.ReactNode }> = ({ children }) => (
   <TabsContent value="achievements" className="pt-6">
-    {children}
-  </TabsContent>
-)
-
-export const CostsTab: React.FC<{ children: React.ReactNode }> = ({ children }) => (
-  <TabsContent value="costs" className="pt-6">
     {children}
   </TabsContent>
 )
