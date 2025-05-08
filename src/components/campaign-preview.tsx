@@ -34,7 +34,7 @@ export const CampaignPreview: FC<CampaignPreviewProps> = async ({
   const campaignProgressData = campaignProgressFromDB[0]
   const daysRemaining = calculateDaysRemaining(campaign)
   const campaignState = getCampaignState(campaignProgressData, daysRemaining)
-  console.log('Campaign State:', campaignState)
+
   return (
     <div
       className={clsx('bg-white rounded-md overflow-hidden', {

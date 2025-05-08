@@ -434,6 +434,8 @@ export const ACTIVE_ATHLETES = [
       }
     ],
     campaigns: [
+      // insert new campaings on top, always
+      // we check  like this if the campaing is expired: const isCampaignExpired = calculateCampaignDateNotExpired(athlete.campaigns[0])
       {
         id: 'paul-mircea',
         amountRaised: 0,

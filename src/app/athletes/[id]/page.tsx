@@ -60,7 +60,7 @@ export default async function AthletePage(props: { params: { id: string } }) {
 
   const athleteStory = athleteStories[athlete.id as keyof typeof athleteStories]
   const runningCampaigns = athlete.campaigns.filter((campaign: Campaing) => campaign.isRunning)
-  const isCampaignExpired = calculateCampaignDateNotExpired(runningCampaigns[0])
+  const isCampaignExpired = calculateCampaignDateNotExpired(athlete.campaigns[0])
 
   return (
     <div className="container py-10 m:max-w-[1000px] m-auto">

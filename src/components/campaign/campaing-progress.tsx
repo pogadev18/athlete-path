@@ -25,8 +25,6 @@ export const CampaignProgress: FC<CampaignProgressProps> = ({
   supporterCount,
   isOnHomePage
 }) => {
-  console.log('averageAmountCents', averageAmountCents)
-
   // Ensure percentage is between 0-100
   const boundedProgress = Math.min(Math.max(progressPercentage, 0), 100)
 
