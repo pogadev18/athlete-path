@@ -70,10 +70,7 @@ export const CampaignPreview: FC<CampaignPreviewProps> = async ({
 
           {campaignState.isActive && (
             <Badge variant="default" className="gap-1">
-              <div className="flex items-center gap-1">
-                <XCircleIcon className="h-3 w-3" />
-                Campanie activă
-              </div>
+              <div className="flex items-center gap-1">Campanie activă</div>
             </Badge>
           )}
         </div>
