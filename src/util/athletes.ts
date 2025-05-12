@@ -442,7 +442,7 @@ export const ACTIVE_ATHLETES = [
         isRunning: true,
         createdAt: '2024-04-08',
         endDate: '2025-05-18', // YYYY-MM-DD
-        objective: 'Particiare turneu Republica Moldova J30 (19 Mai - 23 Mai 2025)',
+        objective: 'Participare turneu Republica Moldova J30 (19 Mai - 23 Mai 2025)',
         needs: [
           { title: 'Cazare', amount: 300 },
           { title: 'Transport', amount: 160 },
