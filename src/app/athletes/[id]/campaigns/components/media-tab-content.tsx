@@ -21,7 +21,6 @@ export const MediaTabContent: React.FC<MediaTabContentProps> = ({ athleteId }) =
   return (
     <div>
       <h3 className="mb-2">Media</h3>
-      <p className="mb-2">Imagini și videoclipuri din activitatea sportivă {name ? `a lui ${name}` : ''}.</p>
 
       <p className="mb-2">
         Pe lângă conținutul de aici, poți vedea extra imagini și filmulețe pe pagina de Instagram&nbsp;

@@ -121,7 +121,7 @@ interface CampaignStoryContentProps {
 
 export const CampaignStoryContent = ({ athleteStory }: CampaignStoryContentProps) => {
   if (!athleteStory) {
-    return <div className="text-center">Nu există detalii despre această campanie.</div>
+    return <div className="text-center">În curând poți citi povestea atletului.</div>
   }
   return (
     <div className="space-y-6">

@@ -118,6 +118,8 @@ export const calculateDaysRemaining = (campaign: Campaing) => {
 }
 
 export const calculateCampaignDateNotExpired = (campaign: Campaing) => {
+  if (!campaign) return null
+
   const today = new Date()
   const endDate = new Date(campaign.endDate)
 

@@ -807,6 +807,199 @@ export const ACTIVE_ATHLETES = [
         }
       ]
     }
+  },
+  {
+    id: 'bianca-bordeianu',
+    name: 'Bianca Bordeianu',
+    imageSrc: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/bianca_bordeianu/2.jpeg`,
+    imageAlt: 'Bianca Bordeianu',
+    club: 'Tornado Fight Gym',
+    age: '17',
+    sport: 'Kickboxing',
+    dream:
+      'Motivația mea cea mai mare este să îmi dovedesc mie că pot ajunge unde îmi doresc. Îmi doresc să arăt lumii care mă subestimează că eu voi reuși să am o carieră în acest sport deși ei nu cred în mine. ',
+    buttonText: 'Susține performanța Biancăi',
+    // Sport-specific data for achievements tab
+    sportInfo: {
+      type: 'kickboxing',
+      rankingCategories: [],
+      achievementTypes: [
+        { id: 'all', name: 'Toate' },
+        { id: 'tournament', name: 'Competiții' },
+        { id: 'special', name: 'Realizări speciale' }
+      ]
+    },
+    // Achievements data for kickboxing
+    achievements: [
+      {
+        id: 'remus-prietenie-2024',
+        title: 'Cupa prieteniei',
+        date: 'Martie 2024',
+        place: 'LOCUL I',
+        category: 'Senior (61kg)',
+        type: 'tournament'
+      },
+      {
+        id: 'remus-stefan-cel-mare-2024',
+        title: 'Cupa Ștefan Cel Mare',
+        date: 'Mai 2024',
+        place: 'LOCUL I',
+        category: 'Senior (61kg)',
+        type: 'tournament'
+      },
+      {
+        id: 'remus-vikingi-2024',
+        title: 'Cupa Vikingilor Pașcani',
+        date: 'Iulie 2024',
+        place: 'LOCUL I',
+        category: 'Senior (61kg)',
+        type: 'tournament'
+      },
+      {
+        id: 'remus-tomesti-2024',
+        title: 'Competiție sportivă Tomești',
+        date: 'Septembrie 2024',
+        place: 'LOCUL I',
+        category: 'Senior (61kg)',
+        type: 'tournament'
+      },
+      {
+        id: 'remus-tomesti-2023',
+        title: 'Competiție sportivă Tomești',
+        date: 'Octombrie 2023',
+        place: 'LOCUL I',
+        category: 'Senior (61kg)',
+        type: 'tournament'
+      },
+      {
+        id: 'remus-lespezi-2024',
+        title: 'Competiție sportivă Lespezi',
+        date: 'Aprilie 2024',
+        place: 'LOCUL I',
+        category: 'Senior (61kg)',
+        type: 'tournament'
+      },
+      {
+        id: 'remus-harlau-2023',
+        title: 'Competiție sportivă Hârlău',
+        date: 'August 2023',
+        place: 'LOCUL I',
+        category: 'Senior (61kg)',
+        type: 'tournament'
+      },
+      {
+        id: 'remus-vaslui-2023',
+        title: 'Competiție sportivă Vaslui',
+        date: 'Iunie 2023',
+        place: 'LOCUL I',
+        category: 'Senior (61kg)',
+        type: 'tournament'
+      },
+      {
+        id: 'remus-voievod-2023',
+        title: 'Championship Voievod - R. Moldova',
+        date: 'Noiembrie 2023',
+        place: 'Participant',
+        category: 'Semi-Pro (65kg)',
+        type: 'special',
+        isSpecial: true,
+        description: 'Două meciuri disputate la nivel Semi-Pro'
+      },
+      {
+        id: 'remus-voievod-2024',
+        title: 'Championship Voievod - R. Moldova',
+        date: 'Noiembrie 2024',
+        place: 'Participant',
+        category: 'Semi-Pro (65kg)',
+        type: 'special',
+        isSpecial: true,
+        description: 'Două meciuri disputate la nivel Semi-Pro'
+      }
+    ],
+    campaigns: [],
+    media: {
+      photos: [
+        {
+          id: 'bb-1',
+          type: 'image',
+          src: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/bianca_bordeianu/1.jpeg`,
+          thumbnail: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/bianca_bordeianu/1.jpeg`,
+          alt: 'Bianca în ring'
+        },
+        {
+          id: 'bb-2',
+          type: 'image',
+          src: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/bianca_bordeianu/2.jpeg`,
+          thumbnail: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/bianca_bordeianu/2.jpeg`,
+          alt: 'Bianca în ring'
+        },
+        {
+          id: 'bb-3',
+          type: 'image',
+          src: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/bianca_bordeianu/3.jpeg`,
+          thumbnail: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/bianca_bordeianu/3.jpeg`,
+          alt: 'Bianca în ring'
+        },
+        {
+          id: 'bb-4',
+          type: 'image',
+          src: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/bianca_bordeianu/4.jpeg`,
+          thumbnail: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/bianca_bordeianu/4.jpeg`,
+          alt: 'Bianca în ring'
+        },
+        {
+          id: 'bb-5',
+          type: 'image',
+          src: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/bianca_bordeianu/5.jpeg`,
+          thumbnail: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/bianca_bordeianu/5.jpeg`,
+          alt: 'Bianca în ring'
+        },
+        {
+          id: 'bb-6',
+          type: 'image',
+          src: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/bianca_bordeianu/6.jpeg`,
+          thumbnail: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/bianca_bordeianu/6.jpeg`,
+          alt: 'Bianca în ring'
+        },
+        {
+          id: 'bb-7',
+          type: 'image',
+          src: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/bianca_bordeianu/7.jpeg`,
+          thumbnail: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/bianca_bordeianu/7.jpeg`,
+          alt: 'Bianca în ring'
+        }
+      ],
+      videos: [
+        {
+          id: 'bbv-1',
+          type: 'video',
+          src: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/videos/bianca_bordeianu/1.mp4`,
+          thumbnail: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/bianca_bordeianu/1.jpeg`,
+          alt: 'Moment din antrenament'
+        },
+        {
+          id: 'bbv-2',
+          type: 'video',
+          src: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/videos/bianca_bordeianu/2.mp4`,
+          thumbnail: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/bianca_bordeianu/1.jpeg`,
+          alt: 'Moment din antrenament'
+        },
+        {
+          id: 'bbv-3',
+          type: 'video',
+          src: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/videos/bianca_bordeianu/3.mp4`,
+          thumbnail: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/bianca_bordeianu/1.jpeg`,
+          alt: 'Moment din antrenament'
+        },
+        {
+          id: 'bbv-4',
+          type: 'video',
+          src: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/videos/bianca_bordeianu/4.mp4`,
+          thumbnail: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/bianca_bordeianu/1.jpeg`,
+          alt: 'Moment din antrenament'
+        }
+      ]
+    }
   }
 ]
 
