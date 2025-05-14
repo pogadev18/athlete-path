@@ -22,6 +22,7 @@ const campaignSchema = z
       ])
       .optional(),
     athleteName: z.string(),
+    athleteSport: z.string(),
     athleteId: z.string(),
     customAmount: z.string().optional(),
     campaignId: z.string()
@@ -40,7 +41,7 @@ const campaignSchema = z
 export const generateStripeActionForCampaign = unauthenticatedAction
   .createServerAction()
   .input(campaignSchema)
-  .handler(async ({ input: { priceId, athleteName, customAmount, campaignId, athleteId } }) => {
+  .handler(async ({ input: { priceId, athleteName, athleteSport, customAmount, campaignId, athleteId } }) => {
     console.log('🔍 Server Action Started:', { priceId, athleteName, customAmount })
     if (!athleteName) {
       console.error('❌ Missing athlete name')
@@ -130,6 +131,7 @@ export const generateStripeActionForCampaign = unauthenticatedAction
       const baseSuccessUrl = `${env.HOST_NAME}/success?payment_success=true`
       const successUrlParams = new URLSearchParams()
       successUrlParams.append('athleteName', athleteName)
+      successUrlParams.append('athleteSport', athleteSport)
       const successUrl = `${baseSuccessUrl}&${successUrlParams.toString()}`
 
       const sessionConfig = {

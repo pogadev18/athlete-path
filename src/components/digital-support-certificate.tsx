@@ -34,6 +34,7 @@ export const CanvasCertificate = ({
   initialSupporterName = '',
   numberOfAthletes = 1,
   athleteName = 'Mircea Popoacă',
+  athleteSport = '',
   supportDate = new Date().toLocaleDateString('ro-RO'),
   certificateId = 'AP-' + Math.floor(100000 + Math.random() * 900000)
 }) => {
@@ -376,7 +377,9 @@ export const CanvasCertificate = ({
                 <h3 className="">Acest certificat atestă că</h3>
                 <h3 className="font-bold text-primaryOrange mb-4">{supporterName || '...............'}</h3>
                 <h3>{`a contribuit la susținerea ${numberOfAthletes === 2 ? 'sportivilor' : 'sportivului'}`}</h3>
-                <h3 className="font-bold text-primaryOrange mb-4">{athleteName}</h3>
+                <h3 className="font-bold text-primaryOrange mb-4">
+                  {athleteName} ({athleteSport})
+                </h3>
                 <p className="my-2">
                   Felicitări pentru susținerea sportului românesc! Acest certificat reprezintă recunoștința noastră
                   pentru contribuția dumneavoastră la construirea unui ecosistem sportiv transparent în România.

@@ -8,7 +8,7 @@ import { ChevronRight } from 'lucide-react'
 import { applicationName } from '@/app-config'
 import { ACTIVE_ATHLETES } from '@/util/athletes'
 import { Button } from '@/components/ui/button'
-import { PAUL_MIRCEA_STORY, REMUS_DAICU_STORY } from '@/util/athletes'
+import { PAUL_MIRCEA_STORY, REMUS_DAICU_STORY, BIANCA_BORDEIAU_STORY } from '@/util/athletes'
 
 import { redirect } from 'next/navigation'
 import { AchievementsTab, GeneralInfoTabs, MediaTab, StoryTab } from './components/general-info-tabs'
@@ -19,7 +19,8 @@ import { type Campaing, type Athlete, calculateCampaignDateNotExpired } from '@/
 
 const athleteStories = {
   'paul-mircea-popoaca': PAUL_MIRCEA_STORY,
-  'remus-daicu-florin': REMUS_DAICU_STORY
+  'remus-daicu-florin': REMUS_DAICU_STORY,
+  'bianca-bordeianu': BIANCA_BORDEIAU_STORY
 }
 
 const getMockAthlete = (id: string): Athlete => {
@@ -40,16 +41,6 @@ export async function generateMetadata({ params }: { params: { id: string } }): 
     description: `Atlet ${campaignAthlete.name} - ${campaignAthlete.dream}`
   }
 }
-
-/*
-  TODO:
-  - add a page where you list all the campaings that have expired (with success or not)
-  - only one campaign can be active at a time
-  - add multiple atheltes with multiple campaigns and test
-
-  - daca exista o campanie in derulare (doar una poate sa fie), afiseaza preview-ul campaniei
-  - daca nu exista campanie in derulare, afiseaza un mesaj ca nu exista campanii in derulare
-*/
 
 export default async function AthletePage(props: { params: { id: string } }) {
   const athlete = getMockAthlete(props.params.id)

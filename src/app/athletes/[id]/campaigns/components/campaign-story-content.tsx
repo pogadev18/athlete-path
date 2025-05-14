@@ -138,14 +138,8 @@ export const CampaignStoryContent = ({ athleteStory }: CampaignStoryContentProps
 
       <div className="bg-orange-50/50 p-6 rounded-md border border-primaryOrange mt-8">
         <SectionHeader>Susținerea ta poate face diferența</SectionHeader>
-        <p>
-          {athleteStory.name} {athleteStory.name.includes(' și ') ? 'sunt' : 'este'}{' '}
-          {athleteStory.name.includes(' și ') ? 'sportivi talentați' : 'un sportiv talentat'},
-          {athleteStory.name.includes(' și ') ? ' hotărâți' : ' hotărât'} și
-          {athleteStory.name.includes(' și ') ? ' ambițioși' : ' ambițios'}, însă drumul către performanță necesită
-          resurse constante.
-        </p>
-        <p className="my-6">
+
+        <p className="mb-6">
           Rămâi conectat cu povestea și progresul {athleteStory.name.includes(' și ') ? 'lor' : 'lui/ei'}. Abonează-te
           la newsletter-ul nostru pentru a fi la curent cu noutățile și pentru a{' '}
           {athleteStory.name.includes(' și ') ? '-i' : '-l/o'} susține în drumul{' '}

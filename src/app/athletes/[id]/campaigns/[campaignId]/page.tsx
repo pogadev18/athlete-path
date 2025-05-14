@@ -12,6 +12,8 @@ import { Button } from '@/components/ui/button'
 
 import { CampaignCostsContent } from '../components/campaign-costs-content'
 
+import { formatRomanianDate } from '@/lib/utils'
+
 const getMockCampaignData = (campaignId: string) => {
   // Look through all athletes to find matching campaign
   for (const athlete of ACTIVE_ATHLETES) {
@@ -72,6 +74,9 @@ export default async function CampaignPage(props: { params: { campaignId: string
   // Calculate days remaining for this campaign
   const daysRemaining = calculateDaysRemaining(campaign)
 
+  const formattedStartDate = formatRomanianDate(campaign.createdAt)
+  const formattedEndDate = formatRomanianDate(campaign.endDate)
+
   return (
     <div className="container py-10 m:max-w-[1000px] mx-auto">
       <Button
@@ -84,8 +89,11 @@ export default async function CampaignPage(props: { params: { campaignId: string
         </Link>
       </Button>
       <h2 className="mb-2"> {campaign.objective}</h2>
-      <h3 className="mb-6">Campanie {campaign.athleteName}</h3>
-
+      <h3 className="mb-2">Campanie {campaign.athleteName}</h3>
+      <div className="mb-6 flex flex-col gap-2  p-4 text-gray-600 m:w-[400px] rounded-md shadow-md">
+        <p>Creată în data de {formattedStartDate}</p>
+        <p>Se va finaliza în data de {formattedEndDate}</p>
+      </div>
       <HeroCampaign
         campaign={campaign} // athlete and campaing info in the same object
         totalNeeded={totalNeeded}

@@ -238,6 +238,124 @@ export const REMUS_DAICU_STORY: AthleteStoryData = {
   ]
 }
 
+export const BIANCA_BORDEIAU_STORY: AthleteStoryData = {
+  id: 'bianca-bordeianu',
+  name: 'Bianca Bordeianu',
+  title: 'Nimic nu e imposibil dacă ai curajul să lupți',
+  sections: [
+    {
+      title: 'Primul meci – o lecție de curaj',
+      content: [
+        {
+          type: 'quote',
+          text: 'Aș dori să le arăt tuturor primul meu meci, deoarece nimeni nu știe cât curaj și câte emoții am avut eu în acel moment. Atunci am realizat că acolo e locul meu și că asta îmi doresc să fac pe viitor.',
+          author: 'Bianca'
+        },
+        {
+          type: 'paragraph',
+          text: 'La doar 17 ani, Bianca practică kickboxing de peste patru ani și jumătate. În primul ei meci a descoperit nu doar sportul, ci și cine este ea cu adevărat – o luptătoare autentică, determinată și curajoasă.'
+        },
+        {
+          type: 'divider'
+        }
+      ]
+    },
+    {
+      title: 'Realitatea vieții de sportiv',
+      content: [
+        {
+          type: 'paragraph',
+          text: 'În fiecare zi, Bianca face sacrificii mari pentru visul său:'
+        },
+        {
+          type: 'quote',
+          text: 'Deși pare simplu, viața de atlet implică disciplină, sacrificii, oboseală, muncă și dedicare.',
+          author: 'Bianca'
+        },
+        {
+          type: 'highlight',
+          text: 'Ea a înțeles că drumul către succes înseamnă să renunți la multe dintre lucrurile simple ale vieții adolescente, dar vede aceste alegeri ca fiind firești pentru cineva care vrea cu adevărat să reușească.'
+        }
+      ]
+    },
+    {
+      title: 'Curajul în fața obstacolelor',
+      content: [
+        {
+          type: 'paragraph',
+          text: 'Kickboxing-ul nu i-a oferit Biancăi doar victorii sportive, ci lecții fundamentale despre viață și perseverență:'
+        },
+        {
+          type: 'quote',
+          text: 'Cea mai frumoasă lecție din kickboxing a fost că nimic nu este imposibil dacă ai curajul să lupți și să crezi în tine.',
+          author: 'Bianca'
+        },
+        {
+          type: 'paragraph',
+          text: 'Când obstacolele par prea mari, Bianca știe că singura soluție este să lupte mai departe:'
+        },
+        {
+          type: 'quote',
+          text: 'Le-aș spune tuturor că și eu am simțit că e prea greu, dar am continuat să lupt. Oricine poate trece peste obstacole dacă nu renunță.',
+          author: 'Bianca'
+        },
+        {
+          type: 'divider'
+        }
+      ]
+    },
+    {
+      title: 'Comunitatea care schimbă totul',
+      content: [
+        {
+          type: 'paragraph',
+          text: 'Bianca știe că având oameni care cred în tine, fiecare pas devine mai ușor:'
+        },
+        {
+          type: 'quote',
+          text: 'Dacă aș fi avut mereu alături oameni care să mă susțină și să mă încurajeze, drumul meu ar fi fost foarte diferit. Aș simți că nu sunt singură în momentele grele.',
+          author: 'Bianca'
+        },
+        {
+          type: 'paragraph',
+          text: 'Ea își dorește să-i implice pe susținători prin postări autentice din antrenamente, competiții și momente importante din viața sa.'
+        }
+      ]
+    },
+    {
+      title: 'Inspirație și curaj',
+      content: [
+        {
+          type: 'paragraph',
+          text: 'Dincolo de orice victorie personală, Bianca își dorește să lase ceva valoros în urma ei:'
+        },
+        {
+          type: 'quote',
+          text: 'Îmi doresc cel mai mult să las în urmă curajul de a lupta pentru visurile tale, indiferent cât de imposibile par.',
+          author: 'Bianca'
+        }
+      ]
+    },
+    {
+      title: 'Susține-o pe Bianca în drumul spre visul său',
+      content: [
+        {
+          type: 'paragraph',
+          text: 'Astăzi, Bianca are nevoie de sprijinul tău pentru a merge la următorul nivel. Susținerea ta o poate ajuta să participe la următoarele competiții importante și să-și îndeplinească visul.'
+        },
+        {
+          type: 'paragraph',
+          text: 'Contribuie la campania Biancăi printr-o și fii parte din povestea ei. Fii parte din călătoria ei spre curaj, perseverență și împlinire.'
+        },
+        {
+          type: 'paragraph',
+          text: 'Împreună putem demonstra că nimic nu e imposibil atunci când ai curaj și susținere!'
+        }
+      ]
+    }
+  ]
+}
+
 export const ACTIVE_ATHLETES = [
   {
     id: 'paul-mircea-popoaca',
@@ -440,7 +558,7 @@ export const ACTIVE_ATHLETES = [
         id: 'paul-mircea',
         amountRaised: 0,
         isRunning: true,
-        createdAt: '2024-04-08',
+        createdAt: '2025-04-08',
         endDate: '2025-05-18', // YYYY-MM-DD
         objective: 'Participare turneu Republica Moldova J30 (19 Mai - 23 Mai 2025)',
         needs: [
@@ -672,7 +790,7 @@ export const ACTIVE_ATHLETES = [
         id: 'remus-florin-c-1',
         amountRaised: 0,
         isRunning: true,
-        createdAt: '2024-05-07',
+        createdAt: '2025-05-07',
         endDate: '2025-06-08', // YYYY-MM-DD
         objective: 'Sprijin pentru antrenamente, echipament și pregătire mentală',
         needs: [
@@ -823,100 +941,106 @@ export const ACTIVE_ATHLETES = [
     sportInfo: {
       type: 'kickboxing',
       rankingCategories: [],
-      achievementTypes: [
-        { id: 'all', name: 'Toate' },
-        { id: 'tournament', name: 'Competiții' },
-        { id: 'special', name: 'Realizări speciale' }
-      ]
+      achievementTypes: [{ id: 'tournament', name: 'Competiții' }]
     },
     // Achievements data for kickboxing
     achievements: [
       {
-        id: 'remus-prietenie-2024',
-        title: 'Cupa prieteniei',
-        date: 'Martie 2024',
-        place: 'LOCUL I',
-        category: 'Senior (61kg)',
+        id: 'bianca-asalt-final-2025',
+        title: 'Gala „Asalt final"',
+        date: 'Aprilie 2025',
+        place: 'LOCUL 1',
+        category: 'Profesionist',
         type: 'tournament'
       },
       {
-        id: 'remus-stefan-cel-mare-2024',
-        title: 'Cupa Ștefan Cel Mare',
-        date: 'Mai 2024',
-        place: 'LOCUL I',
-        category: 'Senior (61kg)',
+        id: 'bianca-fea-championship-2025',
+        title: 'FEA Championship',
+        date: 'Martie 2025',
+        place: 'LOCUL 2',
+        category: 'Profesionist',
         type: 'tournament'
       },
       {
-        id: 'remus-vikingi-2024',
-        title: 'Cupa Vikingilor Pașcani',
-        date: 'Iulie 2024',
-        place: 'LOCUL I',
-        category: 'Senior (61kg)',
+        id: 'bianca-stefan-cel-mare-5',
+        title: 'Cupa „Ștefan cel Mare" ediția 5',
+        date: 'Februarie 2025', // No specific date provided
+        place: 'LOCUL 1',
+        category: 'Amatori',
         type: 'tournament'
       },
       {
-        id: 'remus-tomesti-2024',
-        title: 'Competiție sportivă Tomești',
-        date: 'Septembrie 2024',
-        place: 'LOCUL I',
-        category: 'Senior (61kg)',
+        id: 'bianca-vikingi-2025',
+        title: 'Cupa Vikingilor 2025',
+        date: 'Februarie 2025',
+        place: 'LOCUL 1',
+        category: 'Amatori',
         type: 'tournament'
       },
       {
-        id: 'remus-tomesti-2023',
-        title: 'Competiție sportivă Tomești',
-        date: 'Octombrie 2023',
-        place: 'LOCUL I',
-        category: 'Senior (61kg)',
+        id: 'bianca-vikingi-2024',
+        title: 'Cupa Vikingilor 2024',
+        date: 'Februarie 2024',
+        place: 'LOCUL 1',
+        category: 'Amatori',
         type: 'tournament'
       },
       {
-        id: 'remus-lespezi-2024',
-        title: 'Competiție sportivă Lespezi',
-        date: 'Aprilie 2024',
-        place: 'LOCUL I',
-        category: 'Senior (61kg)',
-        type: 'tournament'
-      },
-      {
-        id: 'remus-harlau-2023',
-        title: 'Competiție sportivă Hârlău',
-        date: 'August 2023',
-        place: 'LOCUL I',
-        category: 'Senior (61kg)',
-        type: 'tournament'
-      },
-      {
-        id: 'remus-vaslui-2023',
-        title: 'Competiție sportivă Vaslui',
-        date: 'Iunie 2023',
-        place: 'LOCUL I',
-        category: 'Senior (61kg)',
-        type: 'tournament'
-      },
-      {
-        id: 'remus-voievod-2023',
-        title: 'Championship Voievod - R. Moldova',
-        date: 'Noiembrie 2023',
-        place: 'Participant',
-        category: 'Semi-Pro (65kg)',
-        type: 'special',
-        isSpecial: true,
-        description: 'Două meciuri disputate la nivel Semi-Pro'
-      },
-      {
-        id: 'remus-voievod-2024',
-        title: 'Championship Voievod - R. Moldova',
+        id: 'bianca-stefan-cel-mare-4',
+        title: 'Cupa „Ștefan cel Mare" ediția 4',
         date: 'Noiembrie 2024',
-        place: 'Participant',
-        category: 'Semi-Pro (65kg)',
-        type: 'special',
-        isSpecial: true,
-        description: 'Două meciuri disputate la nivel Semi-Pro'
+        place: 'LOCUL 1',
+        category: 'Amatori',
+        type: 'tournament'
+      },
+      {
+        id: 'bianca-turneul-campionilor-2023',
+        title: 'Turneul campionilor',
+        date: 'Iunie 2023',
+        place: 'LOCUL 1',
+        category: 'Amatori',
+        type: 'tournament'
+      },
+      {
+        id: 'bianca-scorpions-2023',
+        title: 'Cupa Scorpions barlad',
+        date: 'Aprilie 2023',
+        place: 'LOCUL 1',
+        category: 'Amatori',
+        type: 'tournament'
+      },
+      {
+        id: 'bianca-scorpions-2024',
+        title: 'Cupa Scorpions Bârlad 2024',
+        date: 'Aprilie 2024', // No specific date provided
+        place: 'LOCUL 1',
+        category: 'Amatori',
+        type: 'tournament'
+      },
+      {
+        id: 'bianca-prieteniei-2023',
+        title: 'Cupa prieteniei',
+        date: 'Noiembrie 2023',
+        place: 'LOCUL 1',
+        category: 'Amatori',
+        type: 'tournament'
       }
     ],
-    campaigns: [],
+    campaigns: [
+      {
+        id: 'bianca-bordeianu-c-1',
+        amountRaised: 0,
+        isRunning: true,
+        createdAt: '2025-05-14',
+        endDate: '2025-06-14', // YYYY-MM-DD
+        objective: 'Sprijin pentru antrenamente, echipament și pregătire mentală',
+        needs: [
+          { title: 'Abonament 1 an pentru antrenamente', amount: 485 },
+          { title: 'Echipament (mănuși)', amount: 165 },
+          { title: 'Ședință individuală de psihologie sportivă', amount: 60 }
+        ]
+      }
+    ],
     media: {
       photos: [
         {
