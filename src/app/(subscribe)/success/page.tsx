@@ -14,10 +14,11 @@ import { CanvasCertificate } from '@/components/digital-support-certificate'
 
 function PageContent() {
   const searchParams = useSearchParams()
-
   const athleteName = searchParams.get('athleteName')
-
   const numberOfAthletes = athleteName?.includes('și') ? 2 : 1
+
+  const athleteSport = searchParams.get('athleteSport')
+
   return (
     <div className="container py-10 m:py-10 m:max-w-[1000px] m-auto">
       <section className="mb-12">
@@ -43,16 +44,6 @@ function PageContent() {
         <p>Contribuția ta tocmai a adus un sportiv mai aproape de visul său. 🏆</p>
       </section>
       <section className="mb-12">
-        <h3 className="mb-4">Impactul susținerii tale</h3>
-        <ul className="list-disc pl-8">
-          <li>
-            80% din sumă merge direct către {numberOfAthletes === 2 ? 'sportivii' : 'sportivul'} pe care{' '}
-            {numberOfAthletes === 2 ? 'i-ai' : 'l-ai'} susținut
-          </li>
-          <li>Contribui la construirea unui ecosistem sportiv transparent în România</li>
-        </ul>
-      </section>
-      <section className="mb-12">
         <h3 className="mb-4">Certificatul tău de susținere</h3>
         <p className="mb-6">
           Personalizează-ți certificatul adăugând numele tău în câmpul de mai jos și descarcă-l (.png). Distribuie-l
@@ -62,9 +53,22 @@ function PageContent() {
         <CanvasCertificate
           numberOfAthletes={numberOfAthletes}
           athleteName={athleteName || ''}
+          athleteSport={athleteSport || ''}
           initialSupporterName=""
         />
       </section>
+
+      <section className="mb-12">
+        <h3 className="mb-4">Impactul susținerii tale</h3>
+        <ul className="list-disc pl-8">
+          <li>
+            80% din sumă merge direct către {numberOfAthletes === 2 ? 'sportivii' : 'sportivul'} pe care{' '}
+            {numberOfAthletes === 2 ? 'i-ai' : 'l-ai'} susținut
+          </li>
+          <li>Contribui la construirea unui ecosistem sportiv transparent în România</li>
+        </ul>
+      </section>
+
       <section className="mb-5">
         <h2>Următorii pași</h2>
       </section>

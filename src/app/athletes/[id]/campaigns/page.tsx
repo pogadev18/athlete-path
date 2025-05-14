@@ -8,8 +8,7 @@ import { Button } from '@/components/ui/button'
 
 import { redirect } from 'next/navigation'
 import { CampaignPreview } from '@/components/campaign-preview'
-import { type Campaing, type Athlete, calculateCampaignDateNotExpired } from '@/util/campaign/campaign-utils'
-import { at } from 'lodash'
+import { type Campaing, type Athlete } from '@/util/campaign/campaign-utils'
 
 const getMockedAthlete = (id: string): Athlete => {
   return ACTIVE_ATHLETES.find((athlete: Athlete) => athlete.id === id) as unknown as Athlete

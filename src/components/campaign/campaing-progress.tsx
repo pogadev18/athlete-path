@@ -81,7 +81,7 @@ export const CampaignProgress: FC<CampaignProgressProps> = ({
             sportivului ({totalNeeded.toLocaleString()}€).
           </p>
 
-          {averageAmountCents && (
+          {averageAmountCents !== 0 && averageAmountCents && (
             <>
               <div className="flex items-center gap-1 text-gray-700 mt-3">
                 <InfoIcon className="h-3.5 w-3.5" />

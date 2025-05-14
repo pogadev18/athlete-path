@@ -11,6 +11,7 @@ export function CheckoutCampaignButton({
   children,
   priceId,
   athleteName,
+  athleteSport,
   athleteId,
   campaignId,
   isDisabled,
@@ -20,6 +21,7 @@ export function CheckoutCampaignButton({
   children: ReactNode
   priceId: string
   athleteName: string,
+  athleteSport: string
   athleteId: string
   campaignId: string
   isDisabled?: boolean
@@ -33,7 +35,7 @@ export function CheckoutCampaignButton({
 
     if (priceId && (!customAmount || customAmount === '0')) {
       // Case 1: Using a predefined package
-      await execute({ priceId, athleteName, campaignId, athleteId })
+      await execute({ priceId, athleteName, athleteSport, campaignId, athleteId })
     } else if (customAmount && numAmount > 0) {
       // Case 2: Using a custom amount
       // Check if this custom amount actually matches a predefined package
@@ -41,10 +43,10 @@ export function CheckoutCampaignButton({
 
       if (matchingPriceId) {
         // Case 2a: Custom amount matches a predefined package, use that price ID
-        await execute({ priceId: matchingPriceId, athleteName, athleteId, campaignId })
+        await execute({ priceId: matchingPriceId, athleteName, athleteSport, athleteId, campaignId })
       } else {
         // Case 2b: True custom amount, pass it as customAmount
-        await execute({ athleteName, athleteId, customAmount, campaignId })
+        await execute({ athleteName, athleteSport, athleteId, customAmount, campaignId })
       }
     } else {
       // Fallback case - this shouldn't happen if button is properly disabled

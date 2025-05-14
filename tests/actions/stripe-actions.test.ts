@@ -56,6 +56,7 @@ describe('generateStripeActionForCampaign', () => {
     const result = await generateStripeActionForCampaign({
       priceId: env.NEXT_PUBLIC_PRICE_ID_SUPORTER,
       athleteName: 'Test Athlete',
+      athleteSport: 'Soccer',
       campaignId: 'test-id',
       athleteId: 'test-athlete-id'
     })
@@ -69,6 +70,7 @@ describe('generateStripeActionForCampaign', () => {
     const result = await generateStripeActionForCampaign({
       customAmount: '25',
       athleteName: 'Test Athlete',
+      athleteSport: 'Soccer',
       campaignId: 'test-id',
       athleteId: 'test-athlete-id'
     })
@@ -82,6 +84,8 @@ describe('generateStripeActionForCampaign', () => {
     const result = await generateStripeActionForCampaign({
       priceId: env.NEXT_PUBLIC_PRICE_ID_SUPORTER,
       athleteName: '',
+      athleteSport: 'Soccer',
+
       campaignId: 'test-id',
       athleteId: 'test-athlete-id'
     })
@@ -96,6 +100,7 @@ describe('generateStripeActionForCampaign', () => {
   it('returns error for missing payment information', async () => {
     const result = await generateStripeActionForCampaign({
       athleteName: 'Test Athlete',
+      athleteSport: 'Soccer',
       campaignId: '',
       priceId: '',
       athleteId: 'test-athlete-id'
@@ -113,6 +118,7 @@ describe('generateStripeActionForCampaign', () => {
     const result1 = await generateStripeActionForCampaign({
       customAmount: '10', // Matches Suporter package
       athleteName: 'Test Athlete',
+      athleteSport: 'Soccer',
       campaignId: 'test-id',
       athleteId: 'test-athlete-id'
     })
@@ -123,6 +129,7 @@ describe('generateStripeActionForCampaign', () => {
     const result2 = await generateStripeActionForCampaign({
       customAmount: 'invalid',
       athleteName: 'Test Athlete',
+      athleteSport: 'Soccer',
       campaignId: 'test-id',
       athleteId: 'test-athlete-id'
     })

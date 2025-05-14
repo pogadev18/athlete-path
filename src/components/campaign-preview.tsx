@@ -77,6 +77,7 @@ export const CampaignPreview: FC<CampaignPreviewProps> = async ({
 
         {/* Content */}
         <div className={clsx(' w-full ', {})}>
+          <h3 className="mb-5 line-clamp-2">{campaign.objective}</h3>
           {/* Progress Section */}
           <CampaignProgressWithData campaignProgressData={campaignProgressData} totalNeeded={totalNeeded} />
 
