@@ -358,326 +358,6 @@ export const BIANCA_BORDEIAU_STORY: AthleteStoryData = {
 
 export const ACTIVE_ATHLETES = [
   {
-    id: 'paul-mircea-popoaca',
-    name: 'Paul și Mircea Popoacă',
-    imageSrc: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/paul_mircea/6.jpeg`,
-    imageAlt: 'Paul și Mircea',
-    club: 'Dinamo',
-    age: '16',
-    sport: 'Tennis',
-    dream:
-      'Ne dorim să devenim „dublul de aur al României”, să participăm la un turneu Grand Slam și să ne reprezentăm țara la competiții internaționale.',
-    buttonText: 'Susține performanța lui Paul și Mircea',
-    // Sport-specific data for achievements tab
-    sportInfo: {
-      type: 'tennis',
-      hasIndividualPlayers: true,
-      players: [
-        {
-          id: 'paul',
-          name: 'Paul Popoacă',
-          rankings: [
-            { category: 'U18', value: 50 },
-            { category: 'seniori', value: 113 }
-          ]
-        },
-        {
-          id: 'mircea',
-          name: 'Mircea Popoacă',
-          rankings: [
-            { category: 'U18', value: 65 },
-            { category: 'seniori', value: 202 }
-          ]
-        }
-      ],
-      rankingCategories: [
-        { name: 'U18', value: 50, label: 'Paul - Clasament U18' },
-        { name: 'seniori', value: 113, label: 'Paul - Clasament seniori' },
-        { name: 'U18', value: 65, label: 'Mircea - Clasament U18' },
-        { name: 'seniori', value: 202, label: 'Mircea - Clasament seniori' }
-      ],
-      achievementTypes: [
-        { id: 'all', name: 'Toate' },
-        { id: 'singles', name: 'Turnee simplu' },
-        { id: 'doubles', name: 'Turnee dublu' }
-      ]
-    },
-    // Achievements data
-    achievements: [
-      // Singles tournament results for Paul
-      {
-        id: 'paul-agronomia-2025',
-        playerId: 'paul',
-        title: 'Cupa Agronomia 2025',
-        date: 'Aprilie 2025',
-        place: 'LOCUL II',
-        category: '18 ani M',
-        type: 'singles'
-      },
-      {
-        id: 'paul-libra-2022',
-        playerId: 'paul',
-        title: 'Cupa LIBRA 2022',
-        date: 'Aprilie 2022',
-        place: 'LOCUL II',
-        category: '14 ani M',
-        type: 'singles'
-      },
-      {
-        id: 'paul-botcu-2022',
-        playerId: 'paul',
-        title: 'Memorialul « Ionuț Cătălin Botcu »',
-        date: 'Iunie 2022',
-        place: 'LOCUL III',
-        category: '16 ani M',
-        type: 'singles'
-      },
-      {
-        id: 'paul-gree-2024',
-        playerId: 'paul',
-        title: 'Cupa GREE by TENNIS ZONE',
-        date: 'Aprilie 2024',
-        place: 'LOCUL II',
-        category: '16 ani M',
-        type: 'singles'
-      },
-      {
-        id: 'paul-tch-2024',
-        playerId: 'paul',
-        title: 'Cupa TCH',
-        date: 'Iulie 2024',
-        place: 'LOCUL II',
-        category: '18 ani M',
-        type: 'singles'
-      },
-
-      // Singles tournament results for Mircea
-      {
-        id: 'mircea-galaxy-2021',
-        playerId: 'mircea',
-        title: 'Cupa GALAXY',
-        date: 'Iulie 2021',
-        place: 'LOCUL III',
-        category: '14 ani M',
-        type: 'singles'
-      },
-      {
-        id: 'mircea-libra-2022',
-        playerId: 'mircea',
-        title: 'Cupa LIBRA 2022',
-        date: 'Aprilie 2022',
-        place: 'LOCUL III',
-        category: '14 ani M',
-        type: 'singles'
-      },
-      {
-        id: 'mircea-tennis-perf-2022',
-        playerId: 'mircea',
-        title: 'Trofeul TENNIS PERFORMANCE',
-        date: 'Mai 2022',
-        place: 'LOCUL II',
-        category: '14 ani M',
-        type: 'singles'
-      },
-      {
-        id: 'mircea-galaxy-2024',
-        playerId: 'mircea',
-        title: 'Cupa GALAXY',
-        date: 'Ianuarie 2024',
-        place: 'LOCUL II',
-        category: '16 ani M',
-        type: 'singles'
-      },
-
-      // Doubles tournament results (shared)
-      {
-        id: 'doubles-elite-2022',
-        playerId: 'both',
-        title: 'Cupa ELITE',
-        date: 'Iunie 2022',
-        place: 'LOCUL I',
-        category: '14 ani M',
-        type: 'doubles',
-        isTeam: true
-      },
-      {
-        id: 'doubles-croatia-2023',
-        playerId: 'both',
-        title: 'CHAMPIONS BOWL FINALS CROATIA',
-        date: 'Septembrie 2023',
-        place: 'LOCUL II',
-        category: '16 ani M',
-        type: 'doubles',
-        isTeam: true
-      },
-      {
-        id: 'doubles-frt-2023',
-        playerId: 'both',
-        title: 'Campionatul National FRT',
-        date: 'Decembrie 2023',
-        place: 'LOCUL III',
-        category: '16 ani M',
-        type: 'doubles',
-        isTeam: true
-      },
-      {
-        id: 'doubles-itf-2024',
-        playerId: 'both',
-        title: 'ITF J30 BUCUREȘTI',
-        date: 'August 2024',
-        place: 'Sfert de finală',
-        category: 'U18 M',
-        type: 'doubles',
-        isTeam: true
-      },
-      {
-        id: 'doubles-tcb-2024',
-        playerId: 'both',
-        title: 'Trofeul TCB U18',
-        date: 'Noiembrie 2024',
-        place: 'LOCUL II',
-        category: '18 ani M',
-        type: 'doubles',
-        isTeam: true
-      },
-      {
-        id: 'doubles-libra-2025',
-        playerId: 'both',
-        title: 'Cupa LIBRA',
-        date: 'Ianuarie 2025',
-        place: 'LOCUL I',
-        category: '18 ani M',
-        type: 'doubles',
-        isTeam: true
-      }
-    ],
-    campaigns: [
-      // insert new campaings on top, always
-      // we check  like this if the campaing is expired: const isCampaignExpired = calculateCampaignDateNotExpired(athlete.campaigns[0])
-      {
-        id: 'paul-mircea',
-        amountRaised: 0,
-        isRunning: true,
-        createdAt: '2025-04-08',
-        endDate: '2025-05-18', // YYYY-MM-DD
-        objective: 'Participare turneu Republica Moldova J30 (19 Mai - 23 Mai 2025)',
-        needs: [
-          { title: 'Cazare', amount: 300 },
-          { title: 'Transport', amount: 160 },
-          { title: 'Masă', amount: 220 },
-          { title: 'Racordaj rachete', amount: 60 },
-          { title: 'Taxă înscriere turneu', amount: 130 }
-        ]
-      }
-    ],
-    media: {
-      photos: [
-        {
-          id: 'pm-1',
-          type: 'image',
-          src: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/paul_mircea/1.jpeg`,
-          thumbnail: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/paul_mircea/1.jpeg`,
-          alt: 'Paul și Mircea jucând tenis',
-          title: 'Turneu U18 București'
-        },
-        {
-          id: 'pm-2',
-          type: 'image',
-          src: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/paul_mircea/2.jpeg`,
-          thumbnail: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/paul_mircea/2.jpeg`,
-          alt: 'Paul și Mircea jucând tenis',
-          title: 'Turneu U18 București'
-        },
-        {
-          id: 'pm-3',
-          type: 'image',
-          src: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/paul_mircea/3.jpeg`,
-          thumbnail: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/paul_mircea/3.jpeg`,
-          alt: 'Paul și Mircea jucând tenis',
-          title: 'Turneu U18 București'
-        },
-        {
-          id: 'pm-4',
-          type: 'image',
-          src: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/paul_mircea/4.jpeg`,
-          thumbnail: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/paul_mircea/4.jpeg`,
-          alt: 'Paul și Mircea jucând tenis',
-          title: 'Turneu U18 București'
-        },
-        {
-          id: 'pm-5',
-          type: 'image',
-          src: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/paul_mircea/5.jpeg`,
-          thumbnail: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/paul_mircea/5.jpeg`,
-          alt: 'Paul și Mircea jucând tenis',
-          title: 'Turneu U18 București'
-        },
-        {
-          id: 'pm-6',
-          type: 'image',
-          src: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/paul_mircea/6.jpeg`,
-          thumbnail: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/paul_mircea/6.jpeg`,
-          alt: 'Paul și Mircea jucând tenis',
-          title: 'Turneu U18 București'
-        },
-        {
-          id: 'pm-7',
-          type: 'image',
-          src: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/paul_mircea/7.jpeg`,
-          thumbnail: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/paul_mircea/7.jpeg`,
-          alt: 'Paul și Mircea jucând tenis',
-          title: 'Turneu U18 București'
-        },
-        {
-          id: 'pm-8',
-          type: 'image',
-          src: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/paul_mircea/8.jpeg`,
-          thumbnail: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/paul_mircea/8.jpeg`,
-          alt: 'Paul și Mircea jucând tenis',
-          title: 'Turneu U18 București'
-        }
-      ],
-      videos: [
-        {
-          id: 'pmv-1',
-          type: 'video',
-          src: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/videos/paul-mircea/video_1.mp4`,
-          thumbnail: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/paul_mircea/2.jpeg`,
-          alt: 'Moment din turneul ITF J30, Subotica, Serbia',
-          title: 'ITF J30, Subotica, Serbia',
-          description: 'Moment din turneul din Serbia'
-        },
-        {
-          id: 'pmv-2',
-          type: 'video',
-          src: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/videos/paul-mircea/video_2.mp4`,
-          thumbnail: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/paul_mircea/1.jpeg`,
-          alt: 'Moment din turneul ITF J30, Subotica, Serbia',
-          title: 'ITF J30, Subotica, Serbia',
-          description: 'Moment din turneul din Serbia'
-        },
-        {
-          id: 'pmv-3',
-          type: 'video',
-          src: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/videos/paul-mircea/video_3.mp4`,
-          thumbnail: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/paul_mircea/3.jpeg`,
-          alt: 'Moment din turneul ITF J30, Subotica, Serbia',
-          title: 'ITF J30, Subotica, Serbia',
-          description: 'Moment din turneul din Serbia'
-        },
-        {
-          id: 'pmv-4',
-          type: 'video',
-          src: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/videos/paul-mircea/video_4.mp4`,
-          thumbnail: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/paul_mircea/4.jpeg`,
-          alt: 'Moment din turneul ITF J30, Subotica, Serbia',
-          title: 'ITF J30, Subotica, Serbia',
-          description: 'Moment din turneul din Serbia'
-        }
-      ]
-    }
-  },
-  {
     id: 'remus-daicu-florin',
     name: 'Daicu Remus Florin',
     imageSrc: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/remus_florin/1.jpeg`,
@@ -1121,6 +801,326 @@ export const ACTIVE_ATHLETES = [
           src: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/videos/bianca_bordeianu/4.mp4`,
           thumbnail: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/bianca_bordeianu/1.jpeg`,
           alt: 'Moment din antrenament'
+        }
+      ]
+    }
+  },
+  {
+    id: 'paul-mircea-popoaca',
+    name: 'Paul și Mircea Popoacă',
+    imageSrc: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/paul_mircea/6.jpeg`,
+    imageAlt: 'Paul și Mircea',
+    club: 'Dinamo',
+    age: '16',
+    sport: 'Tennis',
+    dream:
+      'Ne dorim să devenim „dublul de aur al României”, să participăm la un turneu Grand Slam și să ne reprezentăm țara la competiții internaționale.',
+    buttonText: 'Susține performanța lui Paul și Mircea',
+    // Sport-specific data for achievements tab
+    sportInfo: {
+      type: 'tennis',
+      hasIndividualPlayers: true,
+      players: [
+        {
+          id: 'paul',
+          name: 'Paul Popoacă',
+          rankings: [
+            { category: 'U18', value: 50 },
+            { category: 'seniori', value: 113 }
+          ]
+        },
+        {
+          id: 'mircea',
+          name: 'Mircea Popoacă',
+          rankings: [
+            { category: 'U18', value: 65 },
+            { category: 'seniori', value: 202 }
+          ]
+        }
+      ],
+      rankingCategories: [
+        { name: 'U18', value: 50, label: 'Paul - Clasament U18' },
+        { name: 'seniori', value: 113, label: 'Paul - Clasament seniori' },
+        { name: 'U18', value: 65, label: 'Mircea - Clasament U18' },
+        { name: 'seniori', value: 202, label: 'Mircea - Clasament seniori' }
+      ],
+      achievementTypes: [
+        { id: 'all', name: 'Toate' },
+        { id: 'singles', name: 'Turnee simplu' },
+        { id: 'doubles', name: 'Turnee dublu' }
+      ]
+    },
+    // Achievements data
+    achievements: [
+      // Singles tournament results for Paul
+      {
+        id: 'paul-agronomia-2025',
+        playerId: 'paul',
+        title: 'Cupa Agronomia 2025',
+        date: 'Aprilie 2025',
+        place: 'LOCUL II',
+        category: '18 ani M',
+        type: 'singles'
+      },
+      {
+        id: 'paul-libra-2022',
+        playerId: 'paul',
+        title: 'Cupa LIBRA 2022',
+        date: 'Aprilie 2022',
+        place: 'LOCUL II',
+        category: '14 ani M',
+        type: 'singles'
+      },
+      {
+        id: 'paul-botcu-2022',
+        playerId: 'paul',
+        title: 'Memorialul « Ionuț Cătălin Botcu »',
+        date: 'Iunie 2022',
+        place: 'LOCUL III',
+        category: '16 ani M',
+        type: 'singles'
+      },
+      {
+        id: 'paul-gree-2024',
+        playerId: 'paul',
+        title: 'Cupa GREE by TENNIS ZONE',
+        date: 'Aprilie 2024',
+        place: 'LOCUL II',
+        category: '16 ani M',
+        type: 'singles'
+      },
+      {
+        id: 'paul-tch-2024',
+        playerId: 'paul',
+        title: 'Cupa TCH',
+        date: 'Iulie 2024',
+        place: 'LOCUL II',
+        category: '18 ani M',
+        type: 'singles'
+      },
+
+      // Singles tournament results for Mircea
+      {
+        id: 'mircea-galaxy-2021',
+        playerId: 'mircea',
+        title: 'Cupa GALAXY',
+        date: 'Iulie 2021',
+        place: 'LOCUL III',
+        category: '14 ani M',
+        type: 'singles'
+      },
+      {
+        id: 'mircea-libra-2022',
+        playerId: 'mircea',
+        title: 'Cupa LIBRA 2022',
+        date: 'Aprilie 2022',
+        place: 'LOCUL III',
+        category: '14 ani M',
+        type: 'singles'
+      },
+      {
+        id: 'mircea-tennis-perf-2022',
+        playerId: 'mircea',
+        title: 'Trofeul TENNIS PERFORMANCE',
+        date: 'Mai 2022',
+        place: 'LOCUL II',
+        category: '14 ani M',
+        type: 'singles'
+      },
+      {
+        id: 'mircea-galaxy-2024',
+        playerId: 'mircea',
+        title: 'Cupa GALAXY',
+        date: 'Ianuarie 2024',
+        place: 'LOCUL II',
+        category: '16 ani M',
+        type: 'singles'
+      },
+
+      // Doubles tournament results (shared)
+      {
+        id: 'doubles-elite-2022',
+        playerId: 'both',
+        title: 'Cupa ELITE',
+        date: 'Iunie 2022',
+        place: 'LOCUL I',
+        category: '14 ani M',
+        type: 'doubles',
+        isTeam: true
+      },
+      {
+        id: 'doubles-croatia-2023',
+        playerId: 'both',
+        title: 'CHAMPIONS BOWL FINALS CROATIA',
+        date: 'Septembrie 2023',
+        place: 'LOCUL II',
+        category: '16 ani M',
+        type: 'doubles',
+        isTeam: true
+      },
+      {
+        id: 'doubles-frt-2023',
+        playerId: 'both',
+        title: 'Campionatul National FRT',
+        date: 'Decembrie 2023',
+        place: 'LOCUL III',
+        category: '16 ani M',
+        type: 'doubles',
+        isTeam: true
+      },
+      {
+        id: 'doubles-itf-2024',
+        playerId: 'both',
+        title: 'ITF J30 BUCUREȘTI',
+        date: 'August 2024',
+        place: 'Sfert de finală',
+        category: 'U18 M',
+        type: 'doubles',
+        isTeam: true
+      },
+      {
+        id: 'doubles-tcb-2024',
+        playerId: 'both',
+        title: 'Trofeul TCB U18',
+        date: 'Noiembrie 2024',
+        place: 'LOCUL II',
+        category: '18 ani M',
+        type: 'doubles',
+        isTeam: true
+      },
+      {
+        id: 'doubles-libra-2025',
+        playerId: 'both',
+        title: 'Cupa LIBRA',
+        date: 'Ianuarie 2025',
+        place: 'LOCUL I',
+        category: '18 ani M',
+        type: 'doubles',
+        isTeam: true
+      }
+    ],
+    campaigns: [
+      // insert new campaings on top, always
+      // we check  like this if the campaing is expired: const isCampaignExpired = calculateCampaignDateNotExpired(athlete.campaigns[0])
+      {
+        id: 'paul-mircea',
+        amountRaised: 0,
+        isRunning: false,
+        createdAt: '2025-04-08',
+        endDate: '2025-05-18', // YYYY-MM-DD
+        objective: 'Participare turneu Republica Moldova J30 (19 Mai - 23 Mai 2025)',
+        needs: [
+          { title: 'Cazare', amount: 300 },
+          { title: 'Transport', amount: 160 },
+          { title: 'Masă', amount: 220 },
+          { title: 'Racordaj rachete', amount: 60 },
+          { title: 'Taxă înscriere turneu', amount: 130 }
+        ]
+      }
+    ],
+    media: {
+      photos: [
+        {
+          id: 'pm-1',
+          type: 'image',
+          src: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/paul_mircea/1.jpeg`,
+          thumbnail: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/paul_mircea/1.jpeg`,
+          alt: 'Paul și Mircea jucând tenis',
+          title: 'Turneu U18 București'
+        },
+        {
+          id: 'pm-2',
+          type: 'image',
+          src: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/paul_mircea/2.jpeg`,
+          thumbnail: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/paul_mircea/2.jpeg`,
+          alt: 'Paul și Mircea jucând tenis',
+          title: 'Turneu U18 București'
+        },
+        {
+          id: 'pm-3',
+          type: 'image',
+          src: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/paul_mircea/3.jpeg`,
+          thumbnail: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/paul_mircea/3.jpeg`,
+          alt: 'Paul și Mircea jucând tenis',
+          title: 'Turneu U18 București'
+        },
+        {
+          id: 'pm-4',
+          type: 'image',
+          src: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/paul_mircea/4.jpeg`,
+          thumbnail: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/paul_mircea/4.jpeg`,
+          alt: 'Paul și Mircea jucând tenis',
+          title: 'Turneu U18 București'
+        },
+        {
+          id: 'pm-5',
+          type: 'image',
+          src: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/paul_mircea/5.jpeg`,
+          thumbnail: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/paul_mircea/5.jpeg`,
+          alt: 'Paul și Mircea jucând tenis',
+          title: 'Turneu U18 București'
+        },
+        {
+          id: 'pm-6',
+          type: 'image',
+          src: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/paul_mircea/6.jpeg`,
+          thumbnail: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/paul_mircea/6.jpeg`,
+          alt: 'Paul și Mircea jucând tenis',
+          title: 'Turneu U18 București'
+        },
+        {
+          id: 'pm-7',
+          type: 'image',
+          src: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/paul_mircea/7.jpeg`,
+          thumbnail: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/paul_mircea/7.jpeg`,
+          alt: 'Paul și Mircea jucând tenis',
+          title: 'Turneu U18 București'
+        },
+        {
+          id: 'pm-8',
+          type: 'image',
+          src: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/paul_mircea/8.jpeg`,
+          thumbnail: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/paul_mircea/8.jpeg`,
+          alt: 'Paul și Mircea jucând tenis',
+          title: 'Turneu U18 București'
+        }
+      ],
+      videos: [
+        {
+          id: 'pmv-1',
+          type: 'video',
+          src: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/videos/paul-mircea/video_1.mp4`,
+          thumbnail: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/paul_mircea/2.jpeg`,
+          alt: 'Moment din turneul ITF J30, Subotica, Serbia',
+          title: 'ITF J30, Subotica, Serbia',
+          description: 'Moment din turneul din Serbia'
+        },
+        {
+          id: 'pmv-2',
+          type: 'video',
+          src: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/videos/paul-mircea/video_2.mp4`,
+          thumbnail: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/paul_mircea/1.jpeg`,
+          alt: 'Moment din turneul ITF J30, Subotica, Serbia',
+          title: 'ITF J30, Subotica, Serbia',
+          description: 'Moment din turneul din Serbia'
+        },
+        {
+          id: 'pmv-3',
+          type: 'video',
+          src: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/videos/paul-mircea/video_3.mp4`,
+          thumbnail: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/paul_mircea/3.jpeg`,
+          alt: 'Moment din turneul ITF J30, Subotica, Serbia',
+          title: 'ITF J30, Subotica, Serbia',
+          description: 'Moment din turneul din Serbia'
+        },
+        {
+          id: 'pmv-4',
+          type: 'video',
+          src: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/videos/paul-mircea/video_4.mp4`,
+          thumbnail: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/paul_mircea/4.jpeg`,
+          alt: 'Moment din turneul ITF J30, Subotica, Serbia',
+          title: 'ITF J30, Subotica, Serbia',
+          description: 'Moment din turneul din Serbia'
         }
       ]
     }
