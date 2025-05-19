@@ -38,7 +38,7 @@ const RoadmapCard: React.FC<RoadmapItem> = ({ period, title, features, icon: Ico
             În desfășurare
           </div>
         )}
-        <h3 className=" text-left mb-4">{title}</h3>
+        <h3 className="text-left mb-4">{title}</h3>
       </div>
       <ul className="space-y-3">
         {features.map((feature, index) => (
@@ -57,49 +57,48 @@ const RoadmapCard: React.FC<RoadmapItem> = ({ period, title, features, icon: Ico
 export const RoadMap = () => {
   const roadmapItems: RoadmapItem[] = [
     {
-      period: '2025 Q2',
-      title: 'Lansarea platformei',
+      period: '2025 Q2 ',
+      title: 'Lansarea platformei (Aprilie - Iunie)',
       icon: Rocket,
       status: 'current',
       features: [
         'Platformă de finanțare care conectează sportivii cu susținătorii',
-        'Crearea unei comunități puternice pentru primii utilizatori',
-        'Program exclusiv pentru membrii fondatori'
+        'Crearea unei comunități puternice pentru primii utilizatori'
       ]
     },
     {
       period: '2025 Q3',
-      title: 'Evoluție și performanță',
+      title: 'Evoluție și performanță (Iulie - Septembrie)',
       icon: Brain,
       status: 'upcoming',
       features: [
-        'Parteneriate cu nutriționiști de top pentru îndrumare personalizată',
-        'Coaching mental și suport psihologic sportiv',
-        'Program de educație financiară adaptat sportivilor',
-        'Bază de date cu oportunități educaționale și de dezvoltare'
+        'Parteneriate cu nutriționiști pentru îndrumare personalizată',
+        'Coaching mental și suport psihologic sportiv'
+        // 'Program de educație financiară adaptat sportivilor',
+        // 'Bază de date cu oportunități educaționale și de dezvoltare'
       ]
     },
     {
       period: '2025 Q4',
-      title: 'Creștere și promovare',
+      title: 'Creștere și promovare (Octombrie - Decembrie)',
       icon: Megaphone,
       status: 'upcoming',
       features: [
         'Parteneriate media strategice pentru vizibilitatea sportivilor',
-        'Marketplace exclusiv pentru sponsorizări',
-        'Sistem de asistență pentru burse sportive',
         'Protocoale de prevenție și recuperare'
+        // 'Marketplace exclusiv pentru sponsorizări',
+        // 'Sistem de asistență pentru burse sportive',
       ]
     },
     {
       period: '2026 Q1',
-      title: 'Ecosistem complet',
+      title: 'Ecosistem complet de dezvoltare (Ianuarie - Martie)',
       icon: Target,
       status: 'upcoming',
       features: [
         'Platformă pentru oportunități competiționale internaționale',
-        'Monitorizare personalizată a dezvoltării sportivilor',
         'Program de mentorat cu sportivi de elită'
+        // 'Monitorizare personalizată a dezvoltării sportivilor',
       ]
     }
   ]

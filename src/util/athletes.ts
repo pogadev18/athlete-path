@@ -358,6 +358,454 @@ export const BIANCA_BORDEIAU_STORY: AthleteStoryData = {
 
 export const ACTIVE_ATHLETES = [
   {
+    id: 'remus-daicu-florin',
+    name: 'Daicu Remus Florin',
+    imageSrc: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/remus_florin/1.jpeg`,
+    imageAlt: 'Remus Florin',
+    club: 'Tornado Fight Gym',
+    age: '18',
+    sport: 'Kickboxing / MMA',
+    dream:
+      'Visez să reușesc, să ajung la un nivel cât mai înalt în sportul pe care-l practic. Vreau să fiu o motivație pentru cei care îmi vor auzi povestea carierei mele.',
+    buttonText: 'Susține performanța lui Remus',
+    // Sport-specific data for achievements tab
+    sportInfo: {
+      type: 'kickboxing',
+      rankingCategories: [],
+      achievementTypes: [
+        { id: 'all', name: 'Toate' },
+        { id: 'tournament', name: 'Competiții' },
+        { id: 'special', name: 'Realizări speciale' }
+      ]
+    },
+    // Achievements data for kickboxing
+    achievements: [
+      {
+        id: 'remus-prietenie-2024',
+        title: 'Cupa prieteniei',
+        date: 'Martie 2024',
+        place: 'LOCUL I',
+        category: 'Senior (61kg)',
+        type: 'tournament'
+      },
+      {
+        id: 'remus-stefan-cel-mare-2024',
+        title: 'Cupa Ștefan Cel Mare',
+        date: 'Mai 2024',
+        place: 'LOCUL I',
+        category: 'Senior (61kg)',
+        type: 'tournament'
+      },
+      {
+        id: 'remus-vikingi-2024',
+        title: 'Cupa Vikingilor Pașcani',
+        date: 'Iulie 2024',
+        place: 'LOCUL I',
+        category: 'Senior (61kg)',
+        type: 'tournament'
+      },
+      {
+        id: 'remus-tomesti-2024',
+        title: 'Competiție sportivă Tomești',
+        date: 'Septembrie 2024',
+        place: 'LOCUL I',
+        category: 'Senior (61kg)',
+        type: 'tournament'
+      },
+      {
+        id: 'remus-tomesti-2023',
+        title: 'Competiție sportivă Tomești',
+        date: 'Octombrie 2023',
+        place: 'LOCUL I',
+        category: 'Senior (61kg)',
+        type: 'tournament'
+      },
+      {
+        id: 'remus-lespezi-2024',
+        title: 'Competiție sportivă Lespezi',
+        date: 'Aprilie 2024',
+        place: 'LOCUL I',
+        category: 'Senior (61kg)',
+        type: 'tournament'
+      },
+      {
+        id: 'remus-harlau-2023',
+        title: 'Competiție sportivă Hârlău',
+        date: 'August 2023',
+        place: 'LOCUL I',
+        category: 'Senior (61kg)',
+        type: 'tournament'
+      },
+      {
+        id: 'remus-vaslui-2023',
+        title: 'Competiție sportivă Vaslui',
+        date: 'Iunie 2023',
+        place: 'LOCUL I',
+        category: 'Senior (61kg)',
+        type: 'tournament'
+      },
+      {
+        id: 'remus-voievod-2023',
+        title: 'Championship Voievod - R. Moldova',
+        date: 'Noiembrie 2023',
+        place: 'Participant',
+        category: 'Semi-Pro (65kg)',
+        type: 'special',
+        isSpecial: true,
+        description: 'Două meciuri disputate la nivel Semi-Pro'
+      },
+      {
+        id: 'remus-voievod-2024',
+        title: 'Championship Voievod - R. Moldova',
+        date: 'Noiembrie 2024',
+        place: 'Participant',
+        category: 'Semi-Pro (65kg)',
+        type: 'special',
+        isSpecial: true,
+        description: 'Două meciuri disputate la nivel Semi-Pro'
+      }
+    ],
+    campaigns: [
+      {
+        id: 'remus-florin-c-1',
+        amountRaised: 0,
+        isRunning: true,
+        createdAt: '2025-05-07',
+        endDate: '2025-06-08', // YYYY-MM-DD
+        objective: 'Sprijin pentru antrenamente, echipament și pregătire mentală',
+        needs: [
+          { title: 'Abonament 1 an pentru antrenamente', amount: 485 },
+          { title: 'Echipament (mănuși)', amount: 165 },
+          { title: 'Ședință individuală de psihologie sportivă', amount: 60 }
+        ]
+      }
+    ],
+    media: {
+      photos: [
+        {
+          id: 'rm-1',
+          type: 'image',
+          src: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/remus_florin/1.jpeg`,
+          thumbnail: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/remus_florin/1.jpeg`,
+          alt: 'Remus Florin în ring'
+        },
+        {
+          id: 'rm-2',
+          type: 'image',
+          src: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/remus_florin/2.jpeg`,
+          thumbnail: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/remus_florin/2.jpeg`,
+          alt: 'Remus Florin în ring'
+        },
+        {
+          id: 'rm-3',
+          type: 'image',
+          src: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/remus_florin/3.jpeg`,
+          thumbnail: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/remus_florin/3.jpeg`,
+          alt: 'Remus Florin în ring'
+        },
+        {
+          id: 'rm-4',
+          type: 'image',
+          src: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/remus_florin/4.jpeg`,
+          thumbnail: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/remus_florin/4.jpeg`,
+          alt: 'Remus Florin în ring'
+        },
+        {
+          id: 'rm-5',
+          type: 'image',
+          src: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/remus_florin/5.jpeg`,
+          thumbnail: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/remus_florin/5.jpeg`,
+          alt: 'Remus Florin în ring'
+        },
+        {
+          id: 'rm-6',
+          type: 'image',
+          src: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/remus_florin/6.jpeg`,
+          thumbnail: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/remus_florin/6.jpeg`,
+          alt: 'Remus Florin în ring'
+        },
+        {
+          id: 'rm-7',
+          type: 'image',
+          src: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/remus_florin/7.jpeg`,
+          thumbnail: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/remus_florin/7.jpeg`,
+          alt: 'Remus Florin în ring'
+        },
+        {
+          id: 'rm-8',
+          type: 'image',
+          src: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/remus_florin/8.jpeg`,
+          thumbnail: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/remus_florin/8.jpeg`,
+          alt: 'Remus Florin în ring'
+        }
+      ],
+      videos: [
+        {
+          id: 'rmv-1',
+          type: 'video',
+          src: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/videos/remus_florin/1.mp4`,
+          thumbnail: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/remus_florin/2.jpeg`,
+          alt: 'Moment din antrenament'
+          //   title: 'ITF J30, Subotica, Serbia',
+          //   description: 'Moment din turneul din Serbia'
+        },
+        {
+          id: 'rmv-2',
+          type: 'video',
+          src: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/videos/remus_florin/2.mp4`,
+          thumbnail: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/remus_florin/2.jpeg`,
+          alt: 'Moment din antrenament'
+          //   title: 'ITF J30, Subotica, Serbia',
+          //   description: 'Moment din turneul din Serbia'
+        },
+        {
+          id: 'rmv-3',
+          type: 'video',
+          src: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/videos/remus_florin/3.mp4`,
+          thumbnail: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/remus_florin/2.jpeg`,
+          alt: 'Moment din antrenament'
+          //   title: 'ITF J30, Subotica, Serbia',
+          //   description: 'Moment din turneul din Serbia'
+        },
+        {
+          id: 'rmv-4',
+          type: 'video',
+          src: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/videos/remus_florin/4.mp4`,
+          thumbnail: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/remus_florin/2.jpeg`,
+          alt: 'Moment din antrenament'
+          //   title: 'ITF J30, Subotica, Serbia',
+          //   description: 'Moment din turneul din Serbia'
+        },
+        {
+          id: 'rmv-5',
+          type: 'video',
+          src: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/videos/remus_florin/5.mp4`,
+          thumbnail: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/remus_florin/2.jpeg`,
+          alt: 'Moment din antrenament'
+          //   title: 'ITF J30, Subotica, Serbia',
+          //   description: 'Moment din turneul din Serbia'
+        },
+        {
+          id: 'rmv-6',
+          type: 'video',
+          src: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/videos/remus_florin/6.mp4`,
+          thumbnail: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/remus_florin/2.jpeg`,
+          alt: 'Moment din antrenament'
+          //   title: 'ITF J30, Subotica, Serbia',
+          //   description: 'Moment din turneul din Serbia'
+        },
+        {
+          id: 'rmv-7',
+          type: 'video',
+          src: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/videos/remus_florin/7.mp4`,
+          thumbnail: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/remus_florin/2.jpeg`,
+          alt: 'Moment din antrenament'
+          //   title: 'ITF J30, Subotica, Serbia',
+          //   description: 'Moment din turneul din Serbia'
+        }
+      ]
+    }
+  },
+  {
+    id: 'bianca-bordeianu',
+    name: 'Bianca Bordeianu',
+    imageSrc: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/bianca_bordeianu/2.jpeg`,
+    imageAlt: 'Bianca Bordeianu',
+    club: 'Tornado Fight Gym',
+    age: '17',
+    sport: 'Kickboxing',
+    dream:
+      'Motivația mea cea mai mare este să îmi dovedesc mie că pot ajunge unde îmi doresc. Îmi doresc să arăt lumii care mă subestimează că eu voi reuși să am o carieră în acest sport deși ei nu cred în mine. ',
+    buttonText: 'Susține performanța Biancăi',
+    // Sport-specific data for achievements tab
+    sportInfo: {
+      type: 'kickboxing',
+      rankingCategories: [],
+      achievementTypes: [{ id: 'tournament', name: 'Competiții' }]
+    },
+    // Achievements data for kickboxing
+    achievements: [
+      {
+        id: 'bianca-asalt-final-2025',
+        title: 'Gala „Asalt final"',
+        date: 'Aprilie 2025',
+        place: 'LOCUL 1',
+        category: 'Profesionist',
+        type: 'tournament'
+      },
+      {
+        id: 'bianca-fea-championship-2025',
+        title: 'FEA Championship',
+        date: 'Martie 2025',
+        place: 'LOCUL 2',
+        category: 'Profesionist',
+        type: 'tournament'
+      },
+      {
+        id: 'bianca-stefan-cel-mare-5',
+        title: 'Cupa „Ștefan cel Mare" ediția 5',
+        date: 'Februarie 2025', // No specific date provided
+        place: 'LOCUL 1',
+        category: 'Amatori',
+        type: 'tournament'
+      },
+      {
+        id: 'bianca-vikingi-2025',
+        title: 'Cupa Vikingilor 2025',
+        date: 'Februarie 2025',
+        place: 'LOCUL 1',
+        category: 'Amatori',
+        type: 'tournament'
+      },
+      {
+        id: 'bianca-vikingi-2024',
+        title: 'Cupa Vikingilor 2024',
+        date: 'Februarie 2024',
+        place: 'LOCUL 1',
+        category: 'Amatori',
+        type: 'tournament'
+      },
+      {
+        id: 'bianca-stefan-cel-mare-4',
+        title: 'Cupa „Ștefan cel Mare" ediția 4',
+        date: 'Noiembrie 2024',
+        place: 'LOCUL 1',
+        category: 'Amatori',
+        type: 'tournament'
+      },
+      {
+        id: 'bianca-turneul-campionilor-2023',
+        title: 'Turneul campionilor',
+        date: 'Iunie 2023',
+        place: 'LOCUL 1',
+        category: 'Amatori',
+        type: 'tournament'
+      },
+      {
+        id: 'bianca-scorpions-2023',
+        title: 'Cupa Scorpions barlad',
+        date: 'Aprilie 2023',
+        place: 'LOCUL 1',
+        category: 'Amatori',
+        type: 'tournament'
+      },
+      {
+        id: 'bianca-scorpions-2024',
+        title: 'Cupa Scorpions Bârlad 2024',
+        date: 'Aprilie 2024', // No specific date provided
+        place: 'LOCUL 1',
+        category: 'Amatori',
+        type: 'tournament'
+      },
+      {
+        id: 'bianca-prieteniei-2023',
+        title: 'Cupa prieteniei',
+        date: 'Noiembrie 2023',
+        place: 'LOCUL 1',
+        category: 'Amatori',
+        type: 'tournament'
+      }
+    ],
+    campaigns: [
+      {
+        id: 'bianca-bordeianu-c-1',
+        amountRaised: 0,
+        isRunning: true,
+        createdAt: '2025-05-14',
+        endDate: '2025-06-14', // YYYY-MM-DD
+        objective: 'Sprijin pentru antrenamente, echipament și pregătire mentală',
+        needs: [
+          { title: 'Abonament 1 an pentru antrenamente', amount: 485 },
+          { title: 'Echipament (mănuși)', amount: 165 },
+          { title: 'Ședință individuală de psihologie sportivă', amount: 60 }
+        ]
+      }
+    ],
+    media: {
+      photos: [
+        {
+          id: 'bb-1',
+          type: 'image',
+          src: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/bianca_bordeianu/1.jpeg`,
+          thumbnail: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/bianca_bordeianu/1.jpeg`,
+          alt: 'Bianca în ring'
+        },
+        {
+          id: 'bb-2',
+          type: 'image',
+          src: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/bianca_bordeianu/2.jpeg`,
+          thumbnail: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/bianca_bordeianu/2.jpeg`,
+          alt: 'Bianca în ring'
+        },
+        {
+          id: 'bb-3',
+          type: 'image',
+          src: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/bianca_bordeianu/3.jpeg`,
+          thumbnail: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/bianca_bordeianu/3.jpeg`,
+          alt: 'Bianca în ring'
+        },
+        {
+          id: 'bb-4',
+          type: 'image',
+          src: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/bianca_bordeianu/4.jpeg`,
+          thumbnail: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/bianca_bordeianu/4.jpeg`,
+          alt: 'Bianca în ring'
+        },
+        {
+          id: 'bb-5',
+          type: 'image',
+          src: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/bianca_bordeianu/5.jpeg`,
+          thumbnail: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/bianca_bordeianu/5.jpeg`,
+          alt: 'Bianca în ring'
+        },
+        {
+          id: 'bb-6',
+          type: 'image',
+          src: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/bianca_bordeianu/6.jpeg`,
+          thumbnail: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/bianca_bordeianu/6.jpeg`,
+          alt: 'Bianca în ring'
+        },
+        {
+          id: 'bb-7',
+          type: 'image',
+          src: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/bianca_bordeianu/7.jpeg`,
+          thumbnail: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/bianca_bordeianu/7.jpeg`,
+          alt: 'Bianca în ring'
+        }
+      ],
+      videos: [
+        {
+          id: 'bbv-1',
+          type: 'video',
+          src: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/videos/bianca_bordeianu/1.mp4`,
+          thumbnail: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/bianca_bordeianu/1.jpeg`,
+          alt: 'Moment din antrenament'
+        },
+        {
+          id: 'bbv-2',
+          type: 'video',
+          src: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/videos/bianca_bordeianu/2.mp4`,
+          thumbnail: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/bianca_bordeianu/1.jpeg`,
+          alt: 'Moment din antrenament'
+        },
+        {
+          id: 'bbv-3',
+          type: 'video',
+          src: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/videos/bianca_bordeianu/3.mp4`,
+          thumbnail: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/bianca_bordeianu/1.jpeg`,
+          alt: 'Moment din antrenament'
+        },
+        {
+          id: 'bbv-4',
+          type: 'video',
+          src: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/videos/bianca_bordeianu/4.mp4`,
+          thumbnail: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/bianca_bordeianu/1.jpeg`,
+          alt: 'Moment din antrenament'
+        }
+      ]
+    }
+  },
+  {
     id: 'paul-mircea-popoaca',
     name: 'Paul și Mircea Popoacă',
     imageSrc: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/paul_mircea/6.jpeg`,
@@ -557,7 +1005,7 @@ export const ACTIVE_ATHLETES = [
       {
         id: 'paul-mircea',
         amountRaised: 0,
-        isRunning: true,
+        isRunning: false,
         createdAt: '2025-04-08',
         endDate: '2025-05-18', // YYYY-MM-DD
         objective: 'Participare turneu Republica Moldova J30 (19 Mai - 23 Mai 2025)',
