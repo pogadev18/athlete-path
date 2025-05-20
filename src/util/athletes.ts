@@ -1071,6 +1071,91 @@ export const ACTIVE_ATHLETES = [
     }
   },
   {
+    id: 'costache-andreea-elena',
+    name: 'Costache Andreea',
+    imageSrc: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/costache_elena_andreea/2.jpeg`,
+    imageAlt: 'Costache Andreea',
+    club: 'Club Sportiv Școlar Nr.6 - București',
+    age: '15',
+    sport: 'Badminton',
+    dream:
+      'Lângă mine, când voi reuși, cu siguranță va fi antrenoarea mea și sunt sigură că va fi un moment de fericire și împlinire a faptului că tot ce am făcut a fost bine. La scurt timp după, îi voi da un telefon mamei mele și îi voi spune: „Mulțumesc!”',
+    buttonText: 'Susține performanța Andreei',
+    // Sport-specific data for achievements tab
+    sportInfo: {
+      type: 'Badminton',
+      rankingCategories: [],
+      achievementTypes: [
+        { id: 'all', name: 'Toate' },
+        { id: 'tournament', name: 'Competiții' },
+        { id: 'special', name: 'Realizări speciale' }
+      ]
+    },
+    achievements: [],
+    campaigns: [],
+    media: {
+      photos: [
+        {
+          id: 'costache-andreea-elena-1',
+          type: 'image',
+          src: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/costache_elena_andreea/1.jpeg`,
+          thumbnail: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/costache_elena_andreea/1.jpeg`,
+          alt: 'Costache Andreea în competiție'
+        },
+        {
+          id: 'costache-andreea-elena-2',
+          type: 'image',
+          src: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/costache_elena_andreea/2.jpeg`,
+          thumbnail: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/costache_elena_andreea/2.jpeg`,
+          alt: 'Costache Andreea în competiție'
+        },
+        {
+          id: 'costache-andreea-elena-3',
+          type: 'image',
+          src: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/costache_elena_andreea/3.jpeg`,
+          thumbnail: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/costache_elena_andreea/3.jpeg`,
+          alt: 'Costache Andreea în competiție'
+        },
+        {
+          id: 'costache-andreea-elena-4',
+          type: 'image',
+          src: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/costache_elena_andreea/4.jpeg`,
+          thumbnail: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/costache_elena_andreea/4.jpeg`,
+          alt: 'Costache Andreea în competiție'
+        },
+        {
+          id: 'costache-andreea-elena-5',
+          type: 'image',
+          src: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/costache_elena_andreea/5.jpeg`,
+          thumbnail: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/costache_elena_andreea/5.jpeg`,
+          alt: 'Costache Andreea în competiție'
+        },
+        {
+          id: 'costache-andreea-elena-6',
+          type: 'image',
+          src: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/costache_elena_andreea/6.jpeg`,
+          thumbnail: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/costache_elena_andreea/6.jpeg`,
+          alt: 'Costache Andreea în competiție'
+        },
+        {
+          id: 'costache-andreea-elena-7',
+          type: 'image',
+          src: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/costache_elena_andreea/7.jpeg`,
+          thumbnail: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/costache_elena_andreea/7.jpeg`,
+          alt: 'Costache Andreea în competiție'
+        },
+        {
+          id: 'costache-andreea-elena-8',
+          type: 'image',
+          src: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/costache_elena_andreea/8.jpeg`,
+          thumbnail: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/costache_elena_andreea/8.jpeg`,
+          alt: 'Costache Andreea în competiție'
+        }
+      ],
+      videos: []
+    }
+  },
+  {
     id: 'paul-mircea-popoaca',
     name: 'Paul și Mircea Popoacă',
     imageSrc: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/paul_mircea/6.jpeg`,
