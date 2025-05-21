@@ -383,7 +383,7 @@ export const ACTIVE_ATHLETES = [
       {
         id: 'remus-prietenie-2024',
         title: 'Cupa prieteniei',
-        date: 'Martie 2024',
+        date: '2024 Martie',
         place: 'LOCUL I',
         category: 'Senior (61kg)',
         type: 'tournament'
@@ -391,7 +391,7 @@ export const ACTIVE_ATHLETES = [
       {
         id: 'remus-stefan-cel-mare-2024',
         title: 'Cupa Ștefan Cel Mare',
-        date: 'Mai 2024',
+        date: '2024 Mai',
         place: 'LOCUL I',
         category: 'Senior (61kg)',
         type: 'tournament'
@@ -399,7 +399,7 @@ export const ACTIVE_ATHLETES = [
       {
         id: 'remus-vikingi-2024',
         title: 'Cupa Vikingilor Pașcani',
-        date: 'Iulie 2024',
+        date: '2024 Iulie',
         place: 'LOCUL I',
         category: 'Senior (61kg)',
         type: 'tournament'
@@ -407,7 +407,7 @@ export const ACTIVE_ATHLETES = [
       {
         id: 'remus-tomesti-2024',
         title: 'Competiție sportivă Tomești',
-        date: 'Septembrie 2024',
+        date: '2024 Septembrie',
         place: 'LOCUL I',
         category: 'Senior (61kg)',
         type: 'tournament'
@@ -415,7 +415,7 @@ export const ACTIVE_ATHLETES = [
       {
         id: 'remus-tomesti-2023',
         title: 'Competiție sportivă Tomești',
-        date: 'Octombrie 2023',
+        date: '2023 Octombrie',
         place: 'LOCUL I',
         category: 'Senior (61kg)',
         type: 'tournament'
@@ -423,7 +423,7 @@ export const ACTIVE_ATHLETES = [
       {
         id: 'remus-lespezi-2024',
         title: 'Competiție sportivă Lespezi',
-        date: 'Aprilie 2024',
+        date: '2024 Aprilie',
         place: 'LOCUL I',
         category: 'Senior (61kg)',
         type: 'tournament'
@@ -431,7 +431,7 @@ export const ACTIVE_ATHLETES = [
       {
         id: 'remus-harlau-2023',
         title: 'Competiție sportivă Hârlău',
-        date: 'August 2023',
+        date: '2023 August',
         place: 'LOCUL I',
         category: 'Senior (61kg)',
         type: 'tournament'
@@ -439,7 +439,7 @@ export const ACTIVE_ATHLETES = [
       {
         id: 'remus-vaslui-2023',
         title: 'Competiție sportivă Vaslui',
-        date: 'Iunie 2023',
+        date: '2023 Iunie',
         place: 'LOCUL I',
         category: 'Senior (61kg)',
         type: 'tournament'
@@ -447,7 +447,7 @@ export const ACTIVE_ATHLETES = [
       {
         id: 'remus-voievod-2023',
         title: 'Championship Voievod - R. Moldova',
-        date: 'Noiembrie 2023',
+        date: '2023 Noiembrie',
         place: 'Participant',
         category: 'Semi-Pro (65kg)',
         type: 'special',
@@ -457,7 +457,7 @@ export const ACTIVE_ATHLETES = [
       {
         id: 'remus-voievod-2024',
         title: 'Championship Voievod - R. Moldova',
-        date: 'Noiembrie 2024',
+        date: '2024 Noiembrie',
         place: 'Participant',
         category: 'Semi-Pro (65kg)',
         type: 'special',
@@ -628,7 +628,7 @@ export const ACTIVE_ATHLETES = [
       {
         id: 'bianca-asalt-final-2025',
         title: 'Gala „Asalt final"',
-        date: 'Aprilie 2025',
+        date: '2025 Aprilie',
         place: 'LOCUL 1',
         category: 'Profesionist',
         type: 'tournament'
@@ -636,7 +636,7 @@ export const ACTIVE_ATHLETES = [
       {
         id: 'bianca-fea-championship-2025',
         title: 'FEA Championship',
-        date: 'Martie 2025',
+        date: '2025 Martie',
         place: 'LOCUL 2',
         category: 'Profesionist',
         type: 'tournament'
@@ -644,7 +644,7 @@ export const ACTIVE_ATHLETES = [
       {
         id: 'bianca-stefan-cel-mare-5',
         title: 'Cupa „Ștefan cel Mare" ediția 5',
-        date: 'Februarie 2025', // No specific date provided
+        date: '2025 Februarie', // No specific date provided
         place: 'LOCUL 1',
         category: 'Amatori',
         type: 'tournament'
@@ -652,7 +652,7 @@ export const ACTIVE_ATHLETES = [
       {
         id: 'bianca-vikingi-2025',
         title: 'Cupa Vikingilor 2025',
-        date: 'Februarie 2025',
+        date: '2025 Februarie',
         place: 'LOCUL 1',
         category: 'Amatori',
         type: 'tournament'
@@ -660,7 +660,7 @@ export const ACTIVE_ATHLETES = [
       {
         id: 'bianca-vikingi-2024',
         title: 'Cupa Vikingilor 2024',
-        date: 'Februarie 2024',
+        date: '2024 Februarie',
         place: 'LOCUL 1',
         category: 'Amatori',
         type: 'tournament'
@@ -668,7 +668,7 @@ export const ACTIVE_ATHLETES = [
       {
         id: 'bianca-stefan-cel-mare-4',
         title: 'Cupa „Ștefan cel Mare" ediția 4',
-        date: 'Noiembrie 2024',
+        date: '2024 Noiembrie',
         place: 'LOCUL 1',
         category: 'Amatori',
         type: 'tournament'
@@ -676,7 +676,7 @@ export const ACTIVE_ATHLETES = [
       {
         id: 'bianca-turneul-campionilor-2023',
         title: 'Turneul campionilor',
-        date: 'Iunie 2023',
+        date: '2023 Iunie',
         place: 'LOCUL 1',
         category: 'Amatori',
         type: 'tournament'
@@ -684,7 +684,7 @@ export const ACTIVE_ATHLETES = [
       {
         id: 'bianca-scorpions-2023',
         title: 'Cupa Scorpions barlad',
-        date: 'Aprilie 2023',
+        date: '2023 Aprilie',
         place: 'LOCUL 1',
         category: 'Amatori',
         type: 'tournament'
@@ -692,7 +692,7 @@ export const ACTIVE_ATHLETES = [
       {
         id: 'bianca-scorpions-2024',
         title: 'Cupa Scorpions Bârlad 2024',
-        date: 'Aprilie 2024', // No specific date provided
+        date: '2024 Aprilie', // No specific date provided
         place: 'LOCUL 1',
         category: 'Amatori',
         type: 'tournament'
@@ -700,7 +700,7 @@ export const ACTIVE_ATHLETES = [
       {
         id: 'bianca-prieteniei-2023',
         title: 'Cupa prieteniei',
-        date: 'Noiembrie 2023',
+        date: '2023 Noiembrie',
         place: 'LOCUL 1',
         category: 'Amatori',
         type: 'tournament'
@@ -819,13 +819,225 @@ export const ACTIVE_ATHLETES = [
     sportInfo: {
       type: 'F4',
       rankingCategories: [],
-      achievementTypes: [
-        { id: 'all', name: 'Toate' },
-        { id: 'tournament', name: 'Competiții' },
-        { id: 'special', name: 'Realizări speciale' }
-      ]
+      achievementTypes: [{ id: 'all', name: 'Toate' }]
     },
-    achievements: [],
+    achievements: [
+      {
+        id: 'andrei-radical-cup-2023-stage1',
+        title: 'Campionatul Radical Cup ROMANIA - Etapa 1',
+        date: '2023',
+        place: 'LOCUL 2',
+        category: 'clasa SR1',
+        type: 'championship',
+        vehicle: 'prototip Radical SR1'
+      },
+      {
+        id: 'andrei-radical-cup-2023-stage2',
+        title: 'Campionatul Radical Cup ROMANIA - Etapa 2',
+        date: '2023',
+        place: 'LOCUL 2',
+        category: 'clasa SR1',
+        type: 'championship',
+        vehicle: 'prototip Radical SR1'
+      },
+      {
+        id: 'andrei-radical-cup-2023-stage3',
+        title: 'Campionatul Radical Cup ROMANIA - Etapa 3',
+        date: '2023',
+        place: 'LOCUL 1',
+        category: 'clasa SR1',
+        type: 'championship',
+        vehicle: 'prototip Radical SR1'
+      },
+      {
+        id: 'andrei-formula4-2023',
+        title: 'Campionatul Francez de Formula 4',
+        date: '2023',
+        place: 'LOCUL 17',
+        category: 'Formula 4',
+        type: 'international-championship',
+        vehicle: 'monopost Mygale M21 - F4',
+        details: 'Franța, Italia, Belgia - Clasare finală după 7 etape de concurs'
+      },
+
+      // 2022 Achievements
+      {
+        id: 'andrei-res-2022',
+        title: 'Campionatul Național de Anduranță - Romanian Endurance Series (RES)',
+        date: '2022',
+        place: 'LOCUL 2',
+        category: 'clasa A1',
+        type: 'championship',
+        vehicle: 'Peugeot 208'
+      },
+      {
+        id: 'andrei-slalom-paralel-2022-stage2',
+        title: 'Campionatul Național de Slalom Paralel - Etapa II',
+        date: '2022',
+        place: 'LOCUL 1',
+        category: 'Junior',
+        type: 'championship',
+        vehicle: 'Suzuki Swift'
+      },
+      {
+        id: 'andrei-slalom-paralel-2022-stage3',
+        title: 'Campionatul Național de Slalom Paralel - Etapa III',
+        date: '2022',
+        place: 'LOCUL 4',
+        category: 'Junior',
+        type: 'championship',
+        vehicle: 'Suzuki Swift'
+      },
+      {
+        id: 'andrei-super-rally-2022-mangalia',
+        title: 'Campionatul Național de Super Rally - Etapa I Mangalia',
+        date: '2022',
+        place: 'LOCUL 4',
+        category: 'Clasa 2B',
+        type: 'championship',
+        vehicle: 'prototip Mitjet',
+        team: 'Unicredit Leasing Team'
+      },
+      {
+        id: 'andrei-super-rally-2022-targu-mures',
+        title: 'Campionatul Național de Super Rally - Etapa II Târgu Mureș',
+        date: '2022',
+        place: 'LOCUL 4',
+        category: 'Clasa 2B',
+        type: 'championship',
+        vehicle: 'prototip Mitjet',
+        team: 'Unicredit Leasing Team'
+      },
+      {
+        id: 'andrei-super-rally-2022-final',
+        title: 'Campionatul Național de Super Rally - Clasament anual',
+        date: '2022',
+        place: 'LOCUL 8',
+        category: 'Open',
+        type: 'championship',
+        vehicle: 'prototip Mitjet',
+        details: 'dintr-un total de 28 de participanți'
+      },
+
+      // 2021 Achievements
+      {
+        id: 'andrei-slalom-paralel-2021-stage1',
+        title: 'Campionatul Național de Slalom Paralel - Etapa I',
+        date: '2021',
+        place: 'LOCUL 1',
+        category: 'Junior',
+        type: 'championship'
+      },
+      {
+        id: 'andrei-slalom-paralel-2021-stage3',
+        title: 'Campionatul Național de Slalom Paralel - Etapa III',
+        date: '2021',
+        place: 'LOCUL 3',
+        category: 'Junior',
+        type: 'championship'
+      },
+      {
+        id: 'andrei-slalom-paralel-2021-stage4',
+        title: 'Campionatul Național de Slalom Paralel - Etapa IV',
+        date: '2021',
+        place: 'LOCUL 3',
+        category: 'Junior',
+        type: 'championship'
+      },
+      {
+        id: 'andrei-slalom-paralel-2021-stage5',
+        title: 'Campionatul Național de Slalom Paralel - Etapa V',
+        date: '2021',
+        place: 'LOCUL 3',
+        category: 'Junior',
+        type: 'championship'
+      },
+      {
+        id: 'andrei-slalom-paralel-2021-final',
+        title: 'Campionatul Național de Slalom Paralel - Clasament anual',
+        date: '2021',
+        place: 'LOCUL 3',
+        category: 'Junior',
+        type: 'championship',
+        details: 'Locul IV la Open dintr-un total de 50 de participanți'
+      },
+      {
+        id: 'andrei-rallycross-2021-stage1',
+        title: 'Campionatul Național de RallyCross - Etapa I',
+        date: '2021',
+        place: 'LOCUL 2',
+        category: 'Junior',
+        type: 'championship'
+      },
+      {
+        id: 'andrei-rallycross-2021-stage4',
+        title: 'Campionatul Național de RallyCross - Etapa IV',
+        date: '2021',
+        place: 'LOCUL 1',
+        category: 'Junior',
+        type: 'championship'
+      },
+      {
+        id: 'andrei-rallycross-2021-stage5',
+        title: 'Campionatul Național de RallyCross - Etapa V',
+        date: '2021',
+        place: 'LOCUL 1',
+        category: 'Junior',
+        type: 'championship'
+      },
+      {
+        id: 'andrei-rallycross-2021-final',
+        title: 'Campionatul Național de RallyCross - Clasament anual',
+        date: '2021',
+        place: 'LOCUL 8',
+        category: 'General',
+        type: 'championship'
+      },
+      {
+        id: 'andrei-res-2021',
+        title: 'Campionatul Național de Anduranță - Romanian Endurance Series (RES)',
+        date: '2021',
+        place: 'LOCUL 2',
+        category: 'clasa A1',
+        type: 'championship',
+        details: 'Etapa 6'
+      },
+
+      // 2020 Achievements
+      {
+        id: 'andrei-rallycross-2020-stage2',
+        title: 'Campionatul Național de RallyCross - Etapa II',
+        date: '2020',
+        place: 'LOCUL 1',
+        category: 'Junior',
+        type: 'championship'
+      },
+      {
+        id: 'andrei-rallycross-2020-stage4',
+        title: 'Campionatul Național de RallyCross - Etapa IV',
+        date: '2020',
+        place: 'LOCUL 3',
+        category: 'Junior',
+        type: 'championship'
+      },
+      {
+        id: 'andrei-slalom-paralel-2020-stage2',
+        title: 'Campionatul Național de Slalom Paralel - Etapa II',
+        date: '2020',
+        place: 'LOCUL 1',
+        category: 'Junior',
+        type: 'championship'
+      },
+      {
+        id: 'andrei-slalom-paralel-2020-stage3',
+        title: 'Campionatul Național de Slalom Paralel - Etapa III',
+        date: '2020',
+        place: 'LOCUL 1',
+        category: 'Junior',
+        type: 'championship',
+        details: 'Locul 2 la Open dintr-un total de 28 de participanți'
+      }
+    ],
     campaigns: [],
     media: {
       photos: [
@@ -904,14 +1116,110 @@ export const ACTIVE_ATHLETES = [
     // Sport-specific data for achievements tab
     sportInfo: {
       type: 'Tennis',
-      rankingCategories: [],
-      achievementTypes: [
-        { id: 'all', name: 'Toate' },
-        { id: 'tournament', name: 'Competiții' },
-        { id: 'special', name: 'Realizări speciale' }
-      ]
+      rankingCategories: []
     },
-    achievements: [],
+    achievements: [
+      {
+        id: 'tudor-national-indoor-u16-2025-doubles',
+        title: 'Campionatele Nationale Individuale Indoor U16',
+        date: '2025',
+        place: 'LOCUL 1',
+        category: 'Dublu',
+        type: 'national-championship',
+        organization: 'FRT',
+        imageUrl: '/athletes/tudor/national-indoor-u16-2025.jpg'
+      },
+      {
+        id: 'tudor-national-indoor-u16-2025-singles',
+        title: 'Campionatele Nationale Individuale Indoor U16',
+        date: '2025',
+        place: 'LOCUL 2',
+        category: 'Simplu',
+        type: 'national-championship',
+        organization: 'FRT',
+        imageUrl: '/athletes/tudor/national-indoor-u16-2025-singles.jpg'
+      },
+      {
+        id: 'tudor-montenegro-cup-2023',
+        title: 'Montenegro Cup 2023',
+        date: '2023',
+        place: 'WINNER',
+        category: 'Tennis Europe U14',
+        type: 'international-tournament',
+        location: 'Niksic, Montenegro',
+        imageUrl: '/athletes/tudor/montenegro-cup-2023.jpg'
+      },
+      {
+        id: 'tudor-banska-bystrica-cup-2023',
+        title: 'TEJT 3 U14 Banska Bystrica Cup',
+        date: '2023',
+        place: 'WINNER',
+        category: 'Singles & Final Double',
+        type: 'international-tournament',
+        location: 'Banska Bystrica, Slovakia',
+        imageUrl: '/athletes/tudor/banska-bystrica-2023.jpg'
+      },
+      {
+        id: 'tudor-premium-trophy-campina-2024',
+        title: 'Premium Trophy Campina',
+        date: '2024',
+        place: 'WINNER',
+        category: 'Tennis Europe U16 Singles',
+        type: 'international-tournament',
+        location: 'Campina, Romania',
+        imageUrl: '/athletes/tudor/premium-trophy-2024.jpg'
+      },
+      {
+        id: 'tudor-champions-bowl-2023',
+        title: 'Champions Bowl 2023',
+        date: '2023',
+        place: 'CAMPEON CADETE',
+        category: 'Tennis Europe U16',
+        type: 'international-tournament',
+        location: 'Valencia, Spain',
+        imageUrl: '/athletes/tudor/champions-bowl-2023.jpg'
+      },
+      {
+        id: 'tudor-juan-carlos-ferrero-2023',
+        title: 'TE U14 Juan Carlos Ferrero',
+        date: '2023',
+        place: 'FINALIST',
+        category: 'Tennis Europe U14 Singles',
+        type: 'international-tournament',
+        location: 'Villena, Spain',
+        imageUrl: '/athletes/tudor/jc-ferrero-2023.jpg'
+      },
+      {
+        id: 'tudor-sg-junior-cup-2023',
+        title: 'SG Junior Cup 2023',
+        date: '2023',
+        place: 'FINALIST',
+        category: 'Tennis Europe U14 Singles',
+        type: 'international-tournament',
+        location: 'Chisinau, Moldova',
+        imageUrl: '/athletes/tudor/sg-junior-cup-2023.jpg'
+      },
+      {
+        id: 'tudor-national-outdoor-u16-2024-team',
+        title: 'Campionatele Nationale Pe Echipe Outdoor U16',
+        date: '2024',
+        place: 'LOCUL 2',
+        category: 'Dublu',
+        type: 'national-championship',
+        organization: 'FRT',
+        imageUrl: '/athletes/tudor/national-outdoor-u16-2024.jpg'
+      },
+      {
+        id: 'tudor-satu-mare-2024',
+        title: 'J30 Satu Mare',
+        date: '2024',
+        place: 'SEMIFINALS',
+        category: 'ITF U18 Singles',
+        type: 'international-tournament',
+        location: 'Satu Mare, Romania',
+        imageUrl: '/athletes/tudor/satu-mare-2024.jpg'
+      }
+    ],
     campaigns: [],
     media: {
       photos: [
@@ -990,7 +1298,88 @@ export const ACTIVE_ATHLETES = [
         { id: 'special', name: 'Realizări speciale' }
       ]
     },
-    achievements: [],
+    achievements: [
+      {
+        id: 'maxim-iacob-national-u13-u15-u17-2022-2024',
+        title: 'Campion Național la categoriile U13, U15, U17 (2022-2024)',
+        date: '2024',
+        place: 'LOCUL 1',
+        category: 'Simplu, Dublu, Mixt',
+        type: 'national-championship',
+        organization: 'FRB',
+        imageUrl: '/athletes/maxim-iacob/national-u13-u15-u17-2022-2024.jpg'
+      },
+      {
+        id: 'maxim-iacob-national-u19-2024',
+        title: 'Campion Național la U19 și vicecampion la simplu',
+        date: '2024',
+        place: 'LOCUL 1/2',
+        category: 'Dublu, Simplu',
+        type: 'national-championship',
+        organization: 'FRB',
+        imageUrl: '/athletes/maxim-iacob/national-u19-2024.jpg'
+      },
+      {
+        id: 'maxim-iacob-european-u15-2024',
+        title: 'Campionatul European U15, Suwalki, Polonia',
+        date: '2024',
+        place: 'LOCUL 5–8',
+        category: 'Simplu, Mixt',
+        type: 'european-championship',
+        organization: 'Badminton Europe',
+        imageUrl: '/athletes/maxim-iacob/european-u15-2024.jpg'
+      },
+      {
+        id: 'maxim-iacob-balkan-u15-u17-2024',
+        title: 'Campionatele Balcanice U15 și U17',
+        date: '2024',
+        place: '5 Medalii (3 aur, 1 argint, 1 bronz)',
+        category: 'Simplu, Dublu, Mixt',
+        type: 'balkan-championship',
+        organization: 'Balkan Badminton Federation',
+        imageUrl: '/athletes/maxim-iacob/balkan-u15-u17-2024.jpg'
+      },
+      {
+        id: 'maxim-iacob-serbian-youth-international-mvp-2023-2024',
+        title: 'MVP la Serbian Youth International, Novi Sad (2023-2024)',
+        date: '2024',
+        place: 'MVP',
+        category: 'U15',
+        type: 'international-tournament',
+        organization: 'Serbian Badminton Federation',
+        imageUrl: '/athletes/maxim-iacob/serbian-youth-mvp-2023-2024.jpg'
+      },
+      {
+        id: 'maxim-iacob-team-europe-2025',
+        title: 'Convocat în Team Europe U17/U19',
+        date: '2025',
+        place: 'Convocare',
+        category: 'U17/U19',
+        type: 'training-camp',
+        organization: 'BWF',
+        imageUrl: '/athletes/maxim-iacob/team-europe-2025.jpg'
+      },
+      {
+        id: 'maxim-iacob-european-ranking-u17-2024',
+        title: 'Clasament European U17',
+        date: '2024 Martie',
+        place: 'Locul 17 simplu / 24 mixt',
+        category: 'U17',
+        type: 'ranking',
+        organization: 'Badminton Europe',
+        imageUrl: '/athletes/maxim-iacob/european-ranking-u17-2024.jpg'
+      },
+      {
+        id: 'maxim-iacob-international-tournaments-medals',
+        title: 'Peste 20 medalii la turnee internaționale din 2022 până în 2024',
+        date: '2024',
+        place: '20+ Medalii',
+        category: 'U15/U17',
+        type: 'international-tournament',
+        organization: 'Various',
+        imageUrl: '/athletes/maxim-iacob/international-medals.jpg'
+      }
+    ],
     campaigns: [],
     media: {
       photos: [
@@ -1085,13 +1474,130 @@ export const ACTIVE_ATHLETES = [
     sportInfo: {
       type: 'Badminton',
       rankingCategories: [],
-      achievementTypes: [
-        { id: 'all', name: 'Toate' },
-        { id: 'tournament', name: 'Competiții' },
-        { id: 'special', name: 'Realizări speciale' }
-      ]
+      achievementTypes: []
     },
-    achievements: [],
+    achievements: [
+      {
+        id: 'costache-andreea-u16-international-csongrad-2024',
+        title: 'U-16 International Tournament',
+        date: '2024',
+        place: 'LOCUL 5-8',
+        category: 'Dublu mixt',
+        type: 'international-tournament',
+        organization: 'Hungarian Badminton Association',
+        location: 'Cegléd, Ungaria',
+        ageGroup: 'U15',
+        imageUrl: '/athletes/costache-andreea/u16-international-csongrad-2024.jpg'
+      },
+      {
+        id: 'costache-andreea-balkan-championships-2024',
+        title: 'Campionatele Balcanice',
+        date: '2024',
+        place: 'LOCUL 5-8',
+        category: 'Dublu mixt',
+        type: 'international-tournament',
+        organization: 'Balkan Badminton Association',
+        location: 'Parvomay, Bulgaria',
+        ageGroup: 'U17',
+        imageUrl: '/athletes/costache-andreea/balkan-championships-2024.jpg'
+      },
+      {
+        id: 'costache-andreea-national-u17-2024',
+        title: 'Campionatul Național U17',
+        date: '2024',
+        place: 'LOCUL 2',
+        category: 'Simplu',
+        type: 'national-championship',
+        organization: 'Federația Română de Badminton',
+        location: 'Galați, România',
+        ageGroup: 'U17',
+        imageUrl: '/athletes/costache-andreea/national-u17-2024.jpg'
+      },
+      {
+        id: 'costache-andreea-european-championships-2024',
+        title: 'Campionatul European U15',
+        date: '2024',
+        place: 'LOCUL 5-8',
+        category: 'Simplu',
+        type: 'european-tournament',
+        organization: 'Badminton Europe',
+        location: 'Suwalki, Polonia',
+        ageGroup: 'U15',
+        imageUrl: '/athletes/costache-andreea/european-championships-2024.jpg'
+      },
+      {
+        id: 'costache-andreea-national-u15-2024',
+        title: 'Campionatul Național U15',
+        date: '2024',
+        place: 'LOCUL 1',
+        category: 'Dublu',
+        type: 'national-championship',
+        organization: 'Federația Română de Badminton',
+        location: 'Galați, România',
+        ageGroup: 'U15',
+        imageUrl: '/athletes/costache-andreea/national-u15-2024.jpg'
+      },
+      {
+        id: 'costache-andreea-national-u15-2024-simplu',
+        title: 'Campionatul Național U15',
+        date: '2024',
+        place: 'LOCUL 2',
+        category: 'Simplu',
+        type: 'national-championship',
+        organization: 'Federația Română de Badminton',
+        location: 'Galați, România',
+        ageGroup: 'U15',
+        imageUrl: '/athletes/costache-andreea/national-u15-2024-simplu.jpg'
+      },
+      {
+        id: 'costache-andreea-serbian-youth-u15-2024',
+        title: 'Serbian Youth International',
+        date: '2024',
+        place: 'LOCUL 2',
+        category: 'Dublu mixt',
+        type: 'international-tournament',
+        organization: 'Badminton Association of Serbia',
+        location: 'Novi Sad, Serbia',
+        ageGroup: 'U15',
+        imageUrl: '/athletes/costache-andreea/serbian-youth-u15-2024.jpg'
+      },
+      {
+        id: 'costache-andreea-olimpiada-nationala-2024',
+        title: 'Olimpiada Națională a Sportului Școlar',
+        date: '2024',
+        place: 'LOCUL 3',
+        category: 'Simplu',
+        type: 'national-tournament',
+        organization: 'Ministerul Educației',
+        location: 'Onești, România',
+        ageGroup: 'gimnaziu',
+        imageUrl: '/athletes/costache-andreea/olimpiada-nationala-2024.jpg'
+      },
+      {
+        id: 'costache-andreea-cupa-romaniei-u17-2024',
+        title: 'Cupa României U17',
+        date: '2024',
+        place: 'LOCUL 3',
+        category: 'Dublu mixt',
+        type: 'national-tournament',
+        organization: 'Federația Română de Badminton',
+        location: 'Galați, România',
+        ageGroup: 'U17',
+        imageUrl: '/athletes/costache-andreea/cupa-romaniei-u17-2024.jpg'
+      },
+      {
+        id: 'costache-andreea-adria-youth-2024',
+        title: 'Adria Youth International',
+        date: '2024',
+        place: 'LOCUL 3',
+        category: 'Dublu mixt',
+        type: 'international-tournament',
+        organization: 'Croatian Badminton Association',
+        location: 'Opatija, Croația',
+        ageGroup: 'U15',
+        imageUrl: '/athletes/costache-andreea/adria-youth-2024.jpg'
+      }
+    ],
     campaigns: [],
     media: {
       photos: [
@@ -1207,7 +1713,7 @@ export const ACTIVE_ATHLETES = [
         id: 'paul-agronomia-2025',
         playerId: 'paul',
         title: 'Cupa Agronomia 2025',
-        date: 'Aprilie 2025',
+        date: '2025 Aprilie',
         place: 'LOCUL II',
         category: '18 ani M',
         type: 'singles'
@@ -1216,7 +1722,7 @@ export const ACTIVE_ATHLETES = [
         id: 'paul-libra-2022',
         playerId: 'paul',
         title: 'Cupa LIBRA 2022',
-        date: 'Aprilie 2022',
+        date: '2022 Aprilie',
         place: 'LOCUL II',
         category: '14 ani M',
         type: 'singles'
@@ -1225,7 +1731,7 @@ export const ACTIVE_ATHLETES = [
         id: 'paul-botcu-2022',
         playerId: 'paul',
         title: 'Memorialul « Ionuț Cătălin Botcu »',
-        date: 'Iunie 2022',
+        date: '2022 Iunie',
         place: 'LOCUL III',
         category: '16 ani M',
         type: 'singles'
@@ -1234,7 +1740,7 @@ export const ACTIVE_ATHLETES = [
         id: 'paul-gree-2024',
         playerId: 'paul',
         title: 'Cupa GREE by TENNIS ZONE',
-        date: 'Aprilie 2024',
+        date: '2024 Aprilie',
         place: 'LOCUL II',
         category: '16 ani M',
         type: 'singles'
@@ -1243,7 +1749,7 @@ export const ACTIVE_ATHLETES = [
         id: 'paul-tch-2024',
         playerId: 'paul',
         title: 'Cupa TCH',
-        date: 'Iulie 2024',
+        date: '2024 Iulie',
         place: 'LOCUL II',
         category: '18 ani M',
         type: 'singles'
@@ -1254,7 +1760,7 @@ export const ACTIVE_ATHLETES = [
         id: 'mircea-galaxy-2021',
         playerId: 'mircea',
         title: 'Cupa GALAXY',
-        date: 'Iulie 2021',
+        date: '2021 Iulie',
         place: 'LOCUL III',
         category: '14 ani M',
         type: 'singles'
@@ -1263,7 +1769,7 @@ export const ACTIVE_ATHLETES = [
         id: 'mircea-libra-2022',
         playerId: 'mircea',
         title: 'Cupa LIBRA 2022',
-        date: 'Aprilie 2022',
+        date: '2022 Aprilie',
         place: 'LOCUL III',
         category: '14 ani M',
         type: 'singles'
@@ -1272,7 +1778,7 @@ export const ACTIVE_ATHLETES = [
         id: 'mircea-tennis-perf-2022',
         playerId: 'mircea',
         title: 'Trofeul TENNIS PERFORMANCE',
-        date: 'Mai 2022',
+        date: '2022 Mai',
         place: 'LOCUL II',
         category: '14 ani M',
         type: 'singles'
@@ -1281,7 +1787,7 @@ export const ACTIVE_ATHLETES = [
         id: 'mircea-galaxy-2024',
         playerId: 'mircea',
         title: 'Cupa GALAXY',
-        date: 'Ianuarie 2024',
+        date: '2024 Ianuarie',
         place: 'LOCUL II',
         category: '16 ani M',
         type: 'singles'
@@ -1292,7 +1798,7 @@ export const ACTIVE_ATHLETES = [
         id: 'doubles-elite-2022',
         playerId: 'both',
         title: 'Cupa ELITE',
-        date: 'Iunie 2022',
+        date: '2022 Iunie',
         place: 'LOCUL I',
         category: '14 ani M',
         type: 'doubles',
@@ -1302,7 +1808,7 @@ export const ACTIVE_ATHLETES = [
         id: 'doubles-croatia-2023',
         playerId: 'both',
         title: 'CHAMPIONS BOWL FINALS CROATIA',
-        date: 'Septembrie 2023',
+        date: '2023 Septembrie',
         place: 'LOCUL II',
         category: '16 ani M',
         type: 'doubles',
@@ -1312,7 +1818,7 @@ export const ACTIVE_ATHLETES = [
         id: 'doubles-frt-2023',
         playerId: 'both',
         title: 'Campionatul National FRT',
-        date: 'Decembrie 2023',
+        date: '2023 Decembrie',
         place: 'LOCUL III',
         category: '16 ani M',
         type: 'doubles',
@@ -1322,7 +1828,7 @@ export const ACTIVE_ATHLETES = [
         id: 'doubles-itf-2024',
         playerId: 'both',
         title: 'ITF J30 BUCUREȘTI',
-        date: 'August 2024',
+        date: '2024 August',
         place: 'Sfert de finală',
         category: 'U18 M',
         type: 'doubles',
@@ -1332,7 +1838,7 @@ export const ACTIVE_ATHLETES = [
         id: 'doubles-tcb-2024',
         playerId: 'both',
         title: 'Trofeul TCB U18',
-        date: 'Noiembrie 2024',
+        date: '2024 Noiembrie',
         place: 'LOCUL II',
         category: '18 ani M',
         type: 'doubles',
@@ -1342,7 +1848,7 @@ export const ACTIVE_ATHLETES = [
         id: 'doubles-libra-2025',
         playerId: 'both',
         title: 'Cupa LIBRA',
-        date: 'Ianuarie 2025',
+        date: '2025 Ianuarie',
         place: 'LOCUL I',
         category: '18 ani M',
         type: 'doubles',
