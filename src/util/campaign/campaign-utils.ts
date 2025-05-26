@@ -7,12 +7,14 @@ export type Need = {
   amount: number
 }
 export type Campaing = {
+  createdAt: string
+  endDate: string
   id: string
   amountRaised: number
   isRunning: boolean
-  endDate: string
   objective: string
   needs: Need[]
+  tournaments?: string[]
 }
 
 export type Athlete = {

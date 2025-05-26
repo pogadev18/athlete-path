@@ -5,7 +5,7 @@ import { applicationName } from '@/app-config'
 import { HeroCampaign } from '../components/hero-campaign'
 import { ACTIVE_ATHLETES } from '@/util/athletes'
 import { cachedCampaignProgress } from '@/components/campaign/actions'
-import { getCampaignState, calculateDaysRemaining } from '@/util/campaign/campaign-utils'
+import { getCampaignState, calculateDaysRemaining, Campaing } from '@/util/campaign/campaign-utils'
 import Link from 'next/link'
 import { ChevronLeft } from 'lucide-react'
 import { Button } from '@/components/ui/button'
@@ -18,7 +18,7 @@ const getMockCampaignData = (campaignId: string) => {
   // Look through all athletes to find matching campaign
   for (const athlete of ACTIVE_ATHLETES) {
     // Find the specific running campaign with matching ID
-    const matchingCampaign = athlete.campaigns.find((campaign) => campaign.id === campaignId)
+    const matchingCampaign = athlete.campaigns.find((campaign) => campaign.id === campaignId) as Campaing
 
     // If found, return the campaign with athlete info
     if (matchingCampaign) {
@@ -89,9 +89,18 @@ export default async function CampaignPage(props: { params: { campaignId: string
         </Link>
       </Button>
       <h2 className="mb-2"> {campaign.objective}</h2>
-      <h3 className="mb-2">Campanie {campaign.athleteName}</h3>
+      {campaign.tournaments && campaign.tournaments.length > 0 && (
+        <ul className="my-4 list-disc pl-6 flex flex-col gap-2">
+          {campaign.tournaments.map((tournament, index) => (
+            <li key={index} className="">
+              {tournament}
+            </li>
+          ))}
+        </ul>
+      )}
+
       <div className="mb-6 flex flex-col gap-2  p-4 text-gray-600 m:w-[400px] rounded-md shadow-md">
-        <p>Creată în data de {formattedStartDate}</p>
+        <p>Campanie creată în data de {formattedStartDate}</p>
         <p>Se va finaliza în data de {formattedEndDate}</p>
       </div>
       <HeroCampaign

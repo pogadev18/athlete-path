@@ -1,8 +1,7 @@
 import { env } from '@/env'
 
 import type { MediaItem } from '@/components/campaign/media'
-
-
+import { sub } from 'date-fns'
 
 export const ACTIVE_ATHLETES = [
   {
@@ -868,7 +867,24 @@ export const ACTIVE_ATHLETES = [
         imageUrl: '/athletes/tudor/satu-mare-2024.jpg'
       }
     ],
-    campaigns: [],
+    campaigns: [
+      {
+        id: 'ionescu-tudor-stefan-c-1',
+        amountRaised: 0,
+        isRunning: true,
+        createdAt: '2025-05-28',
+        endDate: '2025-06-24', // YYYY-MM-DD
+        objective: 'Participare la 2 turnee consecutive (sportiv și antrenor)',
+        tournaments: ['Timișoara ITF J60 (24 Iunie - 29 Iunie)', 'Timișoara ITF J100 (1 Iulie - 6 Iulie)'],
+        needs: [
+          { title: 'Transport', amount: 360 },
+          { title: 'Cazare', amount: 600 },
+          { title: 'Masă', amount: 1200 },
+          { title: 'Racordaj rachete', amount: 120 },
+          { title: 'Taxa înscriere turnee', amount: 180 }
+        ]
+      }
+    ],
     media: {
       photos: [
         {
@@ -947,6 +963,16 @@ export const ACTIVE_ATHLETES = [
       ]
     },
     achievements: [
+      {
+        id: 'maxim-iacob-cupa-romaniei-U19',
+        title: 'Aur - Cupa României U19',
+        date: '2025',
+        place: 'LOCUL 1',
+        category: 'Dublu',
+        type: 'national-championship',
+        organization: 'FRB',
+        imageUrl: '/athletes/maxim-iacob/national-u13-u15-u17-2022-2024.jpg'
+      },
       {
         id: 'maxim-iacob-national-u13-u15-u17-2022-2024',
         title: 'Campion Național la categoriile U13, U15, U17 (2022-2024)',
@@ -1028,7 +1054,23 @@ export const ACTIVE_ATHLETES = [
         imageUrl: '/athletes/maxim-iacob/international-medals.jpg'
       }
     ],
-    campaigns: [],
+    campaigns: [
+      {
+        id: 'iacob-maxim-c-1',
+        amountRaised: 0,
+        isRunning: true,
+        createdAt: '2025-05-28',
+        endDate: '2025-09-10', // YYYY-MM-DD
+        objective: 'Participare la Victor Denmark Junior U17 (16-19 Octombrie)',
+        needs: [
+          { title: 'Transport (avion și tren)', amount: 560 },
+          { title: 'Cazare 7 nopți', amount: 600 },
+          { title: 'Mâncare', amount: 400 },
+          { title: 'Taxă de participare', amount: 90 },
+          { title: 'Ședință individuală de psihologie sportivă', amount: 60 }
+        ]
+      }
+    ],
     media: {
       photos: [
         {
