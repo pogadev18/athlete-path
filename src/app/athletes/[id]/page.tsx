@@ -8,7 +8,15 @@ import { ChevronRight } from 'lucide-react'
 import { applicationName } from '@/app-config'
 import { ACTIVE_ATHLETES } from '@/util/athletes'
 import { Button } from '@/components/ui/button'
-import { PAUL_MIRCEA_STORY, REMUS_DAICU_STORY, BIANCA_BORDEIAU_STORY } from '@/util/athletes'
+import {
+  PAUL_MIRCEA_STORY,
+  REMUS_DAICU_STORY,
+  BIANCA_BORDEIAU_STORY,
+  ANDREI_DUNA_STORY,
+  TUDOR_IONESCU_STORY,
+  MAXIM_IACOB_STORY,
+  ANDREEA_COSTACHE_STORY
+} from '@/util/stories'
 
 import { redirect } from 'next/navigation'
 import { AchievementsTab, GeneralInfoTabs, MediaTab, StoryTab } from './components/general-info-tabs'
@@ -20,7 +28,11 @@ import { type Campaing, type Athlete, calculateCampaignDateNotExpired } from '@/
 const athleteStories = {
   'paul-mircea-popoaca': PAUL_MIRCEA_STORY,
   'remus-daicu-florin': REMUS_DAICU_STORY,
-  'bianca-bordeianu': BIANCA_BORDEIAU_STORY
+  'bianca-bordeianu': BIANCA_BORDEIAU_STORY,
+  'duna-andrei': ANDREI_DUNA_STORY,
+  'ionescu-tudor-stefan': TUDOR_IONESCU_STORY,
+  'iacob-maxim': MAXIM_IACOB_STORY,
+  'costache-andreea-elena': ANDREEA_COSTACHE_STORY
 }
 
 const getMockAthlete = (id: string): Athlete => {
