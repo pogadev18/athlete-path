@@ -685,7 +685,20 @@ export const ACTIVE_ATHLETES = [
         details: 'Locul 2 la Open dintr-un total de 28 de participanți'
       }
     ],
-    campaigns: [],
+    campaigns: [
+      {
+        id: 'duna-andrei-c-1',
+        amountRaised: 0,
+        isRunning: true,
+        createdAt: '2025-05-28',
+        endDate: '2025-07-10', // YYYY-MM-DD
+        objective: 'Sprijin pentru echipament',
+        needs: [
+          { title: 'Pantofi de curse', amount: 300 },
+          { title: 'HANS (Head and Neck Support) din carbon', amount: 1200 }
+        ]
+      }
+    ],
     media: {
       photos: [
         {
@@ -1288,7 +1301,20 @@ export const ACTIVE_ATHLETES = [
         imageUrl: '/athletes/costache-andreea/adria-youth-2024.jpg'
       }
     ],
-    campaigns: [],
+    campaigns: [
+      {
+        id: 'costache-andreea-elena-c-1',
+        amountRaised: 0,
+        isRunning: true,
+        createdAt: '2025-05-28',
+        endDate: '2025-07-10', // YYYY-MM-DD
+        objective: 'Sprijin pentru echipament',
+        needs: [
+          { title: '3 rachete badminton', amount: 750 },
+          { title: '2 perechi de ghete', amount: 300 }
+        ]
+      }
+    ],
     media: {
       photos: [
         {
