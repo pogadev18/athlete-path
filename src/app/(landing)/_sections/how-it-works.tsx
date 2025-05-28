@@ -83,7 +83,7 @@ export const HowItWorksSection = () => {
         {/* Athletes Card */}
         <StepCard
           iconSrc={`${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/svg/illustrations/how_it_works_step1.svg`}
-          title="Pentru sportivi (14-18 ani)"
+          title="Pentru sportivi (începând de la 14 ani)"
           subtitle="Dezvoltă-ți cariera"
           steps={ATHLETES_STEPS}
           buttonText="Alătură-te ca sportiv"
@@ -107,7 +107,6 @@ export const HowItWorksSection = () => {
           </Button>
         </StepCard>
       </div>
-      
     </SectionWrapper>
   )
 }

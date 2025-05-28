@@ -18,6 +18,7 @@ describe('SupportSelection', () => {
     id: 'paul-mircea',
     amountRaised: 0,
     isRunning: true,
+    createdAt: '2025-01-01',
     endDate: '2025-05-18',
     objective: 'Participare turneu Republica Moldova J30 (19 Mai - 23 Mai 2025)',
     needs: [
@@ -27,6 +28,7 @@ describe('SupportSelection', () => {
       { title: 'Racordaj rachete', amount: 60 },
       { title: 'Taxă înscriere turneu', amount: 130 }
     ],
+    tournaments: ['Republica Moldova J30', 'Turneu Internațional'],
     athleteName: 'Paul și Mircea Popoacă',
     athleteId: 'paul-mircea-popoaca',
     athleteSport: 'Tennis',

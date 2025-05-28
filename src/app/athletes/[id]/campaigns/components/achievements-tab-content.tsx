@@ -90,7 +90,7 @@ const groupAchievementsByYear = (achievements: Achievement[]): { [key: string]: 
   const grouped: { [key: string]: Achievement[] } = {}
 
   achievements.forEach((achievement) => {
-    const year = achievement.date.split(' ')[1]
+    const year = achievement.date.split(' ')[0]
     if (!grouped[year]) {
       grouped[year] = []
     }

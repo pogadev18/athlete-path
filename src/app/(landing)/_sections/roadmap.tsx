@@ -9,11 +9,15 @@ type RoadmapItem = {
   title: string
   features: string[]
   icon: React.ElementType
-  status: 'current' | 'upcoming'
+  status: 'current' | 'upcoming' | 'done'
 }
 
 const RoadmapCard: React.FC<RoadmapItem> = ({ period, title, features, icon: Icon, status }) => (
-  <div className="relative flex flex-col m:flex-row gap-4 group">
+  <div
+    className={cn('relative flex flex-col m:flex-row gap-4 group', {
+      'bg-grau-200': status === 'done'
+    })}
+  >
     {/* Timeline connector */}
     <div className="hidden m:block absolute left-[30px] top-28 bottom-0 w-0.5 bg-gray-300 z-10" />
 
@@ -31,11 +35,21 @@ const RoadmapCard: React.FC<RoadmapItem> = ({ period, title, features, icon: Ico
     </div>
 
     {/* Content */}
-    <div className="flex-1 bg-white rounded-xl p-6 shadow-sm relative">
+    <div
+      className={cn('flex-1 rounded-xl p-6 shadow-sm relative', {
+        'bg-gray-200': status === 'done',
+        'bg-white hover:bg-gray-50 transition-colors': status !== 'done'
+      })}
+    >
       <div>
         {status === 'current' && (
           <div className="static 2s:absolute top-5 right-5 border border-primaryOrange rounded-full p-2 w-[120px] text-sm">
             În desfășurare
+          </div>
+        )}
+        {status === 'done' && (
+          <div className="static 2s:absolute top-5 right-5 border bg-green-500 rounded-full p-2 w-[120px] text-sm">
+            Finalizat
           </div>
         )}
         <h3 className="text-left mb-4">{title}</h3>
@@ -72,6 +86,7 @@ export const RoadMap = () => {
       icon: Brain,
       status: 'upcoming',
       features: [
+        'Posibilitatea pentru susținători de a se abona la sportivi și de a primi actualizări și beneficii',
         'Parteneriate cu nutriționiști pentru îndrumare personalizată',
         'Coaching mental și suport psihologic sportiv'
         // 'Program de educație financiară adaptat sportivilor',
