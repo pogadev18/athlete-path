@@ -191,7 +191,6 @@ const AchievementCard = ({ achievement }: { achievement: Achievement }) => {
 
 // Timeline year component
 const TimelineYear = ({ year, achievements, type }: { year: string; achievements: Achievement[]; type: string }) => {
-  console.log('year', year)
   const [isExpanded, setIsExpanded] = useState(parseInt(year) >= 2024)
   const toggleExpand = () => setIsExpanded(!isExpanded)
 
