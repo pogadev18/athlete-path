@@ -1,9 +1,72 @@
 import { env } from '@/env'
 
 import type { MediaItem } from '@/components/campaign/media'
-import { sub } from 'date-fns'
 
 export const ACTIVE_ATHLETES = [
+  {
+    id: 'alexis-luca-stan',
+    name: 'Alexis Stan',
+    imageSrc: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/alexis_stan/2.png`,
+    imageAlt: 'Alexis Stan',
+    club: 'RoDrift Academy',
+    age: '10',
+    sport: 'Automobilism (Drifting)',
+    dream: 'Visez la titlul mondial. Vreau să devin un campion internațional.',
+    buttonText: 'Susține performanța lui Alexis',
+    type: 'brand-ambassador',
+
+    // Achievements data for kickboxing
+    achievements: [],
+    campaigns: [
+      {
+        id: 'alexis-luca-stan-c-1',
+        amountRaised: 0,
+        isRunning: true,
+        createdAt: '2025-05-29',
+        endDate: '2025-06-29', // YYYY-MM-DD
+        objective: 'Sprijin pentru turneul de drifting din Polonia și pregătire mentală',
+        needs: [
+          { title: 'Transport', amount: 600 },
+          { title: 'Echipament', amount: 1200 },
+          { title: 'Cazare și masă', amount: 1200 },
+          { title: 'Ședințe individuale de psihologie sportivă', amount: 240 }
+        ]
+      }
+    ],
+    media: {
+      photos: [
+        {
+          id: 'alc-1',
+          type: 'image',
+          src: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/alexis_stan/1.png`,
+          thumbnail: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/alexis_stan/1.png`,
+          alt: 'Remus Florin în ring'
+        },
+        {
+          id: 'alc-2',
+          type: 'image',
+          src: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/alexis_stan/2.png`,
+          thumbnail: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/alexis_stan/2.png`,
+          alt: 'Remus Florin în ring'
+        },
+        {
+          id: 'alc-3',
+          type: 'image',
+          src: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/alexis_stan/3.png`,
+          thumbnail: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/alexis_stan/3.png`,
+          alt: 'Remus Florin în ring'
+        },
+        {
+          id: 'alc-4',
+          type: 'image',
+          src: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/alexis_stan/4.png`,
+          thumbnail: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/alexis_stan/4.png`,
+          alt: 'Remus Florin în ring'
+        }
+      ],
+      videos: []
+    }
+  },
   {
     id: 'remus-daicu-florin',
     name: 'Daicu Remus Florin',

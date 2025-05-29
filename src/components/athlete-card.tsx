@@ -25,6 +25,7 @@ export const AthleteCard: FC<AthleteCardProps> = async ({
   sport,
   specialty = null,
   dream,
+  type,
   imageSrc,
   imageAlt,
   buttonText,
@@ -41,6 +42,8 @@ export const AthleteCard: FC<AthleteCardProps> = async ({
   const campaignProgressData = campaignProgressFromDB[0]
   const daysRemaining = calculateDaysRemaining(campaigns[0])
   const campaignState = getCampaignState(campaignProgressData, daysRemaining)
+
+  const isBrandAmbassador = type === 'brand-ambassador'
 
   return (
     <div
@@ -103,7 +106,13 @@ export const AthleteCard: FC<AthleteCardProps> = async ({
               'py-5': campaignState.isCompleted || campaignState.isExpired
             })}
           >
-            <CampaignHeader name={name} age={age} sport={sport} specialty={specialty} />
+            <CampaignHeader
+              isBrandAmbassador={isBrandAmbassador}
+              name={name}
+              age={age}
+              sport={sport}
+              specialty={specialty}
+            />
           </div>
 
           {/* Dream Quote */}
