@@ -695,7 +695,8 @@ export const ACTIVE_ATHLETES = [
         objective: 'Sprijin pentru echipament',
         needs: [
           { title: 'Pantofi de curse', amount: 300 },
-          { title: 'HANS (Head and Neck Support) din carbon', amount: 1200 }
+          { title: 'HANS (Head and Neck Support) din carbon', amount: 1200 },
+          { title: 'Ședință individuală de psihologie sportivă', amount: 60 }
         ]
       }
     ],
