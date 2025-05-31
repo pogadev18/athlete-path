@@ -14,9 +14,41 @@ export const ACTIVE_ATHLETES = [
     dream: 'Visez la titlul mondial. Vreau să devin un campion internațional.',
     buttonText: 'Susține performanța lui Alexis',
     type: 'brand-ambassador',
-
-    // Achievements data for kickboxing
-    achievements: [],
+    achievements: [
+      {
+        id: 'alexis-stan-debut-2024',
+        title: 'Debut Campionatul Național RoDrift',
+        date: '2024',
+        place: 'LOCUL I',
+        category: 'Cel mai tânăr pilot licențiat din Europa',
+        type: 'championship'
+      },
+      {
+        id: 'alexis-stan-season-2024',
+        title: 'Campionatul Național RoDrift - Sezon complet',
+        date: '2024',
+        place: 'LOCUL III',
+        category: 'Clasament general - primul sezon',
+        type: 'championship'
+      },
+      {
+        id: 'alexis-stan-2025-debut',
+        title: 'Lucrează la stabilirea unui nou record mondial',
+        date: '2025',
+        place: 'Record',
+        type: 'special',
+        isSpecial: true
+        // category: 'Prima etapă din noul sezon',
+      },
+      {
+        id: 'alexis-stan-2025-debut',
+        title: 'Debut sezon nou RoDrift',
+        date: '2025',
+        place: 'LOCUL I',
+        category: 'Prima etapă din noul sezon',
+        type: 'tournament'
+      }
+    ],
     campaigns: [
       {
         id: 'alexis-luca-stan-c-1',
@@ -26,9 +58,9 @@ export const ACTIVE_ATHLETES = [
         endDate: '2025-06-29', // YYYY-MM-DD
         objective: 'Sprijin pentru turneul de drifting din Polonia și pregătire mentală',
         needs: [
-          { title: 'Transport', amount: 600 },
-          { title: 'Echipament', amount: 1200 },
-          { title: 'Cazare și masă', amount: 1200 },
+          { title: 'Cost #1', amount: 600 },
+          { title: 'Cost #2', amount: 1200 },
+          { title: 'Cost #3', amount: 1200 },
           { title: 'Ședințe individuale de psihologie sportivă', amount: 240 }
         ]
       }
@@ -61,6 +93,48 @@ export const ACTIVE_ATHLETES = [
           type: 'image',
           src: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/alexis_stan/4.png`,
           thumbnail: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/alexis_stan/4.png`,
+          alt: 'Remus Florin în ring'
+        },
+        {
+          id: 'alc-5',
+          type: 'image',
+          src: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/alexis_stan/5.jpg`,
+          thumbnail: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/alexis_stan/5.jpg`,
+          alt: 'Remus Florin în ring'
+        },
+        {
+          id: 'alc-6',
+          type: 'image',
+          src: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/alexis_stan/6.jpg`,
+          thumbnail: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/alexis_stan/6.jpg`,
+          alt: 'Remus Florin în ring'
+        },
+        {
+          id: 'alc-7',
+          type: 'image',
+          src: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/alexis_stan/7.jpg`,
+          thumbnail: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/alexis_stan/7.jpg`,
+          alt: 'Remus Florin în ring'
+        },
+        {
+          id: 'alc-8',
+          type: 'image',
+          src: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/alexis_stan/8.jpg`,
+          thumbnail: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/alexis_stan/8.jpg`,
+          alt: 'Remus Florin în ring'
+        },
+        {
+          id: 'alc-9',
+          type: 'image',
+          src: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/alexis_stan/9.jpg`,
+          thumbnail: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/alexis_stan/9.jpg`,
+          alt: 'Remus Florin în ring'
+        },
+        {
+          id: 'alc-10',
+          type: 'image',
+          src: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/alexis_stan/10.jpg`,
+          thumbnail: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/alexis_stan/10.jpg`,
           alt: 'Remus Florin în ring'
         }
       ],
@@ -158,8 +232,8 @@ export const ACTIVE_ATHLETES = [
         id: 'remus-voievod-2023',
         title: 'Championship Voievod - R. Moldova',
         date: '2023 Noiembrie',
-        place: 'Participant',
         category: 'Semi-Pro (65kg)',
+        place: 'Participant',
         type: 'special',
         isSpecial: true,
         description: 'Două meciuri disputate la nivel Semi-Pro'
