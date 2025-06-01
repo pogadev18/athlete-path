@@ -54,13 +54,12 @@ export const ACTIVE_ATHLETES = [
         id: 'alexis-luca-stan-c-1',
         amountRaised: 0,
         isRunning: true,
-        createdAt: '2025-05-29',
-        endDate: '2025-06-29', // YYYY-MM-DD
-        objective: 'Sprijin pentru turneul de drifting din Polonia și pregătire mentală',
+        createdAt: '2025-06-02',
+        endDate: '2025-07-18', // YYYY-MM-DD
+        objective: 'Etapa campionat STREET, sprijin pentru turneul de drifting din Polonia și pregătire mentală',
         needs: [
-          { title: 'Cost #1', amount: 600 },
-          { title: 'Cost #2', amount: 1200 },
-          { title: 'Cost #3', amount: 1200 },
+          { title: 'Etapa STREET (Transilvania Motorring)', amount: 2500 },
+          { title: 'Pilot DEMO la Campionatul Mondial Drift Masters (Polonia)', amount: 5000 },
           { title: 'Ședințe individuale de psihologie sportivă', amount: 240 }
         ]
       }
