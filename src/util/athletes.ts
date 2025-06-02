@@ -13,6 +13,11 @@ export const ACTIVE_ATHLETES = [
     sport: 'Automobilism (Drifting)',
     dream: 'Visez la titlul mondial. Vreau să devin un campion internațional.',
     buttonText: 'Susține performanța lui Alexis',
+    sportInfo: {
+      type: 'Automobilism',
+      rankingCategories: [],
+      achievementTypes: []
+    },
     type: 'brand-ambassador',
     achievements: [
       {
@@ -56,7 +61,7 @@ export const ACTIVE_ATHLETES = [
         isRunning: true,
         createdAt: '2025-06-02',
         endDate: '2025-07-18', // YYYY-MM-DD
-        objective: 'Etapa campionat STREET, sprijin pentru turneul de drifting din Polonia și pregătire mentală',
+        objective: 'Etapă campionat național, sprijin pentru turneul de drifting din Polonia, pregătire mentală',
         needs: [
           { title: 'Etapa STREET (Transilvania Motorring)', amount: 2500 },
           { title: 'Pilot DEMO la Campionatul Mondial Drift Masters (Polonia)', amount: 5000 },
