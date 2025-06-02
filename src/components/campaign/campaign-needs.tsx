@@ -23,12 +23,12 @@ export const CampaignNeeds: FC<CampaignNeedProps> = ({ needs }) => {
   return (
     <div className="w-full">
       {visibleNeeds.map((need, index) => (
-        <div key={index} className="text-[18px] flex text-left">
+        <div key={index} className="text-[18px] flex text-left mb-5 m:mb-2">
           <span className="text-primaryOrange">
             <Dot />
           </span>
           <p className="flex justify-between w-full">
-            <span>{need.title}</span>
+            <span className="pr-2">{need.title}</span>
             <span>{need.amount}€</span>
           </p>
         </div>
