@@ -4,6 +4,8 @@ import Image from 'next/image'
 import { Button } from './ui/button'
 import { cn } from '@/lib/utils'
 import Link from 'next/link'
+import { Star } from 'lucide-react'
+
 import type { Athlete } from '@/util/campaign/campaign-utils'
 
 type AthleteCardProps = {
@@ -15,6 +17,7 @@ export const MiniAthleteCard: FC<AthleteCardProps> = ({
   name,
   id,
   age,
+  type,
   sport,
   specialty = null,
   dream,
@@ -22,6 +25,7 @@ export const MiniAthleteCard: FC<AthleteCardProps> = ({
   imageAlt,
   buttonText
 }) => {
+  const isBrandAmbassador = type === 'brand-ambassador'
   return (
     <div
       className={cn(
@@ -45,6 +49,14 @@ export const MiniAthleteCard: FC<AthleteCardProps> = ({
         {/* Athlete Details */}
         <div className="mb-2">
           <h3 className="line-clamp-1">{name}</h3>
+          {isBrandAmbassador && (
+            <p className="text-orange-700 mb-2 font-bold flex items-center gap-1">
+              Ambasador Athlete Path{' '}
+              <span>
+                <Star className="w-5" />
+              </span>
+            </p>
+          )}
           <p>
             {age && `${age} ani`} • {sport}
             {specialty && ` • ${specialty}`}

@@ -1,9 +1,150 @@
 import { env } from '@/env'
 
 import type { MediaItem } from '@/components/campaign/media'
-import { sub } from 'date-fns'
 
 export const ACTIVE_ATHLETES = [
+  {
+    id: 'alexis-luca-stan',
+    name: 'Alexis Stan',
+    imageSrc: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/alexis_stan/2.png`,
+    imageAlt: 'Alexis Stan',
+    club: 'RoDrift Academy',
+    age: '10',
+    sport: 'Automobilism (Drifting)',
+    dream: 'Visez la titlul mondial. Vreau să devin un campion internațional.',
+    buttonText: 'Susține performanța lui Alexis',
+    sportInfo: {
+      type: 'Automobilism',
+      rankingCategories: [],
+      achievementTypes: []
+    },
+    type: 'brand-ambassador',
+    achievements: [
+      {
+        id: 'alexis-stan-debut-2024',
+        title: 'Debut Campionatul Național RoDrift',
+        date: '2024',
+        place: 'LOCUL I',
+        category: 'Cel mai tânăr pilot licențiat din Europa',
+        type: 'championship'
+      },
+      {
+        id: 'alexis-stan-season-2024',
+        title: 'Campionatul Național RoDrift - Sezon complet',
+        date: '2024',
+        place: 'LOCUL III',
+        category: 'Clasament general - primul sezon',
+        type: 'championship'
+      },
+      {
+        id: 'alexis-stan-2025-debut',
+        title: 'Lucrează la stabilirea unui nou record mondial',
+        date: '2025',
+        place: 'Record',
+        type: 'special',
+        isSpecial: true
+        // category: 'Prima etapă din noul sezon',
+      },
+      {
+        id: 'alexis-stan-2025-debut',
+        title: 'Debut sezon nou RoDrift',
+        date: '2025',
+        place: 'LOCUL I',
+        category: 'Prima etapă din noul sezon',
+        type: 'tournament'
+      }
+    ],
+    campaigns: [
+      {
+        id: 'alexis-luca-stan-c-1',
+        amountRaised: 0,
+        isRunning: true,
+        createdAt: '2025-06-02',
+        endDate: '2025-07-18', // YYYY-MM-DD
+        objective: 'Etapă campionat național, sprijin pentru turneul de drifting din Polonia, pregătire mentală',
+        needs: [
+          { title: 'Etapa STREET (Transilvania Motorring)', amount: 2500 },
+          { title: 'Pilot DEMO la Campionatul Mondial Drift Masters (Polonia)', amount: 5000 },
+          { title: 'Ședințe individuale de psihologie sportivă', amount: 240 }
+        ]
+      }
+    ],
+    media: {
+      photos: [
+        {
+          id: 'alc-1',
+          type: 'image',
+          src: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/alexis_stan/1.png`,
+          thumbnail: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/alexis_stan/1.png`,
+          alt: 'Remus Florin în ring'
+        },
+        {
+          id: 'alc-2',
+          type: 'image',
+          src: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/alexis_stan/2.png`,
+          thumbnail: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/alexis_stan/2.png`,
+          alt: 'Remus Florin în ring'
+        },
+        {
+          id: 'alc-3',
+          type: 'image',
+          src: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/alexis_stan/3.png`,
+          thumbnail: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/alexis_stan/3.png`,
+          alt: 'Remus Florin în ring'
+        },
+        {
+          id: 'alc-4',
+          type: 'image',
+          src: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/alexis_stan/4.png`,
+          thumbnail: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/alexis_stan/4.png`,
+          alt: 'Remus Florin în ring'
+        },
+        {
+          id: 'alc-5',
+          type: 'image',
+          src: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/alexis_stan/5.jpg`,
+          thumbnail: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/alexis_stan/5.jpg`,
+          alt: 'Remus Florin în ring'
+        },
+        {
+          id: 'alc-6',
+          type: 'image',
+          src: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/alexis_stan/6.jpg`,
+          thumbnail: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/alexis_stan/6.jpg`,
+          alt: 'Remus Florin în ring'
+        },
+        {
+          id: 'alc-7',
+          type: 'image',
+          src: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/alexis_stan/7.jpg`,
+          thumbnail: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/alexis_stan/7.jpg`,
+          alt: 'Remus Florin în ring'
+        },
+        {
+          id: 'alc-8',
+          type: 'image',
+          src: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/alexis_stan/8.jpg`,
+          thumbnail: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/alexis_stan/8.jpg`,
+          alt: 'Remus Florin în ring'
+        },
+        {
+          id: 'alc-9',
+          type: 'image',
+          src: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/alexis_stan/9.jpg`,
+          thumbnail: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/alexis_stan/9.jpg`,
+          alt: 'Remus Florin în ring'
+        },
+        {
+          id: 'alc-10',
+          type: 'image',
+          src: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/alexis_stan/10.jpg`,
+          thumbnail: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/athletes/alexis_stan/10.jpg`,
+          alt: 'Remus Florin în ring'
+        }
+      ],
+      videos: []
+    }
+  },
   {
     id: 'remus-daicu-florin',
     name: 'Daicu Remus Florin',
@@ -95,8 +236,8 @@ export const ACTIVE_ATHLETES = [
         id: 'remus-voievod-2023',
         title: 'Championship Voievod - R. Moldova',
         date: '2023 Noiembrie',
-        place: 'Participant',
         category: 'Semi-Pro (65kg)',
+        place: 'Participant',
         type: 'special',
         isSpecial: true,
         description: 'Două meciuri disputate la nivel Semi-Pro'

@@ -1001,3 +1001,109 @@ export const ANDREEA_COSTACHE_STORY: AthleteStoryData = {
     }
   ]
 }
+
+export const ALEXIS_LUCA_STAN_STORY: AthleteStoryData = {
+  id: 'alexis-luca-stan',
+  name: 'Alexis Luca Stan',
+  title: 'Cel mai tânăr pilot de drift din Europa',
+  sections: [
+    {
+      title: 'Un fenomen al motorsportului european',
+      content: [
+        {
+          type: 'paragraph',
+          text: 'La doar 10 ani, Alexis Luca Stan este un fenomen al motorsportului românesc și european. Este cel mai tânăr pilot licențiat de drift din Europa și, foarte probabil, din întreaga lume — o performanță remarcabilă, având în vedere că această disciplină este, de regulă, destinată sportivilor cu vârsta de peste 13–14 ani.'
+        },
+        {
+          type: 'highlight',
+          text: 'Alexis este cel mai tânăr pilot licențiat de drift din Europa și, foarte probabil, din întreaga lume.'
+        },
+        {
+          type: 'divider'
+        }
+      ]
+    },
+    {
+      title: 'Începuturi de poveste',
+      content: [
+        {
+          type: 'paragraph',
+          text: 'Drumul său în lumea sporturilor cu motor a început la vârsta de 5 ani, atunci când bunicul său i-a oferit primul kart. Un an mai târziu, participa deja la prima competiție oficială, pe care a și câștigat-o, ocupând locul 1.'
+        },
+        {
+          type: 'paragraph',
+          text: 'Au urmat două sezoane de karting în care Alexis și-a perfecționat abilitățile, dând dovadă de curaj și de un talent ieșit din comun. La 8 ani, realiza primul derapaj controlat la volanul unei mașini pregătite special pentru cursuri de pilotaj.'
+        },
+        {
+          type: 'paragraph',
+          text: 'În tot acest timp, a avut ocazia să conducă diverse modele de mașini, sub supravegherea atentă a tatălui său, Răzvan Stan, pilot cu peste 11 ani de experiență în drift și trainer al RoDrift Academy, instituția de formare din acest sport.'
+        },
+        {
+          type: 'divider'
+        }
+      ]
+    },
+    {
+      title: 'Construirea visului pe patru roți',
+      content: [
+        {
+          type: 'paragraph',
+          text: 'Timp de aproape un an, Alexis și echipa tehnică au lucrat la construirea unei mașini de drift adaptate complet nevoilor sale. Pornind de la o caroserie goală, cu sprijinul partenerilor și prin implicarea directă a tatălui său, mașina a fost modificată și preparată integral, astfel încât comenzile să poată fi manevrate de un copil pilot cu o înălțime de doar 1,30 m.'
+        },
+
+        {
+          type: 'divider'
+        }
+      ]
+    },
+    {
+      title: 'Debut spectaculos și performanțe istorice',
+      content: [
+        {
+          type: 'paragraph',
+          text: 'La 9 ani, Alexis a fost licențiat oficial de către Federația Română de Automobilism Sportiv, devenind astfel cel mai tânăr pilot de drift din istoria campionatului. În cadrul prestigioasei Gale a Campionilor, a primit un premiu special pentru această performanță istorică.'
+        },
+        {
+          type: 'paragraph',
+          text: 'Debutul în competiții oficiale a fost un succes răsunător: Alexis a câștigat locul 1 la prima sa participare în Campionatul Național RoDrift și alte podiumuri de-a lungul sezonului competițional, încheind sezonul pe locul 3 la general, un rezultat excepțional pentru un pilot aflat la început de drum.'
+        },
+        {
+          type: 'highlight',
+          text: 'Locul 1 la debut și locul 3 la general în primul sezon - rezultate care l-au consacrat ca un talent extraordinar.'
+        },
+        {
+          type: 'divider'
+        }
+      ]
+    },
+    {
+      title: 'Noi provocări și dezvoltare completă',
+      content: [
+        {
+          type: 'paragraph',
+          text: 'Anul acesta, Alexis a început în forță, obținând din nou prima poziție pe podium la debutul noului sezon competițional. În cadrul aceleiași etape, a pilotat pentru prima dată mașina de nivel PRO a tatălui său: un spectaculos BMW Z4 cu motorizare V8 Turbo, construit după cele mai înalte standarde de siguranță și performanță impuse de organizatorii RoDrift.'
+        },
+        {
+          type: 'paragraph',
+          text: 'În paralel cu motorsportul, Alexis practică sporturi de contact precum kickboxing, jiu-jitsu și, în prezent, MMA – discipline care contribuie decisiv la dezvoltarea disciplinei, rezistenței și echilibrului mental, esențiale pentru un sportiv de performanță.'
+        },
+        {
+          type: 'divider'
+        }
+      ]
+    },
+    {
+      title: 'Drumul spre Campionatul Mondial',
+      content: [
+        {
+          type: 'paragraph',
+          text: 'Alexis visează la titlul mondial și are toate calitățile necesare pentru a deveni un campion internațional: talent, muncă, viziune și un sprijin familial solid. Pentru a-și continua parcursul în competițiile europene și mondiale, are nevoie de parteneri care cred în viitorul motorsportului și în puterea visurilor mari.'
+        },
+        {
+          type: 'highlight',
+          text: 'Următorul obiectiv: Campionatul Mondial de Drift - o provocare pentru care Alexis se pregătește cu determinare și profesionalism.'
+        }
+      ]
+    }
+  ]
+}

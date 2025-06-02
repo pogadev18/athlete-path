@@ -22,6 +22,7 @@ export type Athlete = {
   name: string
   imageSrc: string
   imageAlt: string
+  type?: string
   club?: string
   age: string
   sport: string

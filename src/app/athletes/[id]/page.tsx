@@ -15,7 +15,8 @@ import {
   ANDREI_DUNA_STORY,
   TUDOR_IONESCU_STORY,
   MAXIM_IACOB_STORY,
-  ANDREEA_COSTACHE_STORY
+  ANDREEA_COSTACHE_STORY,
+  ALEXIS_LUCA_STAN_STORY
 } from '@/util/stories'
 
 import { redirect } from 'next/navigation'
@@ -32,7 +33,8 @@ const athleteStories = {
   'duna-andrei': ANDREI_DUNA_STORY,
   'ionescu-tudor-stefan': TUDOR_IONESCU_STORY,
   'iacob-maxim': MAXIM_IACOB_STORY,
-  'costache-andreea-elena': ANDREEA_COSTACHE_STORY
+  'costache-andreea-elena': ANDREEA_COSTACHE_STORY,
+  'alexis-luca-stan': ALEXIS_LUCA_STAN_STORY
 }
 
 const getMockAthlete = (id: string): Athlete => {
