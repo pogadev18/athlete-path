@@ -22,10 +22,10 @@ export const VTSWaitingList = () => {
   return (
     <section className="mb-16">
       <div className="bg-gray-50 rounded-2xl p-8 md:p-12 text-center">
-        <h2 className="text-3xl font-bold text-gray-900 mb-4">Înscrie-te pe Lista de Așteptare</h2>
-        <p className="text-lg text-gray-600 mb-8 max-w-2xl mx-auto">
-          Fii primul care află când bateria noastră comprehensivă de evaluare psihologică devine disponibilă. Obține
-          acces timpuriu și actualizări exclusive despre momentul lansării.
+        <h2 className="mb-4">Înscrie-te pe lista de așteptare</h2>
+        <p className="mb-8 max-w-2xl mx-auto">
+          Fii primul care află când bateria noastră de evaluare psihologică devine disponibilă. Obține acces timpuriu și
+          actualizări despre momentul lansării.
         </p>
 
         {!isSubmitted ? (
@@ -42,9 +42,9 @@ export const VTSWaitingList = () => {
               <button
                 type="submit"
                 disabled={isLoading}
-                className="bg-blue-600 text-white px-8 py-3 rounded-lg font-semibold hover:bg-blue-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                className="bg-primaryOrange text-white px-8 py-3 rounded-lg font-semibold hover:bg-orange-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
               >
-                {isLoading ? 'Se înscrie...' : 'Înscrie-te pe Listă'}
+                {isLoading ? 'Se înscrie...' : 'Înscrie-te pe listă'}
               </button>
             </div>
           </form>

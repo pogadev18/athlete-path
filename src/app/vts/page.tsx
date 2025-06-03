@@ -4,6 +4,8 @@ import { applicationName } from '@/app-config'
 import { VTSWaitingList } from '@/app/vts/components/vts-waiting-list'
 import { Overview } from './components/overview'
 import { DetailedAssessmentDescriptions } from './components/detailed-assessment-descriptions'
+import { AboutAV } from './components/about-av'
+// import { Benefits } from './components/benefits'
 
 export async function generateMetadata(): Promise<Metadata> {
   return {
@@ -35,48 +37,14 @@ export default function VTSPage() {
       {/* Assessment Overview */}
       <Overview />
 
-      {/* Waiting List Section */}
-      {/* <VTSWaitingList /> */}
-
       {/* Detailed Assessment Descriptions */}
       <DetailedAssessmentDescriptions />
 
+      {/* Waiting List Section */}
+      <VTSWaitingList />
+
       {/* Benefits Section */}
-      <section className="mb-16">
-        <div className="bg-gradient-to-r from-blue-600 to-purple-600 rounded-2xl text-white p-8 md:p-12">
-          <h2 className="text-3xl font-bold mb-8 text-center">De ce să alegi bateria noastră de evaluare?</h2>
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-            <div className="text-center">
-              <div className="bg-white bg-opacity-20 rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-4">
-                <span className="text-2xl">🎯</span>
-              </div>
-              <h3 className="font-semibold mb-2">Comprehensivă</h3>
-              <p className="text-sm text-blue-100">Evaluare completă a factorilor mentali, fizici și de performanță</p>
-            </div>
-            <div className="text-center">
-              <div className="bg-white bg-opacity-20 rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-4">
-                <span className="text-2xl">🔬</span>
-              </div>
-              <h3 className="font-semibold mb-2">Științifică</h3>
-              <p className="text-sm text-blue-100">Instrumente validate cu fiabilitate și acuratețe dovedite</p>
-            </div>
-            <div className="text-center">
-              <div className="bg-white bg-opacity-20 rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-4">
-                <span className="text-2xl">👥</span>
-              </div>
-              <h3 className="font-semibold mb-2">Condusă de experți</h3>
-              <p className="text-sm text-blue-100">Realizată de profesioniști calificați în psihologie sportivă</p>
-            </div>
-            <div className="text-center">
-              <div className="bg-white bg-opacity-20 rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-4">
-                <span className="text-2xl">📊</span>
-              </div>
-              <h3 className="font-semibold mb-2">Actionabilă</h3>
-              <p className="text-sm text-blue-100">Perspective clare și recomandări pentru îmbunătățire</p>
-            </div>
-          </div>
-        </div>
-      </section>
+      {/* <Benefits /> */}
 
       {/* Pricing Section */}
       <section className="mb-16">
@@ -182,46 +150,12 @@ export default function VTSPage() {
       </section>
 
       {/* About Andrada Section */}
-      <section className="mb-16">
-        <div className="bg-white rounded-2xl shadow-lg p-8 md:p-12">
-          <div className="max-w-4xl mx-auto">
-            <h2 className="text-3xl font-bold text-gray-900 mb-6 text-center">Despre partenerul nostru</h2>
-            <div className="grid md:grid-cols-3 gap-8 items-center">
-              <div className="md:col-span-1">
-                <div className="bg-blue-100 rounded-full w-32 h-32 flex items-center justify-center mx-auto mb-4">
-                  <span className="text-blue-600 font-bold text-4xl">AV</span>
-                </div>
-              </div>
-              <div className="md:col-span-2">
-                <h2 className="mb-2">Andrada Vincze</h2>
-                <h3 className="mb-4">Psiholog sportiv</h3>
-                <p className="mb-4">
-                  Andrada Vincze este specialist în psihologie sportivă aplicată și a început să lucreze cu sportivi din
-                  2016. Ea lucrează cu sportivi, antrenori și părinți în diferite formate. În sesiuni individuale,
-                  sesiuni de grup sau ateliere, ea este dedicată să facă călătoria prin mediul sportiv mai ordonată și
-                  mai sănătoasă pentru toată lumea. Definiția succesului pentru ea înglobează sănătatea mintală,
-                  dezvoltarea umană și relațiile sănătoase pe lângă medalii și meciuri câștigate.
-                </p>
-                <p className="mb-4">
-                  Andrada a fost o sportivă de performanță și membră a echipei naționale de tenis de masă în anii ei de
-                  juniori. Ulterior, a obținut o dublă diplomă de licență, în educație fizică și sport și în psihologie,
-                  un master în psihologie și în prezent este doctorand la Universitatea din București, Facultatea de
-                  Psihologie și Științe ale Educației. Îmbinând cele două domenii, sport și psihologie, îi aduce
-                  bucurie!
-                </p>
-                <p>
-                  Ceea ce iubește în slujba ei sunt schimbările pozitive mici, dar vizibile; lucrurile mărunte pe care
-                  ieri nu le-au stăpânit oamenii cu care lucrează, dar care acum sunt la locul lor. Ea îmbină munca sa
-                  practică cu cercetarea pentru a realiza cele mai eficiente intervenții.
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+      <AboutAV />
 
+      {/* Waiting List Section */}
+      <VTSWaitingList />
       {/* Footer CTA */}
-      <section className="text-center">
+      {/* <section className="text-center">
         <div className="bg-gradient-to-r from-blue-600 to-purple-600 rounded-2xl text-white p-8 md:p-12">
           <h2 className="text-3xl font-bold mb-4">Pregătit să îți optimizezi performanța mentală?</h2>
           <p className="text-xl text-blue-100 mb-8 max-w-3xl mx-auto">
@@ -232,7 +166,7 @@ export default function VTSPage() {
             Începe Astăzi
           </button>
         </div>
-      </section>
+      </section> */}
     </div>
   )
 }

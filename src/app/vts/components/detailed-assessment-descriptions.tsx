@@ -1,7 +1,6 @@
 import React from 'react'
 import { env } from '@/env'
 import Image from 'next/image'
-// import { Clock, MapPin, Monitor, RotateCcw, Lightbulb } from 'lucide-react'
 import {
   Clock,
   MapPin,
@@ -420,7 +419,7 @@ const AdditionalInfoSection = ({ info }: { info: string[] }) => (
       {info.map((item, index) => (
         <div
           key={index}
-          className="bg-gradient-to-r from-amber-50 to-yellow-50 border border-amber-200 rounded-lg p-4 transition-all duration-300 hover:shadow-md hover:from-amber-100 hover:to-yellow-100 group"
+          className=" border border-amber-200 rounded-lg p-4 transition-all duration-300 hover:shadow-md hover:from-amber-100 hover:to-yellow-100 group"
         >
           <div className="flex items-start space-x-3">
             <div className="bg-amber-100 p-2 rounded-lg group-hover:bg-amber-200 transition-colors duration-300 flex-shrink-0 mt-0.5">
