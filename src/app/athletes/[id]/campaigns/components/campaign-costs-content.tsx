@@ -22,8 +22,8 @@ export const CampaignCostsContent: React.FC<CampaignCostsProps> = ({ needs }) =>
             <span className="text-primaryOrange">
               <Dot />
             </span>
-            <div className="flex justify-between w-full">
-              <span className="text-gray-800 font-medium">{need.title}</span>
+            <div className="flex justify-between w-full helloooo">
+              <span className="text-gray-800 font-medium pr-2">{need.title}</span>
               <span className="font-semibold text-gray-900">{need.amount.toLocaleString()}€</span>
             </div>
           </div>
