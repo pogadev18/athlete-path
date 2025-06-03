@@ -19,7 +19,7 @@ export default function VTSPage() {
       {/* Hero Section */}
       <section className="text-center mb-16">
         <div className="max-w-4xl mx-auto">
-          <h1>Evaluare psihologică comprehensivă</h1>
+          <h1>Evaluare psihologică completă</h1>
           <h3 className="my-6">
             În parteneriat cu <span className="font-semibold">Andrada Vincze</span>, specialist în psihologie sportivă
             aplicată

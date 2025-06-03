@@ -1,7 +1,22 @@
 import React from 'react'
 import { env } from '@/env'
 import Image from 'next/image'
-import { Clock, MapPin, Monitor, RotateCcw, Lightbulb } from 'lucide-react'
+// import { Clock, MapPin, Monitor, RotateCcw, Lightbulb } from 'lucide-react'
+import {
+  Clock,
+  MapPin,
+  Monitor,
+  RotateCcw,
+  Lightbulb,
+  Target,
+  Eye,
+  Brain,
+  Zap,
+  Shield,
+  Activity,
+  Timer,
+  Move
+} from 'lucide-react'
 
 // Types for the psychological assessment tools
 interface CognitiveAbility {
@@ -178,19 +193,116 @@ const psychologicalAssessmentTools: AssessmentTool[] = [
 ]
 
 // Individual Components for different sections
-const CognitiveAbilitiesSection = ({ abilities }: { abilities: CognitiveAbility[] }) => (
-  <div className="mb-8">
-    <h3 className=" mb-4">Abilități cognitive evaluate</h3>
-    <div className="grid grid-cols-1 m:grid-cols-2 gap-10">
-      {abilities.map((ability, index) => (
-        <div key={index} className="px-2 border-l-2 border-primaryOrange">
-          <p className="font-bold mb-2">{ability.name}</p>
-          <p>{ability.description}</p>
-        </div>
-      ))}
+const CognitiveAbilitiesSection = ({ abilities }: { abilities: CognitiveAbility[] }) => {
+  const getAbilityConfig = (name: string, index: number) => {
+    const configs = [
+      {
+        icon: Target,
+        gradient: 'from-blue-500 to-blue-600',
+        bgColor: 'bg-gradient-to-br from-blue-50 to-blue-100',
+        borderColor: 'border-blue-200',
+        iconBg: 'bg-blue-100',
+        iconColor: 'text-blue-600'
+      },
+      {
+        icon: Eye,
+        gradient: 'from-purple-500 to-purple-600',
+        bgColor: 'bg-gradient-to-br from-purple-50 to-purple-100',
+        borderColor: 'border-purple-200',
+        iconBg: 'bg-purple-100',
+        iconColor: 'text-purple-600'
+      },
+      {
+        icon: Brain,
+        gradient: 'from-green-500 to-green-600',
+        bgColor: 'bg-gradient-to-br from-green-50 to-green-100',
+        borderColor: 'border-green-200',
+        iconBg: 'bg-green-100',
+        iconColor: 'text-green-600'
+      },
+      {
+        icon: Zap,
+        gradient: 'from-yellow-500 to-orange-500',
+        bgColor: 'bg-gradient-to-br from-yellow-50 to-orange-100',
+        borderColor: 'border-yellow-200',
+        iconBg: 'bg-yellow-100',
+        iconColor: 'text-orange-600'
+      },
+      {
+        icon: Shield,
+        gradient: 'from-red-500 to-red-600',
+        bgColor: 'bg-gradient-to-br from-red-50 to-red-100',
+        borderColor: 'border-red-200',
+        iconBg: 'bg-red-100',
+        iconColor: 'text-red-600'
+      },
+      {
+        icon: Activity,
+        gradient: 'from-teal-500 to-teal-600',
+        bgColor: 'bg-gradient-to-br from-teal-50 to-teal-100',
+        borderColor: 'border-teal-200',
+        iconBg: 'bg-teal-100',
+        iconColor: 'text-teal-600'
+      },
+      {
+        icon: Timer,
+        gradient: 'from-indigo-500 to-indigo-600',
+        bgColor: 'bg-gradient-to-br from-indigo-50 to-indigo-100',
+        borderColor: 'border-indigo-200',
+        iconBg: 'bg-indigo-100',
+        iconColor: 'text-indigo-600'
+      },
+      {
+        icon: Move,
+        gradient: 'from-pink-500 to-pink-600',
+        bgColor: 'bg-gradient-to-br from-pink-50 to-pink-100',
+        borderColor: 'border-pink-200',
+        iconBg: 'bg-pink-100',
+        iconColor: 'text-pink-600'
+      }
+    ]
+    return configs[index] || configs[0]
+  }
+
+  return (
+    <div className="mb-8">
+      <h3 className="mb-6">Abilități cognitive evaluate</h3>
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        {abilities.map((ability, index) => {
+          const config = getAbilityConfig(ability.name, index)
+          const IconComponent = config.icon
+
+          return (
+            <div
+              key={index}
+              className={`${config.bgColor} ${config.borderColor} border rounded-xl p-5 transition-all duration-300 hover:shadow-lg group relative overflow-hidden`}
+            >
+              {/* Decorative background element */}
+              <div
+                className={`absolute -top-4 -right-4 w-16 h-16 bg-gradient-to-br ${config.gradient} opacity-10 rounded-full`}
+              ></div>
+
+              {/* Icon and title */}
+              <div className="flex items-start space-x-4 mb-3">
+                <div
+                  className={`${config.iconBg} p-3 rounded-lg group-hover:scale-110 transition-transform duration-300 flex-shrink-0`}
+                >
+                  <IconComponent className={`${config.iconColor} w-5 h-5`} />
+                </div>
+                <div className="flex-1">
+                  <p className="font-bold mb-2">{ability.name}</p>
+                </div>
+              </div>
+
+              {/* Description */}
+              <p className="ml-16 relative z-10">{ability.description}</p>
+            </div>
+          )
+        })}
+      </div>
     </div>
-  </div>
-)
+  )
+}
 
 const PersonalityTraitsSection = ({ traits }: { traits: PersonalityTrait[] }) => (
   <div className="mb-8">
@@ -207,7 +319,7 @@ const PersonalityTraitsSection = ({ traits }: { traits: PersonalityTrait[] }) =>
 
 const EvaluationDomainsSection = ({ domains }: { domains: string[] }) => (
   <div className="mb-8">
-    <h3 className="mb-4">Domenii de Evaluare</h3>
+    <h3 className="mb-4">Domenii de evaluare</h3>
     <ul className="space-y-2">
       {domains.map((domain, index) => (
         <li key={index} className="flex items-start">
@@ -327,7 +439,7 @@ const AdditionalInfoSection = ({ info }: { info: string[] }) => (
 // Individual Tool Component
 const AssessmentToolCard = ({ tool }: { tool: AssessmentTool }) => {
   return (
-    <div className="overflow-hidden">
+    <div className="overflow-hidden mb-20">
       {/* Header */}
       <div className="text-center">
         <div className="flex justify-start flex-col items-center">
@@ -360,7 +472,7 @@ const AssessmentToolCard = ({ tool }: { tool: AssessmentTool }) => {
 // Main Component
 export function DetailedAssessmentDescriptions() {
   return (
-    <section className="mb-16 space-y-12 p-6 ">
+    <section className="mb-16">
       <div>
         {psychologicalAssessmentTools.map((tool) => (
           <AssessmentToolCard key={tool.id} tool={tool} />

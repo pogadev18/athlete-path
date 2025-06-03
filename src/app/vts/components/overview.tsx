@@ -5,7 +5,7 @@ export const Overview = () => {
   return (
     <section className="mb-16">
       <div className="bg-white rounded-2xl shadow-lg p-8 md:p-12">
-        <h2 className="text-center mb-10">Bateria de evaluare propusă integrează trei instrumente complementare</h2>
+        <h2 className="text-center mb-10">Bateria de evaluare integrează 3 instrumente complementare</h2>
         <div className="grid md:grid-cols-3 gap-8">
           <div className="text-center">
             <div className="flex justify-center">
