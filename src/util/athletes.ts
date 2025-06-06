@@ -497,6 +497,7 @@ export const ACTIVE_ATHLETES = [
     campaigns: [
       {
         id: 'bianca-bordeianu-c-1',
+        isUrgent: true,
         amountRaised: 0,
         isRunning: true,
         createdAt: '2025-05-14',
@@ -504,7 +505,7 @@ export const ACTIVE_ATHLETES = [
         objective: 'Sprijin pentru antrenamente, echipament și pregătire mentală',
         needs: [
           { title: 'Abonament 1 an pentru antrenamente', amount: 485 },
-          { title: 'Echipament (mănuși)', amount: 165 },
+          { title: 'Echipament (mănuși)', amount: 165, type: 'urgent' },
           { title: 'Ședință individuală de psihologie sportivă', amount: 60 }
         ]
       }

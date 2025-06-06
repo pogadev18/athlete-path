@@ -23,9 +23,13 @@ export const MiniAthleteCard: FC<AthleteCardProps> = ({
   dream,
   imageSrc,
   imageAlt,
-  buttonText
+  buttonText,
+  campaigns
 }) => {
   const isBrandAmbassador = type === 'brand-ambassador'
+
+  const hasUrgentCampaign = campaigns?.some((campaign) => campaign.isUrgent && campaign.isRunning)
+
   return (
     <div
       className={cn(
@@ -42,6 +46,11 @@ export const MiniAthleteCard: FC<AthleteCardProps> = ({
           className="object-cover"
           sizes="(max-width: 640px) 100vw, (max-width: 768px) 50vw, (max-width: 1024px) 33vw, 25vw"
         />
+        {hasUrgentCampaign && (
+          <div className="absolute bottom-2 right-2 left-2 text-center font-bold bg-red-500 text-white px-2 py-1 rounded">
+            Prioritar - nevoie de mănuși noi
+          </div>
+        )}
       </div>
 
       {/* Content Container */}

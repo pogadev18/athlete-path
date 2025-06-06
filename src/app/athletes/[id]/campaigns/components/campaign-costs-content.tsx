@@ -1,8 +1,10 @@
 import React from 'react'
 import { Dot } from 'lucide-react'
+import clsx from 'clsx'
+import { Need } from '@/util/campaign/campaign-utils'
 
 type CampaignCostsProps = {
-  needs: { title: string; amount: number }[]
+  needs: Need[]
   objective: string
 }
 
@@ -22,8 +24,14 @@ export const CampaignCostsContent: React.FC<CampaignCostsProps> = ({ needs }) =>
             <span className="text-primaryOrange">
               <Dot />
             </span>
-            <div className="flex justify-between w-full helloooo">
-              <span className="text-gray-800 font-medium pr-2">{need.title}</span>
+            <div className="flex justify-between w-full">
+              <span
+                className={clsx('text-gray-800 font-medium pr-2', {
+                  'text-red-700': need.type === 'urgent'
+                })}
+              >
+                {need.title} {need.type === 'urgent' && '- Prioritar'}
+              </span>
               <span className="font-semibold text-gray-900">{need.amount.toLocaleString()}€</span>
             </div>
           </div>
