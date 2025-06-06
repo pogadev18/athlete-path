@@ -5,11 +5,13 @@ export type CampaignState = 'active' | 'completed' | 'expired'
 export type Need = {
   title: string
   amount: number
+  type?: string
 }
 export type Campaing = {
   createdAt: string
   endDate: string
   id: string
+  isUrgent?: boolean
   amountRaised: number
   isRunning: boolean
   objective: string

@@ -66,6 +66,7 @@ export default async function AthletePage(props: { params: { id: string } }) {
   const athleteStory = athleteStories[athlete.id as keyof typeof athleteStories]
   const runningCampaigns = athlete.campaigns.filter((campaign: Campaing) => campaign.isRunning)
   const isCampaignExpired = calculateCampaignDateNotExpired(athlete.campaigns[0])
+  const hasUrgentCampaign = athlete.campaigns?.some((campaign) => campaign.isUrgent && campaign.isRunning)
 
   return (
     <div className="container py-10 m:max-w-[1000px] m-auto">
@@ -91,6 +92,11 @@ export default async function AthletePage(props: { params: { id: string } }) {
               className="object-cover"
               sizes="(max-width: 768px) 100vw, 40vw"
             />
+            {hasUrgentCampaign && (
+              <div className="absolute bottom-2 right-2 left-2 text-center font-bold bg-red-500 text-white px-2 py-1 rounded">
+                Prioritar - nevoie de mănuși noi
+              </div>
+            )}
           </div>
 
           {/* Athlete Info */}
