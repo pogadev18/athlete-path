@@ -14,7 +14,7 @@ export const AboutAV = () => {
                 <Image
                   width={260}
                   height={180}
-                  src={`${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/team/andrada.jpg`}
+                  src={`${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/team/andrada.jpeg`}
                   alt="Andrada Vincze"
                   className="object-cover rounded-md"
                 />
