@@ -9,7 +9,6 @@ import { PublicError } from '@/use-cases/errors'
 import { redirect } from 'next/navigation'
 import { z } from 'zod'
 import { getAmountInCentsFromPriceId, getPackageNameFromPriceId } from '@/util/stripe/price-id-utilities'
-import { a } from 'vitest/dist/chunks/suite.d.FvehnV49.js'
 
 const campaignSchema = z
   .object({

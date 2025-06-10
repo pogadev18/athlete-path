@@ -1,23 +1,42 @@
 'use client'
 
+import type { FC } from 'react'
+import Link from 'next/link'
 import { useState } from 'react'
+import { useServerAction } from 'zsa-react'
+import { LoaderButton } from '@/components/loader-button'
+import { createVtsWaitingListAction } from './actions'
 
-export const VTSWaitingList = () => {
+type VTSWaitingListProps = {
+  emailLabel: string
+  emailLabelId: string
+
+  phoneLabel: string
+  phoneLabelId: string
+
+  termsLabel: string
+  termsLabelId: string
+}
+
+export const VTSWaitingList: FC<VTSWaitingListProps> = ({
+  emailLabel,
+  emailLabelId,
+  phoneLabel,
+  phoneLabelId,
+  termsLabel,
+  termsLabelId
+}) => {
   const [email, setEmail] = useState('')
   const [phone, setPhone] = useState('')
-  const [isSubmitted, setIsSubmitted] = useState(false)
-  const [isLoading, setIsLoading] = useState(false)
+  const [agreedToTerms, setAgreedToTerms] = useState(false)
+
+  const { execute, isPending, isError, isSuccess, error } = useServerAction(createVtsWaitingListAction)
 
   const handleWaitlistSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
-    setIsLoading(true)
 
     // Simulate API call - replace with actual implementation
-    await new Promise((resolve) => setTimeout(resolve, 1000))
-
-    setIsSubmitted(true)
-    setIsLoading(false)
-    setEmail('')
+    await execute({ agreedToTerms, email, phoneNumber: phone })
   }
 
   return (
@@ -29,43 +48,68 @@ export const VTSWaitingList = () => {
           actualizări despre momentul lansării.
         </p>
 
-        {!isSubmitted ? (
-          <form onSubmit={handleWaitlistSubmit} className="max-w-md mx-auto">
-            <div className="flex flex-col sm:flex-row gap-4">
+        <form onSubmit={handleWaitlistSubmit} className="max-w-md mx-auto">
+          <div className="flex flex-col gap-0">
+            <label htmlFor={emailLabelId} className="text-left font-semibold mb-1">
+              Adresa de email
+            </label>
+            <input
+              id={emailLabel}
+              type="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              required
+              className="flex-1 px-4 mb-6 py-3 border border-gray-300 rounded-md focus:ring-2 focus:ring-orange-500 focus:border-transparent"
+            />
+            <label htmlFor={phoneLabelId} className="text-left font-semibold mb-1">
+              Numărul de telefon (ex: 0711222333)
+            </label>
+            <input
+              id={phoneLabel}
+              onChange={(e) => setPhone(e.target.value)}
+              type="number"
+              required
+              className="flex-1 px-4 py-3 border border-gray-300 rounded-md focus:ring-2 focus:ring-orange-500 focus:border-transparent"
+            />
+            <div className="text-left mt-6">
+              <p className="text-sm mb-2">
+                Te vom contacta prin email și/sau telefon pentru a te anunța când evaluările devin disponibile.
+              </p>
               <input
-                type="email"
-                placeholder="Introduceți adresa de email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
+                type="checkbox"
+                id={termsLabel}
                 required
-                className="flex-1 px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                className="mr-2 leading-tight"
+                onChange={(e) => setAgreedToTerms(e.target.checked)}
               />
-              <input
-                type="number"
-                placeholder="Introduceți numărul de telefon"
-                required
-                className="flex-1 px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-              />
-              <button
-                type="submit"
-                disabled={isLoading}
-                className="bg-primaryOrange text-white px-8 py-3 rounded-lg font-semibold hover:bg-orange-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
-              >
-                {isLoading ? 'Se înscrie...' : 'Înscrie-te pe listă'}
-              </button>
+              <label htmlFor={termsLabelId} className="text-sm">
+                Confirm că am citit și sunt de acord cu&nbsp;
+                <Link href="/terms-of-service" className="text-primaryOrange underline">
+                  Termenii și Condițiile
+                </Link>
+                &nbsp;platformei și am luat la cunoștință&nbsp;
+                <Link href="/privacy" className="text-primaryOrange underline">
+                  Politica
+                </Link>{' '}
+                privind protecția datelor cu caracter personal.
+              </label>
             </div>
-          </form>
-        ) : (
-          <div className="max-w-md mx-auto">
-            <div className="bg-green-100 border border-green-400 rounded-lg p-4">
-              <div className="flex items-center justify-center mb-2">
-                <span className="text-green-600 text-2xl">✓</span>
-              </div>
-              <h3 className="text-green-800 font-semibold mb-1">Adăugat cu succes pe lista de așteptare!</h3>
-              <p className="text-green-700 text-sm">Te vom anunța de îndată ce evaluările devin disponibile.</p>
-            </div>
+            <LoaderButton
+              isLoading={isPending}
+              disabled={isPending}
+              className="bg-primaryOrange text-white px-8 py-3 mt-6 rounded-lg font-semibold hover:bg-orange-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+            >
+              {isPending ? 'Se înscrie...' : 'Înscrie-te pe listă'}
+            </LoaderButton>
           </div>
+        </form>
+        {isSuccess && (
+          <p className="text-white bg-green-600 mt-4 p-4 rounded-md">
+            Te-ai înscris cu succes pe lista de așteptare! Te vom ține la curent cu toate noutățile și când bateria de
+            evaluare va fi disponibilă.
+          </p>
         )}
+        {isError && <p className="text-red-600 mt-4">{error?.message || 'A apărut o eroare la înscriere.'}</p>}
       </div>
     </section>
   )

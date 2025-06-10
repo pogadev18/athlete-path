@@ -5,6 +5,39 @@ export const roleEnum = pgEnum('role', ['member', 'admin'])
 export const accountTypeEnum = pgEnum('type', ['email', 'google', 'github'])
 
 /**
+ * Table for storing VTS psychological assessment waiting list signups
+ * Captures email, phone, and consent information for potential customers
+ */
+export const vtsWaitingList = pgTable(
+  'ap_vts_waiting_list',
+  {
+    id: serial('id').primaryKey(),
+
+    // Contact information
+    email: text('email').notNull(),
+    phoneNumber: text('phone_number'), // Optional field
+
+    // Consent and legal
+    agreedToTerms: boolean('agreed_to_terms').notNull().default(false),
+
+    // Marketing preferences
+    preferredContact: text('preferred_contact').default('email'), // 'email', 'phone', or 'both'
+
+    // Timestamps
+    createdAt: timestamp('created_at').notNull().defaultNow(),
+    updatedAt: timestamp('updated_at').notNull().defaultNow()
+  },
+(table) => {
+    return {
+      // Create unique index on email to prevent duplicates
+      emailIdx: uniqueIndex('vts_waiting_list_email_idx').on(table.email),
+      // Index for date-based queries
+      createdAtIdx: index('vts_waiting_list_created_at_idx').on(table.createdAt)
+    }
+  }
+)
+
+/**
  * Table for storing campaign payment data from Stripe webhooks
  * This eliminates the need to query Stripe API repeatedly for campaign statistics
  */
@@ -365,3 +398,6 @@ export type Session = typeof sessions.$inferSelect
 
 export type CampaignPayment = typeof campaignPayments.$inferSelect
 export type NewCampaignPayment = typeof campaignPayments.$inferInsert
+
+export type VtsWaitingList = typeof vtsWaitingList.$inferSelect
+export type NewVtsWaitingList = typeof vtsWaitingList.$inferInsert

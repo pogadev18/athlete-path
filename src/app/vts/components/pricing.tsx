@@ -1,5 +1,5 @@
 import { Button } from '@/components/ui/button'
-import { Users, MessageCircle, Clock, TrendingDown, Check } from 'lucide-react'
+import { Users, MessageCircle, Clock, TrendingDown, Check, Mail } from 'lucide-react'
 
 // Data structure for pricing
 interface ServiceType {
@@ -220,12 +220,15 @@ export function PricingSection() {
         <div className="text-center mt-16">
           <div className="bg-white rounded-2xl shadow-lg p-8 max-w-2xl mx-auto">
             <h3 className="mb-4">Ai nevoie de un pachet personalizat?</h3>
-            <p className="mb-6">
-              Contactează-ne pentru oferte speciale pentru organizații mari sau pachete personalizate.
-            </p>
-            <Button className="bg-primaryOrange text-white rounded-md hover:bg-orange-700 transition-colors">
-              Contactează-ne
-            </Button>
+            <p className="mb-6">Contactează-ne pentru oferte speciale pentru grupuri mari sau pachete personalizate.</p>
+            <ul className="flex flex-col items-center gap-2 text-sm">
+              <li className="flex items-center gap-1 font-bold">
+                <Mail width={20} /> vinczeandrada@gmail.com
+              </li>
+              <li className="flex items-center gap-1 font-bold">
+                <Mail width={20} /> contact@athletepath.pro
+              </li>
+            </ul>
           </div>
         </div>
       </div>
