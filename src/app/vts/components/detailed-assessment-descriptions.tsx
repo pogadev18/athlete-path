@@ -57,10 +57,10 @@ interface AssessmentTool {
 const psychologicalAssessmentTools: AssessmentTool[] = [
   {
     id: 'sfteam',
-    title: 'SFTEAM',
+    title: 'Success Factor Team Sport',
     icon: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/svg/icons/team_sports.svg`,
     description:
-      'SFTEAM este un instrument psihologic validat științific, dezvoltat în cadrul Vienna Test System și oferă o imagine clară și detaliată a potențialului psihologic al unui sportiv, punând accent pe abilitățile cognitive și trăsăturile de personalitate relevante pentru performanța sportivă.',
+      'Este un instrument psihologic validat științific, dezvoltat în cadrul Vienna Test System și oferă o imagine clară și detaliată a potențialului psihologic al unui sportiv, punând accent pe abilitățile cognitive și trăsăturile de personalitate relevante pentru performanța sportivă.',
     cognitiveAbilities: [
       {
         name: 'Atenția focalizată',
@@ -105,7 +105,7 @@ const psychologicalAssessmentTools: AssessmentTool[] = [
     personalityTraits: [
       { name: 'disciplina' },
       { name: 'ambiția' },
-      { name: 'robustețea emoțională' },
+      { name: 'tăria emoțională' },
       { name: 'modestia' },
       { name: 'simțul datoriei' },
       { name: 'încrederea socială' },
@@ -153,10 +153,10 @@ const psychologicalAssessmentTools: AssessmentTool[] = [
   },
   {
     id: 'smhat1',
-    title: 'SMHAT-1',
+    title: 'Screening Mental Health Tool',
     icon: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/svg/icons/mental_health.svg`,
     description:
-      'SMHAT-1 este un instrument dezvoltat de Comitetul Olimpic Internațional pentru a sprijini identificarea timpurie a sportivilor care pot prezenta riscuri de dificultăți psihologice sau tulburări de sănătate mintală. Este conceput ca parte a unei strategii de screening și intervenție timpurie în mediile de sport de performanță.',
+      'Este un instrument dezvoltat de Comitetul Olimpic Internațional pentru a sprijini identificarea timpurie a sportivilor care pot prezenta riscuri de dificultăți psihologice sau tulburări de sănătate mintală. Este conceput ca parte a unei strategii de screening și intervenție timpurie în mediile de sport de performanță.',
     evaluationDomains: [
       'Tulburări de dispoziție (anxietate și depresie)',
       'Tulburări de somn',
@@ -172,10 +172,10 @@ const psychologicalAssessmentTools: AssessmentTool[] = [
   },
   {
     id: 'restq72',
-    title: 'RESTQ-72',
+    title: 'Recovery-Stress Questionnaire',
     icon: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/svg/icons/stress_recovery.svg`,
     description:
-      'RESTQ-Sport 72 este un chestionar psihologic validat, utilizat pentru a evalua echilibrul dintre stres și recuperare în rândul sportivilor.',
+      'Este un chestionar psihologic validat, utilizat pentru a evalua echilibrul dintre stres și recuperare în rândul sportivilor.',
     evaluationDomains: [
       'Sursele de stres',
       'Resursele de recuperare',

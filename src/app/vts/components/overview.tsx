@@ -16,8 +16,7 @@ export const Overview = () => {
                 height={60}
               />
             </div>
-            <h3 className="mb-1">1. SFTEAM</h3>
-            <p>Success Factor Team Sport</p>
+            <h3 className="mb-1">Success Factor Team Sport</h3>
           </div>
           <div className="text-center">
             <div className="flex justify-center">
@@ -28,8 +27,8 @@ export const Overview = () => {
                 height={60}
               />
             </div>
-            <h3 className="mb-1">2. SMHAT-1</h3>
-            <p>Screening Mental Health Tool</p>
+            <h3 className="mb-1">Screening Mental Health Tool</h3>
+            <p></p>
           </div>
           <div className="text-center">
             <div className="flex justify-center">
@@ -40,8 +39,8 @@ export const Overview = () => {
                 height={60}
               />
             </div>
-            <h3 className="mb-1">3. RESTQ-S72</h3>
-            <p>Recovery-Stress Questionnaire</p>
+            <h3 className="mb-1">Recovery-Stress Questionnaire</h3>
+            <p></p>
           </div>
         </div>
         <p className="text-center mt-8">

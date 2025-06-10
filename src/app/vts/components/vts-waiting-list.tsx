@@ -4,6 +4,7 @@ import { useState } from 'react'
 
 export const VTSWaitingList = () => {
   const [email, setEmail] = useState('')
+  const [phone, setPhone] = useState('')
   const [isSubmitted, setIsSubmitted] = useState(false)
   const [isLoading, setIsLoading] = useState(false)
 
@@ -36,6 +37,12 @@ export const VTSWaitingList = () => {
                 placeholder="Introduceți adresa de email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
+                required
+                className="flex-1 px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              />
+              <input
+                type="number"
+                placeholder="Introduceți numărul de telefon"
                 required
                 className="flex-1 px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
               />
