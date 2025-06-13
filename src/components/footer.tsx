@@ -62,7 +62,7 @@ export const Footer = () => {
 
           {/* Company */}
           <FooterSection title="Companie">
-            {/* <FooterLink href="/vts">Evaluări psihologice</FooterLink> */}
+            <FooterLink href="/vts">Evaluări psihologice</FooterLink>
             <FooterLink href="/about">Despre Noi</FooterLink>
             <FooterLink href="/team">Echipă</FooterLink>
             <FooterLink href="/manifest">Manifest</FooterLink>

@@ -222,11 +222,15 @@ export function PricingSection() {
             <h3 className="mb-4">Ai nevoie de un pachet personalizat?</h3>
             <p className="mb-6">Contactează-ne pentru oferte speciale pentru grupuri mari sau pachete personalizate.</p>
             <ul className="flex flex-col items-center gap-2 text-sm">
-              <li className="flex items-center gap-1 font-bold">
-                <Mail width={20} /> vinczeandrada@gmail.com
+              <li className=" font-bold">
+                <a href="mailto:vinczeandrada@gmail.com" className="flex items-center gap-1 underline">
+                  <Mail width={20} /> vinczeandrada@gmail.com
+                </a>
               </li>
-              <li className="flex items-center gap-1 font-bold">
-                <Mail width={20} /> contact@athletepath.pro
+              <li className="font-bold">
+                <a href="mailto:contact@athletepath.pro" className="flex items-center gap-1 underline">
+                  <Mail width={20} /> contact@athletepath.pro
+                </a>
               </li>
             </ul>
           </div>
