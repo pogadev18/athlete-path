@@ -497,7 +497,7 @@ export const ACTIVE_ATHLETES = [
     campaigns: [
       {
         id: 'bianca-bordeianu-c-1',
-        isUrgent: true,
+        isUrgent: false,
         amountRaised: 0,
         isRunning: true,
         createdAt: '2025-05-14',
