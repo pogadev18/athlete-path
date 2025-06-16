@@ -17,12 +17,17 @@ import { Terminal } from 'lucide-react'
 
 const registrationSchema = z
   .object({
-    email: z.string().email(),
-    password: z.string().min(8),
-    passwordConfirmation: z.string().min(8)
+    email: z.string().email('Email-ul nu este valid'),
+    password: z
+      .string()
+      .min(8, 'Parola trebuie să aibă cel puțin 8 caractere')
+      .refine((val) => !val.includes(' '), {
+        message: 'Parola nu poate conține spații'
+      }),
+    passwordConfirmation: z.string().min(8, 'Confirmarea parolei trebuie să aibă cel puțin 8 caractere')
   })
   .refine((data) => data.password === data.passwordConfirmation, {
-    message: "Passwords don't match",
+    message: 'Parolele nu se potrivesc',
     path: ['passwordConfirmation']
   })
 
@@ -53,66 +58,68 @@ export default function RegisterPage() {
   }
 
   return (
-    <div className="py-24 mx-auto max-w-[400px] space-y-6">
-      <h1 className={cn(pageTitleStyles, 'text-center')}>Sign Up</h1>
+    <div className="container py-10 m:max-w-[1000px] m-auto">
+      <h1 className="text-center">Înregistrează-te</h1>
 
-      <Form {...form}>
-        <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
-          <FormField
-            control={form.control}
-            name="email"
-            render={({ field }) => (
-              <FormItem>
-                <FormLabel>Email</FormLabel>
-                <FormControl>
-                  <Input {...field} className="w-full" placeholder="Enter your email" type="email" />
-                </FormControl>
-                <FormMessage />
-              </FormItem>
+      <div className="m:w-[400px] mt-10 mx-auto">
+        <Form {...form}>
+          <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
+            <FormField
+              control={form.control}
+              name="email"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Email</FormLabel>
+                  <FormControl>
+                    <Input {...field} className="w-full" placeholder="exemplu@gmail.com" type="email" />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+
+            <FormField
+              control={form.control}
+              name="password"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Parolă (minimum 8 caractere)</FormLabel>
+                  <FormControl>
+                    <Input {...field} className="w-full" type="password" placeholder="********" />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+
+            <FormField
+              control={form.control}
+              name="passwordConfirmation"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Confirmă parola</FormLabel>
+                  <FormControl>
+                    <Input {...field} className="w-full" type="password" placeholder="********" />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+
+            {error && (
+              <Alert variant="destructive">
+                <Terminal className="h-4 w-4" />
+                <AlertTitle>Din păcate ceva nu a funcționat</AlertTitle>
+                <AlertDescription>{error.message}</AlertDescription>
+              </Alert>
             )}
-          />
 
-          <FormField
-            control={form.control}
-            name="password"
-            render={({ field }) => (
-              <FormItem>
-                <FormLabel>Password</FormLabel>
-                <FormControl>
-                  <Input {...field} className="w-full" placeholder="Enter your password" type="password" />
-                </FormControl>
-                <FormMessage />
-              </FormItem>
-            )}
-          />
-
-          <FormField
-            control={form.control}
-            name="passwordConfirmation"
-            render={({ field }) => (
-              <FormItem>
-                <FormLabel>Confirm Password</FormLabel>
-                <FormControl>
-                  <Input {...field} className="w-full" placeholder="Enter Confirm your Password" type="password" />
-                </FormControl>
-                <FormMessage />
-              </FormItem>
-            )}
-          />
-
-          {error && (
-            <Alert variant="destructive">
-              <Terminal className="h-4 w-4" />
-              <AlertTitle>Uh-oh, we couldn&apos;t log you in</AlertTitle>
-              <AlertDescription>{error.message}</AlertDescription>
-            </Alert>
-          )}
-
-          <LoaderButton isLoading={isPending} className="w-full" type="submit">
-            Register
-          </LoaderButton>
-        </form>
-      </Form>
+            <LoaderButton isLoading={isPending} className="w-full" type="submit">
+              Register
+            </LoaderButton>
+          </form>
+        </Form>
+      </div>
     </div>
   )
 }

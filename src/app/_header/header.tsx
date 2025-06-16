@@ -13,6 +13,7 @@ import { getProfileImageFullUrl } from '@/app/dashboard/settings/profile/profile
 import { Notifications } from './notifications'
 import { MenuButton } from './menu-button'
 import { MobileMvpNavigation } from './mobile-mvp-navigation'
+import { HeaderActionsFallback } from './header-actions-fallback'
 
 export async function Header() {
   const user = await getCurrentUser()
@@ -27,16 +28,15 @@ export async function Header() {
             {/* visible below 767px */}
             <MobileMvpNavigation />
           </div>
-          <Link href="/" className="flex items-center gap-2">
-            <Image src="/logo_black.svg" alt="Group Finder Logo" width={160} height={40} />
+          <Link href="/" className="flex flex-1 items-center gap-2">
+            <Image src="/logo_black.svg" alt="Athlete Path Logo" width={160} height={40} />
           </Link>
+          <div className="flex items-center justify-between gap-5">
+            <Suspense fallback={<HeaderActionsFallback />}>
+              <HeaderActions />
+            </Suspense>
+          </div>
         </div>
-
-        {/* <div className="flex items-center justify-between gap-5">
-          <Suspense fallback={<HeaderActionsFallback />}>
-            <HeaderActions />
-          </Suspense>
-        </div> */}
       </div>
     </header>
   )
@@ -92,7 +92,7 @@ async function HeaderActions() {
       ) : (
         <>
           <Button asChild variant="secondary">
-            <Link href="/sign-in">Sign In</Link>
+            <Link href="/sign-in">Autentificare</Link>
           </Button>
         </>
       )}
