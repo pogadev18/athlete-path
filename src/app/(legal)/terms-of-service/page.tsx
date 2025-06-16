@@ -135,7 +135,7 @@ export default function TermsAndConditions() {
           <h3 className=" mb-3">Criterii și proces de selecție:</h3>
           <ul className="list-disc pl-6 mb-4 space-y-2">
             <li>
-              Sportivii trebuie să aibă, în general, minimum 14 ani (cu excepții pentru discipline sportive unde vârsta
+              Sportivii trebuie să aibă, în general, minimum 10 ani (cu excepții pentru discipline sportive unde vârsta
               competițională este mai mică, ex: gimnastică).
             </li>
             <li>

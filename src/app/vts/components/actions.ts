@@ -7,7 +7,7 @@ import { z } from 'zod'
 
 const waitingListSchema = z.object({
   email: z.string().email(),
-  phoneNumber: z.string().min(10, 'Numărul de telefon trebuie să aibă cel puțin 10 cifre (ex: 0711222333)').optional(),
+  phoneNumber: z.string().optional(),
   agreedToTerms: z.boolean().refine((val) => val, {
     message: 'Trebuie să accepți termenii și condițiile'
   })

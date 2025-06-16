@@ -153,7 +153,7 @@ const psychologicalAssessmentTools: AssessmentTool[] = [
   },
   {
     id: 'smhat1',
-    title: 'Screening Mental Health Tool',
+    title: 'Screening Mental Health',
     icon: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/svg/icons/mental_health.svg`,
     description:
       'Este un instrument dezvoltat de Comitetul Olimpic Internațional pentru a sprijini identificarea timpurie a sportivilor care pot prezenta riscuri de dificultăți psihologice sau tulburări de sănătate mintală. Este conceput ca parte a unei strategii de screening și intervenție timpurie în mediile de sport de performanță.',
@@ -166,7 +166,7 @@ const psychologicalAssessmentTools: AssessmentTool[] = [
     ],
     additionalInfo: [
       'Instrumentul este alcătuit dintr-un set de chestionare standardizate, validate științific.',
-      'SMHAT-1 nu este un instrument diagnostic, ci un instrument de screening, menit să semnaleze cazurile în care e nevoie de o evaluare clinică amănunțită, preferabil realizată de un psiholog sau psihiatru sportiv.',
+      'Screening Mental Health nu este un instrument diagnostic, ci un instrument de screening, menit să semnaleze cazurile în care e nevoie de o evaluare clinică amănunțită, preferabil realizată de un psiholog sau psihiatru sportiv.',
       'Este recomandat în contexte de loturi naționale, academii și cluburi profesioniste, fiind integrat în programele de sănătate mentală pentru sportivi de performanță.'
     ]
   },
@@ -184,7 +184,7 @@ const psychologicalAssessmentTools: AssessmentTool[] = [
     ],
     additionalInfo: [
       'Chestionarul cuprinde 72 de itemi care măsoară atât sursele de stres, cât și resursele de recuperare, pe o perioadă de referință de 3 zile sau o săptămână.',
-      'RESTQ-Sport 72 oferă un profil detaliat al modului în care sportivul răspunde la cerințele vieții cotidiene și ale sportului de performanță.',
+      'Chestionarul oferă un profil detaliat al modului în care sportivul răspunde la cerințele vieții cotidiene și ale sportului de performanță.',
       'Ajută antrenorii, psihologii și personalul medical să identifice stări de suprasolicitare, burnout sau risc de accidentare.',
       'Permite urmărirea eficienței strategiilor de recuperare fizică și psihologică (ex. somn, relaxare, sprijin social).'
     ]

@@ -27,7 +27,7 @@ export const Overview = () => {
                 height={60}
               />
             </div>
-            <h3 className="mb-1">Screening Mental Health Tool</h3>
+            <h3 className="mb-1">Screening Mental Health</h3>
             <p></p>
           </div>
           <div className="text-center">
