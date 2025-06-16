@@ -19,7 +19,7 @@ export function VerifyEmail({ token }: { token: string }) {
               <Section className="mt-[32px]">
                 <Img
                   src={`${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/misc/logo_AP.png`}
-                  width="160"
+                  width="210"
                   height="40"
                   alt="Athlete Path Logo"
                   className="my-0 mx-auto"

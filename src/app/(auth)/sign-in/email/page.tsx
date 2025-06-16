@@ -7,8 +7,6 @@ import { Input } from '@/components/ui/input'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useForm } from 'react-hook-form'
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form'
-import { pageTitleStyles } from '@/styles/common'
-import { cn } from '@/lib/utils'
 import { useServerAction } from 'zsa-react'
 import Link from 'next/link'
 import { useToast } from '@/components/ui/use-toast'
@@ -61,7 +59,7 @@ export default function SignInPage() {
 
   return (
     <div className="container py-10 m:max-w-[1000px] m-auto">
-      <h1 className="text-center">Autentificare</h1>
+      <h1 className="text-center">Conectează-te</h1>
 
       <div className="m:w-[400px] mt-10 mx-auto">
         <Form {...form}>
@@ -103,7 +101,7 @@ export default function SignInPage() {
             )}
 
             <LoaderButton isLoading={isPending} className="w-full" type="submit">
-              Autentificare
+              Conectează-te
             </LoaderButton>
           </form>
         </Form>
@@ -124,7 +122,7 @@ export default function SignInPage() {
         </div>
 
         <Button className="w-full" variant={'secondary'}>
-          <Link href="/sign-up">Crează cont</Link>
+          <Link href="/sign-up">Crează cont în 20 de secunde</Link>
         </Button>
       </div>
     </div>

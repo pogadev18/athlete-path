@@ -78,7 +78,7 @@ async function HeaderActions() {
             <DropdownMenuContent className="space-y-2">
               <DropdownMenuItem asChild>
                 <Link href="/dashboard/settings" className="flex gap-2 items-center cursor-pointer">
-                  <Settings2Icon className="w-4 h-4" /> Settings
+                  <Settings2Icon className="w-4 h-4" /> Setări
                 </Link>
               </DropdownMenuItem>
               <SignOutItem />
@@ -92,7 +92,7 @@ async function HeaderActions() {
       ) : (
         <>
           <Button asChild variant="secondary">
-            <Link href="/sign-in">Autentificare</Link>
+            <Link href="/sign-in">Conectează-te</Link>
           </Button>
         </>
       )}
