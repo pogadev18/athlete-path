@@ -95,6 +95,7 @@ export const accounts = pgTable(
   })
 )
 
+// CAN BE REMOVED
 export const magicLinks = pgTable(
   'ap_magic_links',
   {
@@ -214,6 +215,7 @@ export const newsletters = pgTable('ap_newsletter', {
   email: text('email').notNull().unique()
 })
 
+// CAN BE REMOVED
 export const groups = pgTable(
   'ap_group',
   {
@@ -264,6 +266,7 @@ export const invites = pgTable('ap_invites', {
     .notNull()
     .references(() => groups.id, { onDelete: 'cascade' })
 })
+
 
 export const events = pgTable('ap_events', {
   id: serial('id').primaryKey(),
