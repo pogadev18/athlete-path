@@ -3,20 +3,19 @@ import { Membership, memberships } from '@/db/schema'
 import { UserId } from '@/use-cases/types'
 import { and, eq } from 'drizzle-orm'
 
-export async function getMembership(userId: UserId, groupId: number) {
+export async function getMembership(userId: UserId) {
   return await database.query.memberships.findFirst({
-    where: and(eq(memberships.userId, userId), eq(memberships.groupId, groupId))
+    where: and(eq(memberships.userId, userId))
   })
 }
 
-export async function removeMembership(userId: UserId, groupId: number) {
-  await database.delete(memberships).where(and(eq(memberships.userId, userId), eq(memberships.groupId, groupId)))
+export async function removeMembership(userId: UserId) {
+  await database.delete(memberships).where(and(eq(memberships.userId, userId)))
 }
 
-export async function addMembership(userId: UserId, groupId: number) {
+export async function addMembership(userId: UserId) {
   await database.insert(memberships).values({
-    userId,
-    groupId
+    userId
   })
 }
 
