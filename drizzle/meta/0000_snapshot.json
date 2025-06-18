@@ -1,5 +1,5 @@
 {
-  "id": "9816ed26-8b53-4f52-ad36-5319d4e963ba",
+  "id": "b8d2f828-34b2-4b26-9df7-e88f4cb22145",
   "prevId": "00000000-0000-0000-0000-000000000000",
   "version": "6",
   "dialect": "postgresql",
@@ -82,8 +82,8 @@
         }
       }
     },
-    "public.ap_events": {
-      "name": "ap_events",
+    "public.ap_campaign_payments": {
+      "name": "ap_campaign_payments",
       "schema": "",
       "columns": {
         "id": {
@@ -92,55 +92,93 @@
           "primaryKey": true,
           "notNull": true
         },
-        "groupId": {
-          "name": "groupId",
-          "type": "serial",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "name": {
-          "name": "name",
+        "campaign_id": {
+          "name": "campaign_id",
           "type": "text",
           "primaryKey": false,
           "notNull": true
         },
-        "description": {
-          "name": "description",
+        "payment_intent_id": {
+          "name": "payment_intent_id",
           "type": "text",
           "primaryKey": false,
           "notNull": true
         },
-        "imageId": {
-          "name": "imageId",
+        "amount_cents": {
+          "name": "amount_cents",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "custom_amount": {
+          "name": "custom_amount",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": false,
+          "default": false
+        },
+        "currency": {
+          "name": "currency",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'eur'"
+        },
+        "athlete_name": {
+          "name": "athlete_name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "customer_email": {
+          "name": "customer_email",
           "type": "text",
           "primaryKey": false,
           "notNull": false
         },
-        "startsOn": {
-          "name": "startsOn",
+        "subscribed_to_newsletter": {
+          "name": "subscribed_to_newsletter",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": false,
+          "default": false
+        },
+        "paid_at": {
+          "name": "paid_at",
           "type": "timestamp",
           "primaryKey": false,
-          "notNull": true
+          "notNull": true,
+          "default": "now()"
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
         }
       },
-      "indexes": {},
-      "foreignKeys": {
-        "ap_events_groupId_ap_group_id_fk": {
-          "name": "ap_events_groupId_ap_group_id_fk",
-          "tableFrom": "ap_events",
-          "tableTo": "ap_group",
-          "columnsFrom": [
-            "groupId"
+      "indexes": {
+        "campaign_idx": {
+          "name": "campaign_idx",
+          "columns": [
+            "campaign_id",
+            "payment_intent_id"
           ],
-          "columnsTo": [
-            "id"
-          ],
-          "onDelete": "cascade",
-          "onUpdate": "no action"
+          "isUnique": true
         }
       },
+      "foreignKeys": {},
       "compositePrimaryKeys": {},
-      "uniqueConstraints": {}
+      "uniqueConstraints": {
+        "ap_campaign_payments_payment_intent_id_unique": {
+          "name": "ap_campaign_payments_payment_intent_id_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "payment_intent_id"
+          ]
+        }
+      }
     },
     "public.ap_following": {
       "name": "ap_following",
@@ -206,290 +244,6 @@
       "compositePrimaryKeys": {},
       "uniqueConstraints": {}
     },
-    "public.ap_group": {
-      "name": "ap_group",
-      "schema": "",
-      "columns": {
-        "id": {
-          "name": "id",
-          "type": "serial",
-          "primaryKey": true,
-          "notNull": true
-        },
-        "userId": {
-          "name": "userId",
-          "type": "serial",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "name": {
-          "name": "name",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "description": {
-          "name": "description",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "isPublic": {
-          "name": "isPublic",
-          "type": "boolean",
-          "primaryKey": false,
-          "notNull": true,
-          "default": false
-        },
-        "bannerId": {
-          "name": "bannerId",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "info": {
-          "name": "info",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": false,
-          "default": "''"
-        },
-        "youtubeLink": {
-          "name": "youtubeLink",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": false,
-          "default": "''"
-        },
-        "discordLink": {
-          "name": "discordLink",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": false,
-          "default": "''"
-        },
-        "githubLink": {
-          "name": "githubLink",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": false,
-          "default": "''"
-        },
-        "xLink": {
-          "name": "xLink",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": false,
-          "default": "''"
-        }
-      },
-      "indexes": {
-        "groups_user_id_is_public_idx": {
-          "name": "groups_user_id_is_public_idx",
-          "columns": [
-            "userId",
-            "isPublic"
-          ],
-          "isUnique": false
-        }
-      },
-      "foreignKeys": {
-        "ap_group_userId_ap_user_id_fk": {
-          "name": "ap_group_userId_ap_user_id_fk",
-          "tableFrom": "ap_group",
-          "tableTo": "ap_user",
-          "columnsFrom": [
-            "userId"
-          ],
-          "columnsTo": [
-            "id"
-          ],
-          "onDelete": "cascade",
-          "onUpdate": "no action"
-        }
-      },
-      "compositePrimaryKeys": {},
-      "uniqueConstraints": {}
-    },
-    "public.ap_invites": {
-      "name": "ap_invites",
-      "schema": "",
-      "columns": {
-        "id": {
-          "name": "id",
-          "type": "serial",
-          "primaryKey": true,
-          "notNull": true
-        },
-        "token": {
-          "name": "token",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true,
-          "default": "gen_random_uuid()"
-        },
-        "tokenExpiresAt": {
-          "name": "tokenExpiresAt",
-          "type": "timestamp",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "groupId": {
-          "name": "groupId",
-          "type": "serial",
-          "primaryKey": false,
-          "notNull": true
-        }
-      },
-      "indexes": {},
-      "foreignKeys": {
-        "ap_invites_groupId_ap_group_id_fk": {
-          "name": "ap_invites_groupId_ap_group_id_fk",
-          "tableFrom": "ap_invites",
-          "tableTo": "ap_group",
-          "columnsFrom": [
-            "groupId"
-          ],
-          "columnsTo": [
-            "id"
-          ],
-          "onDelete": "cascade",
-          "onUpdate": "no action"
-        }
-      },
-      "compositePrimaryKeys": {},
-      "uniqueConstraints": {
-        "ap_invites_token_unique": {
-          "name": "ap_invites_token_unique",
-          "nullsNotDistinct": false,
-          "columns": [
-            "token"
-          ]
-        }
-      }
-    },
-    "public.ap_magic_links": {
-      "name": "ap_magic_links",
-      "schema": "",
-      "columns": {
-        "id": {
-          "name": "id",
-          "type": "serial",
-          "primaryKey": true,
-          "notNull": true
-        },
-        "email": {
-          "name": "email",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "token": {
-          "name": "token",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "tokenExpiresAt": {
-          "name": "tokenExpiresAt",
-          "type": "timestamp",
-          "primaryKey": false,
-          "notNull": false
-        }
-      },
-      "indexes": {
-        "magic_links_token_idx": {
-          "name": "magic_links_token_idx",
-          "columns": [
-            "token"
-          ],
-          "isUnique": false
-        }
-      },
-      "foreignKeys": {},
-      "compositePrimaryKeys": {},
-      "uniqueConstraints": {
-        "ap_magic_links_email_unique": {
-          "name": "ap_magic_links_email_unique",
-          "nullsNotDistinct": false,
-          "columns": [
-            "email"
-          ]
-        }
-      }
-    },
-    "public.ap_membership": {
-      "name": "ap_membership",
-      "schema": "",
-      "columns": {
-        "id": {
-          "name": "id",
-          "type": "serial",
-          "primaryKey": true,
-          "notNull": true
-        },
-        "userId": {
-          "name": "userId",
-          "type": "serial",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "groupId": {
-          "name": "groupId",
-          "type": "serial",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "role": {
-          "name": "role",
-          "type": "role",
-          "typeSchema": "public",
-          "primaryKey": false,
-          "notNull": false,
-          "default": "'member'"
-        }
-      },
-      "indexes": {
-        "memberships_user_id_group_id_idx": {
-          "name": "memberships_user_id_group_id_idx",
-          "columns": [
-            "userId",
-            "groupId"
-          ],
-          "isUnique": false
-        }
-      },
-      "foreignKeys": {
-        "ap_membership_userId_ap_user_id_fk": {
-          "name": "ap_membership_userId_ap_user_id_fk",
-          "tableFrom": "ap_membership",
-          "tableTo": "ap_user",
-          "columnsFrom": [
-            "userId"
-          ],
-          "columnsTo": [
-            "id"
-          ],
-          "onDelete": "cascade",
-          "onUpdate": "no action"
-        },
-        "ap_membership_groupId_ap_group_id_fk": {
-          "name": "ap_membership_groupId_ap_group_id_fk",
-          "tableFrom": "ap_membership",
-          "tableTo": "ap_group",
-          "columnsFrom": [
-            "groupId"
-          ],
-          "columnsTo": [
-            "id"
-          ],
-          "onDelete": "cascade",
-          "onUpdate": "no action"
-        }
-      },
-      "compositePrimaryKeys": {},
-      "uniqueConstraints": {}
-    },
     "public.ap_newsletter": {
       "name": "ap_newsletter",
       "schema": "",
@@ -536,12 +290,6 @@
           "primaryKey": false,
           "notNull": true
         },
-        "groupId": {
-          "name": "groupId",
-          "type": "serial",
-          "primaryKey": false,
-          "notNull": true
-        },
         "postId": {
           "name": "postId",
           "type": "integer",
@@ -582,92 +330,6 @@
           "tableTo": "ap_user",
           "columnsFrom": [
             "userId"
-          ],
-          "columnsTo": [
-            "id"
-          ],
-          "onDelete": "cascade",
-          "onUpdate": "no action"
-        },
-        "ap_notifications_groupId_ap_group_id_fk": {
-          "name": "ap_notifications_groupId_ap_group_id_fk",
-          "tableFrom": "ap_notifications",
-          "tableTo": "ap_group",
-          "columnsFrom": [
-            "groupId"
-          ],
-          "columnsTo": [
-            "id"
-          ],
-          "onDelete": "cascade",
-          "onUpdate": "no action"
-        }
-      },
-      "compositePrimaryKeys": {},
-      "uniqueConstraints": {}
-    },
-    "public.ap_posts": {
-      "name": "ap_posts",
-      "schema": "",
-      "columns": {
-        "id": {
-          "name": "id",
-          "type": "serial",
-          "primaryKey": true,
-          "notNull": true
-        },
-        "userId": {
-          "name": "userId",
-          "type": "serial",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "groupId": {
-          "name": "groupId",
-          "type": "serial",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "title": {
-          "name": "title",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "message": {
-          "name": "message",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "createdOn": {
-          "name": "createdOn",
-          "type": "timestamp",
-          "primaryKey": false,
-          "notNull": true
-        }
-      },
-      "indexes": {},
-      "foreignKeys": {
-        "ap_posts_userId_ap_user_id_fk": {
-          "name": "ap_posts_userId_ap_user_id_fk",
-          "tableFrom": "ap_posts",
-          "tableTo": "ap_user",
-          "columnsFrom": [
-            "userId"
-          ],
-          "columnsTo": [
-            "id"
-          ],
-          "onDelete": "cascade",
-          "onUpdate": "no action"
-        },
-        "ap_posts_groupId_ap_group_id_fk": {
-          "name": "ap_posts_groupId_ap_group_id_fk",
-          "tableFrom": "ap_posts",
-          "tableTo": "ap_group",
-          "columnsFrom": [
-            "groupId"
           ],
           "columnsTo": [
             "id"
@@ -747,100 +409,6 @@
           ]
         }
       }
-    },
-    "public.ap_replies": {
-      "name": "ap_replies",
-      "schema": "",
-      "columns": {
-        "id": {
-          "name": "id",
-          "type": "serial",
-          "primaryKey": true,
-          "notNull": true
-        },
-        "userId": {
-          "name": "userId",
-          "type": "serial",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "postId": {
-          "name": "postId",
-          "type": "serial",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "groupId": {
-          "name": "groupId",
-          "type": "serial",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "message": {
-          "name": "message",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "createdOn": {
-          "name": "createdOn",
-          "type": "timestamp",
-          "primaryKey": false,
-          "notNull": true
-        }
-      },
-      "indexes": {
-        "replies_post_id_idx": {
-          "name": "replies_post_id_idx",
-          "columns": [
-            "postId"
-          ],
-          "isUnique": false
-        }
-      },
-      "foreignKeys": {
-        "ap_replies_userId_ap_user_id_fk": {
-          "name": "ap_replies_userId_ap_user_id_fk",
-          "tableFrom": "ap_replies",
-          "tableTo": "ap_user",
-          "columnsFrom": [
-            "userId"
-          ],
-          "columnsTo": [
-            "id"
-          ],
-          "onDelete": "cascade",
-          "onUpdate": "no action"
-        },
-        "ap_replies_postId_ap_posts_id_fk": {
-          "name": "ap_replies_postId_ap_posts_id_fk",
-          "tableFrom": "ap_replies",
-          "tableTo": "ap_posts",
-          "columnsFrom": [
-            "postId"
-          ],
-          "columnsTo": [
-            "id"
-          ],
-          "onDelete": "cascade",
-          "onUpdate": "no action"
-        },
-        "ap_replies_groupId_ap_group_id_fk": {
-          "name": "ap_replies_groupId_ap_group_id_fk",
-          "tableFrom": "ap_replies",
-          "tableTo": "ap_group",
-          "columnsFrom": [
-            "groupId"
-          ],
-          "columnsTo": [
-            "id"
-          ],
-          "onDelete": "cascade",
-          "onUpdate": "no action"
-        }
-      },
-      "compositePrimaryKeys": {},
-      "uniqueConstraints": {}
     },
     "public.ap_reset_tokens": {
       "name": "ap_reset_tokens",
@@ -1131,6 +699,77 @@
           ]
         }
       }
+    },
+    "public.ap_vts_waiting_list": {
+      "name": "ap_vts_waiting_list",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "serial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "email": {
+          "name": "email",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "phone_number": {
+          "name": "phone_number",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "agreed_to_terms": {
+          "name": "agreed_to_terms",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": false
+        },
+        "preferred_contact": {
+          "name": "preferred_contact",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "default": "'email'"
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "vts_waiting_list_email_idx": {
+          "name": "vts_waiting_list_email_idx",
+          "columns": [
+            "email"
+          ],
+          "isUnique": true
+        },
+        "vts_waiting_list_created_at_idx": {
+          "name": "vts_waiting_list_created_at_idx",
+          "columns": [
+            "created_at"
+          ],
+          "isUnique": false
+        }
+      },
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {}
     }
   },
   "enums": {

@@ -56,7 +56,7 @@ export async function registerUserUseCase(email: string, password: string) {
 
   try {
     const token = await createVerifyEmailToken(user.id)
-    await sendEmail(email, `Verify your email for ${applicationName}`, <VerifyEmail token={token} />)
+    await sendEmail(email, `Verificare email pentru ${applicationName}`, <VerifyEmail token={token} />)
   } catch (error) {
     console.error('Verification email would not be sent, did you setup the resend API key?', error)
   }
