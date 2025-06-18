@@ -56,49 +56,48 @@ async function ProfileAvatar({ userId }: { userId: number }) {
 async function HeaderActions() {
   const user = await getCurrentUser()
   const isSignedIn = !!user
-  return null
 
-  // return (
-  //   <>
-  //     {isSignedIn ? (
-  //       <>
-  //         <Suspense>
-  //           <NotificationsWrapper />
-  //         </Suspense>
+  return (
+    <>
+      {isSignedIn ? (
+        <>
+          <Suspense>
+            <NotificationsWrapper />
+          </Suspense>
 
-  //         <DropdownMenu>
-  //           <DropdownMenuTrigger>
-  //             <Suspense
-  //               fallback={
-  //                 <div className="bg-gray-800 rounded-full h-10 w-10 shrink-0 flex items-center justify-center">..</div>
-  //               }
-  //             >
-  //               <ProfileAvatar userId={user.id} />
-  //             </Suspense>
-  //           </DropdownMenuTrigger>
-  //           <DropdownMenuContent className="space-y-2">
-  //             <DropdownMenuItem asChild>
-  //               <Link href="/dashboard/settings" className="flex gap-2 items-center cursor-pointer">
-  //                 <Settings2Icon className="w-4 h-4" /> Setări
-  //               </Link>
-  //             </DropdownMenuItem>
-  //             <SignOutItem />
-  //           </DropdownMenuContent>
-  //         </DropdownMenu>
+          <DropdownMenu>
+            <DropdownMenuTrigger>
+              <Suspense
+                fallback={
+                  <div className="bg-gray-800 rounded-full h-10 w-10 shrink-0 flex items-center justify-center">..</div>
+                }
+              >
+                <ProfileAvatar userId={user.id} />
+              </Suspense>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent className="space-y-2">
+              <DropdownMenuItem asChild>
+                <Link href="/dashboard/settings" className="flex gap-2 items-center cursor-pointer">
+                  <Settings2Icon className="w-4 h-4" /> Setări
+                </Link>
+              </DropdownMenuItem>
+              <SignOutItem />
+            </DropdownMenuContent>
+          </DropdownMenu>
 
-  //         <div className="md:hidden">
-  //           <MenuButton />
-  //         </div>
-  //       </>
-  //     ) : (
-  //       <>
-  //         <Button asChild variant="secondary">
-  //           <Link href="/sign-in">Conectează-te</Link>
-  //         </Button>
-  //       </>
-  //     )}
-  //   </>
-  // )
+          <div className="md:hidden">
+            <MenuButton />
+          </div>
+        </>
+      ) : (
+        <>
+          <Button asChild variant="secondary">
+            <Link href="/sign-in">Conectează-te</Link>
+          </Button>
+        </>
+      )}
+    </>
+  )
 }
 
 export async function NotificationsWrapper() {

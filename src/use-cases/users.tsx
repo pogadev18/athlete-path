@@ -56,7 +56,23 @@ export async function registerUserUseCase(email: string, password: string) {
 
   try {
     const token = await createVerifyEmailToken(user.id)
-    await sendEmail(email, `Verificare email pentru ${applicationName}`, <VerifyEmail token={token} />)
+    const emailParameters = {
+      email,
+      subject: `Verificare email pentru ${applicationName}`,
+      body: <VerifyEmail token={token} />,
+      attachments: [
+        {
+          path: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/docs/formulare/formular_consimtamant_majori.docx`,
+          filename: 'formular_consimtamant_majori.docx'
+        },
+        {
+          path: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/docs/formulare/formular_consimtamant_minori.docx`,
+          filename: 'formular_consimtamant_minori.docx'
+        }
+      ]
+    }
+
+    await sendEmail(emailParameters)
   } catch (error) {
     console.error('Verification email would not be sent, did you setup the resend API key?', error)
   }
@@ -146,7 +162,13 @@ export async function resetPasswordUseCase(email: string) {
 
   const token = await createPasswordResetToken(user.id)
 
-  await sendEmail(email, `Your password reset link for ${applicationName}`, <ResetPasswordEmail token={token} />)
+  const emailParameters = {
+    email,
+    subject: `Resetare parolă pentru ${applicationName}`,
+    body: <ResetPasswordEmail token={token} />
+  }
+
+  await sendEmail(emailParameters)
 }
 
 export async function changePasswordUseCase(token: string, password: string) {

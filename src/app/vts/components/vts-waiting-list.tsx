@@ -181,14 +181,7 @@ export const VTSWaitingList: FC<VTSWaitingListProps> = ({
               </p>
             </div>
           </div>
-        </form>
-        {isSuccess && (
-          <p className="text-white bg-green-600 mt-4 p-4 rounded-md">
-            Te-ai înscris cu succes pe lista de așteptare! Te vom ține la curent cu toate noutățile și când bateria de
-            evaluare va fi disponibilă.
-          </p>
         )}
-        {isError && <p className="text-red-600 mt-4">{error?.message || 'A apărut o eroare la înscriere.'}</p>}
       </div>
     </section>
   )
