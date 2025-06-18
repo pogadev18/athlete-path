@@ -27,7 +27,7 @@ export const vtsWaitingList = pgTable(
     createdAt: timestamp('created_at').notNull().defaultNow(),
     updatedAt: timestamp('updated_at').notNull().defaultNow()
   },
-(table) => {
+  (table) => {
     return {
       // Create unique index on email to prevent duplicates
       emailIdx: uniqueIndex('vts_waiting_list_email_idx').on(table.email),
@@ -92,19 +92,6 @@ export const accounts = pgTable(
   },
   (table) => ({
     userIdAccountTypeIdx: index('user_id_account_type_idx').on(table.userId, table.accountType)
-  })
-)
-
-export const magicLinks = pgTable(
-  'ap_magic_links',
-  {
-    id: serial('id').primaryKey(),
-    email: text('email').notNull().unique(),
-    token: text('token'),
-    tokenExpiresAt: timestamp('tokenExpiresAt', { mode: 'date' })
-  },
-  (table) => ({
-    tokenIdx: index('magic_links_token_idx').on(table.token)
   })
 )
 
@@ -214,76 +201,11 @@ export const newsletters = pgTable('ap_newsletter', {
   email: text('email').notNull().unique()
 })
 
-export const groups = pgTable(
-  'ap_group',
-  {
-    id: serial('id').primaryKey(),
-    userId: serial('userId')
-      .notNull()
-      .references(() => users.id, { onDelete: 'cascade' }),
-    name: text('name').notNull(),
-    description: text('description').notNull(),
-    isPublic: boolean('isPublic').notNull().default(false),
-    bannerId: text('bannerId'),
-    info: text('info').default(''),
-    youtubeLink: text('youtubeLink').default(''),
-    discordLink: text('discordLink').default(''),
-    githubLink: text('githubLink').default(''),
-    xLink: text('xLink').default('')
-  },
-  (table) => ({
-    userIdIsPublicIdx: index('groups_user_id_is_public_idx').on(table.userId, table.isPublic)
-  })
-)
-
-export const memberships = pgTable(
-  'ap_membership',
-  {
-    id: serial('id').primaryKey(),
-    userId: serial('userId')
-      .notNull()
-      .references(() => users.id, { onDelete: 'cascade' }),
-    groupId: serial('groupId')
-      .notNull()
-      .references(() => groups.id, { onDelete: 'cascade' }),
-    role: roleEnum('role').default('member')
-  },
-  (table) => ({
-    userIdGroupIdIdx: index('memberships_user_id_group_id_idx').on(table.userId, table.groupId)
-  })
-)
-
-export const invites = pgTable('ap_invites', {
-  id: serial('id').primaryKey(),
-  token: text('token')
-    .notNull()
-    .default(sql`gen_random_uuid()`)
-    .unique(),
-  tokenExpiresAt: timestamp('tokenExpiresAt', { mode: 'date' }),
-  groupId: serial('groupId')
-    .notNull()
-    .references(() => groups.id, { onDelete: 'cascade' })
-})
-
-export const events = pgTable('ap_events', {
-  id: serial('id').primaryKey(),
-  groupId: serial('groupId')
-    .notNull()
-    .references(() => groups.id, { onDelete: 'cascade' }),
-  name: text('name').notNull(),
-  description: text('description').notNull(),
-  imageId: text('imageId'),
-  startsOn: timestamp('startsOn', { mode: 'date' }).notNull()
-})
-
 export const notifications = pgTable('ap_notifications', {
   id: serial('id').primaryKey(),
   userId: serial('userId')
     .notNull()
     .references(() => users.id, { onDelete: 'cascade' }),
-  groupId: serial('groupId')
-    .notNull()
-    .references(() => groups.id, { onDelete: 'cascade' }),
   postId: integer('postId'),
   isRead: boolean('isRead').notNull().default(false),
   type: text('type').notNull(),
@@ -291,67 +213,12 @@ export const notifications = pgTable('ap_notifications', {
   createdOn: timestamp('createdOn', { mode: 'date' }).notNull()
 })
 
-export const posts = pgTable('ap_posts', {
-  id: serial('id').primaryKey(),
-  userId: serial('userId')
-    .notNull()
-    .references(() => users.id, { onDelete: 'cascade' }),
-  groupId: serial('groupId')
-    .notNull()
-    .references(() => groups.id, { onDelete: 'cascade' }),
-  title: text('title').notNull(),
-  message: text('message').notNull(),
-  createdOn: timestamp('createdOn', { mode: 'date' }).notNull()
-})
-
-export const reply = pgTable(
-  'ap_replies',
-  {
-    id: serial('id').primaryKey(),
-    userId: serial('userId')
-      .notNull()
-      .references(() => users.id, { onDelete: 'cascade' }),
-    postId: serial('postId')
-      .notNull()
-      .references(() => posts.id, { onDelete: 'cascade' }),
-    groupId: serial('groupId')
-      .notNull()
-      .references(() => groups.id, { onDelete: 'cascade' }),
-    message: text('message').notNull(),
-    createdOn: timestamp('createdOn', { mode: 'date' }).notNull()
-  },
-  (table) => ({
-    postIdIdx: index('replies_post_id_idx').on(table.postId)
-  })
-)
-
 /**
  * RELATIONSHIPS
  *
  * Here you can define drizzle relationships between table which helps improve the type safety
  * in your code.
  */
-
-export const groupRelations = relations(groups, ({ many }) => ({
-  memberships: many(memberships)
-}))
-
-export const membershipRelations = relations(memberships, ({ one }) => ({
-  user: one(users, { fields: [memberships.userId], references: [users.id] }),
-  profile: one(profiles, {
-    fields: [memberships.userId],
-    references: [profiles.userId]
-  }),
-  group: one(groups, {
-    fields: [memberships.groupId],
-    references: [groups.id]
-  })
-}))
-
-export const postsRelationships = relations(posts, ({ one }) => ({
-  user: one(users, { fields: [posts.userId], references: [users.id] }),
-  group: one(groups, { fields: [posts.groupId], references: [groups.id] })
-}))
 
 export const followingRelationship = relations(following, ({ one }) => ({
   foreignProfile: one(profiles, {
@@ -372,27 +239,13 @@ export const followingRelationship = relations(following, ({ one }) => ({
  * in a component or function.
  */
 export type Subscription = typeof subscriptions.$inferSelect
-export type Group = typeof groups.$inferSelect
-export type NewGroup = typeof groups.$inferInsert
-export type Membership = typeof memberships.$inferSelect
-
-export type Event = typeof events.$inferSelect
-export type NewEvent = typeof events.$inferInsert
 
 export type User = typeof users.$inferSelect
 export type Profile = typeof profiles.$inferSelect
 
 export type Notification = typeof notifications.$inferSelect
 
-export type Post = typeof posts.$inferSelect
-export type NewPost = typeof posts.$inferInsert
-
-export type Reply = typeof reply.$inferSelect
-export type NewReply = typeof reply.$inferInsert
-
 export type Following = typeof following.$inferSelect
-
-export type GroupId = Group['id']
 
 export type Session = typeof sessions.$inferSelect
 

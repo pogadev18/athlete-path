@@ -70,28 +70,6 @@ export function HeaderLinks({ isAuthenticated }: { isAuthenticated: boolean }) {
 
   return (
     <>
-      {!isLandingPage && isAuthenticated && (
-        <div className="hidden md:flex items-center gap-2">
-          <Button variant={'link'} asChild className="flex items-center justify-center gap-2">
-            <Link href={'/dashboard'}>
-              <UsersIcon className="w-4 h-4" /> Your Groups
-            </Link>
-          </Button>
-
-          <Button variant={'link'} asChild className="flex items-center justify-center gap-2">
-            <Link href={'/browse'}>
-              <SearchIcon className="w-4 h-4" /> Browse Groups
-            </Link>
-          </Button>
-
-          <Button variant={'link'} asChild className="flex items-center justify-center gap-2">
-            <Link href={'/docs'}>
-              <BookIcon className="w-4 h-4" /> API Docs
-            </Link>
-          </Button>
-        </div>
-      )}
-
       {(isLandingPage || !isAuthenticated) && (
         <div className="hidden items-center gap-10">
           <div className="hidden l:flex gap-4">

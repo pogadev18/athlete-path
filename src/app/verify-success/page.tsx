@@ -1,15 +1,16 @@
 import { Button } from '@/components/ui/button'
-import { pageTitleStyles } from '@/styles/common'
 import Link from 'next/link'
+
+const textVerificatSuccess = 'Email-ul a fost verificat cu succes. Acum poți să folosesti contul tău Athlete Path.'
 
 export default function VerifySuccess() {
   return (
-    <div className="py-24 mx-auto max-w-[400px] space-y-6">
-      <h1 className={pageTitleStyles}>Email Successfully Verified</h1>
-      <p className="text-xl">Your email has been successfully verified. You can now sign in to your account.</p>
+    <div className="container py-10 m:max-w-[1000px] m-auto">
+      <h2>Email-ul a fost verificat cu succes</h2>
+      <p>{textVerificatSuccess}</p>
 
       <Button asChild>
-        <Link href="/sign-in">Sign In</Link>
+        <Link href="/dashboard">Profilul meu</Link>
       </Button>
     </div>
   )
