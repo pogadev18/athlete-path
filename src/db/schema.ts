@@ -95,20 +95,6 @@ export const accounts = pgTable(
   })
 )
 
-// CAN BE REMOVED
-export const magicLinks = pgTable(
-  'ap_magic_links',
-  {
-    id: serial('id').primaryKey(),
-    email: text('email').notNull().unique(),
-    token: text('token'),
-    tokenExpiresAt: timestamp('tokenExpiresAt', { mode: 'date' })
-  },
-  (table) => ({
-    tokenIdx: index('magic_links_token_idx').on(table.token)
-  })
-)
-
 export const resetTokens = pgTable(
   'ap_reset_tokens',
   {
@@ -215,20 +201,6 @@ export const newsletters = pgTable('ap_newsletter', {
   email: text('email').notNull().unique()
 })
 
-export const memberships = pgTable(
-  'ap_membership',
-  {
-    id: serial('id').primaryKey(),
-    userId: serial('userId')
-      .notNull()
-      .references(() => users.id, { onDelete: 'cascade' }),
-    role: roleEnum('role').default('member')
-  },
-  (table) => ({
-    userIdGroupIdIdx: index('memberships_user_id_group_id_idx').on(table.userId)
-  })
-)
-
 export const notifications = pgTable('ap_notifications', {
   id: serial('id').primaryKey(),
   userId: serial('userId')
@@ -247,14 +219,6 @@ export const notifications = pgTable('ap_notifications', {
  * Here you can define drizzle relationships between table which helps improve the type safety
  * in your code.
  */
-
-export const membershipRelations = relations(memberships, ({ one }) => ({
-  user: one(users, { fields: [memberships.userId], references: [users.id] }),
-  profile: one(profiles, {
-    fields: [memberships.userId],
-    references: [profiles.userId]
-  })
-}))
 
 export const followingRelationship = relations(following, ({ one }) => ({
   foreignProfile: one(profiles, {
@@ -275,7 +239,6 @@ export const followingRelationship = relations(following, ({ one }) => ({
  * in a component or function.
  */
 export type Subscription = typeof subscriptions.$inferSelect
-export type Membership = typeof memberships.$inferSelect
 
 export type User = typeof users.$inferSelect
 export type Profile = typeof profiles.$inferSelect
