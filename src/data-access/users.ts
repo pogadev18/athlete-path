@@ -28,11 +28,12 @@ async function hashPassword(plainTextPassword: string, salt: string) {
   })
 }
 
-export async function createUser(email: string) {
+export async function createUser(email: string, additionalData?: Partial<User>) {
   const [user] = await database
     .insert(users)
     .values({
-      email
+      email,
+      ...additionalData
     })
     .returning()
 

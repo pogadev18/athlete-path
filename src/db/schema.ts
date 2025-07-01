@@ -3,6 +3,8 @@ import { boolean, index, integer, pgEnum, pgTable, serial, text, timestamp, uniq
 
 export const roleEnum = pgEnum('role', ['member', 'admin'])
 export const accountTypeEnum = pgEnum('type', ['email', 'google', 'github'])
+export const userRoleEnum = pgEnum('user_role', ['athlete', 'fan'])
+export const profileStatusEnum = pgEnum('profile_status', ['incomplete', 'pending_approval', 'approved', 'rejected'])
 
 /**
  * Table for storing VTS psychological assessment waiting list signups
@@ -75,8 +77,44 @@ export const campaignPayments = pgTable(
 export const users = pgTable('ap_user', {
   id: serial('id').primaryKey(),
   email: text('email').unique(),
-  emailVerified: timestamp('emailVerified', { mode: 'date' })
+  emailVerified: timestamp('emailVerified', { mode: 'date' }),
+  
+  // New fields for athlete registration
+  role: userRoleEnum('role').default('fan'),
+  dateOfBirth: timestamp('date_of_birth', { mode: 'date' }),
+  phone: text('phone'),
+  fullName: text('full_name'),
+  sport: text('sport'),
+  country: text('country').default('Romania'),
+  city: text('city'),
+  clubAffiliation: text('club_affiliation'),
+  parentEmail: text('parent_email'),
+  parentPhone: text('parent_phone'),
+  profileStatus: profileStatusEnum('profile_status').default('incomplete')
 })
+
+/**
+ * Table for storing athlete achievements from registration
+ * Athletes must provide at least 1 and up to 10 achievements
+ */
+export const athleteAchievements = pgTable(
+  'ap_athlete_achievements',
+  {
+    id: serial('id').primaryKey(),
+    userId: serial('userId')
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    competitionName: text('competition_name').notNull(),
+    year: integer('year').notNull(),
+    category: text('category'),
+    place: integer('place'),
+    additionalInfo: text('additional_info'),
+    createdAt: timestamp('created_at').notNull().defaultNow()
+  },
+  (table) => ({
+    userIdIdx: index('athlete_achievements_user_id_idx').on(table.userId)
+  })
+)
 
 export const accounts = pgTable(
   'ap_accounts',
@@ -254,3 +292,6 @@ export type NewCampaignPayment = typeof campaignPayments.$inferInsert
 
 export type VtsWaitingList = typeof vtsWaitingList.$inferSelect
 export type NewVtsWaitingList = typeof vtsWaitingList.$inferInsert
+
+export type AthleteAchievement = typeof athleteAchievements.$inferSelect
+export type NewAthleteAchievement = typeof athleteAchievements.$inferInsert

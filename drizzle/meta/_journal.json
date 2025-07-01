@@ -15,6 +15,13 @@
       "when": 1750226500000,
       "tag": "0001_production_cleanup",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1751395197153,
+      "tag": "0002_certain_chamber",
+      "breakpoints": true
     }
   ]
 }

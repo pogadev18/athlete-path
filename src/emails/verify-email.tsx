@@ -7,7 +7,15 @@ import { applicationName } from '@/app-config'
 
 export const BASE_URL = env.HOST_NAME
 
-export function VerifyEmail({ token }: { token: string }) {
+export function VerifyEmail({ 
+  token, 
+  athleteName, 
+  isParentEmail = false 
+}: { 
+  token: string
+  athleteName?: string
+  isParentEmail?: boolean 
+}) {
   return (
     <Html>
       <Head />

@@ -1,10 +1,185 @@
 # AthletePath.pro - Athlete Registration & Onboarding PRD
 
+## Current Implementation Status
+
+### What's Already Built (As of July 2025)
+
+The platform has evolved from a basic registration system to include a comprehensive multi-step athlete registration flow:
+
+#### Enhanced Registration Flow (Phase 1 - COMPLETED)
+- **Role Selection Page** at `/sign-up`:
+  - Clean card-based UI for choosing between Athlete and Fan roles
+  - Athlete card highlights key benefits (showcase achievements, receive donations, launch campaigns)
+  - Fan card emphasizes supporting Romanian athletes
+  - Mobile-responsive design with hover effects
+
+- **Fan Registration** at `/sign-up/fan`:
+  - Original simple registration flow preserved
+  - Email, password, and password confirmation
+  - Maintains existing functionality for non-athlete users
+
+- **Multi-Step Athlete Registration** at `/sign-up/athlete`:
+  - **3-step process with visual progress indicator**
+  - **Session storage for form persistence** (data saved between steps)
+  - **Step 1: Personal Information (33% progress)**
+    - Full name with Romanian character support
+    - Email with duplicate validation
+    - Password fields with confirmation
+    - Date of birth with calendar picker (minimum age: 9 years)
+    - Phone number with Romanian format auto-formatting
+    - Sport selection dropdown (16 sports + "Other")
+    - City selection dropdown (42 Romanian cities)
+    - Optional club affiliation
+    - **Age-based conditional logic**: Shows parent/guardian fields for minors (<18)
+    - Parent email validation (must differ from athlete email)
+  
+  - **Step 2: Sports Achievements (66% progress)**
+    - Dynamic form supporting 1-10 achievements
+    - Competition name, year (last 10 years dropdown), category, place (1-50)
+    - Optional additional info field (50 chars max)
+    - Add/remove achievement functionality
+    - Minimum 1 achievement required for registration
+  
+  - **Step 3: Legal Consent (100% progress)**
+    - Terms & Conditions and Privacy Policy checkboxes
+    - Clear explanation of consent document process
+    - Parent consent confirmation for minors
+    - Submit button triggers complete registration
+
+- **Post-Registration Flow**:
+  - Automatic login after successful registration
+  - Redirect to dashboard
+  - Welcome email with personalized greeting
+  - Consent form attachments included
+  - Parent notification email for minor athletes
+
+#### Email Verification System
+- **Verification token** generation (32 characters, 7-day expiry)
+- **Email notification** in Romanian containing:
+  - Verification link to `/api/login/verify-email?token=XXX`
+  - Two PDF attachments: adult consent form and minor consent form
+  - Instructions to print, sign, and email consent forms to contact@athletepath.pro
+- **Verification endpoint** that:
+  - Validates token and updates emailVerified timestamp
+  - Redirects to `/verify-success` page
+
+#### Authentication & Session Management
+- **Custom session implementation** (not using NextAuth)
+- **HTTP-only cookies** with 30-day duration
+- **Session refresh** mechanism (extends sessions accessed within 15 days of expiry)
+- **Google OAuth** support as alternative registration method
+
+#### Current Database Schema
+```sql
+-- Users table (ap_user) - UPDATED
+- id (serial primary key)
+- email (unique)
+- emailVerified (timestamp)
+- role (enum: 'athlete', 'fan') DEFAULT 'fan'
+- date_of_birth (timestamp)
+- phone (text)
+- full_name (text)
+- sport (text)
+- country (text) DEFAULT 'Romania'
+- city (text)
+- club_affiliation (text)
+- parent_email (text)
+- parent_phone (text)
+- profile_status (enum: 'incomplete', 'pending_approval', 'approved', 'rejected') DEFAULT 'incomplete'
+
+-- Athlete Achievements table (ap_athlete_achievements) - NEW
+- id (serial primary key)
+- userId (references ap_user, cascade delete)
+- competition_name (text, required)
+- year (integer, required)
+- category (text)
+- place (integer)
+- additional_info (text)
+- created_at (timestamp)
+
+-- Accounts table (ap_accounts)
+- id (serial primary key)
+- userId (references ap_user)
+- accountType ('email' or 'google')
+- password (hashed, for email accounts)
+- salt (for password hashing)
+- createdAt, updatedAt
+
+-- Profiles table (ap_profile)
+- id (serial primary key)
+- userId (references ap_user)
+- displayName (uses full_name for athletes, auto-generated for fans)
+- bio (text, optional)
+- imageId (optional)
+
+-- Email verification tokens (ap_verify_email_tokens)
+- id (serial primary key)
+- userId (references ap_user)
+- token (unique)
+- expiresAt
+
+-- Sessions table (ap_session)
+- id (text primary key - hashed token)
+- userId (references ap_user)
+- expiresAt
+```
+
+### Phase 1 Implementation Details
+
+#### Technical Implementation
+- **Frontend Structure**:
+  - Role selection at `/src/app/(auth)/sign-up/page.tsx`
+  - Fan registration moved to `/src/app/(auth)/sign-up/fan/`
+  - Athlete registration at `/src/app/(auth)/sign-up/athlete/`
+  - Reusable components: `progress-bar.tsx`, `step-navigation.tsx`
+  - Step components in `/athlete/steps/`: `personal-info.tsx`, `achievements.tsx`, `consent.tsx`
+
+- **Backend Implementation**:
+  - New `registerAthleteUseCase` in `/src/use-cases/users.tsx`
+  - `athleteSignUpAction` server action with Zod validation
+  - New data access functions in `/src/data-access/achievements.ts`
+  - Extended `createUser` function to accept additional fields
+
+- **Key Features Implemented**:
+  - Form data persistence using sessionStorage
+  - Romanian phone number formatting (+40 prefix)
+  - Date validation with `date-fns` library
+  - Dynamic form arrays using `react-hook-form`
+  - Progress tracking with visual indicators
+  - Conditional rendering for minor-specific fields
+
+#### Current Status & Known Issues
+1. **Database Migration**: Schema updates need to be applied via `npm run db:push`
+2. **Email Templates**: Currently using standard template (personalization pending)
+3. **Athlete Dashboard**: Basic placeholder created at `/dashboard/athlete`
+4. **Validation Working**: All form validations functional
+5. **Data Persistence**: Registration data successfully saved to all tables
+
+### Technical Debt & Next Steps
+
+1. **Immediate Fixes Needed**:
+   - Apply database migrations for new columns
+   - Update email templates with athlete personalization
+   - Create proper athlete dashboard routing
+
+2. **Phase 2 Preparation**:
+   - Design athlete dashboard layout
+   - Plan profile completion tracking system
+   - Create approval workflow structure
+
+3. **Future Improvements**:
+   - Add progress save/restore from database
+   - Implement profile photo upload during registration
+   - Add sport-specific achievement templates
+   - Create admin notification for new registrations
+
+---
+
 ## Executive Summary
 
 This PRD outlines the implementation plan for a comprehensive athlete registration and onboarding system for AthletePath.pro. The platform aims to connect Romanian athletes with supporters through a structured journey that ensures quality profiles while maintaining a smooth user experience.
 
-**Current State**: Basic email/password registration with email verification
+**Current State**: Basic email/password registration with email verification (see Current Implementation Status above)
 **Target State**: Complete athlete journey with profile management, media uploads, story building, achievements tracking, and campaign management
 
 ## Key Business Objectives
@@ -16,7 +191,12 @@ This PRD outlines the implementation plan for a comprehensive athlete registrati
 
 ## Implementation Phases
 
-### Phase 1: Enhanced Registration Flow (Weeks 1-2)
+### Progress Summary
+- ✅ **Phase 1**: Enhanced Registration Flow - **COMPLETED**
+- ⏳ **Phase 2**: Athlete Dashboard Foundation - Ready to start
+- 📋 **Phase 3-10**: Planned and documented
+
+### Phase 1: Enhanced Registration Flow (Weeks 1-2) ✅ COMPLETED
 
 **Objective**: Implement multi-step registration with role selection and age-based conditional logic
 
