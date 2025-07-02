@@ -63,6 +63,7 @@ The codebase follows a clean architecture pattern with clear separation of conce
 ### Key Directories
 - `/src/app/` - Next.js pages and API routes
 - `/src/components/ui/` - Reusable UI components
+- `/src/components/dashboard/` - Dashboard-specific components
 - `/src/db/schema/` - Database schema definitions
 - `/src/emails/` - React Email templates
 - `/src/hooks/` - Custom React hooks
@@ -81,6 +82,20 @@ The codebase follows a clean architecture pattern with clear separation of conce
   - `step-navigation.tsx` - Navigation between steps
 - `/src/use-cases/users.tsx` - `registerAthleteUseCase` business logic
 - `/src/data-access/achievements.ts` - Achievement database operations
+
+#### Dashboard Flow Structure
+- `/src/app/dashboard/athlete/` - Main athlete dashboard with completion tracking
+- `/src/app/dashboard/athlete/profile/` - Profile management section
+- `/src/app/dashboard/athlete/media/` - Media upload and management
+- `/src/app/dashboard/athlete/story/` - Story builder interface
+- `/src/app/dashboard/athlete/achievements/` - Achievement management
+- `/src/app/dashboard/athlete/campaigns/` - Campaign creation and management
+- `/src/app/dashboard/athlete/supporters/` - Supporter relationship management
+- `/src/components/dashboard/` - Reusable dashboard components:
+  - `profile-completion-bar.tsx` - Progress visualization component
+  - `dashboard-section-card.tsx` - Section navigation cards
+- `/src/use-cases/profile-completion.ts` - Profile completion business logic
+- `/src/data-access/profile-completion.ts` - Profile completion data queries
 
 ### Campaign Progress System
 The platform tracks campaign funding in real-time:
@@ -139,6 +154,122 @@ The platform features a comprehensive multi-step registration flow:
 - Date validation with `date-fns` library
 - Dynamic form arrays using `react-hook-form`
 - Conditional rendering for age-based fields
+
+#### Athlete Dashboard System (Phase 2 - COMPLETED)
+The platform features a comprehensive athlete dashboard with profile completion tracking:
+
+**Dashboard Structure** (`/dashboard/athlete`):
+- Main dashboard with profile completion percentage bar
+- Six section cards with status indicators and navigation
+- "Send for Approval" button (enabled when profile is 100% complete)
+- Status-based alerts for pending approval and approved states
+- Mobile-responsive grid layout with Romanian language interface
+
+**Dashboard Sections**:
+- `/dashboard/athlete/profile` - Profile management with photo upload and security features
+- `/dashboard/athlete/media` - Media upload system (placeholder for Phase 4)
+- `/dashboard/athlete/story` - Story builder interface (placeholder for Phase 5)
+- `/dashboard/athlete/achievements` - View achievements from registration
+- `/dashboard/athlete/campaigns` - Campaign management (requires profile approval)
+- `/dashboard/athlete/supporters` - Supporter relationship management
+
+**Profile Completion Tracking**:
+- Real-time calculation of completion percentage based on four sections
+- Profile Photo: Checks existing profile table for `imageId`
+- Achievements: Counts achievements from registration (minimum 2 required)
+- Media: Placeholder returning 0% (to be implemented in Phase 4)
+- Story: Placeholder returning 0% (to be implemented in Phase 5)
+- Dynamic status updates as athletes progress through sections
+
+**Approval Workflow**:
+- Server action to update profile status from 'incomplete' to 'pending_approval'
+- Validation ensuring all requirements are met before submission
+- Campaign creation disabled until profile is approved
+- Visual feedback for different profile states (new, incomplete, pending, approved)
+
+**Technical Implementation**:
+- **Data Layer**: `/src/data-access/profile-completion.ts` - Completion calculations
+- **Business Logic**: `/src/use-cases/profile-completion.ts` - Approval workflow
+- **UI Components**: 
+  - `/src/components/dashboard/profile-completion-bar.tsx` - Progress visualization
+  - `/src/components/dashboard/dashboard-section-card.tsx` - Reusable section cards
+- **Server Actions**: `/src/app/dashboard/athlete/actions.ts` - Profile approval
+- **Navigation**: Breadcrumb navigation on all section pages with back buttons
+
+#### Profile Management System (Phase 3 - COMPLETED)
+The platform features a comprehensive profile management system with security features:
+
+**Profile Management** (`/dashboard/athlete/profile`):
+- Complete athlete information display with organized sections
+- Profile photo upload integrated with existing Cloudflare R2 infrastructure
+- Auto-calculated age display with Romanian date formatting
+- Parent/guardian information for minors with conditional display
+- Contact information with email verification status indicators
+
+**Security Features**:
+- **Password Change System**:
+  - Current password verification required
+  - Form validation with password confirmation matching
+  - Show/hide password toggles for better user experience
+  - Email notifications sent on successful password changes
+  - All user sessions invalidated (force re-login on all devices)
+  - Professional email template with security tips
+
+- **Account Deletion System**:
+  - Modal confirmation dialog with clear warnings
+  - Password verification required for account deletion
+  - Explicit consent checkbox with consequences explanation
+  - Hard delete implementation (permanent, immediate removal)
+  - Email notification sent before account deletion
+  - All related data cascade deleted (achievements, sessions, profiles)
+
+**Technical Implementation**:
+- **Frontend Components**:
+  - `/src/app/dashboard/athlete/profile/page.tsx` - Main profile page
+  - `/src/app/dashboard/athlete/profile/password-change-form.tsx` - Password change form
+  - `/src/app/dashboard/athlete/profile/delete-account-dialog.tsx` - Account deletion dialog
+  - `/src/app/dashboard/athlete/profile/actions.ts` - Server actions for security features
+
+- **Email Templates**:
+  - `/src/emails/password-changed.tsx` - Password change notification
+  - `/src/emails/account-deleted.tsx` - Account deletion confirmation
+
+- **Security Architecture**:
+  - Type-safe server actions using `zsa` for validation
+  - PBKDF2 password hashing with existing infrastructure
+  - Session management with automatic cleanup
+  - Hard delete with proper cascade behavior
+
+#### Dashboard Architecture
+```
+/src/app/dashboard/athlete/
+├── page.tsx (main dashboard with completion tracking)
+├── actions.ts (server actions for profile approval)
+├── profile/
+│   ├── page.tsx (complete profile management)
+│   ├── actions.ts (password change & account deletion)
+│   ├── password-change-form.tsx (password change component)
+│   └── delete-account-dialog.tsx (account deletion component)
+├── media/page.tsx (media upload placeholder)
+├── story/page.tsx (story builder placeholder)
+├── achievements/page.tsx (view achievements from registration)
+├── campaigns/page.tsx (campaign management, requires approval)
+└── supporters/page.tsx (supporter management)
+
+/src/components/dashboard/
+├── profile-completion-bar.tsx (progress visualization)
+└── dashboard-section-card.tsx (reusable section cards)
+
+/src/emails/
+├── password-changed.tsx (password change notification)
+└── account-deleted.tsx (account deletion confirmation)
+
+/src/data-access/
+└── profile-completion.ts (completion tracking logic)
+
+/src/use-cases/
+└── profile-completion.ts (approval workflow business logic)
+```
 
 ## Important Development Notes
 
@@ -207,6 +338,23 @@ The enhanced registration system uses these key tables:
 - Progress calculations include platform fees
 - Newsletter subscriptions captured during checkout
 - Email notifications sent for key events
+
+### Working with Athlete Dashboard
+- Profile completion calculated in real-time using `/src/data-access/profile-completion.ts`
+- Dashboard sections use consistent card components from `/src/components/dashboard/`
+- Profile approval workflow managed through `/src/use-cases/profile-completion.ts`
+- All dashboard pages include breadcrumb navigation for better UX
+- Status-based UI rendering based on `profileStatus` field in database
+- Campaign creation disabled until profile status is 'approved'
+
+### Working with Profile Management
+- Profile photo upload integrated with existing Cloudflare R2 infrastructure
+- Password change system uses existing PBKDF2 hashing with automatic session cleanup
+- Account deletion implements hard delete with cascade behavior for data integrity
+- Security features include email notifications using professional templates
+- All profile actions use type-safe server actions with `zsa` validation
+- Profile page maintains consistency with dashboard card-based layout
+- Age calculation and Romanian date formatting handled automatically
 
 ### Environment Variables
 Required variables are defined in `.env.example`. Key services:

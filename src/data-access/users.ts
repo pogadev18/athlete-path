@@ -8,6 +8,7 @@ import { getAccountByUserId } from '@/data-access/accounts'
 const ITERATIONS = 10000
 
 export async function deleteUser(userId: UserId) {
+  // Hard delete - permanently remove user
   await database.delete(users).where(eq(users.id, userId))
 }
 

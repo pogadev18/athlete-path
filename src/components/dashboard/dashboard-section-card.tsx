@@ -1,0 +1,65 @@
+import Link from 'next/link'
+import { Card, CardContent } from '@/components/ui/card'
+import { Badge } from '@/components/ui/badge'
+import { cn } from '@/lib/utils'
+import { LucideIcon } from 'lucide-react'
+
+interface DashboardSectionCardProps {
+  title: string
+  description: string
+  href: string
+  icon: LucideIcon
+  status: {
+    type: 'incomplete' | 'in-progress' | 'complete' | 'count'
+    value?: string | number
+  }
+  disabled?: boolean
+}
+
+export function DashboardSectionCard({
+  title,
+  description,
+  href,
+  icon: Icon,
+  status,
+  disabled = false
+}: DashboardSectionCardProps) {
+  const getStatusBadge = () => {
+    switch (status.type) {
+      case 'incomplete':
+        return <Badge variant="destructive" className="text-xs">Incomplet</Badge>
+      case 'in-progress':
+        return <Badge variant="secondary" className="text-xs">{status.value || 'În progres'}</Badge>
+      case 'complete':
+        return <Badge className="text-xs bg-green-100 text-green-800">Complet</Badge>
+      case 'count':
+        return <Badge variant="outline" className="text-xs">{status.value || 0}</Badge>
+    }
+  }
+
+  const CardWrapper = disabled ? 'div' : Link
+
+  return (
+    <CardWrapper 
+      href={disabled ? '' : href}
+      className={cn(
+        'block transition-all',
+        !disabled && 'hover:scale-[1.02] hover:shadow-lg cursor-pointer',
+        disabled && 'opacity-60 cursor-not-allowed'
+      )}
+    >
+      <Card className="h-full">
+        <CardContent className="p-6">
+          <div className="flex items-start justify-between mb-4">
+            <div className="p-2 bg-primaryOrange/10 rounded-lg">
+              <Icon className="h-6 w-6 text-primaryOrange" />
+            </div>
+            {getStatusBadge()}
+          </div>
+          <h3 className="font-semibold text-lg mb-2">{title}</h3>
+          <p className="text-sm text-muted-foreground">{description}</p>
+        </CardContent>
+      </Card>
+    </CardWrapper>
+  )
+}
