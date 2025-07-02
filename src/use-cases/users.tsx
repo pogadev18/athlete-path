@@ -17,6 +17,8 @@ import { getNotificationsForUser, getTop3UnreadNotificationsForUser } from '@/da
 import { createTransaction } from '@/data-access/utils'
 import { LoginError, PublicError } from './errors'
 import { deleteSessionForUser } from '@/data-access/sessions'
+import { createAthleteAchievements } from '@/data-access/achievements'
+import { differenceInYears } from 'date-fns'
 
 export async function deleteUserUseCase(authenticatedUser: UserSession, userToDeleteId: UserId): Promise<void> {
   if (authenticatedUser.id !== userToDeleteId) {
@@ -56,9 +58,132 @@ export async function registerUserUseCase(email: string, password: string) {
 
   try {
     const token = await createVerifyEmailToken(user.id)
-    await sendEmail(email, `Verificare email pentru ${applicationName}`, <VerifyEmail token={token} />)
+    const emailParameters = {
+      email,
+      subject: `Verificare email pentru ${applicationName}`,
+      body: <VerifyEmail token={token} />,
+      attachments: [
+        {
+          path: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/docs/formulare/formular_consimtamant_majori.docx`,
+          filename: 'formular_consimtamant_majori.docx'
+        },
+        {
+          path: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/docs/formulare/formular_consimtamant_minori.docx`,
+          filename: 'formular_consimtamant_minori.docx'
+        }
+      ]
+    }
+
+    await sendEmail(emailParameters)
   } catch (error) {
     console.error('Verification email would not be sent, did you setup the resend API key?', error)
+  }
+
+  return { id: user.id }
+}
+
+export async function registerAthleteUseCase(data: {
+  email: string
+  password: string
+  fullName: string
+  dateOfBirth: Date
+  phone: string
+  sport: string
+  city: string
+  country: string
+  clubAffiliation?: string
+  parentEmail?: string
+  parentPhone?: string
+  achievements: Array<{
+    competitionName: string
+    year: number
+    category: string
+    place: number
+    additionalInfo?: string
+  }>
+}) {
+  const existingUser = await getUserByEmail(data.email)
+
+  if (existingUser) {
+    throw new PublicError('Un utilizator cu acest email există deja.')
+  }
+
+  // Check if minor and validate parent email
+  const age = differenceInYears(new Date(), data.dateOfBirth)
+  if (age < 18 && !data.parentEmail) {
+    throw new PublicError('Email-ul părintelui este obligatoriu pentru sportivii minori.')
+  }
+
+  // Create user with athlete role and additional fields
+  const user = await createUser(data.email)
+  
+  // Update user with athlete-specific fields
+  await updateUser(user.id, {
+    role: 'athlete',
+    fullName: data.fullName,
+    dateOfBirth: data.dateOfBirth,
+    phone: data.phone,
+    sport: data.sport,
+    city: data.city,
+    country: data.country,
+    clubAffiliation: data.clubAffiliation,
+    parentEmail: data.parentEmail,
+    parentPhone: data.parentPhone,
+    profileStatus: 'incomplete'
+  })
+
+  // Create account with password
+  await createAccount(user.id, data.password)
+
+  // Create profile with full name instead of random name
+  await createProfile(user.id, data.fullName)
+
+  // Create achievements
+  if (data.achievements.length > 0) {
+    await createAthleteAchievements(user.id, data.achievements)
+  }
+
+  try {
+    const token = await createVerifyEmailToken(user.id)
+    const emailParameters = {
+      email: data.email,
+      subject: `Bine ai venit pe ${applicationName}, ${data.fullName}!`,
+      body: <VerifyEmail token={token} athleteName={data.fullName} />,
+      attachments: [
+        {
+          path: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/docs/formulare/formular_consimtamant_majori.docx`,
+          filename: 'formular_consimtamant_majori.docx'
+        },
+        {
+          path: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/docs/formulare/formular_consimtamant_minori.docx`,
+          filename: 'formular_consimtamant_minori.docx'
+        }
+      ]
+    }
+
+    await sendEmail(emailParameters)
+
+    // If minor, also send email to parent
+    if (age < 18 && data.parentEmail) {
+      const parentEmailParameters = {
+        email: data.parentEmail,
+        subject: `${data.fullName} s-a înregistrat pe ${applicationName}`,
+        body: <VerifyEmail 
+          token={token} 
+          athleteName={data.fullName} 
+          isParentEmail={true} 
+        />,
+        attachments: [
+          {
+            path: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/docs/formulare/formular_consimtamant_minori.docx`,
+            filename: 'formular_consimtamant_minori.docx'
+          }
+        ]
+      }
+      await sendEmail(parentEmailParameters)
+    }
+  } catch (error) {
+    console.error('Verification email could not be sent:', error)
   }
 
   return { id: user.id }
@@ -146,7 +271,13 @@ export async function resetPasswordUseCase(email: string) {
 
   const token = await createPasswordResetToken(user.id)
 
-  await sendEmail(email, `Your password reset link for ${applicationName}`, <ResetPasswordEmail token={token} />)
+  const emailParameters = {
+    email,
+    subject: `Resetare parolă pentru ${applicationName}`,
+    body: <ResetPasswordEmail token={token} />
+  }
+
+  await sendEmail(emailParameters)
 }
 
 export async function changePasswordUseCase(token: string, password: string) {

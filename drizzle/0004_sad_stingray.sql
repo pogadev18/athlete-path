@@ -1,0 +1,1 @@
+ALTER TABLE "ap_user" DROP COLUMN IF EXISTS "deleted_at";

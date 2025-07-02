@@ -1,0 +1,1 @@
+ALTER TABLE "ap_user" ADD COLUMN "deleted_at" timestamp;

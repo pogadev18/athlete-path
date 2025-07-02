@@ -24,6 +24,8 @@ export const updateProfileImageAction = authenticatedAction
     const file = input.fileWrapper.get('file') as File
     await updateProfileImageUseCase(file, ctx.user.id)
     revalidatePath(`/dashboard/settings/profile`)
+    revalidatePath(`/dashboard/athlete/profile`)
+    revalidatePath(`/dashboard/athlete`)
   })
 
 export const updateProfileNameAction = authenticatedAction
