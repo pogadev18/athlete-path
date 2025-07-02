@@ -20,13 +20,17 @@ const athleteSignUpSchema = z.object({
   clubAffiliation: z.string().optional(),
   parentEmail: z.string().email().optional(),
   parentPhone: z.string().optional(),
-  achievements: z.array(z.object({
-    competitionName: z.string(),
-    year: z.number(),
-    category: z.string(),
-    place: z.number(),
-    additionalInfo: z.string().optional()
-  })).min(1)
+  achievements: z
+    .array(
+      z.object({
+        competitionName: z.string(),
+        year: z.number(),
+        category: z.string(),
+        place: z.number(),
+        additionalInfo: z.string().optional()
+      })
+    )
+    .min(1)
 })
 
 export const athleteSignUpAction = unauthenticatedAction
@@ -34,7 +38,7 @@ export const athleteSignUpAction = unauthenticatedAction
   .input(athleteSignUpSchema)
   .handler(async ({ input }) => {
     await rateLimitByIp({ key: 'register', limit: 3, window: 30000 })
-    
+
     const user = await registerAthleteUseCase({
       email: input.email,
       password: input.password,
@@ -49,13 +53,13 @@ export const athleteSignUpAction = unauthenticatedAction
       parentPhone: input.parentPhone,
       achievements: input.achievements
     })
-    
+
     await setSession(user.id)
-    
+
     // Clear session storage on successful registration
     if (typeof window !== 'undefined') {
       sessionStorage.removeItem('athleteRegistration')
     }
-    
-    return redirect('/dashboard')
+
+    return redirect('/dashboard/athlete')
   })

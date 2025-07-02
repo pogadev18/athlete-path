@@ -66,15 +66,13 @@ export default function ConsentStep({ data, updateData, onBack }: ConsentStepPro
         message: 'Confirmarea părintelui este obligatorie pentru minori'
       })
       return
-    } 
+    }
 
     setIsSubmitting(true)
     updateData(values)
 
     // Submit the complete registration data
     const completeData = { ...data, ...values }
-
-    console.log('completeData', completeData)
 
     await execute({
       email: completeData.email!,
@@ -86,8 +84,8 @@ export default function ConsentStep({ data, updateData, onBack }: ConsentStepPro
       city: completeData.city!,
       country: completeData.country || 'Romania',
       clubAffiliation: completeData.clubAffiliation,
-      parentEmail: completeData.parentEmail,
-      parentPhone: completeData.parentPhone,
+      parentEmail: completeData.parentEmail || undefined,
+      parentPhone: completeData.parentPhone || undefined,
       achievements: completeData.achievements!
     })
   }

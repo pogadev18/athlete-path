@@ -7,14 +7,14 @@ import { applicationName } from '@/app-config'
 
 export const BASE_URL = env.HOST_NAME
 
-export function VerifyEmail({ 
-  token, 
-  athleteName, 
-  isParentEmail = false 
-}: { 
+export function VerifyEmail({
+  token,
+  athleteName,
+  isParentEmail = false
+}: {
   token: string
   athleteName?: string
-  isParentEmail?: boolean 
+  isParentEmail?: boolean
 }) {
   return (
     <Html>
@@ -34,30 +34,54 @@ export function VerifyEmail({
                 />
               </Section>
 
+              {isParentEmail ? (
+                <Section className="text-center mt-[32px] mb-[32px]">
+                  <Text className="text-black font-medium text-[14px] leading-[24px] mb-8">
+                    {`${athleteName} s-a înregistrat pe ${applicationName}.`}
+                  </Text>
+
+                  <Text className="text-black font-medium text-[14px] leading-[24px]">
+                    Ați primit acest email deoarece {athleteName} s-a înregistrat pe {applicationName}. Dorim să vă
+                    informăm că {athleteName} a primit de asemenea un email de confirmare cu un link pentru a-și
+                    verifica adresa de email și contul.
+                  </Text>
+                </Section>
+              ) : (
+                <Section className="text-center mt-[32px] mb-[32px]">
+                  <Text className="text-black font-medium text-[14px] leading-[24px] mb-8">
+                    Accesează următorul link pentru a-ți verifica adresa de email și contul.
+                  </Text>
+
+                  <Text className="text-black font-medium text-[14px] leading-[24px]">
+                    <Link
+                      href={`${BASE_URL}/api/login/verify-email?token=${token}`}
+                      target="_blank"
+                      className="text-[#fff] bg-[#CC5500] p-2 rounded-[10px]"
+                    >
+                      Verifică email
+                    </Link>
+                  </Text>
+                </Section>
+              )}
+
               <Section className="text-center mt-[32px] mb-[32px]">
-                <Text className="text-black font-medium text-[14px] leading-[24px] mb-8">
-                  Accesează următorul link pentru a-ți verifica adresa de email și contul.
-                </Text>
-
                 <Text className="text-black font-medium text-[14px] leading-[24px]">
-                  <Link
-                    href={`${BASE_URL}/api/login/verify-email?token=${token}`}
-                    target="_blank"
-                    className="text-[#fff] bg-[#CC5500] p-2 rounded-[10px]"
-                  >
-                    Verifică email
-                  </Link>
-                </Text>
-
-                <Text className="text-black font-medium text-[14px] leading-[24px]">
-                  Atașat vei găsi formularele de consimțământ care trebuie completate și semnate: de către atlet, dacă
-                  este major, sau de către părinte/tutore, dacă atletul este minor.
+                  {isParentEmail ? (
+                    <>
+                      Atașat vei găsi formularul de consimțământ care trebuie completat și semnat de către
+                      părinte/tutore, dacă atletul este minor.
+                    </>
+                  ) : (
+                    <>
+                      Atașat vei găsi formularul de consimțământ care trebuie completate și semnat de către atlet, dacă
+                      este major sau de către părinte/tutore, dacă atletul este minor.
+                    </>
+                  )}
                 </Text>
 
                 <Text className="text-black font-medium text-[14px] leading-[24px] mb-8">
-                  Există două versiuni: una pentru atleți majori și una pentru minori. Vă rugăm să completați formularul
-                  corespunzător situației și să îl trimiteți la adresa de e-mail contact@athletepath.pro, având ca
-                  subiect: “Consimțământ Atlet – NUME_ATLET”.
+                  Vă rugăm să completați formularul corespunzător situației și să îl trimiteți la adresa de e-mail
+                  contact@athletepath.pro, având ca subiect: “Consimțământ Atlet – NUME_ATLET”.
                 </Text>
                 <Text className="text-black font-medium text-[14px] leading-[24px] mb-8">
                   Vă mulțumim! Revenim cu un răspuns imediat ce contul a fost aprobat.
