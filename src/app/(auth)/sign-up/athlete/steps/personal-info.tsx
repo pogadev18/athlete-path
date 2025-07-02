@@ -27,11 +27,14 @@ const SPORTS = [
   'Handbal',
   'Înot',
   'Judo',
+  'Kickbox',
+  'MMA',
   'Lupte',
   'Scrimă',
   'Tenis',
   'Tenis de masă',
   'Volei',
+  'Echitație',
   'Altul'
 ]
 

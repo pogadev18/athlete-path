@@ -41,6 +41,15 @@ npm run format           # Format with Prettier
 npm run build            # Build for production
 ```
 
+## Standard Workflow
+1. First think through the problem, read the codebase for relevant files, and write a plan to tasks/todo.md.
+2. The plan should have a list of todo items that you can check off as you complete them
+3. Before you begin working, check in with me and I will verify the plan.
+4. Then, begin working on the todo items, marking them as complete as you go.
+5. Please every step of the way just give me a high level explanation of what changes you made
+6. Make every task and code change you do as simple as possible. We want to avoid making any massive or complex changes. Every change should impact as little code as possible. Everything is about simplicity.
+7. Finally, add a review section to the [todo.md](http://todo.md/) file with a summary of the changes you made and any other relevant information.
+
 ## Architecture Overview
 
 ### Layered Architecture
@@ -59,6 +68,20 @@ The codebase follows a clean architecture pattern with clear separation of conce
 - `/src/hooks/` - Custom React hooks
 - `/drizzle/` - Database migrations
 
+#### Registration Flow Structure
+- `/src/app/(auth)/sign-up/` - Role selection page
+- `/src/app/(auth)/sign-up/fan/` - Simple fan registration
+- `/src/app/(auth)/sign-up/athlete/` - Multi-step athlete registration
+- `/src/app/(auth)/sign-up/athlete/steps/` - Individual step components:
+  - `personal-info.tsx` - Step 1 (personal information)
+  - `achievements.tsx` - Step 2 (sports achievements)
+  - `consent.tsx` - Step 3 (legal consent)
+- `/src/components/auth/` - Reusable components:
+  - `progress-bar.tsx` - Visual progress indicator
+  - `step-navigation.tsx` - Navigation between steps
+- `/src/use-cases/users.tsx` - `registerAthleteUseCase` business logic
+- `/src/data-access/achievements.ts` - Achievement database operations
+
 ### Campaign Progress System
 The platform tracks campaign funding in real-time:
 1. Stripe webhook (`/api/webhooks/stripe`) processes payment events
@@ -67,11 +90,55 @@ The platform tracks campaign funding in real-time:
 4. Cache invalidation via `revalidateTag('campaign-progress')`
 5. Platform fee: 20% of gross amount
 
-### Authentication Flow
+### Authentication & Registration Flow
 - Custom implementation in `/src/auth.ts`
 - Supports email/password and Google OAuth
-- Session management with HTTP-only cookies
+- Session management with HTTP-only cookies (30-day duration)
+- Session refresh mechanism (extends sessions accessed within 15 days of expiry)
 - Magic link authentication available
+
+#### Enhanced Registration System (Phase 1 - COMPLETED)
+The platform features a comprehensive multi-step registration flow:
+
+**Role Selection** (`/sign-up`):
+- Card-based UI for choosing between Athlete and Fan roles
+- Athletes get 3-step registration process
+- Fans use simplified single-step flow
+
+**Multi-Step Athlete Registration** (`/sign-up/athlete`):
+- **Step 1: Personal Information (33% progress)**
+  - Full name, email, password with validation
+  - Date of birth (minimum age: 9 years)
+  - Phone number with Romanian format auto-formatting
+  - Sport selection (18 sports + "Other")
+  - City selection (42 Romanian cities)
+  - Optional club affiliation
+  - Age-based conditional logic: parent/guardian fields for minors (<18)
+  - Parent email validation (must differ from athlete email)
+
+- **Step 2: Sports Achievements (66% progress)**
+  - Dynamic form supporting 1-10 achievements
+  - Fields: competition name, year, category, place, additional info
+  - Minimum 1 achievement required
+
+- **Step 3: Legal Consent (100% progress)**
+  - Terms & Conditions and Privacy Policy checkboxes
+  - Parent consent confirmation for minors
+  - Consent document process explanation
+
+**Post-Registration Flow**:
+- Automatic login after successful registration
+- Redirect to athlete dashboard
+- Email verification with consent form attachments
+- Parent notification email for minor athletes
+
+**Technical Implementation**:
+- Form data persistence using sessionStorage
+- Progress tracking with visual indicators
+- Romanian phone number formatting (+40 prefix)
+- Date validation with `date-fns` library
+- Dynamic form arrays using `react-hook-form`
+- Conditional rendering for age-based fields
 
 ## Important Development Notes
 
@@ -80,6 +147,25 @@ The platform tracks campaign funding in real-time:
 - Use `db:push` for quick development iterations
 - Use `db:generate` + `db:migrate` for production changes
 - Docker containers required for local PostgreSQL
+
+#### Current Registration Schema
+The enhanced registration system uses these key tables:
+
+**Users table (`ap_user`)** - Extended with athlete-specific fields:
+- `role` (enum: 'athlete', 'fan') - Determines registration flow
+- `date_of_birth`, `phone`, `full_name`, `sport` - Personal information
+- `country` (default: 'Romania'), `city`, `club_affiliation` - Location data
+- `parent_email`, `parent_phone` - Required for minors (<18)
+- `profile_status` (enum: 'incomplete', 'pending_approval', 'approved', 'rejected')
+
+**Athlete Achievements table (`ap_athlete_achievements`)** - New table:
+- Links to user via `userId` with cascade delete
+- Fields: `competition_name`, `year`, `category`, `place`, `additional_info`
+- Supports 1-10 achievements per athlete
+
+**Email Verification (`ap_verify_email_tokens`)**:
+- 32-character tokens with 7-day expiry
+- Verification endpoint: `/api/login/verify-email?token=XXX`
 
 ### Stripe Integration
 - Webhook endpoint expects signature verification

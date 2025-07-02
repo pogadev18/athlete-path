@@ -27,7 +27,7 @@ The platform has evolved from a basic registration system to include a comprehen
     - Password fields with confirmation
     - Date of birth with calendar picker (minimum age: 9 years)
     - Phone number with Romanian format auto-formatting
-    - Sport selection dropdown (16 sports + "Other")
+    - Sport selection dropdown (18 sports + "Other")
     - City selection dropdown (42 Romanian cities)
     - Optional club affiliation
     - **Age-based conditional logic**: Shows parent/guardian fields for minors (<18)
@@ -48,7 +48,7 @@ The platform has evolved from a basic registration system to include a comprehen
 
 - **Post-Registration Flow**:
   - Automatic login after successful registration
-  - Redirect to dashboard
+  - Redirect to athlete's dashboard
   - Welcome email with personalized greeting
   - Consent form attachments included
   - Parent notification email for minor athletes
