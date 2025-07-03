@@ -1,5 +1,5 @@
 import { database } from '@/db'
-import { profiles, athleteAchievements } from '@/db/schema'
+import { profiles, athleteAchievements, athleteMedia } from '@/db/schema'
 import { eq, and } from 'drizzle-orm'
 
 export async function getProfileCompletionData(userId: number) {
@@ -13,14 +13,19 @@ export async function getProfileCompletionData(userId: number) {
     where: eq(athleteAchievements.userId, userId)
   })
 
+  // Get media count
+  const media = await database.query.athleteMedia.findMany({
+    where: and(
+      eq(athleteMedia.userId, userId),
+      eq(athleteMedia.uploadStatus, 'completed')
+    )
+  })
+
   // Calculate completion for each section
   const profilePhotoCompleted = !!profile?.imageId
   const achievementsCount = achievements.length
   const achievementsCompleted = achievementsCount >= 2
-
-  // Media and Story sections are not yet implemented in the database
-  // For now, we'll return mock data that can be updated later
-  const mediaCount = 0
+  const mediaCount = media.length
   const mediaCompleted = mediaCount >= 1
   const storyPercentage = 0
   const storyCompleted = storyPercentage >= 50
