@@ -67,3 +67,42 @@ To visually inspect your database structure and data:
 3. For production or team environments, prefer using `db:generate` and `db:migrate` for better control and trackability.
 4. Always review generated migration files before applying them.
 5. Use `db:reset` cautiously, as it clears all data before migrating and seeding.
+
+
+## Problems that might occur
+
+⏺ Railway Database Migration Issue Summary
+
+  Problem: Railway deployment was failing during athlete registration with error "column
+   'role' does not exist" despite having migration files in the codebase.
+
+  Root Cause:
+  - Railway's database had an incomplete ap_user table (only id, email, emailVerified
+  columns)
+  - The __drizzle_migrations table existed but contained incorrect/outdated migration
+  records
+  - Drizzle's migration system was skipping table creation because tables already
+  existed, but wasn't applying column additions to existing tables
+  - Migration files used CREATE TABLE IF NOT EXISTS which skips existing tables entirely
+
+  What Happened:
+  1. Railway had old migration state in drizzle.__drizzle_migrations table
+  2. During deployment, migrations ran but skipped table modifications with "already
+  exists" messages
+  3. The ap_user table remained with only basic auth columns, missing athlete-specific
+  fields
+
+  Solution Applied:
+  1. Cleared the __drizzle_migrations table in Railway database
+  2. Created manual SQL script to add missing columns with proper type definitions
+  3. Executed the fix script directly on Railway database
+
+  Prevention for Future:
+  - Always verify migration table state matches actual schema after deployment
+  - Use ALTER TABLE ADD COLUMN IF NOT EXISTS for adding columns to existing tables
+  - Consider using db:push in development and proper migrations in production
+  - Check Railway deployment logs for "already exists, skipping" messages as warning
+  signs
+
+  The issue was essentially a migration state mismatch where the system thought
+  migrations were applied when they weren't actually executed.
