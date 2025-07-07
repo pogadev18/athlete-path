@@ -108,6 +108,7 @@ export function MediaUploadContainer() {
       file: File
       mediaType: 'photo' | 'video'
       metadata: { width?: number; height?: number; duration?: number }
+      thumbnailFile?: File
     }>
   ) => {
     startTransition(async () => {
@@ -125,6 +126,10 @@ export function MediaUploadContainer() {
               mediaType: fileData.mediaType
             })
           )
+          // Add thumbnail file if it exists (for videos)
+          if (fileData.thumbnailFile) {
+            formData.append(`thumbnail-${index}`, fileData.thumbnailFile)
+          }
         })
 
         const result = await uploadMediaAction(formData)

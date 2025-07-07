@@ -3,7 +3,7 @@ import { getAthleteMediaById } from '@/data-access/media'
 import { assertAuthenticated } from '@/lib/session'
 import { getFileUrl } from '@/lib/files'
 import { getMediaPath, getFileExtension } from '@/lib/media-upload'
-import { env } from '@/env'
+import { streamImageFromUrl } from '../../streams'
 
 export async function GET(request: NextRequest, { params }: { params: { mediaId: string } }) {
   try {
@@ -28,17 +28,13 @@ export async function GET(request: NextRequest, { params }: { params: { mediaId:
     // Get the file extension from the original filename
     const extension = media.originalFilename ? getFileExtension(media.originalFilename) : 'jpg'
 
-    const key = getMediaPath(user.id, media.type, media.mediaId, extension)
-    console.log('key!!!', key)
-    const mediaUrl = `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/${key}`
     // Get the media URL from cloud storage
-    // const mediaUrl = await getFileUrl({
-    //   key: getMediaPath(user.id, media.type, media.mediaId, extension)
-    // })
-    console.log('mediaURL', mediaUrl)
+    const mediaUrl = await getFileUrl({
+      key: getMediaPath(user.id, media.type, media.mediaId, extension)
+    })
 
     // Redirect to the signed URL
-    return NextResponse.redirect(mediaUrl)
+    return streamImageFromUrl(mediaUrl)
   } catch (error) {
     console.error('Error serving media:', error)
     return NextResponse.json({ error: 'Internal server error' }, { status: 500 })

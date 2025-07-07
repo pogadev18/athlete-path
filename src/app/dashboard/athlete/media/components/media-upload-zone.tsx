@@ -9,6 +9,7 @@ import { Badge } from '@/components/ui/badge'
 import { Alert, AlertDescription } from '@/components/ui/alert'
 import { cn } from '@/lib/utils'
 import { Upload, FileImage, FileVideo, X, AlertCircle } from 'lucide-react'
+import { extractVideoThumbnail, createThumbnailFile } from '@/lib/video-thumbnail'
 
 interface FileWithMetadata {
   file: File
@@ -18,6 +19,7 @@ interface FileWithMetadata {
     height?: number
     duration?: number
   }
+  thumbnailFile?: File
 }
 
 interface MediaUploadZoneProps {
@@ -145,6 +147,28 @@ export function MediaUploadZone({ onUpload, limits, isUploading, className }: Me
             try {
               const duration = await getVideoDuration(file)
               metadata.duration = Math.round(duration)
+              
+              // Extract thumbnail for video
+              try {
+                const { blob, width, height } = await extractVideoThumbnail(file, {
+                  seekTime: 1, // Extract at 1 second
+                  maxWidth: 800,
+                  maxHeight: 600,
+                  quality: 0.8
+                })
+                
+                const thumbnailFile = createThumbnailFile(blob, file.name)
+                
+                return {
+                  file,
+                  mediaType: file.mediaType,
+                  metadata,
+                  thumbnailFile
+                }
+              } catch (thumbnailError) {
+                console.warn('Could not extract video thumbnail:', thumbnailError)
+                // Continue without thumbnail
+              }
             } catch (error) {
               console.warn('Could not get video duration:', error)
             }

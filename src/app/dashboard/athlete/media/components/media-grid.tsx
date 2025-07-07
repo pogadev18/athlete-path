@@ -88,15 +88,13 @@ function MediaItem({
     }
   }
 
-  const getMediaUrl = async () => {
+  const getMediaUrl = () => {
     // Use the API route which handles authentication and proper user-specific paths
     const extension = item.originalFilename?.split('.').pop()?.toLowerCase() || 'jpg'
-    const url = `/api/media/${item.mediaId}.${extension}`
-
-    await fetch(url)
+    return `/api/media/${item.mediaId}.${extension}`
   }
 
-  // const mediaUrl = getMediaUrl()
+  const mediaUrl = getMediaUrl()
 
   return (
     <Card className="group relative overflow-hidden">
@@ -106,7 +104,7 @@ function MediaItem({
             <>
               {!imageError ? (
                 <Image
-                  src={''}
+                  src={mediaUrl}
                   alt={item.originalFilename || 'Media'}
                   fill
                   className="object-cover transition-transform group-hover:scale-105"
@@ -119,16 +117,47 @@ function MediaItem({
               )}
             </>
           ) : (
-            <div className="flex items-center justify-center h-full bg-gray-200">
-              <div className="text-center">
-                <Video className="h-12 w-12 text-gray-400 mx-auto mb-2" />
-                <p className="text-sm text-gray-600">Video</p>
-                {item.durationSeconds && (
-                  <p className="text-xs text-gray-500">
-                    {Math.floor(item.durationSeconds / 60)}:{(item.durationSeconds % 60).toString().padStart(2, '0')}
-                  </p>
-                )}
-              </div>
+            <div className="flex items-center justify-center h-full bg-gray-200 relative">
+              {item.thumbnailId ? (
+                <>
+                  {!imageError ? (
+                    <Image
+                      src={`/api/thumbnail/${item.thumbnailId}.jpg`}
+                      alt={item.originalFilename || 'Video thumbnail'}
+                      fill
+                      className="object-cover transition-transform group-hover:scale-105"
+                      onError={() => setImageError(true)}
+                    />
+                  ) : (
+                    <div className="text-center">
+                      <Video className="h-12 w-12 text-gray-400 mx-auto mb-2" />
+                      <p className="text-sm text-gray-600">Video</p>
+                    </div>
+                  )}
+                  {/* Video duration overlay */}
+                  {item.durationSeconds && (
+                    <div className="absolute bottom-2 right-2 bg-black/70 text-white text-xs px-2 py-1 rounded">
+                      {Math.floor(item.durationSeconds / 60)}:{(item.durationSeconds % 60).toString().padStart(2, '0')}
+                    </div>
+                  )}
+                  {/* Play icon overlay */}
+                  <div className="absolute inset-0 flex items-center justify-center">
+                    <div className="bg-black/50 rounded-full p-3">
+                      <Play className="h-8 w-8 text-white fill-white" />
+                    </div>
+                  </div>
+                </>
+              ) : (
+                <div className="text-center">
+                  <Video className="h-12 w-12 text-gray-400 mx-auto mb-2" />
+                  <p className="text-sm text-gray-600">Video</p>
+                  {item.durationSeconds && (
+                    <p className="text-xs text-gray-500">
+                      {Math.floor(item.durationSeconds / 60)}:{(item.durationSeconds % 60).toString().padStart(2, '0')}
+                    </p>
+                  )}
+                </div>
+              )}
             </div>
           )}
 
@@ -249,6 +278,14 @@ export function MediaGrid({ media, onDelete, onReorder, isLoading, className }: 
     // Use the API route which handles authentication and proper user-specific paths
     const extension = item.originalFilename?.split('.').pop()?.toLowerCase() || 'jpg'
     return `/api/media/${item.mediaId}.${extension}`
+  }
+  
+  const getThumbnailUrl = (item: AthleteMedia) => {
+    // Use the thumbnail API route for videos
+    if (item.type === 'video' && item.thumbnailId) {
+      return `/api/thumbnail/${item.thumbnailId}.jpg`
+    }
+    return null
   }
 
   const handleDragEnd = (event: DragEndEvent) => {

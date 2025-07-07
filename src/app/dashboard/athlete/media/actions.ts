@@ -59,6 +59,7 @@ export async function uploadMediaAction(formData: FormData) {
     file: File
     index: number
     metadata: { width?: number; height?: number; duration?: number; mediaType?: string }
+    thumbnailFile?: File
   }> = []
 
   for (const [key, value] of formData.entries()) {
@@ -66,6 +67,8 @@ export async function uploadMediaAction(formData: FormData) {
       const index = parseInt(key.split('-')[1])
       const metadataKey = `metadata-${index}`
       const metadataValue = formData.get(metadataKey)
+      const thumbnailKey = `thumbnail-${index}`
+      const thumbnailValue = formData.get(thumbnailKey)
 
       let metadata = {}
       if (metadataValue) {
@@ -76,7 +79,14 @@ export async function uploadMediaAction(formData: FormData) {
         }
       }
 
-      filesWithMetadata.push({ file: value, index, metadata })
+      const fileData: any = { file: value, index, metadata }
+      
+      // Add thumbnail if it exists
+      if (thumbnailValue instanceof File) {
+        fileData.thumbnailFile = thumbnailValue
+      }
+
+      filesWithMetadata.push(fileData)
     }
   }
 
@@ -88,7 +98,7 @@ export async function uploadMediaAction(formData: FormData) {
     throw new Error('Maximum 4 files allowed at once')
   }
 
-  for (const { file, metadata } of filesWithMetadata) {
+  for (const { file, metadata, thumbnailFile } of filesWithMetadata) {
     try {
       // Basic file validation (size and type only)
       const maxPhotoSize = 10 * 1024 * 1024 // 10MB
@@ -118,6 +128,12 @@ export async function uploadMediaAction(formData: FormData) {
       // Generate media ID and upload
       const mediaId = generateMediaId()
       const extension = getFileExtension(file.name)
+      
+      // Generate thumbnail ID for videos
+      let thumbnailId: string | undefined
+      if (mediaType === 'video' && thumbnailFile) {
+        thumbnailId = generateMediaId()
+      }
 
       // Create database entry first with metadata
       const mediaEntry = await uploadMediaUseCase({
@@ -127,7 +143,8 @@ export async function uploadMediaAction(formData: FormData) {
         fileSizeBytes: file.size,
         width: metadata.width,
         height: metadata.height,
-        durationSeconds: metadata.duration
+        durationSeconds: metadata.duration,
+        thumbnailId
       })
 
       // Upload file to cloud storage
@@ -137,6 +154,16 @@ export async function uploadMediaAction(formData: FormData) {
         file,
         mediaId
       })
+      
+      // Upload thumbnail if it exists
+      if (thumbnailFile && thumbnailId) {
+        await uploadMediaFile({
+          userId: user.id,
+          type: 'photo', // Thumbnails are always photos
+          file: thumbnailFile,
+          mediaId: thumbnailId
+        })
+      }
 
       // Update status to completed
       await updateMediaStatusUseCase(mediaId, 'completed')
