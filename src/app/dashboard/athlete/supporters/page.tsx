@@ -28,9 +28,7 @@ export default async function SupportersPage() {
             </Button>
           </Link>
           <h1 className="text-3xl font-bold">Susținătorii Mei</h1>
-          <p className="text-muted-foreground mt-2">
-            Vezi cine te susține și comunică cu ei
-          </p>
+          <p className="text-muted-foreground mt-2">Vezi cine te susține și comunică cu ei</p>
         </div>
 
         {/* Empty State */}
@@ -39,8 +37,7 @@ export default async function SupportersPage() {
             <Users className="h-12 w-12 text-gray-300 mx-auto mb-4" />
             <h3 className="text-lg font-medium mb-2">Nu ai susținători încă</h3>
             <p className="text-sm text-muted-foreground max-w-md mx-auto">
-              Când vei primi prima donație sau când cineva te va susține lunar, 
-              informațiile vor apărea aici.
+              Când vei primi prima donație sau când cineva te va susține lunar, informațiile vor apărea aici.
             </p>
           </CardContent>
         </Card>
@@ -48,8 +45,8 @@ export default async function SupportersPage() {
         {/* Info Note */}
         <div className="mt-8 p-4 bg-blue-50 border border-blue-200 rounded-lg">
           <p className="text-sm">
-            <strong>Notă:</strong> După ce profilul tău va fi aprobat și vei crea prima campanie, 
-            vei putea vedea aici toți susținătorii tăi și vei putea comunica cu ei.
+            <strong>Notă:</strong> După ce profilul tău va fi aprobat și vei crea prima campanie, vei putea vedea aici
+            toți susținătorii tăi și vei putea comunica cu ei.
           </p>
         </div>
       </div>

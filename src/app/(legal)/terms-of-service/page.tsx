@@ -432,9 +432,9 @@ export default function TermsAndConditions() {
         <h2 className="font-semibold mb-4">8. Proprietate Intelectuală</h2>
 
         <p className="mb-4">
-          Tot conținutul disponibil prin intermediul site-ului https://athletepath.pro, precum și orice material furnizat
-          în cadrul campaniilor publicate, al activităților de comunicare sau promovare realizate de Athlete Path, este
-          protejat de legislația în vigoare privind drepturile de autor și drepturile conexe.
+          Tot conținutul disponibil prin intermediul site-ului https://athletepath.pro, precum și orice material
+          furnizat în cadrul campaniilor publicate, al activităților de comunicare sau promovare realizate de Athlete
+          Path, este protejat de legislația în vigoare privind drepturile de autor și drepturile conexe.
         </p>
 
         <div className="mb-6">

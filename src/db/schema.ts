@@ -5,6 +5,8 @@ export const roleEnum = pgEnum('role', ['member', 'admin'])
 export const accountTypeEnum = pgEnum('type', ['email', 'google', 'github'])
 export const userRoleEnum = pgEnum('user_role', ['athlete', 'fan'])
 export const profileStatusEnum = pgEnum('profile_status', ['incomplete', 'pending_approval', 'approved', 'rejected'])
+export const mediaTypeEnum = pgEnum('media_type', ['photo', 'video'])
+export const uploadStatusEnum = pgEnum('upload_status', ['uploading', 'processing', 'completed', 'failed'])
 
 /**
  * Table for storing VTS psychological assessment waiting list signups
@@ -78,7 +80,7 @@ export const users = pgTable('ap_user', {
   id: serial('id').primaryKey(),
   email: text('email').unique(),
   emailVerified: timestamp('emailVerified', { mode: 'date' }),
-  
+
   // New fields for athlete registration
   role: userRoleEnum('role').default('fan'),
   dateOfBirth: timestamp('date_of_birth', { mode: 'date' }),
@@ -113,6 +115,37 @@ export const athleteAchievements = pgTable(
   },
   (table) => ({
     userIdIdx: index('athlete_achievements_user_id_idx').on(table.userId)
+  })
+)
+
+/**
+ * Table for storing athlete media (photos and videos)
+ * Used for athlete profile media management and showcasing
+ */
+export const athleteMedia = pgTable(
+  'ap_athlete_media',
+  {
+    id: serial('id').primaryKey(),
+    userId: serial('userId')
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    type: mediaTypeEnum('type').notNull(),
+    mediaId: text('media_id').notNull().unique(),
+    originalFilename: text('original_filename'),
+    fileSizeBytes: integer('file_size_bytes'),
+    width: integer('width'),
+    height: integer('height'),
+    durationSeconds: integer('duration_seconds'), // for videos only
+    thumbnailId: text('thumbnail_id'), // for video thumbnails
+    orderIndex: integer('order_index').default(0),
+    uploadStatus: uploadStatusEnum('upload_status').default('uploading'),
+    errorMessage: text('error_message'),
+    createdAt: timestamp('created_at').notNull().defaultNow(),
+    updatedAt: timestamp('updated_at').notNull().defaultNow()
+  },
+  (table) => ({
+    userIdIdx: index('athlete_media_user_id_idx').on(table.userId),
+    orderIdx: index('athlete_media_order_idx').on(table.userId, table.orderIndex)
   })
 )
 
@@ -295,3 +328,6 @@ export type NewVtsWaitingList = typeof vtsWaitingList.$inferInsert
 
 export type AthleteAchievement = typeof athleteAchievements.$inferSelect
 export type NewAthleteAchievement = typeof athleteAchievements.$inferInsert
+
+export type AthleteMedia = typeof athleteMedia.$inferSelect
+export type NewAthleteMedia = typeof athleteMedia.$inferInsert

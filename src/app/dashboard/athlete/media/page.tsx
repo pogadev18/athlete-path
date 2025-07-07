@@ -3,6 +3,7 @@ import { redirect } from 'next/navigation'
 import Link from 'next/link'
 import { ChevronLeft } from 'lucide-react'
 import { Button } from '@/components/ui/button'
+import { MediaUploadContainer } from './media-upload-container'
 
 export default async function MediaPage() {
   const user = await getCurrentUser()
@@ -32,16 +33,8 @@ export default async function MediaPage() {
           </p>
         </div>
 
-        {/* Coming Soon Notice */}
-        <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-8 text-center">
-          <h2 className="text-lg font-semibold mb-2">În curând disponibil</h2>
-          <p className="text-sm text-gray-700">
-            Funcționalitatea de încărcare media va fi disponibilă în următoarea actualizare.
-          </p>
-          <p className="text-xs text-gray-600 mt-2">
-            Vei putea încărca până la 3 fotografii și 1 video de maximum 60 de secunde.
-          </p>
-        </div>
+        {/* Media Upload and Management */}
+        <MediaUploadContainer />
       </div>
     </div>
   )

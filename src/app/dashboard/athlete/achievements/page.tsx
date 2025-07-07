@@ -31,9 +31,7 @@ export default async function AchievementsPage() {
             </Button>
           </Link>
           <h1 className="text-3xl font-bold">Realizările Mele</h1>
-          <p className="text-muted-foreground mt-2">
-            Gestionează-ți performanțele și realizările sportive
-          </p>
+          <p className="text-muted-foreground mt-2">Gestionează-ți performanțele și realizările sportive</p>
         </div>
 
         {/* Achievements List */}
@@ -43,9 +41,7 @@ export default async function AchievementsPage() {
               <Card key={achievement.id}>
                 <CardHeader className="pb-3">
                   <div className="flex items-start justify-between">
-                    <CardTitle className="text-lg">
-                      {achievement.competitionName}
-                    </CardTitle>
+                    <CardTitle className="text-lg">{achievement.competitionName}</CardTitle>
                     <div className="flex items-center gap-2">
                       <Trophy className="h-5 w-5 text-primaryOrange" />
                       <span className="font-semibold">Locul {achievement.place}</span>
@@ -66,9 +62,7 @@ export default async function AchievementsPage() {
                     )}
                   </div>
                   {achievement.additionalInfo && (
-                    <p className="text-sm text-muted-foreground mt-2">
-                      {achievement.additionalInfo}
-                    </p>
+                    <p className="text-sm text-muted-foreground mt-2">{achievement.additionalInfo}</p>
                   )}
                 </CardContent>
               </Card>
@@ -78,9 +72,7 @@ export default async function AchievementsPage() {
           <Card>
             <CardContent className="py-8 text-center">
               <Trophy className="h-12 w-12 text-gray-300 mx-auto mb-4" />
-              <p className="text-sm text-muted-foreground">
-                Nu ai adăugat încă realizări sportive.
-              </p>
+              <p className="text-sm text-muted-foreground">Nu ai adăugat încă realizări sportive.</p>
             </CardContent>
           </Card>
         )}
@@ -88,8 +80,8 @@ export default async function AchievementsPage() {
         {/* Info Note */}
         <div className="mt-8 p-4 bg-blue-50 border border-blue-200 rounded-lg">
           <p className="text-sm">
-            <strong>Notă:</strong> Realizările adăugate la înregistrare sunt afișate aici. 
-            În curând vei putea adăuga și edita realizări suplimentare.
+            <strong>Notă:</strong> Realizările adăugate la înregistrare sunt afișate aici. În curând vei putea adăuga și
+            edita realizări suplimentare.
           </p>
         </div>
       </div>

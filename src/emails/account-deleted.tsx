@@ -13,38 +13,35 @@ export const AccountDeletedEmail = ({ userName, deletedAt }: AccountDeletedEmail
     <Body style={main}>
       <Container style={container}>
         <Heading style={h1}>Contul tău a fost șters</Heading>
-        
-        <Text style={text}>
-          Salut {userName},
-        </Text>
-        
+
+        <Text style={text}>Salut {userName},</Text>
+
         <Text style={text}>
           Îți confirmăm că contul tău AthletePath a fost șters definitiv la {deletedAt}, conform solicitării tale.
         </Text>
-        
+
         <Text style={text}>
-          <strong>Important:</strong> Contul tău și toate datele asociate au fost șterse permanent și ireversibil.
-          Nu există posibilitatea de recuperare a acestor informații.
+          <strong>Important:</strong> Contul tău și toate datele asociate au fost șterse permanent și ireversibil. Nu
+          există posibilitatea de recuperare a acestor informații.
         </Text>
-        
+
         <Text style={text}>
           Dacă vrei să folosești din nou AthletePath în viitor, va trebui să creezi un cont nou la{' '}
           <Link href="https://athletepath.pro/sign-up" style={link}>
             athletepath.pro/sign-up
-          </Link>.
+          </Link>
+          .
         </Text>
-        
-        <Text style={text}>
-          Ce s-a întâmplat cu datele tale:
-        </Text>
-        
+
+        <Text style={text}>Ce s-a întâmplat cu datele tale:</Text>
+
         <ul style={list}>
           <li>Profilul tău a fost șters permanent</li>
           <li>Toate campaniile au fost închise definitiv</li>
           <li>Contul nu mai poate fi accesat</li>
           <li>Toate datele personale au fost eliminate din sistemele noastre</li>
         </ul>
-        
+
         <Text style={text}>
           Dacă nu ai solicitat tu ștergerea contului, te rugăm să ne contactezi IMEDIAT la{' '}
           <Link href="mailto:contact@athletepath.pro" style={link}>
@@ -52,11 +49,11 @@ export const AccountDeletedEmail = ({ userName, deletedAt }: AccountDeletedEmail
           </Link>{' '}
           pentru a investiga și a preveni accesul neautorizat la alte conturi.
         </Text>
-        
+
         <Text style={text}>
           Îți mulțumim că ai făcut parte din comunitatea AthletePath. Îți dorim mult succes în continuare!
         </Text>
-        
+
         <Text style={footer}>
           Cu drag,
           <br />
@@ -76,8 +73,7 @@ export default AccountDeletedEmail
 
 const main = {
   backgroundColor: '#f6f9fc',
-  fontFamily:
-    '-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Ubuntu,sans-serif'
+  fontFamily: '-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Ubuntu,sans-serif'
 }
 
 const container = {

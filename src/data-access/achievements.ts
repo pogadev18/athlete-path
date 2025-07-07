@@ -4,7 +4,7 @@ import { eq } from 'drizzle-orm'
 import { UserId } from '@/use-cases/types'
 
 export async function createAthleteAchievements(
-  userId: UserId, 
+  userId: UserId,
   achievements: Array<{
     competitionName: string
     year: number
@@ -13,7 +13,7 @@ export async function createAthleteAchievements(
     additionalInfo?: string
   }>
 ) {
-  const achievementsToInsert = achievements.map(achievement => ({
+  const achievementsToInsert = achievements.map((achievement) => ({
     userId,
     competitionName: achievement.competitionName,
     year: achievement.year,
@@ -38,12 +38,6 @@ export async function deleteAthleteAchievement(achievementId: number) {
   await database.delete(athleteAchievements).where(eq(athleteAchievements.id, achievementId))
 }
 
-export async function updateAthleteAchievement(
-  achievementId: number, 
-  updatedAchievement: Partial<AthleteAchievement>
-) {
-  await database
-    .update(athleteAchievements)
-    .set(updatedAchievement)
-    .where(eq(athleteAchievements.id, achievementId))
+export async function updateAthleteAchievement(achievementId: number, updatedAchievement: Partial<AthleteAchievement>) {
+  await database.update(athleteAchievements).set(updatedAchievement).where(eq(athleteAchievements.id, achievementId))
 }

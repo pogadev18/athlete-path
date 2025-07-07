@@ -27,20 +27,32 @@ export function DashboardSectionCard({
   const getStatusBadge = () => {
     switch (status.type) {
       case 'incomplete':
-        return <Badge variant="destructive" className="text-xs">Incomplet</Badge>
+        return (
+          <Badge variant="destructive" className="text-xs">
+            Incomplet
+          </Badge>
+        )
       case 'in-progress':
-        return <Badge variant="secondary" className="text-xs">{status.value || 'În progres'}</Badge>
+        return (
+          <Badge variant="secondary" className="text-xs">
+            {status.value || 'În progres'}
+          </Badge>
+        )
       case 'complete':
         return <Badge className="text-xs bg-green-100 text-green-800">Complet</Badge>
       case 'count':
-        return <Badge variant="outline" className="text-xs">{status.value || 0}</Badge>
+        return (
+          <Badge variant="outline" className="text-xs">
+            {status.value || 0}
+          </Badge>
+        )
     }
   }
 
   const CardWrapper = disabled ? 'div' : Link
 
   return (
-    <CardWrapper 
+    <CardWrapper
       href={disabled ? '' : href}
       className={cn(
         'block transition-all',

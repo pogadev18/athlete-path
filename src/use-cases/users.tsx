@@ -116,7 +116,7 @@ export async function registerAthleteUseCase(data: {
 
   // Create user with athlete role and additional fields
   const user = await createUser(data.email)
-  
+
   // Update user with athlete-specific fields
   await updateUser(user.id, {
     role: 'athlete',
@@ -168,11 +168,7 @@ export async function registerAthleteUseCase(data: {
       const parentEmailParameters = {
         email: data.parentEmail,
         subject: `${data.fullName} s-a înregistrat pe ${applicationName}`,
-        body: <VerifyEmail 
-          token={token} 
-          athleteName={data.fullName} 
-          isParentEmail={true} 
-        />,
+        body: <VerifyEmail token={token} athleteName={data.fullName} isParentEmail={true} />,
         attachments: [
           {
             path: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/docs/formulare/formular_consimtamant_minori.docx`,

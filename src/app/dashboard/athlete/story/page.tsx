@@ -27,9 +27,7 @@ export default async function StoryPage() {
             </Button>
           </Link>
           <h1 className="text-3xl font-bold">Povestea Mea</h1>
-          <p className="text-muted-foreground mt-2">
-            Spune-ți povestea sportivă și conectează-te cu susținătorii
-          </p>
+          <p className="text-muted-foreground mt-2">Spune-ți povestea sportivă și conectează-te cu susținătorii</p>
         </div>
 
         {/* Coming Soon Notice */}

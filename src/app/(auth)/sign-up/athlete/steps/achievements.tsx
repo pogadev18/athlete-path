@@ -93,12 +93,7 @@ export default function AchievementsStep({ data, updateData, onNext, onBack }: A
                   <div className="flex justify-between items-start mb-4">
                     <h4 className="font-medium">Realizare #{index + 1}</h4>
                     {fields.length > 1 && (
-                      <Button
-                        type="button"
-                        variant="ghost"
-                        size="sm"
-                        onClick={() => remove(index)}
-                      >
+                      <Button type="button" variant="ghost" size="sm" onClick={() => remove(index)}>
                         <Trash2 className="h-4 w-4" />
                       </Button>
                     )}
@@ -126,8 +121,8 @@ export default function AchievementsStep({ data, updateData, onNext, onBack }: A
                         render={({ field }) => (
                           <FormItem>
                             <FormLabel>Anul</FormLabel>
-                            <Select 
-                              onValueChange={(value) => field.onChange(parseInt(value))} 
+                            <Select
+                              onValueChange={(value) => field.onChange(parseInt(value))}
                               defaultValue={field.value?.toString()}
                             >
                               <FormControl>
@@ -169,10 +164,10 @@ export default function AchievementsStep({ data, updateData, onNext, onBack }: A
                           <FormItem>
                             <FormLabel>Locul obținut</FormLabel>
                             <FormControl>
-                              <Input 
-                                {...field} 
-                                type="number" 
-                                min="1" 
+                              <Input
+                                {...field}
+                                type="number"
+                                min="1"
                                 max="50"
                                 onChange={(e) => field.onChange(parseInt(e.target.value) || 1)}
                               />
@@ -190,11 +185,7 @@ export default function AchievementsStep({ data, updateData, onNext, onBack }: A
                         <FormItem>
                           <FormLabel>Informații adiționale (opțional)</FormLabel>
                           <FormControl>
-                            <Input 
-                              {...field} 
-                              placeholder="Record personal, timp, etc." 
-                              maxLength={50}
-                            />
+                            <Input {...field} placeholder="Record personal, timp, etc." maxLength={50} />
                           </FormControl>
                           <FormMessage />
                         </FormItem>
@@ -207,21 +198,14 @@ export default function AchievementsStep({ data, updateData, onNext, onBack }: A
           </div>
 
           {fields.length < 10 && (
-            <Button
-              type="button"
-              variant="outline"
-              onClick={addAchievement}
-              className="w-full"
-            >
+            <Button type="button" variant="outline" onClick={addAchievement} className="w-full">
               <Plus className="mr-2 h-4 w-4" />
               Adaugă o altă realizare
             </Button>
           )}
 
           {fields.length >= 10 && (
-            <p className="text-sm text-muted-foreground text-center">
-              Ai adăugat numărul maxim de realizări (10)
-            </p>
+            <p className="text-sm text-muted-foreground text-center">Ai adăugat numărul maxim de realizări (10)</p>
           )}
         </div>
 

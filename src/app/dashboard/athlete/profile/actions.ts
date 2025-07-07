@@ -14,34 +14,36 @@ import { deleteSessionTokenCookie } from '@/lib/session'
 import { redirect } from 'next/navigation'
 import { AuthenticationError } from '@/app/util'
 
-const changePasswordSchema = z.object({
-  currentPassword: z.string(),
-  newPassword: z.string().min(8),
-  confirmPassword: z.string()
-}).refine((data) => data.newPassword === data.confirmPassword, {
-  message: 'Parolele nu se potrivesc',
-  path: ['confirmPassword']
-})
+const changePasswordSchema = z
+  .object({
+    currentPassword: z.string(),
+    newPassword: z.string().min(8),
+    confirmPassword: z.string()
+  })
+  .refine((data) => data.newPassword === data.confirmPassword, {
+    message: 'Parolele nu se potrivesc',
+    path: ['confirmPassword']
+  })
 
 export const changePasswordAction = authenticatedAction
   .createServerAction()
   .input(changePasswordSchema)
   .handler(async ({ input, ctx }) => {
     const user = ctx.user
-    
+
     // Verify current password
     const isPasswordCorrect = await verifyPassword(user.email!, input.currentPassword)
-    
+
     if (!isPasswordCorrect) {
       throw new Error('Parola curentă este incorectă')
     }
-    
+
     // Update password
     await updatePassword(user.id, input.newPassword)
-    
+
     // Delete all user sessions (force re-login)
     await database.delete(sessions).where(eq(sessions.userId, user.id))
-    
+
     // Send email notification
     if (user.email) {
       await sendEmail({
@@ -53,10 +55,10 @@ export const changePasswordAction = authenticatedAction
         })
       })
     }
-    
+
     // Clear session cookie
     deleteSessionTokenCookie()
-    
+
     return { success: true }
   })
 
@@ -69,28 +71,28 @@ export const deleteAccountAction = authenticatedAction
   .input(deleteAccountSchema)
   .handler(async ({ input, ctx }) => {
     const user = await getCurrentUser()
-    
+
     if (!user) {
       throw new AuthenticationError()
     }
-    
+
     // Verify password
     const isPasswordCorrect = await verifyPassword(user.email!, input.password)
-    
+
     if (!isPasswordCorrect) {
       throw new Error('Parola este incorectă')
     }
-    
+
     // Import the delete function and email template
     const { deleteUser } = await import('@/data-access/users')
     const { AccountDeletedEmail } = await import('@/emails/account-deleted')
     const { format } = await import('date-fns')
     const { ro } = await import('date-fns/locale')
-    
+
     // Send deletion confirmation email BEFORE deleting the account
     if (user.email) {
       const deletedAt = new Date()
-      
+
       await sendEmail({
         email: user.email,
         subject: 'Contul tău AthletePath a fost șters',
@@ -100,15 +102,15 @@ export const deleteAccountAction = authenticatedAction
         })
       })
     }
-    
+
     // Delete all user sessions first
     await database.delete(sessions).where(eq(sessions.userId, user.id))
-    
+
     // Clear session cookie
     deleteSessionTokenCookie()
-    
+
     // Perform hard delete - this will cascade delete all related data
     await deleteUser(user.id)
-    
+
     return { success: true }
   })

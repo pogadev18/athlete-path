@@ -18,11 +18,11 @@ function calculateAge(dateOfBirth: Date): number {
   const birthDate = new Date(dateOfBirth)
   let age = today.getFullYear() - birthDate.getFullYear()
   const monthDiff = today.getMonth() - birthDate.getMonth()
-  
+
   if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birthDate.getDate())) {
     age--
   }
-  
+
   return age
 }
 
@@ -51,9 +51,7 @@ export default async function ProfilePage() {
             </Button>
           </Link>
           <h1 className="text-3xl font-bold">Profilul Meu</h1>
-          <p className="text-muted-foreground mt-2">
-            Gestionează informațiile și fotografia ta de profil
-          </p>
+          <p className="text-muted-foreground mt-2">Gestionează informațiile și fotografia ta de profil</p>
         </div>
 
         {/* Profile Photo Section */}
@@ -77,8 +75,7 @@ export default async function ProfilePage() {
               </div>
               <div className="flex-1">
                 <p className="text-sm text-muted-foreground mb-4">
-                  Încarcă o fotografie de profil pentru a-ți completa profilul. 
-                  Formatul acceptat: JPG, PNG (max. 5MB)
+                  Încarcă o fotografie de profil pentru a-ți completa profilul. Formatul acceptat: JPG, PNG (max. 5MB)
                 </p>
                 <ProfileImageForm />
               </div>
@@ -111,9 +108,7 @@ export default async function ProfilePage() {
                   {user.dateOfBirth ? (
                     <>
                       {format(new Date(user.dateOfBirth), 'd MMMM yyyy', { locale: ro })}
-                      <span className="text-muted-foreground text-sm">
-                        ({calculateAge(user.dateOfBirth)} ani)
-                      </span>
+                      <span className="text-muted-foreground text-sm">({calculateAge(user.dateOfBirth)} ani)</span>
                     </>
                   ) : (
                     'Nu a fost specificată'
@@ -150,9 +145,7 @@ export default async function ProfilePage() {
                   <Mail className="h-4 w-4" />
                   {user.email}
                   {user.emailVerified && (
-                    <span className="text-xs bg-green-100 text-green-800 px-2 py-1 rounded">
-                      Verificat
-                    </span>
+                    <span className="text-xs bg-green-100 text-green-800 px-2 py-1 rounded">Verificat</span>
                   )}
                 </p>
               </div>
@@ -164,7 +157,7 @@ export default async function ProfilePage() {
                 </p>
               </div>
             </div>
-            
+
             {/* Parent/Guardian Info for Minors */}
             {user.dateOfBirth && calculateAge(user.dateOfBirth) < 18 && (user.parentEmail || user.parentPhone) && (
               <div className="mt-6 pt-6 border-t">
@@ -210,7 +203,7 @@ export default async function ProfilePage() {
               </p>
               <PasswordChangeForm />
             </div>
-            
+
             <div className="pt-6 border-t">
               <h4 className="font-medium mb-3 text-red-600 flex items-center gap-2">
                 <AlertTriangle className="h-4 w-4" />
@@ -227,8 +220,8 @@ export default async function ProfilePage() {
         {/* Info Note */}
         <div className="mt-8 p-4 bg-blue-50 border border-blue-200 rounded-lg">
           <p className="text-sm">
-            <strong>Notă:</strong> Informațiile afișate aici provin din procesul de înregistrare. 
-            În curând vei putea actualiza unele dintre aceste informații.
+            <strong>Notă:</strong> Informațiile afișate aici provin din procesul de înregistrare. În curând vei putea
+            actualiza unele dintre aceste informații.
           </p>
         </div>
       </div>

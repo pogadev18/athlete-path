@@ -13,14 +13,16 @@ import { changePasswordAction } from './actions'
 import { Eye, EyeOff } from 'lucide-react'
 import { useServerAction } from 'zsa-react'
 
-const passwordChangeSchema = z.object({
-  currentPassword: z.string().min(1, 'Parola curentă este obligatorie'),
-  newPassword: z.string().min(8, 'Parola nouă trebuie să aibă cel puțin 8 caractere'),
-  confirmPassword: z.string()
-}).refine((data) => data.newPassword === data.confirmPassword, {
-  message: 'Parolele nu se potrivesc',
-  path: ['confirmPassword']
-})
+const passwordChangeSchema = z
+  .object({
+    currentPassword: z.string().min(1, 'Parola curentă este obligatorie'),
+    newPassword: z.string().min(8, 'Parola nouă trebuie să aibă cel puțin 8 caractere'),
+    confirmPassword: z.string()
+  })
+  .refine((data) => data.newPassword === data.confirmPassword, {
+    message: 'Parolele nu se potrivesc',
+    path: ['confirmPassword']
+  })
 
 export function PasswordChangeForm() {
   const { toast } = useToast()
@@ -81,11 +83,7 @@ export function PasswordChangeForm() {
                     className="absolute right-2 top-1/2 -translate-y-1/2 h-7 w-7 p-0"
                     onClick={() => setShowCurrentPassword(!showCurrentPassword)}
                   >
-                    {showCurrentPassword ? (
-                      <EyeOff className="h-4 w-4" />
-                    ) : (
-                      <Eye className="h-4 w-4" />
-                    )}
+                    {showCurrentPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                   </Button>
                 </div>
               </FormControl>
@@ -102,11 +100,7 @@ export function PasswordChangeForm() {
               <FormLabel>Parola nouă</FormLabel>
               <FormControl>
                 <div className="relative">
-                  <Input
-                    {...field}
-                    type={showNewPassword ? 'text' : 'password'}
-                    placeholder="Introdu parola nouă"
-                  />
+                  <Input {...field} type={showNewPassword ? 'text' : 'password'} placeholder="Introdu parola nouă" />
                   <Button
                     type="button"
                     variant="ghost"
@@ -114,11 +108,7 @@ export function PasswordChangeForm() {
                     className="absolute right-2 top-1/2 -translate-y-1/2 h-7 w-7 p-0"
                     onClick={() => setShowNewPassword(!showNewPassword)}
                   >
-                    {showNewPassword ? (
-                      <EyeOff className="h-4 w-4" />
-                    ) : (
-                      <Eye className="h-4 w-4" />
-                    )}
+                    {showNewPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                   </Button>
                 </div>
               </FormControl>
@@ -147,11 +137,7 @@ export function PasswordChangeForm() {
                     className="absolute right-2 top-1/2 -translate-y-1/2 h-7 w-7 p-0"
                     onClick={() => setShowConfirmPassword(!showConfirmPassword)}
                   >
-                    {showConfirmPassword ? (
-                      <EyeOff className="h-4 w-4" />
-                    ) : (
-                      <Eye className="h-4 w-4" />
-                    )}
+                    {showConfirmPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                   </Button>
                 </div>
               </FormControl>
