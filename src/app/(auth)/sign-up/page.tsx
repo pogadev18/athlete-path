@@ -12,14 +12,12 @@ export default function RoleSelectionPage() {
     <div className="container py-10 max-w-4xl mx-auto">
       <div className="text-center mb-10">
         <h1 className="text-3xl font-bold mb-3">Alege cum vrei să te înregistrezi</h1>
-        <p className="text-muted-foreground">
-          Selectează rolul care te reprezintă pentru a continua
-        </p>
+        <p className="text-muted-foreground">Selectează rolul care te reprezintă pentru a continua</p>
       </div>
 
       <div className="grid md:grid-cols-2 gap-6 max-w-2xl mx-auto">
         {/* Athlete Card */}
-        <Card 
+        <Card
           className="cursor-pointer hover:shadow-lg transition-shadow duration-200 hover:border-primary"
           onClick={() => router.push('/sign-up/athlete')}
         >
@@ -43,7 +41,7 @@ export default function RoleSelectionPage() {
         </Card>
 
         {/* Fan Card */}
-        <Card 
+        <Card
           className="cursor-pointer hover:shadow-lg transition-shadow duration-200 hover:border-primary"
           onClick={() => router.push('/sign-up/fan')}
         >

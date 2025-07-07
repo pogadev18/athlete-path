@@ -29,9 +29,7 @@ export default async function CampaignsPage() {
             </Button>
           </Link>
           <h1 className="text-3xl font-bold">Campaniile Mele</h1>
-          <p className="text-muted-foreground mt-2">
-            Creează și gestionează campanii de strângere de fonduri
-          </p>
+          <p className="text-muted-foreground mt-2">Creează și gestionează campanii de strângere de fonduri</p>
         </div>
 
         {/* Content based on approval status */}

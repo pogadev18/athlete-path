@@ -38,7 +38,6 @@ export default function VTSPage() {
       {/* Detailed Assessment Descriptions */}
       <DetailedAssessmentDescriptions />
 
-
       {/* Pricing Section */}
       <PricingSection />
 
@@ -55,7 +54,6 @@ export default function VTSPage() {
         termsLabelId="terms2"
       />
       {/* Footer CTA */}
-
     </div>
   )
 }

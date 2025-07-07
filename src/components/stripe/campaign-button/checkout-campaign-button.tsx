@@ -20,7 +20,7 @@ export function CheckoutCampaignButton({
   className?: string
   children: ReactNode
   priceId: string
-  athleteName: string,
+  athleteName: string
   athleteSport: string
   athleteId: string
   campaignId: string

@@ -13,15 +13,13 @@ export const PasswordChangedEmail = ({ userName, changedAt }: PasswordChangedEma
     <Body style={main}>
       <Container style={container}>
         <Heading style={h1}>Parola schimbată cu succes</Heading>
-        
-        <Text style={text}>
-          Salut {userName},
-        </Text>
-        
+
+        <Text style={text}>Salut {userName},</Text>
+
         <Text style={text}>
           Îți confirmăm că parola contului tău AthletePath a fost schimbată cu succes la {changedAt}.
         </Text>
-        
+
         <Text style={text}>
           Dacă nu ai făcut tu această modificare, te rugăm să ne contactezi imediat la{' '}
           <Link href="mailto:contact@athletepath.pro" style={link}>
@@ -29,22 +27,20 @@ export const PasswordChangedEmail = ({ userName, changedAt }: PasswordChangedEma
           </Link>
           .
         </Text>
-        
+
         <Text style={text}>
-          Pentru securitatea contului tău, te-am deconectat de pe toate dispozitivele. 
-          Va trebui să te conectezi din nou folosind noua parolă.
+          Pentru securitatea contului tău, te-am deconectat de pe toate dispozitivele. Va trebui să te conectezi din nou
+          folosind noua parolă.
         </Text>
-        
-        <Text style={text}>
-          Sfaturi pentru securitatea contului:
-        </Text>
-        
+
+        <Text style={text}>Sfaturi pentru securitatea contului:</Text>
+
         <ul style={list}>
           <li>Folosește o parolă unică pentru fiecare cont</li>
           <li>Nu împărtăși parola cu nimeni</li>
           <li>Activează autentificarea în doi pași când devine disponibilă</li>
         </ul>
-        
+
         <Text style={footer}>
           Cu drag,
           <br />
@@ -64,8 +60,7 @@ export default PasswordChangedEmail
 
 const main = {
   backgroundColor: '#f6f9fc',
-  fontFamily:
-    '-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Ubuntu,sans-serif'
+  fontFamily: '-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Ubuntu,sans-serif'
 }
 
 const container = {

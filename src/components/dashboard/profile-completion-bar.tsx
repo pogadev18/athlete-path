@@ -28,14 +28,10 @@ export function ProfileCompletionBar({ percentage, className }: ProfileCompletio
     <div className={cn('w-full', className)}>
       <div className="flex items-center justify-between mb-2">
         <span className="text-sm font-medium">Completare profil</span>
-        <span className={cn('text-sm font-bold', getStatusColor())}>
-          {percentage}%
-        </span>
+        <span className={cn('text-sm font-bold', getStatusColor())}>{percentage}%</span>
       </div>
       <Progress value={percentage} className="h-3" />
-      <p className={cn('text-xs mt-1', getStatusColor())}>
-        {getStatusText()}
-      </p>
+      <p className={cn('text-xs mt-1', getStatusColor())}>{getStatusText()}</p>
     </div>
   )
 }

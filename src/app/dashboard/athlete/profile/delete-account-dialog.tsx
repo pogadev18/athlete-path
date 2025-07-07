@@ -78,7 +78,8 @@ export function DeleteAccountDialog() {
                 Șterge permanent contul
               </DialogTitle>
               <DialogDescription>
-                Această acțiune este ireversibilă. Toate datele tale vor fi șterse definitiv și nu vor putea fi recuperate.
+                Această acțiune este ireversibilă. Toate datele tale vor fi șterse definitiv și nu vor putea fi
+                recuperate.
               </DialogDescription>
             </DialogHeader>
 
@@ -117,11 +118,7 @@ export function DeleteAccountDialog() {
                           className="absolute right-2 top-1/2 -translate-y-1/2 h-7 w-7 p-0"
                           onClick={() => setShowPassword(!showPassword)}
                         >
-                          {showPassword ? (
-                            <EyeOff className="h-4 w-4" />
-                          ) : (
-                            <Eye className="h-4 w-4" />
-                          )}
+                          {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                         </Button>
                       </div>
                     </FormControl>
@@ -136,12 +133,7 @@ export function DeleteAccountDialog() {
                 render={({ field }) => (
                   <FormItem className="flex items-start space-x-3 space-y-0">
                     <FormControl>
-                      <input
-                        type="checkbox"
-                        checked={field.value}
-                        onChange={field.onChange}
-                        className="mt-1"
-                      />
+                      <input type="checkbox" checked={field.value} onChange={field.onChange} className="mt-1" />
                     </FormControl>
                     <div className="space-y-1 leading-none">
                       <FormLabel className="font-normal">

@@ -6,13 +6,13 @@ import { assertAuthenticated } from '@/lib/session'
 
 export async function getProfileCompletionUseCase() {
   const user = await assertAuthenticated()
-  
+
   if (user.role !== 'athlete') {
     throw new Error('Only athletes can access profile completion data')
   }
 
   const completionData = await getProfileCompletionData(user.id)
-  
+
   return {
     ...completionData,
     userId: user.id,
@@ -22,14 +22,14 @@ export async function getProfileCompletionUseCase() {
 
 export async function sendProfileForApprovalUseCase() {
   const user = await assertAuthenticated()
-  
+
   if (user.role !== 'athlete') {
     throw new Error('Only athletes can send profiles for approval')
   }
 
   // Check if profile is complete
   const completionData = await getProfileCompletionData(user.id)
-  
+
   if (!completionData.isReadyForApproval) {
     throw new Error('Profile must be 100% complete before sending for approval')
   }

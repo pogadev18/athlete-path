@@ -5,8 +5,8 @@ export interface MediaUploadOptions {
   userId: UserId
   type: 'photo' | 'video'
   file: File
+  mediaId?: string
 }
-
 
 export function generateMediaId(): string {
   return `${Date.now()}-${Math.random().toString(36).substring(2, 15)}`
@@ -23,7 +23,11 @@ export function getThumbnailPath(userId: UserId, mediaId: string): string {
 
 // Note: Advanced validation with metadata extraction should be done on the client side
 // This is a basic server-side validation for file type and size only
-export function validateMediaFileBasic(file: File): { isValid: boolean; error?: string; mediaType?: 'photo' | 'video' } {
+export function validateMediaFileBasic(file: File): {
+  isValid: boolean
+  error?: string
+  mediaType?: 'photo' | 'video'
+} {
   const maxPhotoSize = 10 * 1024 * 1024 // 10MB
   const maxVideoSize = 30 * 1024 * 1024 // 30MB
 
@@ -44,23 +48,23 @@ export function validateMediaFileBasic(file: File): { isValid: boolean; error?: 
     return { isValid: false, error: 'Video must be smaller than 30MB' }
   }
 
-  return { 
-    isValid: true, 
+  return {
+    isValid: true,
     mediaType: isPhoto ? 'photo' : 'video'
   }
 }
 
 export async function uploadMediaFile(options: MediaUploadOptions): Promise<string> {
-  const { userId, type, file } = options
-  
+  const { userId, type, file, mediaId: providedMediaId } = options
+
   // Basic validation
   const validation = validateMediaFileBasic(file)
   if (!validation.isValid) {
     throw new Error(validation.error)
   }
 
-  // Generate media ID and path
-  const mediaId = generateMediaId()
+  // Use provided media ID or generate new one
+  const mediaId = providedMediaId || generateMediaId()
   const extension = file.name.split('.').pop()?.toLowerCase() || 'jpg'
   const path = getMediaPath(userId, type, mediaId, extension)
 
@@ -70,7 +74,12 @@ export async function uploadMediaFile(options: MediaUploadOptions): Promise<stri
   return mediaId
 }
 
-export async function getMediaUrl(userId: UserId, type: 'photo' | 'video', mediaId: string, extension: string): Promise<string> {
+export async function getMediaUrl(
+  userId: UserId,
+  type: 'photo' | 'video',
+  mediaId: string,
+  extension: string
+): Promise<string> {
   const path = getMediaPath(userId, type, mediaId, extension)
   return await getFileUrl({ key: path })
 }
@@ -90,7 +99,7 @@ export function isValidMediaType(filename: string): boolean {
   const ext = getFileExtension(filename)
   const validPhotos = ['jpg', 'jpeg', 'png', 'webp']
   const validVideos = ['mp4', 'mov']
-  
+
   return validPhotos.includes(ext) || validVideos.includes(ext)
 }
 
@@ -98,7 +107,7 @@ export function getMediaType(filename: string): 'photo' | 'video' | null {
   const ext = getFileExtension(filename)
   const photoExts = ['jpg', 'jpeg', 'png', 'webp']
   const videoExts = ['mp4', 'mov']
-  
+
   if (photoExts.includes(ext)) return 'photo'
   if (videoExts.includes(ext)) return 'video'
   return null

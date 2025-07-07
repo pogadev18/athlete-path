@@ -83,69 +83,79 @@ const ROMANIAN_CITIES = [
   'Vaslui'
 ]
 
-const personalInfoSchema = z.object({
-  email: z.string().email('Email-ul nu este valid'),
-  password: z
-    .string()
-    .min(8, 'Parola trebuie să aibă cel puțin 8 caractere')
-    .refine((val) => !val.includes(' '), {
-      message: 'Parola nu poate conține spații'
+const personalInfoSchema = z
+  .object({
+    email: z.string().email('Email-ul nu este valid'),
+    password: z
+      .string()
+      .min(8, 'Parola trebuie să aibă cel puțin 8 caractere')
+      .refine((val) => !val.includes(' '), {
+        message: 'Parola nu poate conține spații'
+      }),
+    passwordConfirmation: z.string().min(8, 'Confirmarea parolei trebuie să aibă cel puțin 8 caractere'),
+    fullName: z
+      .string()
+      .min(5, 'Numele complet trebuie să aibă cel puțin 5 caractere')
+      .regex(/^[a-zA-ZăâîșțĂÂÎȘȚ\s-]+$/, 'Numele poate conține doar litere, spații și cratimă'),
+    dateOfBirth: z.date({
+      required_error: 'Data nașterii este obligatorie'
     }),
-  passwordConfirmation: z.string().min(8, 'Confirmarea parolei trebuie să aibă cel puțin 8 caractere'),
-  fullName: z
-    .string()
-    .min(5, 'Numele complet trebuie să aibă cel puțin 5 caractere')
-    .regex(/^[a-zA-ZăâîșțĂÂÎȘȚ\s-]+$/, 'Numele poate conține doar litere, spații și cratimă'),
-  dateOfBirth: z.date({
-    required_error: 'Data nașterii este obligatorie'
-  }),
-  phone: z
-    .string()
-    .regex(/^(\+40|0)?[0-9]{9,10}$/, 'Numărul de telefon nu este valid')
-    .transform(val => {
-      // Format to Romanian phone number
-      if (val.startsWith('+40')) return val
-      if (val.startsWith('0')) return '+4' + val
-      return '+40' + val
-    }),
-  sport: z.string().min(1, 'Selectează un sport'),
-  country: z.string().default('Romania'),
-  city: z.string().min(1, 'Selectează orașul'),
-  clubAffiliation: z.string().optional(),
-  parentEmail: z.string().email('Email-ul părintelui nu este valid').optional().or(z.literal('')),
-  parentPhone: z
-    .string()
-    .regex(/^(\+40|0)?[0-9]{9,10}$/, 'Numărul de telefon nu este valid')
-    .transform(val => {
-      if (!val) return val
-      if (val.startsWith('+40')) return val
-      if (val.startsWith('0')) return '+4' + val
-      return '+40' + val
-    })
-    .optional()
-    .or(z.literal(''))
-}).refine((data) => data.password === data.passwordConfirmation, {
-  message: 'Parolele nu se potrivesc',
-  path: ['passwordConfirmation']
-}).refine((data) => {
-  const age = differenceInYears(new Date(), data.dateOfBirth)
-  if (age < 18 && !data.parentEmail) {
-    return false
-  }
-  return true
-}, {
-  message: 'Email-ul părintelui este obligatoriu pentru minorii sub 18 ani',
-  path: ['parentEmail']
-}).refine((data) => {
-  const age = differenceInYears(new Date(), data.dateOfBirth)
-  if (age < 18 && data.parentEmail === data.email) {
-    return false
-  }
-  return true
-}, {
-  message: 'Email-ul părintelui trebuie să fie diferit de email-ul sportivului',
-  path: ['parentEmail']
-})
+    phone: z
+      .string()
+      .regex(/^(\+40|0)?[0-9]{9,10}$/, 'Numărul de telefon nu este valid')
+      .transform((val) => {
+        // Format to Romanian phone number
+        if (val.startsWith('+40')) return val
+        if (val.startsWith('0')) return '+4' + val
+        return '+40' + val
+      }),
+    sport: z.string().min(1, 'Selectează un sport'),
+    country: z.string().default('Romania'),
+    city: z.string().min(1, 'Selectează orașul'),
+    clubAffiliation: z.string().optional(),
+    parentEmail: z.string().email('Email-ul părintelui nu este valid').optional().or(z.literal('')),
+    parentPhone: z
+      .string()
+      .regex(/^(\+40|0)?[0-9]{9,10}$/, 'Numărul de telefon nu este valid')
+      .transform((val) => {
+        if (!val) return val
+        if (val.startsWith('+40')) return val
+        if (val.startsWith('0')) return '+4' + val
+        return '+40' + val
+      })
+      .optional()
+      .or(z.literal(''))
+  })
+  .refine((data) => data.password === data.passwordConfirmation, {
+    message: 'Parolele nu se potrivesc',
+    path: ['passwordConfirmation']
+  })
+  .refine(
+    (data) => {
+      const age = differenceInYears(new Date(), data.dateOfBirth)
+      if (age < 18 && !data.parentEmail) {
+        return false
+      }
+      return true
+    },
+    {
+      message: 'Email-ul părintelui este obligatoriu pentru minorii sub 18 ani',
+      path: ['parentEmail']
+    }
+  )
+  .refine(
+    (data) => {
+      const age = differenceInYears(new Date(), data.dateOfBirth)
+      if (age < 18 && data.parentEmail === data.email) {
+        return false
+      }
+      return true
+    },
+    {
+      message: 'Email-ul părintelui trebuie să fie diferit de email-ul sportivului',
+      path: ['parentEmail']
+    }
+  )
 
 interface PersonalInfoStepProps {
   data: Partial<AthleteRegistrationData>
@@ -191,7 +201,7 @@ export default function PersonalInfoStep({ data, updateData, onNext }: PersonalI
           {/* Account Information */}
           <div className="space-y-4">
             <h3 className="text-lg font-semibold">Informații Cont</h3>
-            
+
             <FormField
               control={form.control}
               name="email"
@@ -240,7 +250,7 @@ export default function PersonalInfoStep({ data, updateData, onNext }: PersonalI
           {/* Personal Information */}
           <div className="space-y-4">
             <h3 className="text-lg font-semibold">Informații Personale</h3>
-            
+
             <FormField
               control={form.control}
               name="fullName"
@@ -267,13 +277,10 @@ export default function PersonalInfoStep({ data, updateData, onNext }: PersonalI
                         <FormControl>
                           <Button
                             variant="outline"
-                            className={cn(
-                              "w-full pl-3 text-left font-normal",
-                              !field.value && "text-muted-foreground"
-                            )}
+                            className={cn('w-full pl-3 text-left font-normal', !field.value && 'text-muted-foreground')}
                           >
                             {field.value ? (
-                              format(field.value, "d MMMM yyyy", { locale: ro })
+                              format(field.value, 'd MMMM yyyy', { locale: ro })
                             ) : (
                               <span>Selectează data</span>
                             )}
@@ -286,9 +293,7 @@ export default function PersonalInfoStep({ data, updateData, onNext }: PersonalI
                           mode="single"
                           selected={field.value}
                           onSelect={field.onChange}
-                          disabled={(date) =>
-                            date > new Date() || date < subYears(new Date(), 100)
-                          }
+                          disabled={(date) => date > new Date() || date < subYears(new Date(), 100)}
                           initialFocus
                           captionLayout="dropdown-buttons"
                           fromYear={1924}
@@ -320,7 +325,7 @@ export default function PersonalInfoStep({ data, updateData, onNext }: PersonalI
           {/* Sports Information */}
           <div className="space-y-4">
             <h3 className="text-lg font-semibold">Informații Sportive</h3>
-            
+
             <div className="grid md:grid-cols-2 gap-4">
               <FormField
                 control={form.control}
@@ -395,7 +400,7 @@ export default function PersonalInfoStep({ data, updateData, onNext }: PersonalI
               <p className="text-sm text-muted-foreground">
                 Pentru sportivii minori este necesară aprobarea părintelui sau tutorelui legal.
               </p>
-              
+
               <FormField
                 control={form.control}
                 name="parentEmail"

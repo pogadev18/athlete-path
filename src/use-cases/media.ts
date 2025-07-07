@@ -1,10 +1,10 @@
 import { z } from 'zod'
 import { AuthenticationError } from '@/app/util'
-import { 
-  createAthleteMedia, 
-  getAthleteMedia, 
+import {
+  createAthleteMedia,
+  getAthleteMedia,
   getAthleteMediaById,
-  updateAthleteMedia, 
+  updateAthleteMedia,
   deleteAthleteMedia,
   updateMediaOrder,
   getMediaCountByType,
@@ -25,15 +25,17 @@ const uploadMediaSchema = z.object({
 })
 
 const reorderMediaSchema = z.object({
-  mediaOrders: z.array(z.object({
-    mediaId: z.string(),
-    orderIndex: z.number()
-  }))
+  mediaOrders: z.array(
+    z.object({
+      mediaId: z.string(),
+      orderIndex: z.number()
+    })
+  )
 })
 
 export async function uploadMediaUseCase(mediaData: z.infer<typeof uploadMediaSchema>) {
   const user = await assertAuthenticated()
-  
+
   if (user.role !== 'athlete') {
     throw new Error('Only athletes can upload media')
   }
@@ -54,9 +56,7 @@ export async function uploadMediaUseCase(mediaData: z.infer<typeof uploadMediaSc
 
   // Get next order index
   const existingMedia = await getAthleteMedia(user.id)
-  const maxOrderIndex = existingMedia.reduce((max, media) => 
-    Math.max(max, media.orderIndex || 0), 0
-  )
+  const maxOrderIndex = existingMedia.reduce((max, media) => Math.max(max, media.orderIndex || 0), 0)
 
   const newMedia = await createAthleteMedia({
     userId: user.id,
@@ -77,25 +77,29 @@ export async function uploadMediaUseCase(mediaData: z.infer<typeof uploadMediaSc
 
 export async function getAthleteMediaUseCase() {
   const user = await assertAuthenticated()
-  
+
   if (user.role !== 'athlete') {
     throw new Error('Only athletes can access media')
   }
 
   const media = await getAthleteMedia(user.id)
-  
+
   return media
 }
 
-export async function updateMediaStatusUseCase(mediaId: string, status: 'processing' | 'completed' | 'failed', errorMessage?: string) {
+export async function updateMediaStatusUseCase(
+  mediaId: string,
+  status: 'processing' | 'completed' | 'failed',
+  errorMessage?: string
+) {
   const user = await assertAuthenticated()
-  
+
   if (user.role !== 'athlete') {
     throw new Error('Only athletes can update media')
   }
 
   const media = await getAthleteMediaById(mediaId, user.id)
-  
+
   if (!media) {
     throw new Error('Media not found')
   }
@@ -110,58 +114,56 @@ export async function updateMediaStatusUseCase(mediaId: string, status: 'process
 
 export async function deleteMediaUseCase(mediaId: string) {
   const user = await assertAuthenticated()
-  
+
   if (user.role !== 'athlete') {
     throw new Error('Only athletes can delete media')
   }
 
   const media = await getAthleteMediaById(mediaId, user.id)
-  
+
   if (!media) {
     throw new Error('Media not found')
   }
 
   const deletedMedia = await deleteAthleteMedia(mediaId, user.id)
-  
+
   return deletedMedia
 }
 
 export async function reorderMediaUseCase(data: z.infer<typeof reorderMediaSchema>) {
   const user = await assertAuthenticated()
-  
+
   if (user.role !== 'athlete') {
     throw new Error('Only athletes can reorder media')
   }
 
   const validatedData = reorderMediaSchema.parse(data)
-  
+
   // Verify all media belongs to the user
   const userMedia = await getAthleteMedia(user.id)
-  const userMediaIds = userMedia.map(m => m.mediaId)
-  
-  const invalidMediaIds = validatedData.mediaOrders.filter(
-    order => !userMediaIds.includes(order.mediaId)
-  )
-  
+  const userMediaIds = userMedia.map((m) => m.mediaId)
+
+  const invalidMediaIds = validatedData.mediaOrders.filter((order) => !userMediaIds.includes(order.mediaId))
+
   if (invalidMediaIds.length > 0) {
     throw new Error('Some media items do not belong to the user')
   }
 
   await updateMediaOrder(user.id, validatedData.mediaOrders)
-  
+
   return { success: true }
 }
 
 export async function getMediaLimitsUseCase() {
   const user = await assertAuthenticated()
-  
+
   if (user.role !== 'athlete') {
     throw new Error('Only athletes can access media limits')
   }
 
   const photoCount = await getMediaCountByType(user.id, 'photo')
   const videoCount = await getMediaCountByType(user.id, 'video')
-  
+
   return {
     photos: {
       current: photoCount,
@@ -176,13 +178,13 @@ export async function getMediaLimitsUseCase() {
 
 export async function getMediaCompletionStatusUseCase() {
   const user = await assertAuthenticated()
-  
+
   if (user.role !== 'athlete') {
     throw new Error('Only athletes can access media completion status')
   }
 
   const mediaCount = await getAthleteMediaCount(user.id)
-  
+
   return {
     hasMedia: mediaCount > 0,
     mediaCount

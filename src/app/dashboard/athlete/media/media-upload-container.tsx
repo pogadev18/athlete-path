@@ -7,7 +7,13 @@ import { MediaUploadZone } from './components/media-upload-zone'
 import { MediaGrid } from './components/media-grid'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
-import { uploadMediaAction, deleteMediaAction, getMediaAction, getMediaLimitsAction } from './actions'
+import {
+  uploadMediaAction,
+  deleteMediaAction,
+  reorderMediaAction,
+  getMediaAction,
+  getMediaLimitsAction
+} from './actions'
 import { AthleteMedia } from '@/db/schema'
 
 export function MediaUploadContainer() {
@@ -35,6 +41,26 @@ export function MediaUploadContainer() {
     onError: ({ err }) => {
       toast({
         title: 'Eroare la ștergere',
+        description: err.message || 'Eroare necunoscută',
+        variant: 'destructive'
+      })
+    }
+  })
+
+  // Reorder action
+  const { execute: executeReorder, isPending: isReordering } = useServerAction(reorderMediaAction, {
+    onSuccess: ({ data }) => {
+      if (data?.success) {
+        toast({
+          title: 'Succes',
+          description: 'Ordinea fișierelor a fost actualizată'
+        })
+        loadMedia()
+      }
+    },
+    onError: ({ err }) => {
+      toast({
+        title: 'Eroare la reordonare',
         description: err.message || 'Eroare necunoscută',
         variant: 'destructive'
       })
@@ -86,14 +112,23 @@ export function MediaUploadContainer() {
   ) => {
     startTransition(async () => {
       try {
-        // Create FormData with files
+        // Create FormData with files and metadata
         const formData = new FormData()
         filesWithMetadata.forEach((fileData, index) => {
           formData.append(`file-${index}`, fileData.file)
+          formData.append(
+            `metadata-${index}`,
+            JSON.stringify({
+              width: fileData.metadata.width,
+              height: fileData.metadata.height,
+              duration: fileData.metadata.duration,
+              mediaType: fileData.mediaType
+            })
+          )
         })
 
         const result = await uploadMediaAction(formData)
-        
+
         if (result?.success) {
           toast({
             title: 'Încărcare reușită!',
@@ -124,6 +159,10 @@ export function MediaUploadContainer() {
 
   const handleDelete = async (mediaId: string) => {
     await executeDelete({ mediaId })
+  }
+
+  const handleReorder = async (mediaOrders: Array<{ mediaId: string; orderIndex: number }>) => {
+    await executeReorder({ mediaOrders })
   }
 
   const completedMedia = media.filter((m) => m.uploadStatus === 'completed')
@@ -223,7 +262,12 @@ export function MediaUploadContainer() {
               </CardDescription>
             </CardHeader>
             <CardContent>
-              <MediaGrid media={completedMedia} onDelete={handleDelete} isLoading={isDeleting || isLoading} />
+              <MediaGrid
+                media={completedMedia}
+                onDelete={handleDelete}
+                onReorder={handleReorder}
+                isLoading={isDeleting || isLoading || isReordering}
+              />
             </CardContent>
           </Card>
         </TabsContent>

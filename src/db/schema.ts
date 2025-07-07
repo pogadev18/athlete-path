@@ -80,7 +80,7 @@ export const users = pgTable('ap_user', {
   id: serial('id').primaryKey(),
   email: text('email').unique(),
   emailVerified: timestamp('emailVerified', { mode: 'date' }),
-  
+
   // New fields for athlete registration
   role: userRoleEnum('role').default('fan'),
   dateOfBirth: timestamp('date_of_birth', { mode: 'date' }),

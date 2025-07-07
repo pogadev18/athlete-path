@@ -77,5 +77,6 @@ export async function getFileUrl({ key }: { key: string }) {
     }),
     { expiresIn: 3600 }
   )
+
   return url
 }

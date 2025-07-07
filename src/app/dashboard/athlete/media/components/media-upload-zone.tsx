@@ -35,73 +35,74 @@ interface FileWithPreview extends File {
   mediaType: 'photo' | 'video'
 }
 
-export function MediaUploadZone({ 
-  onUpload, 
-  limits, 
-  isUploading, 
-  className 
-}: MediaUploadZoneProps) {
+export function MediaUploadZone({ onUpload, limits, isUploading, className }: MediaUploadZoneProps) {
   const [selectedFiles, setSelectedFiles] = useState<FileWithPreview[]>([])
   const [uploadProgress, setUploadProgress] = useState(0)
   const [errors, setErrors] = useState<string[]>([])
 
-  const validateFile = useCallback((file: File): { isValid: boolean; error?: string; mediaType?: 'photo' | 'video' } => {
-    const maxPhotoSize = 10 * 1024 * 1024 // 10MB
-    const maxVideoSize = 30 * 1024 * 1024 // 30MB
-    
-    const isPhoto = file.type.startsWith('image/')
-    const isVideo = file.type.startsWith('video/')
-    
-    if (!isPhoto && !isVideo) {
-      return { isValid: false, error: 'Fișierul trebuie să fie o imagine sau un video' }
-    }
-    
-    if (isPhoto) {
-      if (file.size > maxPhotoSize) {
-        return { isValid: false, error: 'Imaginea trebuie să fie mai mică de 10MB' }
-      }
-      if (limits.photos.current >= limits.photos.max) {
-        return { isValid: false, error: 'Ai atins limita de fotografii (3 maxim)' }
-      }
-      return { isValid: true, mediaType: 'photo' }
-    }
-    
-    if (isVideo) {
-      if (file.size > maxVideoSize) {
-        return { isValid: false, error: 'Video-ul trebuie să fie mai mic de 30MB' }
-      }
-      if (limits.videos.current >= limits.videos.max) {
-        return { isValid: false, error: 'Ai atins limita de video-uri (1 maxim)' }
-      }
-      return { isValid: true, mediaType: 'video' }
-    }
-    
-    return { isValid: false, error: 'Tip de fișier necunoscut' }
-  }, [limits])
+  const validateFile = useCallback(
+    (file: File): { isValid: boolean; error?: string; mediaType?: 'photo' | 'video' } => {
+      const maxPhotoSize = 10 * 1024 * 1024 // 10MB
+      const maxVideoSize = 30 * 1024 * 1024 // 30MB
 
-  const onDrop = useCallback((acceptedFiles: File[]) => {
-    const validFiles: FileWithPreview[] = []
-    const newErrors: string[] = []
+      const isPhoto = file.type.startsWith('image/')
+      const isVideo = file.type.startsWith('video/')
 
-    for (const file of acceptedFiles) {
-      const validation = validateFile(file)
-      
-      if (!validation.isValid) {
-        newErrors.push(`${file.name}: ${validation.error}`)
-        continue
+      if (!isPhoto && !isVideo) {
+        return { isValid: false, error: 'Fișierul trebuie să fie o imagine sau un video' }
       }
-      
-      const fileWithPreview = Object.assign(file, {
-        preview: URL.createObjectURL(file),
-        mediaType: validation.mediaType!
-      }) as FileWithPreview
-      
-      validFiles.push(fileWithPreview)
-    }
 
-    setSelectedFiles(prev => [...prev, ...validFiles])
-    setErrors(newErrors)
-  }, [validateFile])
+      if (isPhoto) {
+        if (file.size > maxPhotoSize) {
+          return { isValid: false, error: 'Imaginea trebuie să fie mai mică de 10MB' }
+        }
+        if (limits.photos.current >= limits.photos.max) {
+          return { isValid: false, error: 'Ai atins limita de fotografii (3 maxim)' }
+        }
+        return { isValid: true, mediaType: 'photo' }
+      }
+
+      if (isVideo) {
+        if (file.size > maxVideoSize) {
+          return { isValid: false, error: 'Video-ul trebuie să fie mai mic de 30MB' }
+        }
+        if (limits.videos.current >= limits.videos.max) {
+          return { isValid: false, error: 'Ai atins limita de video-uri (1 maxim)' }
+        }
+        return { isValid: true, mediaType: 'video' }
+      }
+
+      return { isValid: false, error: 'Tip de fișier necunoscut' }
+    },
+    [limits]
+  )
+
+  const onDrop = useCallback(
+    (acceptedFiles: File[]) => {
+      const validFiles: FileWithPreview[] = []
+      const newErrors: string[] = []
+
+      for (const file of acceptedFiles) {
+        const validation = validateFile(file)
+
+        if (!validation.isValid) {
+          newErrors.push(`${file.name}: ${validation.error}`)
+          continue
+        }
+
+        const fileWithPreview = Object.assign(file, {
+          preview: URL.createObjectURL(file),
+          mediaType: validation.mediaType!
+        }) as FileWithPreview
+
+        validFiles.push(fileWithPreview)
+      }
+
+      setSelectedFiles((prev) => [...prev, ...validFiles])
+      setErrors(newErrors)
+    },
+    [validateFile]
+  )
 
   const { getRootProps, getInputProps, isDragActive } = useDropzone({
     onDrop,
@@ -117,7 +118,7 @@ export function MediaUploadZone({
   })
 
   const removeFile = (fileToRemove: FileWithPreview) => {
-    setSelectedFiles(prev => prev.filter(file => file !== fileToRemove))
+    setSelectedFiles((prev) => prev.filter((file) => file !== fileToRemove))
     URL.revokeObjectURL(fileToRemove.preview)
   }
 
@@ -125,13 +126,13 @@ export function MediaUploadZone({
     if (selectedFiles.length === 0) return
 
     setUploadProgress(0)
-    
+
     try {
       // Extract metadata for each file before upload
       const filesWithMetadata = await Promise.all(
         selectedFiles.map(async (file) => {
           let metadata: { width?: number; height?: number; duration?: number } = {}
-          
+
           if (file.mediaType === 'photo') {
             try {
               const dimensions = await getImageDimensions(file)
@@ -148,7 +149,7 @@ export function MediaUploadZone({
               console.warn('Could not get video duration:', error)
             }
           }
-          
+
           // Create a plain object with file data and metadata
           return {
             file,
@@ -157,11 +158,11 @@ export function MediaUploadZone({
           }
         })
       )
-      
+
       await onUpload(filesWithMetadata)
-      
+
       // Clean up previews
-      selectedFiles.forEach(file => URL.revokeObjectURL(file.preview))
+      selectedFiles.forEach((file) => URL.revokeObjectURL(file.preview))
       setSelectedFiles([])
       setUploadProgress(100)
     } catch (error) {
@@ -208,10 +209,7 @@ export function MediaUploadZone({
                   {limits.photos.current}/{limits.photos.max}
                 </Badge>
               </div>
-              <Progress 
-                value={(limits.photos.current / limits.photos.max) * 100} 
-                className="h-2"
-              />
+              <Progress value={(limits.photos.current / limits.photos.max) * 100} className="h-2" />
             </div>
             <div>
               <div className="flex items-center justify-between mb-2">
@@ -220,10 +218,7 @@ export function MediaUploadZone({
                   {limits.videos.current}/{limits.videos.max}
                 </Badge>
               </div>
-              <Progress 
-                value={(limits.videos.current / limits.videos.max) * 100} 
-                className="h-2"
-              />
+              <Progress value={(limits.videos.current / limits.videos.max) * 100} className="h-2" />
             </div>
           </div>
         </CardContent>
@@ -236,30 +231,20 @@ export function MediaUploadZone({
             {...getRootProps()}
             className={cn(
               'border-2 border-dashed rounded-lg p-8 text-center cursor-pointer transition-colors',
-              isDragActive 
-                ? 'border-primaryOrange bg-orange-50' 
-                : 'border-gray-300 hover:border-gray-400',
+              isDragActive ? 'border-primaryOrange bg-orange-50' : 'border-gray-300 hover:border-gray-400',
               isUploading && 'pointer-events-none opacity-50'
             )}
           >
             <input {...getInputProps()} />
             <Upload className="mx-auto h-12 w-12 text-gray-400 mb-4" />
-            
+
             {isDragActive ? (
-              <p className="text-lg font-medium text-primaryOrange">
-                Eliberează fișierele aici...
-              </p>
+              <p className="text-lg font-medium text-primaryOrange">Eliberează fișierele aici...</p>
             ) : (
               <div className="space-y-2">
-                <p className="text-lg font-medium">
-                  Trage fișierele aici sau fă clic pentru a selecta
-                </p>
-                <p className="text-sm text-gray-600">
-                  Fotografii: JPG, PNG, WebP (max 10MB, min 800x600px)
-                </p>
-                <p className="text-sm text-gray-600">
-                  Video-uri: MP4, MOV (max 30MB, max 60 secunde)
-                </p>
+                <p className="text-lg font-medium">Trage fișierele aici sau fă clic pentru a selecta</p>
+                <p className="text-sm text-gray-600">Fotografii: JPG, PNG, WebP (max 10MB, min 800x600px)</p>
+                <p className="text-sm text-gray-600">Video-uri: MP4, MOV (max 30MB, max 60 secunde)</p>
               </div>
             )}
           </div>
@@ -273,10 +258,7 @@ export function MediaUploadZone({
             <h3 className="font-medium mb-3">Fișiere selectate ({selectedFiles.length})</h3>
             <div className="space-y-2">
               {selectedFiles.map((file, index) => (
-                <div 
-                  key={index}
-                  className="flex items-center justify-between p-3 bg-gray-50 rounded-lg"
-                >
+                <div key={index} className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
                   <div className="flex items-center space-x-3">
                     {file.mediaType === 'photo' ? (
                       <FileImage className="h-5 w-5 text-blue-500" />
@@ -285,17 +267,10 @@ export function MediaUploadZone({
                     )}
                     <div>
                       <p className="text-sm font-medium">{file.name}</p>
-                      <p className="text-xs text-gray-500">
-                        {(file.size / 1024 / 1024).toFixed(1)} MB
-                      </p>
+                      <p className="text-xs text-gray-500">{(file.size / 1024 / 1024).toFixed(1)} MB</p>
                     </div>
                   </div>
-                  <Button
-                    variant="ghost"
-                    size="sm"
-                    onClick={() => removeFile(file)}
-                    disabled={isUploading}
-                  >
+                  <Button variant="ghost" size="sm" onClick={() => removeFile(file)} disabled={isUploading}>
                     <X className="h-4 w-4" />
                   </Button>
                 </div>
@@ -327,7 +302,9 @@ export function MediaUploadZone({
           <AlertDescription>
             <ul className="list-disc list-inside space-y-1">
               {errors.map((error, index) => (
-                <li key={index} className="text-sm">{error}</li>
+                <li key={index} className="text-sm">
+                  {error}
+                </li>
               ))}
             </ul>
           </AlertDescription>
@@ -336,13 +313,10 @@ export function MediaUploadZone({
 
       {/* Upload Button */}
       <div className="flex justify-center">
-        <Button
-          onClick={handleUpload}
-          disabled={!canUpload}
-          className="px-8"
-          size="lg"
-        >
-          {isUploading ? 'Încărcare...' : `Încarcă ${selectedFiles.length} fișier${selectedFiles.length !== 1 ? 'e' : ''}`}
+        <Button onClick={handleUpload} disabled={!canUpload} className="px-8" size="lg">
+          {isUploading
+            ? 'Încărcare...'
+            : `Încarcă ${selectedFiles.length} fișier${selectedFiles.length !== 1 ? 'e' : ''}`}
         </Button>
       </div>
     </div>

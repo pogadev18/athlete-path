@@ -3,13 +3,13 @@
 import { z } from 'zod'
 import { revalidatePath } from 'next/cache'
 import { authenticatedAction } from '@/lib/safe-action'
-import { 
-  uploadMediaUseCase, 
-  getAthleteMediaUseCase, 
-  deleteMediaUseCase, 
-  reorderMediaUseCase, 
+import {
+  uploadMediaUseCase,
+  getAthleteMediaUseCase,
+  deleteMediaUseCase,
+  reorderMediaUseCase,
   updateMediaStatusUseCase,
-  getMediaLimitsUseCase 
+  getMediaLimitsUseCase
 } from '@/use-cases/media'
 import { uploadMediaFile, generateMediaId, getFileExtension } from '@/lib/media-upload'
 import { assertAuthenticated } from '@/lib/session'
@@ -23,10 +23,12 @@ const deleteMediaSchema = z.object({
 })
 
 const reorderMediaSchema = z.object({
-  mediaOrders: z.array(z.object({
-    mediaId: z.string(),
-    orderIndex: z.number()
-  }))
+  mediaOrders: z.array(
+    z.object({
+      mediaId: z.string(),
+      orderIndex: z.number()
+    })
+  )
 })
 
 const updateMediaStatusSchema = z.object({
@@ -37,7 +39,7 @@ const updateMediaStatusSchema = z.object({
 
 export async function uploadMediaAction(formData: FormData) {
   const user = await assertAuthenticated()
-  
+
   if (user.role !== 'athlete') {
     throw new Error('Only athletes can upload media')
   }
@@ -52,98 +54,115 @@ export async function uploadMediaAction(formData: FormData) {
   const results = []
   const errors = []
 
-  // Extract files from FormData
-  const files: File[] = []
+  // Extract files and metadata from FormData
+  const filesWithMetadata: Array<{
+    file: File
+    index: number
+    metadata: { width?: number; height?: number; duration?: number; mediaType?: string }
+  }> = []
+
   for (const [key, value] of formData.entries()) {
     if (key.startsWith('file-') && value instanceof File) {
-      files.push(value)
+      const index = parseInt(key.split('-')[1])
+      const metadataKey = `metadata-${index}`
+      const metadataValue = formData.get(metadataKey)
+
+      let metadata = {}
+      if (metadataValue) {
+        try {
+          metadata = JSON.parse(metadataValue.toString())
+        } catch (error) {
+          console.warn('Could not parse metadata:', error)
+        }
+      }
+
+      filesWithMetadata.push({ file: value, index, metadata })
     }
   }
 
-  if (files.length === 0) {
+  if (filesWithMetadata.length === 0) {
     throw new Error('No files provided')
   }
 
-  if (files.length > 4) {
+  if (filesWithMetadata.length > 4) {
     throw new Error('Maximum 4 files allowed at once')
   }
 
-  for (const file of files) {
-      try {
-        // Basic file validation (size and type only)
-        const maxPhotoSize = 10 * 1024 * 1024 // 10MB
-        const maxVideoSize = 30 * 1024 * 1024 // 30MB
-        
-        const isPhoto = file.type.startsWith('image/')
-        const isVideo = file.type.startsWith('video/')
-        
-        if (!isPhoto && !isVideo) {
-          errors.push({ filename: file.name, error: 'File must be an image or video' })
-          continue
-        }
-        
-        if (isPhoto && file.size > maxPhotoSize) {
-          errors.push({ filename: file.name, error: 'Photo must be smaller than 10MB' })
-          continue
-        }
-        
-        if (isVideo && file.size > maxVideoSize) {
-          errors.push({ filename: file.name, error: 'Video must be smaller than 30MB' })
-          continue
-        }
+  for (const { file, metadata } of filesWithMetadata) {
+    try {
+      // Basic file validation (size and type only)
+      const maxPhotoSize = 10 * 1024 * 1024 // 10MB
+      const maxVideoSize = 30 * 1024 * 1024 // 30MB
 
-        // Determine media type
-        const mediaType = isPhoto ? 'photo' : 'video'
+      const isPhoto = file.type.startsWith('image/')
+      const isVideo = file.type.startsWith('video/')
 
-        // Generate media ID and upload
-        const mediaId = generateMediaId()
-        const extension = getFileExtension(file.name)
-        
-        // Create database entry first
-        const mediaEntry = await uploadMediaUseCase({
-          type: mediaType,
-          mediaId,
-          originalFilename: file.name,
-          fileSizeBytes: file.size,
-          // We'll skip metadata for now since it requires client-side processing
-          width: undefined,
-          height: undefined,
-          durationSeconds: undefined
-        })
-
-        // Upload file to cloud storage
-        await uploadMediaFile({
-          userId: user.id,
-          type: mediaType,
-          file
-        })
-
-        // Update status to completed
-        await updateMediaStatusUseCase(mediaId, 'completed')
-
-        results.push({
-          mediaId,
-          filename: file.name,
-          type: mediaType,
-          success: true
-        })
-
-      } catch (error) {
-        errors.push({ 
-          filename: file.name, 
-          error: error instanceof Error ? error.message : 'Upload failed' 
-        })
+      if (!isPhoto && !isVideo) {
+        errors.push({ filename: file.name, error: 'File must be an image or video' })
+        continue
       }
-    }
 
-    revalidatePath('/dashboard/athlete/media')
-    revalidatePath('/dashboard/athlete') // Revalidate dashboard for completion percentage
+      if (isPhoto && file.size > maxPhotoSize) {
+        errors.push({ filename: file.name, error: 'Photo must be smaller than 10MB' })
+        continue
+      }
 
-    return {
-      success: results.length > 0,
-      results,
-      errors
+      if (isVideo && file.size > maxVideoSize) {
+        errors.push({ filename: file.name, error: 'Video must be smaller than 30MB' })
+        continue
+      }
+
+      // Determine media type
+      const mediaType = isPhoto ? 'photo' : 'video'
+
+      // Generate media ID and upload
+      const mediaId = generateMediaId()
+      const extension = getFileExtension(file.name)
+
+      // Create database entry first with metadata
+      const mediaEntry = await uploadMediaUseCase({
+        type: mediaType,
+        mediaId,
+        originalFilename: file.name,
+        fileSizeBytes: file.size,
+        width: metadata.width,
+        height: metadata.height,
+        durationSeconds: metadata.duration
+      })
+
+      // Upload file to cloud storage
+      await uploadMediaFile({
+        userId: user.id,
+        type: mediaType,
+        file,
+        mediaId
+      })
+
+      // Update status to completed
+      await updateMediaStatusUseCase(mediaId, 'completed')
+
+      results.push({
+        mediaId,
+        filename: file.name,
+        type: mediaType,
+        success: true
+      })
+    } catch (error) {
+      errors.push({
+        filename: file.name,
+        error: error instanceof Error ? error.message : 'Upload failed'
+      })
     }
+  }
+
+  revalidatePath('/dashboard/athlete/media')
+  revalidatePath('/dashboard/athlete') // Revalidate dashboard for completion percentage
+
+  return {
+    success: results.length > 0,
+    results,
+    errors
+  }
 }
 
 export const deleteMediaAction = authenticatedAction
@@ -203,7 +222,7 @@ export const updateMediaStatusAction = authenticatedAction
 
 export async function getMediaAction() {
   const user = await assertAuthenticated()
-  
+
   if (user.role !== 'athlete') {
     throw new Error('Only athletes can access media')
   }
@@ -214,7 +233,7 @@ export async function getMediaAction() {
 
 export async function getMediaLimitsAction() {
   const user = await assertAuthenticated()
-  
+
   if (user.role !== 'athlete') {
     throw new Error('Only athletes can access media limits')
   }
