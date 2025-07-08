@@ -331,3 +331,31 @@ export type NewAthleteAchievement = typeof athleteAchievements.$inferInsert
 
 export type AthleteMedia = typeof athleteMedia.$inferSelect
 export type NewAthleteMedia = typeof athleteMedia.$inferInsert
+
+/**
+ * Table for storing athlete story answers
+ * Part of the story building system where athletes answer questions about their journey
+ */
+export const athleteStoryAnswers = pgTable(
+  'ap_athlete_story_answers',
+  {
+    id: serial('id').primaryKey(),
+    userId: serial('userId')
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    questionId: text('question_id').notNull(),
+    categoryId: text('category_id').notNull(),
+    answer: text('answer'),
+    charCount: integer('char_count').default(0),
+    lastUpdated: timestamp('last_updated').notNull().defaultNow(),
+    createdAt: timestamp('created_at').notNull().defaultNow()
+  },
+  (table) => ({
+    userIdIdx: index('story_answers_user_id_idx').on(table.userId),
+    categoryIdx: index('story_answers_category_idx').on(table.userId, table.categoryId),
+    uniqueUserQuestion: uniqueIndex('story_answers_user_question_idx').on(table.userId, table.questionId)
+  })
+)
+
+export type AthleteStoryAnswer = typeof athleteStoryAnswers.$inferSelect
+export type NewAthleteStoryAnswer = typeof athleteStoryAnswers.$inferInsert
