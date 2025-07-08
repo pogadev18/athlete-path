@@ -191,29 +191,7 @@ The platform plans to integrate Instagram profiles, allowing athletes to showcas
 Allows athletes to craft compelling narratives that connect with potential supporters. This section was intentionally moved from registration to reduce initial friction.
 
 **Story Structure**
-The story consists of 18 questions divided into two categories:
-**1. Your Sports Journey (Questions 1-9)**
-Focuses on personal development, challenges, and dedication to sport. Questions explore:
-- The moment sport became more than play
-- First believers and supporters
-- Advice to younger self
-- Overcoming adversity
-- Difficult career decisions
-- Life lessons beyond trophies
-- Mental strategies for tough moments
-- Passion for the sport
-- Ultimate dreams and ambitions
-
-**Your Relationship with Fans (Questions 10-18)**
-- Emphasizes community impact and supporter connections. Questions cover:
-- Desired advice from sports heroes
-- Impact of fan support
-- Unique moments to share
-- Community impact goals
-- Sport's transformative power
-- Messages for discouraged youth
-- Life lessons application
-- Legacy aspirations
+The story consists of 18 questions.
 
 **Writing Features**
 - Character counter (100-500 characters per answer)

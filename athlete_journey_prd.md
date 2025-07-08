@@ -201,7 +201,8 @@ This PRD outlines the implementation plan for a comprehensive athlete registrati
 - ✅ **Phase 2**: Athlete Dashboard Foundation - **COMPLETED**
 - ✅ **Phase 3**: Profile Management - **COMPLETED**
 - ✅ **Phase 4**: Media Management - **COMPLETED**
-- 📋 **Phase 5-10**: Planned and documented
+- ✅ **Phase 5**: Story Building System - **COMPLETED**
+- 📋 **Phase 6-10**: Planned and documented
 
 ### Phase 1: Enhanced Registration Flow (Weeks 1-2) ✅ COMPLETED
 
@@ -340,8 +341,8 @@ Phase 2 has been successfully implemented with a comprehensive athlete dashboard
 **Current Completion Tracking**:
 - Profile Photo: Checks existing profile table for imageId
 - Achievements: Counts achievements from registration (minimum 2 required)
-- Media: Placeholder returning 0% (to be implemented in Phase 4)
-- Story: Placeholder returning 0% (to be implemented in Phase 5)
+- Media: Counts uploaded photos and videos (minimum 1 required) ✅ COMPLETED
+- Story: Tracks answered questions with 50% completion requirement ✅ COMPLETED
 
 **Key Features Working**:
 - Athletes see 25% completion after registration (achievements section complete)
@@ -573,51 +574,118 @@ CREATE INDEX athlete_media_order_idx ON ap_athlete_media(userId, orderIndex);
 ✅ As an athlete, I see video thumbnails in my gallery  
 ✅ As an athlete, my media uploads contribute to profile completion
 
-### Phase 5: Story Building System (Weeks 7-8)
+### Phase 5: Story Building System (Weeks 7-8) ✅ COMPLETED
 
 **Objective**: Implement comprehensive storytelling feature with guided questions
 
-**User Stories**:
-- As an athlete, I can answer questions about my sports journey
-- As an athlete, I can save my progress and continue later
-- As an athlete, I can see my story completion percentage
-- As an athlete, I receive writing tips and examples
+**Implementation Summary**:
+Phase 5 has been successfully implemented with a complete story building system that provides:
 
-**Technical Requirements**:
-1. **Question Management**
-   - 18 questions in 2 categories:
-     - Sports Journey (9 questions)
-     - Fan Relationships (9 questions)
-   - Character counter (100-500 chars)
-   - Progress tracking
-   - Auto-save functionality
+1. **Comprehensive Question System**
+   - **18 questions across 5 thematic categories**:
+     - **Despre începuturi** (3 questions) - How it all began
+     - **Sacrificii și obstacole** (4 questions) - Challenges and defining moments
+     - **Visuri și motivație** (3 questions) - Dreams and motivation 
+     - **Sprijin și fani** (4 questions) - Support and fan connection
+     - **Mesaj pentru generația următoare** (4 questions) - Legacy and inspiration
+   - **Rich question content** with thoughtful prompts designed to elicit emotional responses
+   - **Example answers** for each question to guide athletes and overcome writer's block
+   - **Character validation**: 100-500 characters per answer with real-time feedback
 
-2. **Story Interface**
-   - Tabbed or accordion layout
-   - Writing tips per question
-   - Example answers
-   - Quality indicators:
-     - Too short warning
-     - Optimal length indicator
-   - Save button per question
+2. **Advanced User Interface**
+   - **Tab-based category navigation** with completion indicators
+   - **Interactive question cards** with:
+     - Real-time character counting with color-coded quality indicators
+     - Auto-save functionality with 2-second debouncing
+     - Visual status indicators (saving, saved, error states)
+     - Example answer toggle for each question
+   - **Progressive completion tracking** with visual progress bars
+   - **Mobile-responsive design** optimized for all screen sizes
 
-3. **Progress Tracking**
-   - Overall percentage
-   - Category percentages
-   - Visual progress bars
-   - Completion badges
+3. **Intelligent Auto-Save System**
+   - **Debounced auto-save** (2-second delay) prevents unnecessary API calls
+   - **Smart answer deletion**: When text is cleared completely, answer is removed from database
+   - **Edge case handling**: Prevents old answers from reappearing on page refresh
+   - **Visual feedback** for all save states including deletion ("Se șterge...", "Răspuns șters")
+   - **Session persistence** maintains answers across page reloads
 
-**Database Schema**:
+4. **Completion Requirements & Tracking**
+   - **50% completion requirement**: Minimum 9 out of 18 questions for profile approval
+   - **Real-time progress calculation** updates completion percentage as answers are added/removed
+   - **Category-specific tracking** shows progress for each thematic section
+   - **Dashboard integration** contributes to overall profile completion percentage
+   - **Quality validation** ensures answers meet minimum character requirements
+
+5. **Professional User Experience**
+   - **Breadcrumb navigation** with clear path back to dashboard
+   - **Success celebrations** when minimum completion is reached
+   - **Clear guidance** on requirements and progress toward approval
+   - **Romanian language interface** throughout all interactions
+   - **Consistent design** matching existing dashboard patterns
+
+**Technical Implementation Details**:
+- **Frontend Architecture**:
+  - `/src/app/dashboard/athlete/story/page.tsx` - Main story interface
+  - `/src/app/dashboard/athlete/story/components/story-builder.tsx` - Core orchestration component
+  - `/src/app/dashboard/athlete/story/components/story-question-card.tsx` - Individual question interface
+  - `/src/app/dashboard/athlete/story/components/story-progress-bar.tsx` - Progress visualization
+  - `/src/app/dashboard/athlete/story/hooks/use-story-autosave.ts` - Auto-save logic with deletion handling
+  - `/src/app/dashboard/athlete/story/constants/story-questions.ts` - Question definitions and metadata
+
+- **Backend Implementation**:
+  - `/src/app/dashboard/athlete/story/actions.ts` - Server actions for CRUD operations
+  - `/src/use-cases/story.ts` - Business logic with type-safe validation using `zsa`
+  - `/src/data-access/story.ts` - Database operations with completion calculations
+  - **Profile completion integration** updates dashboard completion tracking
+
+**Database Schema Implemented**:
 ```sql
-CREATE TABLE athlete_story_answers (
+CREATE TABLE ap_athlete_story_answers (
   id SERIAL PRIMARY KEY,
-  user_id INTEGER REFERENCES users(id),
-  question_id VARCHAR(50),
+  userId INTEGER REFERENCES ap_user(id) ON DELETE CASCADE,
+  questionId VARCHAR(50) NOT NULL,
+  categoryId VARCHAR(50) NOT NULL,
   answer TEXT,
-  last_updated TIMESTAMP DEFAULT NOW(),
-  UNIQUE(user_id, question_id)
+  charCount INTEGER DEFAULT 0,
+  lastUpdated TIMESTAMP DEFAULT NOW(),
+  createdAt TIMESTAMP DEFAULT NOW(),
+  UNIQUE(userId, questionId)
 );
+
+-- Performance indexes
+CREATE INDEX story_answers_user_id_idx ON ap_athlete_story_answers(userId);
+CREATE INDEX story_answers_category_idx ON ap_athlete_story_answers(userId, categoryId);
 ```
+
+**Key Features Working**:
+- Complete 18-question story system with thematic organization ✓
+- Auto-save with smart deletion handling for edge cases ✓
+- Real-time progress tracking with completion validation ✓
+- Mobile-responsive interface with professional design ✓
+- Integration with profile completion dashboard ✓
+- Example answers and guidance for each question ✓
+- Character validation with visual quality indicators ✓
+
+**Edge Cases Handled**:
+- **Answer deletion**: When users clear text, answers are properly removed from database
+- **Session persistence**: Answers preserved across page reloads and navigation
+- **Network failures**: Graceful error handling with retry capabilities
+- **Validation feedback**: Clear messaging for character requirements and quality
+- **Mobile optimization**: Touch-friendly interface with responsive design
+
+**Profile Completion Integration**:
+- Story section contributes to overall profile completion percentage
+- Requires 50% completion (9 questions) for profile approval eligibility
+- Dashboard automatically updates when story milestones are reached
+- "Send for Approval" button enabled when all sections including story are complete
+
+**User Stories Completed**:
+✅ As an athlete, I can answer guided questions about my sports journey  
+✅ As an athlete, I can save my progress and continue later with auto-save  
+✅ As an athlete, I can see my story completion percentage in real-time  
+✅ As an athlete, I can view example answers to guide my responses  
+✅ As an athlete, I can edit or delete my answers with immediate feedback  
+✅ As an athlete, my story completion contributes to profile approval eligibility
 
 ### Phase 6: Enhanced Achievements (Week 9)
 
