@@ -44,8 +44,8 @@ export default function ForgotPasswordPage() {
   }
 
   return (
-    <div className="py-24 mx-auto max-w-[400px] space-y-6">
-      <h1 className={cn(pageTitleStyles, 'text-center')}>Forgot Password</h1>
+    <div className="container py-10 m:max-w-[1000px] m-auto">
+      <h1 className="text-center">Forgot Password</h1>
 
       {isSuccess && (
         <Alert variant="success">
@@ -55,27 +55,29 @@ export default function ForgotPasswordPage() {
         </Alert>
       )}
 
-      <Form {...form}>
-        <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
-          <FormField
-            control={form.control}
-            name="email"
-            render={({ field }) => (
-              <FormItem>
-                <FormLabel>Email</FormLabel>
-                <FormControl>
-                  <Input {...field} className="w-full" placeholder="Enter your email" type="email" />
-                </FormControl>
-                <FormMessage />
-              </FormItem>
-            )}
-          />
+      <div className="m:w-[400px] mt-10 mx-auto">
+        <Form {...form}>
+          <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
+            <FormField
+              control={form.control}
+              name="email"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Email</FormLabel>
+                  <FormControl>
+                    <Input {...field} className="w-full" placeholder="Enter your email" type="email" />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
 
-          <LoaderButton isLoading={isPending} className="w-full" type="submit">
-            Send Reset Email
-          </LoaderButton>
-        </form>
-      </Form>
+            <LoaderButton isLoading={isPending} className="w-full" type="submit">
+              Send Reset Email
+            </LoaderButton>
+          </form>
+        </Form>
+      </div>
     </div>
   )
 }

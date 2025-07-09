@@ -200,7 +200,7 @@ export default function PersonalInfoStep({ data, updateData, onNext }: PersonalI
         <div className="grid gap-6">
           {/* Account Information */}
           <div className="space-y-4">
-            <h3 className="text-lg font-semibold">Informații Cont</h3>
+            <h3>Informații Cont</h3>
 
             <FormField
               control={form.control}
@@ -249,7 +249,7 @@ export default function PersonalInfoStep({ data, updateData, onNext }: PersonalI
 
           {/* Personal Information */}
           <div className="space-y-4">
-            <h3 className="text-lg font-semibold">Informații Personale</h3>
+            <h3>Informații Personale</h3>
 
             <FormField
               control={form.control}
@@ -288,14 +288,13 @@ export default function PersonalInfoStep({ data, updateData, onNext }: PersonalI
                           </Button>
                         </FormControl>
                       </PopoverTrigger>
-                      <PopoverContent className="w-auto p-0" align="start">
+                      <PopoverContent className="w-auto p-0 min-w-[300px]" align="start">
                         <Calendar
                           mode="single"
                           selected={field.value}
                           onSelect={field.onChange}
                           disabled={(date) => date > new Date() || date < subYears(new Date(), 100)}
                           initialFocus
-                          captionLayout="dropdown-buttons"
                           fromYear={1924}
                           toYear={new Date().getFullYear() - 9}
                         />
@@ -324,7 +323,7 @@ export default function PersonalInfoStep({ data, updateData, onNext }: PersonalI
 
           {/* Sports Information */}
           <div className="space-y-4">
-            <h3 className="text-lg font-semibold">Informații Sportive</h3>
+            <h3>Informații Sportive</h3>
 
             <div className="grid md:grid-cols-2 gap-4">
               <FormField
@@ -396,10 +395,8 @@ export default function PersonalInfoStep({ data, updateData, onNext }: PersonalI
           {/* Parent Information (for minors) */}
           {isMinor && (
             <div className="space-y-4 p-4 bg-muted rounded-lg">
-              <h3 className="text-lg font-semibold">Informații Părinte/Tutore</h3>
-              <p className="text-sm text-muted-foreground">
-                Pentru sportivii minori este necesară aprobarea părintelui sau tutorelui legal.
-              </p>
+              <h3>Informații Părinte/Tutore</h3>
+              <p className="">Pentru sportivii minori este necesară aprobarea părintelui sau tutorelui legal.</p>
 
               <FormField
                 control={form.control}

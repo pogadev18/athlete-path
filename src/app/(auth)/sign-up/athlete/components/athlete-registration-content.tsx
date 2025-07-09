@@ -44,12 +44,10 @@ export default function AthleteRegistrationContent() {
   const CurrentStepComponent = STEPS[currentStep - 1].component
 
   return (
-    <div className="container py-10 max-w-2xl mx-auto">
+    <div className="container py-10 m:max-w-[1000px] m-auto">
       <div className="mb-8">
-        <h1 className="text-2xl font-bold text-center mb-2">Înregistrare Sportiv</h1>
-        <p className="text-center text-muted-foreground">
-          Completează informațiile pentru a-ți crea profilul de sportiv
-        </p>
+        <h1 className="text-center mb-3">Înregistrare sportiv</h1>
+        <h3 className="text-center">Completează informațiile pentru a-ți crea profilul de sportiv</h3>
       </div>
 
       <ProgressBar currentStep={currentStep} totalSteps={STEPS.length} />
