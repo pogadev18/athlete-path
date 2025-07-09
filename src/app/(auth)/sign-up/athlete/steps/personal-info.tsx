@@ -265,7 +265,7 @@ export default function PersonalInfoStep({ data, updateData, onNext }: PersonalI
               )}
             />
 
-            <div className="grid md:grid-cols-2 gap-4">
+            <div className="grid m:grid-cols-2 gap-4">
               <FormField
                 control={form.control}
                 name="dateOfBirth"
