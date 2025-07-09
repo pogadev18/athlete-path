@@ -10,15 +10,26 @@ import { buttonVariants } from '@/components/ui/button'
 export type CalendarProps = React.ComponentProps<typeof DayPicker>
 
 function Calendar({ className, classNames, showOutsideDays = true, ...props }: CalendarProps) {
+  const currentYear = new Date().getFullYear()
+
   return (
     <DayPicker
+      captionLayout="dropdown"
+      // startMonth={new Date(1924, 0)}
+      // endMonth={new Date(currentYear - 9, 11)}
       showOutsideDays={showOutsideDays}
       className={cn('p-4', className)}
       classNames={{
         months: 'flex flex-col sm:flex-row space-y-4 sm:space-x-4 sm:space-y-0',
         month: 'space-y-4',
         caption: 'flex justify-center pt-1 relative items-center mb-6',
-        caption_label: 'text-base font-medium',
+        caption_label: 'hidden', // Hide the "Month:" and "Year:" labels
+        caption_dropdowns: 'flex items-center justify-center gap-2',
+        dropdown_month: 'relative',
+        dropdown_year: 'relative', 
+        dropdown:
+          'appearance-none bg-transparent border-none text-base font-medium cursor-pointer focus:outline-none pr-5',
+        dropdown_icon: 'absolute right-0 top-1/2 transform -translate-y-1/2 pointer-events-none',
         nav: 'space-x-1 flex items-center',
         nav_button: cn(
           buttonVariants({ variant: 'outline' }),
@@ -31,7 +42,10 @@ function Calendar({ className, classNames, showOutsideDays = true, ...props }: C
         head_cell: 'text-muted-foreground rounded-md w-10 font-medium text-sm text-center py-2',
         row: 'flex w-full mt-1',
         cell: 'h-10 w-10 text-center text-sm p-0 relative [&:has([aria-selected].day-range-end)]:rounded-r-md [&:has([aria-selected].day-outside)]:bg-accent/50 [&:has([aria-selected])]:bg-accent first:[&:has([aria-selected])]:rounded-l-md last:[&:has([aria-selected])]:rounded-r-md focus-within:relative focus-within:z-20',
-        day: cn(buttonVariants({ variant: 'ghost' }), 'h-10 w-10 p-0 font-normal aria-selected:opacity-100 hover:bg-accent/50'),
+        day: cn(
+          buttonVariants({ variant: 'ghost' }),
+          'h-10 w-10 p-0 font-normal aria-selected:opacity-100 hover:bg-accent/50'
+        ),
         day_range_end: 'day-range-end',
         day_selected:
           'bg-primaryOrange text-white hover:bg-primaryOrange hover:text-white focus:bg-primaryOrange focus:text-white rounded-md',

@@ -295,7 +295,7 @@ export default function PersonalInfoStep({ data, updateData, onNext }: PersonalI
                           onSelect={field.onChange}
                           disabled={(date) => date > new Date() || date < subYears(new Date(), 100)}
                           initialFocus
-                          fromYear={1924}
+                          fromYear={1970}
                           toYear={new Date().getFullYear() - 9}
                         />
                       </PopoverContent>
