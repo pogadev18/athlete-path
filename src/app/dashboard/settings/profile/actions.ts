@@ -36,6 +36,13 @@ export const updateProfileNameAction = authenticatedAction
     })
   )
   .handler(async ({ input, ctx }) => {
+    // Rate limiting - 10 profile name updates per hour
+    await rateLimitByKey({
+      key: `update-profile-name-${ctx.user.id}`,
+      limit: 10,
+      window: 60 * 60 * 1000 // 1 hour
+    })
+    
     await updateProfileNameUseCase(ctx.user.id, input.profileName)
     revalidatePath(`/dashboard/settings/profile`)
   })
@@ -48,6 +55,13 @@ export const updateProfileBioAction = authenticatedAction
     })
   )
   .handler(async ({ input, ctx }) => {
+    // Rate limiting - 20 bio updates per hour
+    await rateLimitByKey({
+      key: `update-profile-bio-${ctx.user.id}`,
+      limit: 20,
+      window: 60 * 60 * 1000 // 1 hour
+    })
+    
     await updateProfileBioUseCase(ctx.user.id, sanitizeHtml(input.bio))
     revalidatePath(`/dashboard/settings/profile`)
   })

@@ -3,10 +3,9 @@ import { redirect } from 'next/navigation'
 import { getProfileCompletionUseCase } from '@/use-cases/profile-completion'
 import { ProfileCompletionBar } from '@/components/dashboard/profile-completion-bar'
 import { DashboardSectionCard } from '@/components/dashboard/dashboard-section-card'
-import { Button } from '@/components/ui/button'
 import { Alert, AlertDescription } from '@/components/ui/alert'
 import { User, Image as ImageIcon, FileText, Trophy, Target, Users, CheckCircle, AlertCircle } from 'lucide-react'
-import { sendProfileForApprovalAction } from './actions'
+import { SendForApprovalButton } from './send-for-approval-button'
 
 export default async function AthleteDashboardPage() {
   const user = await getCurrentUser()
@@ -85,13 +84,7 @@ export default async function AthleteDashboardPage() {
               <div className="flex-1">
                 <ProfileCompletionBar percentage={completionData.overallPercentage} />
               </div>
-              {showApprovalButton && (
-                <form action={sendProfileForApprovalAction}>
-                  <Button type="submit" disabled={!completionData.isReadyForApproval} className="whitespace-nowrap">
-                    Trimite pentru aprobare
-                  </Button>
-                </form>
-              )}
+              {showApprovalButton && <SendForApprovalButton isDisabled={!completionData.isReadyForApproval} />}
             </div>
             {!completionData.isReadyForApproval && (
               <p className="text-sm text-muted-foreground mt-4">

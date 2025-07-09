@@ -27,25 +27,19 @@ export function StoryProgressBar({ percentage, validAnswers, totalQuestions }: S
   return (
     <div className="space-y-3">
       <div className="flex items-center justify-between">
-        <span className="text-sm font-medium">
-          {validAnswers} din {MINIMUM_QUESTIONS_FOR_COMPLETION} întrebări completate
-        </span>
-        <span className="text-sm text-muted-foreground">
-          {percentage}%
-        </span>
+        <span className="text-sm font-medium">{validAnswers} din 18 întrebări completate</span>
+        <span className="text-sm text-muted-foreground">{percentage}%</span>
       </div>
-      
-      <Progress 
-        value={percentage} 
-        className="h-2" 
+
+      <Progress
+        value={percentage}
+        className="h-2"
         style={{
           background: `linear-gradient(to right, ${getProgressColor(percentage)} 0%, ${getProgressColor(percentage)} ${percentage}%, #e5e7eb ${percentage}%)`
         }}
       />
-      
-      <p className="text-xs text-muted-foreground">
-        {getProgressText()}
-      </p>
+
+      <p className="text-xs text-muted-foreground">{getProgressText()}</p>
     </div>
   )
 }
