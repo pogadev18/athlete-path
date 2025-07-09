@@ -224,7 +224,9 @@ Athletes can add new achievements by providing:
 - Optional: link to official competition
 
 **Approval Process**
-All achievements require admin approval to maintain credibility:
+For now, every time an athlete adds an achievemnt (max 10, minim 5), the achievment will be approved instantly.
+
+Later down the road, all achievements require admin approval to maintain credibility:
 - New achievements show "Pending" status
 - Edits to existing achievements require re-approval
 - Athletes receive email notifications when processed

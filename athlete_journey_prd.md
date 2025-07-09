@@ -695,7 +695,6 @@ CREATE INDEX story_answers_category_idx ON ap_athlete_story_answers(userId, cate
 - As an athlete, I can add detailed achievement information
 - As an athlete, I can see my achievements in a timeline view
 - As an athlete, I can edit achievements (requires re-approval)
-- As an admin, I can approve or reject achievement claims
 
 **Technical Requirements**:
 1. **Achievement Details**
@@ -715,12 +714,10 @@ CREATE INDEX story_answers_category_idx ON ap_athlete_story_answers(userId, cate
    - Expandable details
 
 3. **Approval Workflow**
-   - Submit for approval
-   - Admin review queue
-   - Status tracking
-   - Email notifications
+   - for now, every time an athlete adds an achievemnt (max 10, minim 5), the achievment will be approved instantly
 
 **Database Updates**:
+Without admmin aproval (current implementation)
 ```sql
 ALTER TABLE athlete_achievements ADD
   competition_type ENUM('national', 'international', 'regional'),
@@ -733,6 +730,18 @@ ALTER TABLE athlete_achievements ADD
   reviewed_at TIMESTAMP,
   reviewed_by INTEGER REFERENCES users(id);
 ```
+With admmin aproval (later down the road)
+```sql
+ALTER TABLE athlete_achievements ADD
+  competition_type ENUM('national', 'international', 'regional'),
+  month INTEGER,
+  organizer VARCHAR(255),
+  location VARCHAR(255),
+  official_link VARCHAR(500),
+  status ENUM('pending', 'approved', 'rejected'),
+  admin_notes TEXT,
+  reviewed_at TIMESTAMP,
+  rev
 
 ### Phase 7: Campaign Management (Weeks 10-11)
 
