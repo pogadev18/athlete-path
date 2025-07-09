@@ -60,7 +60,7 @@ export function DashboardSectionCard({
         disabled && 'cursor-not-allowed'
       )}
     >
-      <Card className="h-full">
+      <Card className="h-full rounded-md">
         <CardContent className="p-6">
           <div className="flex items-start justify-between mb-4">
             <div className="p-2 bg-primaryOrange/10 rounded-lg">

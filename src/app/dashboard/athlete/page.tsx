@@ -78,8 +78,8 @@ export default async function AthleteDashboardPage() {
 
       {/* Profile Completion Section */}
       {!isApproved && (
-        <div className="bg-white rounded-lg shadow-sm border p-6 mb-8">
-          <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div className="bg-white rounded-md shadow-sm border p-6 mb-8">
+          <div className="flex flex-col m:flex-row m:items-center m:justify-between gap-4">
             <div className="flex-1">
               <ProfileCompletionBar percentage={completionData.overallPercentage} />
             </div>
@@ -110,7 +110,7 @@ export default async function AthleteDashboardPage() {
       )}
 
       {/* Dashboard Sections Grid */}
-      <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div className="grid m:grid-cols-2 l:grid-cols-3 gap-6">
         <DashboardSectionCard
           title="Profilul Meu"
           description="Administrează informațiile personale și fotografia de profil"
