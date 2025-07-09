@@ -13,6 +13,7 @@ import { getCurrentUser } from '@/lib/session'
 import { deleteSessionTokenCookie } from '@/lib/session'
 import { redirect } from 'next/navigation'
 import { AuthenticationError } from '@/app/util'
+import { rateLimitByKey } from '@/lib/limiter'
 
 const changePasswordSchema = z
   .object({
@@ -30,6 +31,13 @@ export const changePasswordAction = authenticatedAction
   .input(changePasswordSchema)
   .handler(async ({ input, ctx }) => {
     const user = ctx.user
+    
+    // Rate limiting - only 3 password change attempts per hour
+    await rateLimitByKey({
+      key: `change-password-${user.id}`,
+      limit: 3,
+      window: 60 * 60 * 1000 // 1 hour
+    })
 
     // Verify current password
     const isPasswordCorrect = await verifyPassword(user.email!, input.currentPassword)
@@ -75,6 +83,13 @@ export const deleteAccountAction = authenticatedAction
     if (!user) {
       throw new AuthenticationError()
     }
+    
+    // Rate limiting - only 1 account deletion attempt per hour
+    await rateLimitByKey({
+      key: `delete-account-athlete-${user.id}`,
+      limit: 1,
+      window: 60 * 60 * 1000 // 1 hour
+    })
 
     // Verify password
     const isPasswordCorrect = await verifyPassword(user.email!, input.password)

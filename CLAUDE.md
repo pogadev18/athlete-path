@@ -106,14 +106,33 @@ The platform tracks campaign funding in real-time:
 5. Platform fee: 20% of gross amount
 
 ### Authentication & Registration Flow
-- Custom implementation in `/src/auth.ts`
-- Supports email/password and Google OAuth
-- Session management with HTTP-only cookies (30-day duration)
-- Session refresh mechanism (extends sessions accessed within 15 days of expiry)
-- Magic link authentication available
 
-#### Enhanced Registration System (Phase 1 - COMPLETED)
-The platform features a comprehensive multi-step registration flow:
+#### Core Authentication System
+- **Custom implementation** in `/src/auth.ts` and `/src/lib/session.ts`
+- **Session Management**:
+  - HTTP-only cookies with secure flag in production
+  - 30-day session duration with 15-day refresh interval
+  - Session tokens: 20-byte random values encoded in base32
+  - Automatic session extension when accessed within 15 days of expiry
+  - Force logout on all devices after password change
+
+#### Authentication Methods
+1. **Email/Password**: Traditional registration with PBKDF2 hashing
+2. **Google OAuth**: Full OAuth2 flow using Arctic library
+3. **Magic Link**: Email-based passwordless (partial implementation)
+
+#### Security Features
+- **Rate Limiting** (in-memory with configurable windows):
+  - Global authenticated: 10 requests per 10 seconds per user
+  - Registration: 3 attempts per 30 seconds per IP
+  - Login: 3 attempts per 10 seconds per email
+  - Password reset: 1 request per 30 seconds per email
+- **Error Handling**: Public vs private error distinction
+- **Authentication Wrappers**:
+  - `authenticatedAction`: For logged-in users
+  - `unauthenticatedAction`: For public actions
+
+#### Registration System
 
 **Role Selection** (`/sign-up`):
 - Card-based UI for choosing between Athlete and Fan roles
@@ -122,9 +141,9 @@ The platform features a comprehensive multi-step registration flow:
 
 **Multi-Step Athlete Registration** (`/sign-up/athlete`):
 - **Step 1: Personal Information (33% progress)**
-  - Full name, email, password with validation
+  - Full name, email, password (min 8 characters)
   - Date of birth (minimum age: 9 years)
-  - Phone number with Romanian format auto-formatting
+  - Phone number with Romanian format auto-formatting (+40)
   - Sport selection (18 sports + "Other")
   - City selection (42 Romanian cities)
   - Optional club affiliation
@@ -134,29 +153,71 @@ The platform features a comprehensive multi-step registration flow:
 - **Step 2: Sports Achievements (66% progress)**
   - Dynamic form supporting 1-10 achievements
   - Fields: competition name, year, category, place, additional info
-  - Minimum 1 achievement required
+  - Minimum 1 achievement required for registration
+  - Year validation (last 10 years from registration)
 
 - **Step 3: Legal Consent (100% progress)**
   - Terms & Conditions and Privacy Policy checkboxes
   - Parent consent confirmation for minors
   - Consent document process explanation
 
+**Fan Registration** (`/sign-up/fan`):
+- Simple single-step form
+- Email and password only
+- Automatic random display name generation
+
 **Post-Registration Flow**:
 - Automatic login after successful registration
-- Redirect to athlete dashboard
-- Email verification with consent form attachments
+- Email verification with 7-day token expiry
+- Consent form attachments:
+  - `formular_consimtamant_majori.docx` for adults
+  - `formular_consimtamant_minori.docx` for minors
 - Parent notification email for minor athletes
+- Redirect to appropriate dashboard (athlete/fan)
 
 **Technical Implementation**:
 - Form data persistence using sessionStorage
 - Progress tracking with visual indicators
-- Romanian phone number formatting (+40 prefix)
+- Romanian phone number formatting
 - Date validation with `date-fns` library
 - Dynamic form arrays using `react-hook-form`
-- Conditional rendering for age-based fields
+- Server actions with `zsa` validation
+- Rate limiting on all registration endpoints
 
-#### Athlete Dashboard System (Phase 2 - COMPLETED)
-The platform features a comprehensive athlete dashboard with profile completion tracking:
+#### Sign-In Flow
+
+**Email/Password Login** (`/sign-in/email`):
+- Standard email/password authentication
+- Rate limited: 3 attempts per 10 seconds per email
+- Session creation with 30-day expiry
+- Redirects to dashboard after successful login
+
+**Password Reset Flow**:
+1. **Forgot Password** (`/sign-in/forgot-password`):
+   - Email input with validation
+   - Rate limiting: 1 request per 30 seconds per email
+   - Sends reset email with secure token
+
+2. **Reset Password** (`/reset-password`):
+   - Token validation from email link
+   - New password input (min 8 characters)
+   - Rate limited: 2 attempts per 30 seconds per IP
+   - Invalidates all user sessions after password change
+   - Email notification sent on successful reset
+
+**Google OAuth** (`/api/login/google`):
+- Full OAuth2 implementation using Arctic library
+- Creates user account if not exists
+- Links to existing account if email matches
+- Automatic profile creation with Google data
+- Handles both athlete and fan roles
+
+**Magic Link** (Partial Implementation):
+- Email template exists (`/src/emails/magic-link.tsx`)
+- Basic action structure present
+- Full token generation/validation not yet implemented
+
+#### Athlete Dashboard System
 
 **Dashboard Structure** (`/dashboard/athlete`):
 - Main dashboard with profile completion percentage bar
@@ -167,92 +228,123 @@ The platform features a comprehensive athlete dashboard with profile completion 
 
 **Dashboard Sections**:
 - `/dashboard/athlete/profile` - Profile management with photo upload and security features
-- `/dashboard/athlete/media` - Media upload system (placeholder for Phase 4)
-- `/dashboard/athlete/story` - Story builder interface (placeholder for Phase 5)
-- `/dashboard/athlete/achievements` - View achievements from registration
+- `/dashboard/athlete/media` - Media upload system with drag-and-drop
+- `/dashboard/athlete/story` - Story builder with guided questions
+- `/dashboard/athlete/achievements` - Full CRUD achievement management
 - `/dashboard/athlete/campaigns` - Campaign management (requires profile approval)
 - `/dashboard/athlete/supporters` - Supporter relationship management
 
 **Profile Completion Tracking**:
-- Real-time calculation of completion percentage based on four sections
-- Profile Photo: Checks existing profile table for `imageId`
-- Achievements: Counts achievements from registration (minimum 2 required)
-- Media: Placeholder returning 0% (to be implemented in Phase 4)
-- Story: Placeholder returning 0% (to be implemented in Phase 5)
-- Dynamic status updates as athletes progress through sections
+- Real-time calculation of completion percentage
+- Four tracked sections:
+  - Profile Photo: Checks for uploaded image
+  - Achievements: Minimum 2 required
+  - Media: At least 1 photo or video
+  - Story: 50% completion (9 out of 18 questions)
+- Dynamic status updates as athletes progress
 
 **Approval Workflow**:
-- Server action to update profile status from 'incomplete' to 'pending_approval'
-- Validation ensuring all requirements are met before submission
-- Campaign creation disabled until profile is approved
-- Visual feedback for different profile states (new, incomplete, pending, approved)
+- Server action to update profile status
+- Validation of all requirements before submission
+- Campaign creation disabled until approved
+- Visual feedback for different states
+- Rate limited: 3 submissions per day
 
 **Technical Implementation**:
-- **Data Layer**: `/src/data-access/profile-completion.ts` - Completion calculations
-- **Business Logic**: `/src/use-cases/profile-completion.ts` - Approval workflow
+- **Data Layer**: `/src/data-access/profile-completion.ts`
+- **Business Logic**: `/src/use-cases/profile-completion.ts`
 - **UI Components**: 
-  - `/src/components/dashboard/profile-completion-bar.tsx` - Progress visualization
-  - `/src/components/dashboard/dashboard-section-card.tsx` - Reusable section cards
-- **Server Actions**: `/src/app/dashboard/athlete/actions.ts` - Profile approval
-- **Navigation**: Breadcrumb navigation on all section pages with back buttons
+  - `/src/components/dashboard/profile-completion-bar.tsx`
+  - `/src/components/dashboard/dashboard-section-card.tsx`
+- **Server Actions**: Type-safe with `zsa` validation
+- **Navigation**: Breadcrumb navigation on all pages
 
-#### Profile Management System (Phase 3 - COMPLETED)
-The platform features a comprehensive profile management system with security features:
+#### Enhanced Dashboard Features
 
 **Profile Management** (`/dashboard/athlete/profile`):
-- Complete athlete information display with organized sections
-- Profile photo upload integrated with existing Cloudflare R2 infrastructure
-- Auto-calculated age display with Romanian date formatting
-- Parent/guardian information for minors with conditional display
-- Contact information with email verification status indicators
+- Complete athlete information display
+- Profile photo upload (Cloudflare R2)
+- Age calculation with Romanian formatting
+- Parent/guardian info for minors
+- Email verification status
+- **Security Features**:
+  - Password change with email notification
+  - Account deletion with confirmation
+  - Session invalidation on security actions
+  - Rate limiting: 3 password changes/hour, 1 deletion/hour
 
-**Security Features**:
-- **Password Change System**:
-  - Current password verification required
-  - Form validation with password confirmation matching
-  - Show/hide password toggles for better user experience
-  - Email notifications sent on successful password changes
-  - All user sessions invalidated (force re-login on all devices)
-  - Professional email template with security tips
+**Achievement Management** (`/dashboard/athlete/achievements`):
+- **Full CRUD Operations**:
+  - Create new achievements (max 10)
+  - Edit existing achievements
+  - Delete with minimum 2 validation
+- **Visual Features**:
+  - Medal badges (🥇🥈🥉🏆)
+  - Timeline sorting by year
+  - Mobile-responsive dialogs
+- **Rate Limiting**:
+  - Create: 10/hour
+  - Update: 20/hour
+  - Delete: 10/hour
 
-- **Account Deletion System**:
-  - Modal confirmation dialog with clear warnings
-  - Password verification required for account deletion
-  - Explicit consent checkbox with consequences explanation
-  - Hard delete implementation (permanent, immediate removal)
-  - Email notification sent before account deletion
-  - All related data cascade deleted (achievements, sessions, profiles)
+**Media Upload** (`/dashboard/athlete/media`):
+- **File Support**:
+  - Photos: JPG, PNG, WebP (max 10MB)
+  - Videos: MP4, MOV (max 30MB, 60s)
+  - Limits: 3 photos, 1 video per athlete
+- **Features**:
+  - Drag-and-drop interface
+  - Batch upload (4 files max)
+  - Video thumbnail generation
+  - Drag-to-reorder functionality
+  - Progress tracking
+- **Rate Limiting**: 5 uploads/minute
 
-**Technical Implementation**:
-- **Frontend Components**:
-  - `/src/app/dashboard/athlete/profile/page.tsx` - Main profile page
-  - `/src/app/dashboard/athlete/profile/password-change-form.tsx` - Password change form
-  - `/src/app/dashboard/athlete/profile/delete-account-dialog.tsx` - Account deletion dialog
-  - `/src/app/dashboard/athlete/profile/actions.ts` - Server actions for security features
-
-- **Email Templates**:
-  - `/src/emails/password-changed.tsx` - Password change notification
-  - `/src/emails/account-deleted.tsx` - Account deletion confirmation
-
-- **Security Architecture**:
-  - Type-safe server actions using `zsa` for validation
-  - PBKDF2 password hashing with existing infrastructure
-  - Session management with automatic cleanup
-  - Hard delete with proper cascade behavior
+**Story Builder** (`/dashboard/athlete/story`):
+- **Question System**:
+  - 18 questions across 5 categories
+  - Character validation (100-500)
+  - Example answers for guidance
+- **Features**:
+  - Auto-save with debouncing
+  - Progress tracking
+  - Tab-based navigation
+  - 50% completion required
+- **Rate Limiting**: 30 saves/hour
 
 #### Dashboard Architecture
 ```
 /src/app/dashboard/athlete/
 ├── page.tsx (main dashboard with completion tracking)
-├── actions.ts (server actions for profile approval)
+├── actions.ts (profile approval with rate limiting)
+├── send-for-approval-button.tsx (client component for approval)
 ├── profile/
 │   ├── page.tsx (complete profile management)
-│   ├── actions.ts (password change & account deletion)
+│   ├── actions.ts (security actions with rate limiting)
 │   ├── password-change-form.tsx (password change component)
 │   └── delete-account-dialog.tsx (account deletion component)
-├── media/page.tsx (media upload placeholder)
-├── story/page.tsx (story builder placeholder)
-├── achievements/page.tsx (view achievements from registration)
+├── media/
+│   ├── page.tsx (media gallery with upload)
+│   ├── actions.ts (CRUD operations with rate limiting)
+│   ├── media-upload-container.tsx (upload orchestration)
+│   └── components/
+│       ├── media-upload-zone.tsx (drag-drop interface)
+│       └── media-grid.tsx (gallery with reordering)
+├── story/
+│   ├── page.tsx (story builder interface)
+│   ├── actions.ts (save/delete with rate limiting)
+│   ├── components/
+│   │   ├── story-builder.tsx (main component)
+│   │   ├── story-question-card.tsx (question interface)
+│   │   └── story-progress-bar.tsx (progress tracking)
+│   └── hooks/
+│       └── use-story-autosave.ts (auto-save logic)
+├── achievements/
+│   ├── page.tsx (server component wrapper)
+│   ├── actions.ts (CRUD with rate limiting)
+│   ├── achievements-client.tsx (client interface)
+│   ├── achievement-form.tsx (add/edit form)
+│   └── delete-achievement-dialog.tsx (delete confirmation)
 ├── campaigns/page.tsx (campaign management, requires approval)
 └── supporters/page.tsx (supporter management)
 
@@ -261,14 +353,23 @@ The platform features a comprehensive profile management system with security fe
 └── dashboard-section-card.tsx (reusable section cards)
 
 /src/emails/
-├── password-changed.tsx (password change notification)
-└── account-deleted.tsx (account deletion confirmation)
+├── verify-email.tsx (verification with consent attachments)
+├── password-changed.tsx (security notification)
+├── account-deleted.tsx (deletion confirmation)
+├── magic-link.tsx (passwordless login)
+└── parent-notification.tsx (minor registration)
 
 /src/data-access/
-└── profile-completion.ts (completion tracking logic)
+├── profile-completion.ts (completion calculations)
+├── achievements.ts (CRUD operations)
+├── media.ts (upload/management)
+└── story.ts (question management)
 
 /src/use-cases/
-└── profile-completion.ts (approval workflow business logic)
+├── profile-completion.ts (approval workflow)
+├── users.ts (registration logic)
+├── media.ts (upload validation)
+└── story.ts (save/delete logic)
 ```
 
 ## Important Development Notes
@@ -279,20 +380,41 @@ The platform features a comprehensive profile management system with security fe
 - Use `db:generate` + `db:migrate` for production changes
 - Docker containers required for local PostgreSQL
 
-#### Current Registration Schema
-The enhanced registration system uses these key tables:
+#### Database Schema
 
 **Users table (`ap_user`)** - Extended with athlete-specific fields:
 - `role` (enum: 'athlete', 'fan') - Determines registration flow
-- `date_of_birth`, `phone`, `full_name`, `sport` - Personal information
-- `country` (default: 'Romania'), `city`, `club_affiliation` - Location data
-- `parent_email`, `parent_phone` - Required for minors (<18)
-- `profile_status` (enum: 'incomplete', 'pending_approval', 'approved', 'rejected')
+- `fullName`, `dateOfBirth`, `phone` - Personal information
+- `sport`, `city`, `country`, `clubAffiliation` - Athletic details
+- `parentEmail`, `parentPhone` - Required for minors (<18)
+- `profileStatus` (enum: 'incomplete', 'pending_approval', 'approved', 'rejected')
+- `emailVerified` - Timestamp of email verification
 
-**Athlete Achievements table (`ap_athlete_achievements`)** - New table:
+**Athlete Achievements (`ap_athlete_achievements`)**:
 - Links to user via `userId` with cascade delete
-- Fields: `competition_name`, `year`, `category`, `place`, `additional_info`
+- Fields: `competitionName`, `year`, `category`, `place`, `additionalInfo`
 - Supports 1-10 achievements per athlete
+- Indexes for performance on userId
+
+**Athlete Media (`ap_athlete_media`)**:
+- Stores media metadata and upload status
+- Fields: `type`, `mediaId`, `originalFilename`, `fileSizeBytes`
+- Video fields: `durationSeconds`, `thumbnailId`
+- Dimensions: `width`, `height`
+- Status tracking: `uploadStatus`, `errorMessage`
+- Order management: `orderIndex`
+
+**Athlete Story Answers (`ap_athlete_story_answers`)**:
+- Question-based content storage
+- Fields: `questionId`, `categoryId`, `answer`, `charCount`
+- Unique constraint on (userId, questionId)
+- Indexes for category queries
+
+**Sessions (`ap_session`)**:
+- Session ID (hashed token)
+- User ID reference
+- Expiry timestamp
+- Automatic cleanup of expired sessions
 
 **Email Verification (`ap_verify_email_tokens`)**:
 - 32-character tokens with 7-day expiry
@@ -306,9 +428,15 @@ The enhanced registration system uses these key tables:
 
 ### Server Components & Actions
 - Prefer Server Components for data fetching
-- Use Server Actions for mutations
-- Implement optimistic updates with React Query
+- Use Server Actions for mutations with `authenticatedAction`
 - All actions use `zsa` for type-safe validation
+- **Rate Limiting on All CRUD Operations**:
+  - Security actions: 1-3 attempts/hour
+  - Data modifications: 10-30 operations/hour
+  - File uploads: 5 uploads/minute
+  - Use `rateLimitByKey` from `/src/lib/limiter.ts`
+- Error handling with Romanian translations
+- Optimistic updates where appropriate
 
 ### Testing Strategy
 - Unit tests with Vitest
@@ -347,14 +475,43 @@ The enhanced registration system uses these key tables:
 - Status-based UI rendering based on `profileStatus` field in database
 - Campaign creation disabled until profile status is 'approved'
 
-### Working with Profile Management
-- Profile photo upload integrated with existing Cloudflare R2 infrastructure
-- Password change system uses existing PBKDF2 hashing with automatic session cleanup
-- Account deletion implements hard delete with cascade behavior for data integrity
-- Security features include email notifications using professional templates
-- All profile actions use type-safe server actions with `zsa` validation
-- Profile page maintains consistency with dashboard card-based layout
-- Age calculation and Romanian date formatting handled automatically
+### Working with Dashboard Features
+
+**Profile Management**:
+- Profile photo upload integrated with Cloudflare R2
+- Password change with PBKDF2 hashing and session cleanup
+- Account deletion with cascade behavior
+- Security email notifications
+- Rate limiting on all actions
+
+**Achievement Management**:
+- Full CRUD with min/max validation (2-10 achievements)
+- Visual medal badges for placements
+- Timeline sorting by year and place
+- Form validation with Romanian error messages
+- Rate limiting on all operations
+
+**Media Upload**:
+- Drag-and-drop with progress tracking
+- Video thumbnail generation client-side
+- Reorder functionality with drag handles
+- Cloudflare R2 storage with secure API endpoints
+- Metadata extraction for dimensions and duration
+
+**Story Builder**:
+- 18 questions across 5 categories
+- Auto-save with debouncing
+- Character counting and validation
+- Progress tracking with visual indicators
+- Example answers for guidance
+
+### Security Best Practices
+- All mutations require authentication
+- Rate limiting on all CRUD operations
+- Public vs private error distinction
+- Session invalidation on security actions
+- Hard delete with proper cascade behavior
+- Romanian language for all user-facing messages
 
 ### Environment Variables
 Required variables are defined in `.env.example`. Key services:

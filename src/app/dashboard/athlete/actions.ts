@@ -2,14 +2,21 @@
 
 import { sendProfileForApprovalUseCase } from '@/use-cases/profile-completion'
 import { revalidatePath } from 'next/cache'
-import { redirect } from 'next/navigation'
+import { authenticatedAction } from '@/lib/safe-action'
+import { z } from 'zod'
+import { rateLimitByKey } from '@/lib/limiter'
 
-export async function sendProfileForApprovalAction() {
-  try {
+export const sendProfileForApprovalAction = authenticatedAction
+  .createServerAction()
+  .input(z.void())
+  .handler(async ({ ctx }) => {
+    // Rate limiting - only 3 approval submissions per day
+    await rateLimitByKey({
+      key: `send-profile-approval-${ctx.user.id}`,
+      limit: 3,
+      window: 24 * 60 * 60 * 1000 // 24 hours
+    })
+    
     await sendProfileForApprovalUseCase()
     revalidatePath('/dashboard/athlete')
-  } catch (error) {
-    console.error('Error sending profile for approval:', error)
-    throw new Error('Failed to send profile for approval')
-  }
-}
+  })
