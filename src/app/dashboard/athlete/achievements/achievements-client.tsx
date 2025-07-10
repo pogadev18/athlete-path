@@ -78,27 +78,25 @@ export default function AchievementsClientPage({ achievements }: AchievementsCli
             <h1 className="mb-3">Realizările mele</h1>
             <h3 className="">Gestionează-ți performanțele și realizările sportive</h3>
           </div>
-          {canAddMore && (
-            <Dialog open={isAddDialogOpen} onOpenChange={setIsAddDialogOpen}>
-              <DialogTrigger asChild>
-                <Button>
-                  <Plus className="h-4 w-4 mr-2" />
-                  Adaugă Realizare
-                </Button>
-              </DialogTrigger>
-              <DialogContent className="max-w-2xl">
-                <DialogHeader>
-                  <h3>Adaugă o realizare</h3>
-                  <p>Completează informațiile despre realizarea ta sportivă</p>
-                </DialogHeader>
-                <AchievementForm
-                  onSuccess={() => setIsAddDialogOpen(false)}
-                  onCancel={() => setIsAddDialogOpen(false)}
-                />
-              </DialogContent>
-            </Dialog>
-          )}
         </div>
+
+        {canAddMore && (
+          <Dialog open={isAddDialogOpen} onOpenChange={setIsAddDialogOpen}>
+            <DialogTrigger asChild className="mt-8">
+              <Button>
+                <Plus className="h-4 w-4 mr-2" />
+                Adaugă realizare
+              </Button>
+            </DialogTrigger>
+            <DialogContent className="max-w-2xl">
+              <DialogHeader>
+                <h3>Adaugă o realizare</h3>
+                <p>Completează informațiile despre realizarea ta sportivă</p>
+              </DialogHeader>
+              <AchievementForm onSuccess={() => setIsAddDialogOpen(false)} onCancel={() => setIsAddDialogOpen(false)} />
+            </DialogContent>
+          </Dialog>
+        )}
       </div>
 
       {/* Achievement Count Info */}
