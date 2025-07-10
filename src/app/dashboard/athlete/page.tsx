@@ -96,11 +96,9 @@ export default async function AthleteDashboardPage() {
       {/* Welcome Message for New Athletes */}
       {completionData.overallPercentage === 0 && (
         <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-6 mb-8">
-          <h2 className="text-lg font-semibold mb-2">Bine ai venit!</h2>
-          <p className="text-sm">
-            Contul tău a fost creat cu succes. Pentru a-ți activa profilul complet, te rugăm să:
-          </p>
-          <ol className="list-decimal list-inside mt-3 space-y-2 text-sm">
+          <h2 className="mb-2">Bine ai venit!</h2>
+          <p className="">Contul tău a fost creat cu succes. Pentru a-ți activa profilul complet, te rugăm să:</p>
+          <ol className="list-decimal list-inside mt-3 space-y-2">
             <li>Verifică-ți email-ul și confirmă adresa</li>
             <li>Descarcă și completează formularele de consimțământ din email</li>
             <li>Trimite formularele semnate la contact@athletepath.pro</li>

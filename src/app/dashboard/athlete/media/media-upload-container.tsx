@@ -6,7 +6,7 @@ import { useToast } from '@/components/ui/use-toast'
 import { MediaUploadZone } from './components/media-upload-zone'
 import { MediaGrid } from './components/media-grid'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
+import { Card, CardContent, CardHeader } from '@/components/ui/card'
 import {
   uploadMediaAction,
   deleteMediaAction,
@@ -178,32 +178,32 @@ export function MediaUploadContainer() {
       {/* Overview Card */}
       <Card>
         <CardHeader>
-          <CardTitle>Prezentare generală</CardTitle>
-          <CardDescription>Starea actuală a fișierelor media</CardDescription>
+          <h3>Prezentare generală</h3>
+          <p>Starea actuală a fișierelor media</p>
         </CardHeader>
         <CardContent>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
             <div>
               <p className="text-2xl font-bold text-primaryOrange">{limits.photos.current}</p>
-              <p className="text-sm text-gray-600">Fotografii</p>
+              <p>Fotografii</p>
             </div>
             <div>
               <p className="text-2xl font-bold text-primaryOrange">{limits.videos.current}</p>
-              <p className="text-sm text-gray-600">Video-uri</p>
+              <p>Video-uri</p>
             </div>
             <div>
               <p className="text-2xl font-bold text-green-600">{completedMedia.length}</p>
-              <p className="text-sm text-gray-600">Total completate</p>
+              <p>Total completate</p>
             </div>
             <div>
-              <p className="text-2xl font-bold text-blue-600">
+              <p className="text-2xl font-bold">
                 {(
                   ((limits.photos.current + limits.videos.current) / (limits.photos.max + limits.videos.max)) *
                   100
                 ).toFixed(0)}
                 %
               </p>
-              <p className="text-sm text-gray-600">Utilizate</p>
+              <p>Utilizate</p>
             </div>
           </div>
         </CardContent>
@@ -219,8 +219,8 @@ export function MediaUploadContainer() {
         <TabsContent value="upload" className="space-y-6">
           <Card>
             <CardHeader>
-              <CardTitle>Încărcare fișiere</CardTitle>
-              <CardDescription>Încarcă fotografii și video-uri pentru a-ți prezenta parcursul sportiv</CardDescription>
+              <h3>Încărcare fișiere</h3>
+              <p>Încarcă fotografii și video-uri pentru a-ți prezenta parcursul sportiv</p>
             </CardHeader>
             <CardContent>
               <MediaUploadZone onUpload={handleUpload} limits={limits} isUploading={isPending} />
@@ -230,12 +230,12 @@ export function MediaUploadContainer() {
           {/* Upload Guidelines */}
           <Card>
             <CardHeader>
-              <CardTitle>Ghid de încărcare</CardTitle>
+              <h3>Ghid de încărcare</h3>
             </CardHeader>
             <CardContent className="space-y-4">
               <div>
-                <h4 className="font-medium mb-2">Fotografii</h4>
-                <ul className="text-sm text-gray-600 space-y-1">
+                <p className="font-bold mb-2">Fotografii</p>
+                <ul className="space-y-1">
                   <li>• Maximum 3 fotografii</li>
                   <li>• Formate acceptate: JPG, PNG, WebP</li>
                   <li>• Dimensiune maximă: 10MB per fișier</li>
@@ -244,8 +244,8 @@ export function MediaUploadContainer() {
                 </ul>
               </div>
               <div>
-                <h4 className="font-medium mb-2">Video-uri</h4>
-                <ul className="text-sm text-gray-600 space-y-1">
+                <p className="font-bold mb-2">Video-uri</p>
+                <ul className=" space-y-1">
                   <li>• Maximum 1 video</li>
                   <li>• Formate acceptate: MP4, MOV</li>
                   <li>• Dimensiune maximă: 30MB</li>
@@ -259,12 +259,12 @@ export function MediaUploadContainer() {
         <TabsContent value="gallery" className="space-y-6">
           <Card>
             <CardHeader>
-              <CardTitle>Galeria ta</CardTitle>
-              <CardDescription>
+              <h3>Galeria ta</h3>
+              <p>
                 {hasMedia
-                  ? `Ai ${completedMedia.length} fișier${completedMedia.length !== 1 ? 'e' : ''} în galerie`
-                  : 'Nu ai încărcat încă niciun fișier'}
-              </CardDescription>
+                  ? `Ai ${completedMedia.length} fișier${completedMedia.length !== 1 ? 'e' : ''} în galerie.`
+                  : 'Nu ai încărcat încă niciun fișier.'}
+              </p>
             </CardHeader>
             <CardContent>
               <MediaGrid

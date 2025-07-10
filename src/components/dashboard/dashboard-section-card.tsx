@@ -69,7 +69,7 @@ export function DashboardSectionCard({
             {getStatusBadge()}
           </div>
           <h3 className="mb-2">{title}</h3>
-          <p className="text-sm text-muted-foreground">{description}</p>
+          <p>{description}</p>
           {disabled && (
             <p className="text-sm my-2 bg-primaryOrange text-white rounded-md p-2 text-center">
               Campaniile vor fi active doar după aprobarea profilului.

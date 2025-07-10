@@ -147,7 +147,7 @@ export function MediaUploadZone({ onUpload, limits, isUploading, className }: Me
             try {
               const duration = await getVideoDuration(file)
               metadata.duration = Math.round(duration)
-              
+
               // Extract thumbnail for video
               try {
                 const { blob, width, height } = await extractVideoThumbnail(file, {
@@ -156,9 +156,9 @@ export function MediaUploadZone({ onUpload, limits, isUploading, className }: Me
                   maxHeight: 600,
                   quality: 0.8
                 })
-                
+
                 const thumbnailFile = createThumbnailFile(blob, file.name)
-                
+
                 return {
                   file,
                   mediaType: file.mediaType,
@@ -225,7 +225,7 @@ export function MediaUploadZone({ onUpload, limits, isUploading, className }: Me
       {/* Upload Limits */}
       <Card>
         <CardContent className="p-4">
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid m:grid-cols-2 gap-10 m:gap-4">
             <div>
               <div className="flex items-center justify-between mb-2">
                 <span className="text-sm font-medium">Fotografii</span>

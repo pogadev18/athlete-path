@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { ChevronLeft, Trophy, Plus, Edit2 } from "lucide-react";
+import { Trophy, Plus, Edit2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import {
@@ -13,6 +13,14 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
+import {
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
+  BreadcrumbSeparator
+} from "@/components/ui/breadcrumb";
 import { AchievementForm } from "./achievement-form";
 import { DeleteAchievementDialog } from "./delete-achievement-dialog";
 
@@ -53,14 +61,23 @@ export default function AchievementsClientPage({
   return (
     <div className="container py-10">
       <div className="max-w-4xl mx-auto">
-        {/* Breadcrumb */}
+        {/* Breadcrumb Navigation */}
+        <Breadcrumb className="mb-6">
+          <BreadcrumbList>
+            <BreadcrumbItem>
+              <BreadcrumbLink asChild>
+                <Link href="/dashboard/athlete">Dashboard</Link>
+              </BreadcrumbLink>
+            </BreadcrumbItem>
+            <BreadcrumbSeparator />
+            <BreadcrumbItem>
+              <BreadcrumbPage>Realizările Mele</BreadcrumbPage>
+            </BreadcrumbItem>
+          </BreadcrumbList>
+        </Breadcrumb>
+
+        {/* Page Header */}
         <div className="mb-8">
-          <Link href="/dashboard/athlete">
-            <Button variant="ghost" size="sm" className="mb-4">
-              <ChevronLeft className="h-4 w-4 mr-2" />
-              Înapoi la Dashboard
-            </Button>
-          </Link>
           <div className="flex items-center justify-between">
             <div>
               <h1 className="text-3xl font-bold">Realizările Mele</h1>

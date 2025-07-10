@@ -1,9 +1,16 @@
 import { getCurrentUser } from '@/lib/session'
 import { redirect } from 'next/navigation'
 import Link from 'next/link'
-import { ChevronLeft, Users } from 'lucide-react'
-import { Button } from '@/components/ui/button'
+import { Users } from 'lucide-react'
 import { Card, CardContent } from '@/components/ui/card'
+import {
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
+  BreadcrumbSeparator
+} from '@/components/ui/breadcrumb'
 
 export default async function SupportersPage() {
   const user = await getCurrentUser()
@@ -19,14 +26,23 @@ export default async function SupportersPage() {
   return (
     <div className="container py-10">
       <div className="max-w-4xl mx-auto">
-        {/* Breadcrumb */}
+        {/* Breadcrumb Navigation */}
+        <Breadcrumb className="mb-6">
+          <BreadcrumbList>
+            <BreadcrumbItem>
+              <BreadcrumbLink asChild>
+                <Link href="/dashboard/athlete">Dashboard</Link>
+              </BreadcrumbLink>
+            </BreadcrumbItem>
+            <BreadcrumbSeparator />
+            <BreadcrumbItem>
+              <BreadcrumbPage>Susținătorii Mei</BreadcrumbPage>
+            </BreadcrumbItem>
+          </BreadcrumbList>
+        </Breadcrumb>
+
+        {/* Page Header */}
         <div className="mb-8">
-          <Link href="/dashboard/athlete">
-            <Button variant="ghost" size="sm" className="mb-4">
-              <ChevronLeft className="h-4 w-4 mr-2" />
-              Înapoi la Dashboard
-            </Button>
-          </Link>
           <h1 className="text-3xl font-bold">Susținătorii Mei</h1>
           <p className="text-muted-foreground mt-2">Vezi cine te susține și comunică cu ei</p>
         </div>

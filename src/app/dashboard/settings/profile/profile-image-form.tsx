@@ -14,7 +14,7 @@ import { useServerAction } from 'zsa-react'
 
 const uploadImageSchema = z.object({
   file: z.instanceof(File).refine((file) => file.size < MAX_UPLOAD_IMAGE_SIZE, {
-    message: `Your image must be less than ${MAX_UPLOAD_IMAGE_SIZE_IN_MB}MB.`
+    message: `Imaginea ta trebuie să aibă o dimensiune mai mică de ${MAX_UPLOAD_IMAGE_SIZE_IN_MB}MB.`
   })
 })
 
@@ -31,14 +31,14 @@ export function ProfileImageForm() {
     onError: ({ err }) => {
       toast({
         title: 'Error',
-        description: err.message || 'Failed to update profile image.',
+        description: err.message || 'Ceva nu a funcționat. Încearcă din nou.',
         variant: 'destructive'
       })
     },
     onSuccess: () => {
       toast({
-        title: 'Image Updated',
-        description: "You've successfully updated your profile image."
+        title: 'Imagine încărcată',
+        description: 'Imaginea ta a fost încărcată cu succes!'
       })
       formRef.current?.reset()
     }
@@ -58,7 +58,7 @@ export function ProfileImageForm() {
           name="file"
           render={({ field: { value, onChange, ...fieldProps } }) => (
             <FormItem>
-              <FormLabel>Image</FormLabel>
+              <FormLabel>Imagine</FormLabel>
               <FormControl>
                 <Input
                   {...fieldProps}
@@ -74,7 +74,7 @@ export function ProfileImageForm() {
             </FormItem>
           )}
         />
-        <LoaderButton isLoading={isPending}>Upload</LoaderButton>
+        <LoaderButton isLoading={isPending}>Încarcă</LoaderButton>
       </form>
     </Form>
   )

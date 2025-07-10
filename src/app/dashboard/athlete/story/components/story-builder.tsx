@@ -87,10 +87,8 @@ export function StoryBuilder({ initialAnswers, completionStats }: StoryBuilderPr
       <div className="bg-white rounded-lg border p-6">
         <div className="flex items-center justify-between mb-4">
           <div>
-            <h2 className="text-xl font-semibold">Progresul general</h2>
-            <p className="text-sm text-muted-foreground">
-              Minimum {MINIMUM_QUESTIONS_FOR_COMPLETION} întrebări completate pentru aprobare
-            </p>
+            <h3 className="mb-2">Progresul general</h3>
+            <p>Minimum {MINIMUM_QUESTIONS_FOR_COMPLETION} întrebări completate pentru aprobare</p>
           </div>
           <div className="flex items-center gap-2">
             {isCompleted ? (
@@ -117,32 +115,27 @@ export function StoryBuilder({ initialAnswers, completionStats }: StoryBuilderPr
       {/* Completion Alert */}
       {isCompleted && (
         <Alert className="border-green-200 bg-green-50">
-          <Target className="h-4 w-4 text-green-600" />
-          <AlertDescription className="text-green-800">
+          <p className="">
             <strong>Felicitări!</strong> Ai completat minimum {MINIMUM_QUESTIONS_FOR_COMPLETION} întrebări. Poți
-            continua să adaugi mai multe răspunsuri pentru o poveste mai bogată.
-          </AlertDescription>
+            continua să adaugi mai multe răspunsuri pentru o poveste mai bogată. Chiar îți recomandăm să faci asta.
+          </p>
         </Alert>
       )}
 
       {/* Category Tabs */}
       <Tabs value={selectedCategory} onValueChange={setSelectedCategory}>
-        <TabsList className="grid w-full grid-cols-5 mb-6">
+        <TabsList className="flex w-full max-w-[1000px] overflow-x-auto overflow-y-auto h-auto px-10 mb-6">
           {STORY_CATEGORIES.map((category) => {
             const stats = getCategoryStats(category.id)
+
             return (
-              <TabsTrigger
-                key={category.id}
-                value={category.id}
-                className="flex flex-col items-center gap-1 h-auto py-3 px-2"
-              >
-                <div className="flex items-center gap-1">
-                  <span className="text-lg">{category.icon}</span>
-                  <span className="text-xs font-medium hidden s:inline">{category.title}</span>
+              <TabsTrigger key={category.id} value={category.id}>
+                <div className="text-sm">
+                  <span className="text-sm hidden s:inline">{category.title}</span>
                 </div>
-                <span className="text-xs text-muted-foreground">
-                  {stats.answered}/{stats.total}
-                </span>
+                <div className="text-sm">
+                  ({stats.answered}/{stats.total})
+                </div>
               </TabsTrigger>
             )
           })}

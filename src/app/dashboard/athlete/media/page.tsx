@@ -1,9 +1,15 @@
 import { getCurrentUser } from '@/lib/session'
 import { redirect } from 'next/navigation'
 import Link from 'next/link'
-import { ChevronLeft } from 'lucide-react'
-import { Button } from '@/components/ui/button'
 import { MediaUploadContainer } from './media-upload-container'
+import {
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
+  BreadcrumbSeparator
+} from '@/components/ui/breadcrumb'
 
 export default async function MediaPage() {
   const user = await getCurrentUser()
@@ -17,25 +23,30 @@ export default async function MediaPage() {
   }
 
   return (
-    <div className="container py-10">
-      <div className="max-w-4xl mx-auto">
-        {/* Breadcrumb */}
-        <div className="mb-8">
-          <Link href="/dashboard/athlete">
-            <Button variant="ghost" size="sm" className="mb-4">
-              <ChevronLeft className="h-4 w-4 mr-2" />
-              Înapoi la Dashboard
-            </Button>
-          </Link>
-          <h1 className="text-3xl font-bold">Media</h1>
-          <p className="text-muted-foreground mt-2">
-            Încarcă fotografii și video pentru a-ți prezenta parcursul sportiv
-          </p>
-        </div>
+    <div className="container py-10 m:max-w-[1000px] m-auto">
+      {/* Breadcrumb Navigation */}
+      <Breadcrumb className="mb-6">
+        <BreadcrumbList>
+          <BreadcrumbItem>
+            <BreadcrumbLink asChild>
+              <Link href="/dashboard/athlete">Dashboard</Link>
+            </BreadcrumbLink>
+          </BreadcrumbItem>
+          <BreadcrumbSeparator />
+          <BreadcrumbItem>
+            <BreadcrumbPage>Media</BreadcrumbPage>
+          </BreadcrumbItem>
+        </BreadcrumbList>
+      </Breadcrumb>
 
-        {/* Media Upload and Management */}
-        <MediaUploadContainer />
+      {/* Page Header */}
+      <div className="mb-8">
+        <h1 className="mb-3">Media</h1>
+        <h3>Încarcă fotografii și video pentru a-ți prezenta parcursul sportiv</h3>
       </div>
+
+      {/* Media Upload and Management */}
+      <MediaUploadContainer />
     </div>
   )
 }
