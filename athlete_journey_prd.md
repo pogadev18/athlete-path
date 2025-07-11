@@ -883,30 +883,26 @@ CREATE TABLE athlete_supporters (
 
 **User Stories**:
 - As an admin, I can review pending athlete profiles
-- As an admin, I can verify achievements and identity
 - As an admin, I can approve, reject, or request more information
-- As an admin, I can schedule and conduct verification calls
+- As an admin, I can schedule and conduct verification calls (just manually for now)
 
 **Technical Requirements**:
 1. **Review Queue**
    - Filterable list of pending profiles
-   - Priority indicators
-   - Bulk actions
    - Search and sort
 
 2. **Review Interface**
    - Full profile preview
    - Checklist validation
-   - Achievement verification tools
    - Note-taking system
    - Decision workflow
 
 3. **Verification Process**
-   - Call scheduling system
-   - Video call integration
-   - Checklist for calls
-   - Documentation upload
-   - Decision recording
+   - See athlete / parent email and phone number and be able to manually call them
+   - Video call integration (later down the road)
+   - Checklist for calls (later down the road)
+   - Documentation upload (later down the road)
+   - Decision recording (later down the road)
 
 **Admin Tools**:
 - Dashboard with queue stats

@@ -92,7 +92,8 @@ export const users = pgTable('ap_user', {
   clubAffiliation: text('club_affiliation'),
   parentEmail: text('parent_email'),
   parentPhone: text('parent_phone'),
-  profileStatus: profileStatusEnum('profile_status').default('incomplete')
+  profileStatus: profileStatusEnum('profile_status').default('incomplete'),
+  isAdmin: boolean('is_admin').default(false)
 })
 
 /**
