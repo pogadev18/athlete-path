@@ -10,31 +10,22 @@ export default function ProgressBar({ currentStep, totalSteps }: ProgressBarProp
 
   return (
     <div className="w-full">
-      <div className="flex items-center justify-between mb-4">
+      <div className="flex items-center justify-center gap-8 mb-4">
         {Array.from({ length: totalSteps }, (_, i) => i + 1).map((step) => (
-          <div key={step} className="flex items-center">
-            <div
-              className={`
-                w-10 h-10 rounded-full flex items-center justify-center font-semibold
-                ${
-                  step < currentStep
-                    ? 'bg-primary text-primary-foreground'
-                    : step === currentStep
-                      ? 'bg-primary text-primary-foreground animate-pulse'
-                      : 'bg-muted text-muted-foreground'
-                }
-              `}
-            >
-              {step < currentStep ? <Check className="w-5 h-5" /> : step}
-            </div>
-            {step < totalSteps && (
-              <div
-                className={`
-                  h-1 w-full mx-2
-                  ${step < currentStep ? 'bg-primary' : 'bg-muted'}
-                `}
-              />
-            )}
+          <div
+            key={step}
+            className={`
+              w-[50px] h-[50px] rounded-full flex items-center justify-center font-semibold
+              ${
+                step < currentStep
+                  ? 'bg-primaryOrange text-white'
+                  : step === currentStep
+                    ? 'bg-primaryOrange text-white animate-pulse'
+                    : 'bg-muted text-muted-foreground'
+              }
+            `}
+          >
+            {step < currentStep ? <Check className="w-5 h-5" /> : step}
           </div>
         ))}
       </div>
@@ -44,9 +35,9 @@ export default function ProgressBar({ currentStep, totalSteps }: ProgressBarProp
       </div>
 
       <div className="text-center mt-2">
-        <span className="text-sm text-muted-foreground">
+        <p className="text-muted-foreground">
           Pas {currentStep} din {totalSteps} - {Math.round(progress)}% completat
-        </span>
+        </p>
       </div>
     </div>
   )

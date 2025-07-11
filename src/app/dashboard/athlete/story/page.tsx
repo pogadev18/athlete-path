@@ -1,13 +1,13 @@
 import { getCurrentUser } from '@/lib/session'
 import { redirect } from 'next/navigation'
 import { getStoryAnswersByUserId, getStoryCompletionStats } from '@/data-access/story'
-import { 
-  Breadcrumb, 
-  BreadcrumbItem, 
-  BreadcrumbLink, 
-  BreadcrumbList, 
-  BreadcrumbPage, 
-  BreadcrumbSeparator 
+import {
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
+  BreadcrumbSeparator
 } from '@/components/ui/breadcrumb'
 import { Button } from '@/components/ui/button'
 import { ArrowLeft } from 'lucide-react'
@@ -32,47 +32,30 @@ export default async function StoryPage() {
   ])
 
   return (
-    <div className="container py-6">
-      <div className="max-w-4xl mx-auto">
-        {/* Breadcrumb Navigation */}
-        <Breadcrumb className="mb-6">
-          <BreadcrumbList>
-            <BreadcrumbItem>
-              <BreadcrumbLink asChild>
-                <Link href="/dashboard/athlete">Dashboard</Link>
-              </BreadcrumbLink>
-            </BreadcrumbItem>
-            <BreadcrumbSeparator />
-            <BreadcrumbItem>
-              <BreadcrumbPage>Povestea Mea</BreadcrumbPage>
-            </BreadcrumbItem>
-          </BreadcrumbList>
-        </Breadcrumb>
+    <div className="container py-10 m:max-w-[1000px] m-auto">
+      {/* Breadcrumb Navigation */}
+      <Breadcrumb className="mb-6">
+        <BreadcrumbList>
+          <BreadcrumbItem>
+            <BreadcrumbLink asChild>
+              <Link href="/dashboard/athlete">Dashboard</Link>
+            </BreadcrumbLink>
+          </BreadcrumbItem>
+          <BreadcrumbSeparator />
+          <BreadcrumbItem>
+            <BreadcrumbPage>Povestea Mea</BreadcrumbPage>
+          </BreadcrumbItem>
+        </BreadcrumbList>
+      </Breadcrumb>
 
-        {/* Back Button */}
-        <div className="mb-6">
-          <Button variant="ghost" asChild>
-            <Link href="/dashboard/athlete">
-              <ArrowLeft className="h-4 w-4 mr-2" />
-              Înapoi la Dashboard
-            </Link>
-          </Button>
-        </div>
-
-        {/* Page Header */}
-        <div className="mb-8">
-          <h1 className="text-3xl font-bold mb-2">Povestea ta</h1>
-          <p className="text-muted-foreground">
-            Construiește-ți narațiunea sportivă și conectează-te cu susținătorii prin răspunsuri autentice
-          </p>
-        </div>
-
-        {/* Story Builder Component */}
-        <StoryBuilder 
-          initialAnswers={existingAnswers} 
-          completionStats={completionStats} 
-        />
+      {/* Page Header */}
+      <div className="mb-8">
+        <h1 className="mb-3">Povestea ta</h1>
+        <h3>Construiește-ți narațiunea sportivă și conectează-te cu susținătorii prin răspunsuri autentice</h3>
       </div>
+
+      {/* Story Builder Component */}
+      <StoryBuilder initialAnswers={existingAnswers} completionStats={completionStats} />
     </div>
   )
 }

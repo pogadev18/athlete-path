@@ -87,10 +87,8 @@ export function StoryBuilder({ initialAnswers, completionStats }: StoryBuilderPr
       <div className="bg-white rounded-lg border p-6">
         <div className="flex items-center justify-between mb-4">
           <div>
-            <h2 className="text-xl font-semibold">Progresul general</h2>
-            <p className="text-sm text-muted-foreground">
-              Minimum {MINIMUM_QUESTIONS_FOR_COMPLETION} întrebări completate pentru aprobare
-            </p>
+            <h3 className="mb-2">Progresul general</h3>
+            <p>Minimum {MINIMUM_QUESTIONS_FOR_COMPLETION} întrebări completate pentru aprobare</p>
           </div>
           <div className="flex items-center gap-2">
             {isCompleted ? (
@@ -117,42 +115,82 @@ export function StoryBuilder({ initialAnswers, completionStats }: StoryBuilderPr
       {/* Completion Alert */}
       {isCompleted && (
         <Alert className="border-green-200 bg-green-50">
-          <Target className="h-4 w-4 text-green-600" />
-          <AlertDescription className="text-green-800">
+          <p className="">
             <strong>Felicitări!</strong> Ai completat minimum {MINIMUM_QUESTIONS_FOR_COMPLETION} întrebări. Poți
-            continua să adaugi mai multe răspunsuri pentru o poveste mai bogată.
-          </AlertDescription>
+            continua să adaugi mai multe răspunsuri pentru o poveste mai bogată. Chiar îți recomandăm să faci asta.
+          </p>
         </Alert>
       )}
 
       {/* Category Tabs */}
       <Tabs value={selectedCategory} onValueChange={setSelectedCategory}>
-        <TabsList className="grid w-full grid-cols-5 mb-6">
-          {STORY_CATEGORIES.map((category) => {
-            const stats = getCategoryStats(category.id)
-            return (
-              <TabsTrigger
-                key={category.id}
-                value={category.id}
-                className="flex flex-col items-center gap-1 h-auto py-3 px-2"
-              >
-                <div className="flex items-center gap-1">
-                  <span className="text-lg">{category.icon}</span>
-                  <span className="text-xs font-medium hidden s:inline">{category.title}</span>
-                </div>
-                <span className="text-xs text-muted-foreground">
-                  {stats.answered}/{stats.total}
-                </span>
-              </TabsTrigger>
-            )
-          })}
-        </TabsList>
+        <div className="mb-6">
+          {/* Desktop: Horizontal scrolling tabs */}
+          <div className="hidden l:block">
+            <TabsList className="inline-flex w-auto min-w-full bg-transparent border-b border-gray-200 rounded-none p-0 h-auto overflow-x-auto">
+              {STORY_CATEGORIES.map((category) => {
+                const stats = getCategoryStats(category.id)
+                const isActive = selectedCategory === category.id
+
+                return (
+                  <TabsTrigger
+                    key={category.id}
+                    value={category.id}
+                    className={`
+                      relative px-4 py-3 text-sm font-medium whitespace-nowrap bg-transparent 
+                      border-b-2 border-transparent transition-colors duration-200
+                      data-[state=active]:border-primaryOrange data-[state=active]:text-primaryOrange
+                      hover:text-gray-700 text-gray-500 rounded-none
+                      data-[state=active]:bg-transparent hover:bg-transparent
+                      flex items-center gap-2
+                    `}
+                  >
+                    <span>{category.title}</span>
+                    <span className="text-xs text-gray-400">
+                      ({stats.answered}/{stats.total})
+                    </span>
+                  </TabsTrigger>
+                )
+              })}
+            </TabsList>
+          </div>
+
+          {/* Mobile: Vertical tabs */}
+          <div className="block l:hidden space-y-2">
+            {STORY_CATEGORIES.map((category) => {
+              const stats = getCategoryStats(category.id)
+              const isActive = selectedCategory === category.id
+
+              return (
+                <button
+                  key={category.id}
+                  onClick={() => setSelectedCategory(category.id)}
+                  className={`
+                    w-full text-left px-4 py-3 rounded-lg border transition-colors duration-200
+                    ${
+                      isActive
+                        ? 'bg-primary/5 border-primaryOrange text-primaryOrange'
+                        : 'bg-white border-gray-200 text-gray-700 hover:bg-gray-50'
+                    }
+                  `}
+                >
+                  <div className="flex items-center justify-between">
+                    <span className="font-medium">{category.title}</span>
+                    <span className="text-xs text-gray-400">
+                      ({stats.answered}/{stats.total})
+                    </span>
+                  </div>
+                </button>
+              )
+            })}
+          </div>
+        </div>
 
         {STORY_CATEGORIES.map((category) => (
           <TabsContent key={category.id} value={category.id} className="space-y-6">
             <div className="mb-6">
-              <h3 className="text-lg font-semibold mb-1">{category.title}</h3>
-              <p className="text-sm text-muted-foreground mb-4">{category.description}</p>
+              <h3 className="font-semibold mb-1">{category.title}</h3>
+              <p className="mb-4">{category.description}</p>
 
               <div className="flex items-center gap-2">
                 <Progress value={getCategoryStats(category.id).percentage} className="flex-1" />

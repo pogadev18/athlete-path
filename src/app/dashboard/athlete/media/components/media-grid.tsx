@@ -107,7 +107,7 @@ function MediaItem({
                   src={mediaUrl}
                   alt={item.originalFilename || 'Media'}
                   fill
-                  className="object-cover transition-transform group-hover:scale-105"
+                  className="object-cover"
                   onError={() => setImageError(true)}
                 />
               ) : (
@@ -125,7 +125,7 @@ function MediaItem({
                       src={`/api/thumbnail/${item.thumbnailId}.jpg`}
                       alt={item.originalFilename || 'Video thumbnail'}
                       fill
-                      className="object-cover transition-transform group-hover:scale-105"
+                      className="object-cover"
                       onError={() => setImageError(true)}
                     />
                   ) : (
@@ -162,7 +162,7 @@ function MediaItem({
           )}
 
           {/* Overlay */}
-          <div className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+          <div className="absolute inset-0 bg-black/50 opacity-100 m:opacity-0 m:group-hover:opacity-100 transition-opacity flex items-center justify-center">
             <div className="flex space-x-2">
               {item.type === 'video' && (
                 <Button variant="secondary" size="sm" onClick={() => onView(item)} disabled={isLoading}>
@@ -204,7 +204,7 @@ function MediaItem({
 
           {/* Drag Handle */}
           <div
-            className="absolute top-2 left-2 opacity-0 group-hover:opacity-100 transition-opacity"
+            className="absolute top-2 left-2 opacity-100 transition-opacity"
             {...dragAttributes}
             {...dragListeners}
           >

@@ -73,29 +73,29 @@ export function DeleteAccountDialog() {
         <Form {...form}>
           <form onSubmit={form.handleSubmit(onSubmit)}>
             <DialogHeader>
-              <DialogTitle className="flex items-center gap-2 text-red-600">
+              <h3 className="flex items-center gap-2 text-red-600">
                 <AlertTriangle className="h-5 w-5" />
                 Șterge permanent contul
-              </DialogTitle>
-              <DialogDescription>
+              </h3>
+              <p>
                 Această acțiune este ireversibilă. Toate datele tale vor fi șterse definitiv și nu vor putea fi
                 recuperate.
-              </DialogDescription>
+              </p>
             </DialogHeader>
 
             <div className="space-y-4 py-4">
               <Alert className="border-red-200 bg-red-50">
                 <AlertTriangle className="h-4 w-4 text-red-600" />
-                <AlertDescription className="text-red-800">
-                  <strong>Ce se va întâmpla când îți ștergi contul:</strong>
-                  <ul className="list-disc list-inside mt-2 space-y-1 text-sm">
+                <div>
+                  <p>Ce se va întâmpla când îți ștergi contul:</p>
+                  <ul className="list-disc list-inside mt-2 space-y-1">
                     <li>Profilul tău va fi șters definitiv și imediat</li>
                     <li>Toate campaniile tale vor fi închise permanent</li>
                     <li>Toate datele personale vor fi eliminate din sistem</li>
                     <li>Contul nu va mai putea fi accesat niciodată</li>
                     <li>Va trebui să creezi un cont complet nou pentru a folosi din nou platforma</li>
                   </ul>
-                </AlertDescription>
+                </div>
               </Alert>
 
               <FormField

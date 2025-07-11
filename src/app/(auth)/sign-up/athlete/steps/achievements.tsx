@@ -77,13 +77,14 @@ export default function AchievementsStep({ data, updateData, onNext, onBack }: A
       <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
         <div className="space-y-4">
           <div>
-            <h3 className="text-lg font-semibold flex items-center gap-2">
+            <h3 className="flex items-center gap-2">
               <Trophy className="h-5 w-5" />
               Realizări Sportive
             </h3>
-            <p className="text-sm text-muted-foreground mt-1">
-              Adaugă cel puțin o realizare sportivă. Poți adăuga maximum 10 realizări.
+            <p className="my-1">
+              Adaugă cel puțin o realizare sportivă. Pe restul le poți adăuga oricând după procesul de înregistrare.
             </p>
+            <p>Poți adăuga maximum 10 realizări.</p>
           </div>
 
           <div className="space-y-4">

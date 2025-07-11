@@ -1,8 +1,14 @@
 import { getCurrentUser } from '@/lib/session'
 import { redirect } from 'next/navigation'
 import Link from 'next/link'
-import { ChevronLeft } from 'lucide-react'
-import { Button } from '@/components/ui/button'
+import {
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
+  BreadcrumbSeparator
+} from '@/components/ui/breadcrumb'
 
 export default async function CampaignsPage() {
   const user = await getCurrentUser()
@@ -20,14 +26,23 @@ export default async function CampaignsPage() {
   return (
     <div className="container py-10">
       <div className="max-w-4xl mx-auto">
-        {/* Breadcrumb */}
+        {/* Breadcrumb Navigation */}
+        <Breadcrumb className="mb-6">
+          <BreadcrumbList>
+            <BreadcrumbItem>
+              <BreadcrumbLink asChild>
+                <Link href="/dashboard/athlete">Dashboard</Link>
+              </BreadcrumbLink>
+            </BreadcrumbItem>
+            <BreadcrumbSeparator />
+            <BreadcrumbItem>
+              <BreadcrumbPage>Campaniile Mele</BreadcrumbPage>
+            </BreadcrumbItem>
+          </BreadcrumbList>
+        </Breadcrumb>
+
+        {/* Page Header */}
         <div className="mb-8">
-          <Link href="/dashboard/athlete">
-            <Button variant="ghost" size="sm" className="mb-4">
-              <ChevronLeft className="h-4 w-4 mr-2" />
-              Înapoi la Dashboard
-            </Button>
-          </Link>
           <h1 className="text-3xl font-bold">Campaniile Mele</h1>
           <p className="text-muted-foreground mt-2">Creează și gestionează campanii de strângere de fonduri</p>
         </div>

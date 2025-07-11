@@ -122,7 +122,9 @@ export default function SignInPage() {
         </div>
 
         <Button className="w-full" variant={'secondary'}>
-          <Link href="/sign-up">Crează cont în 20 de secunde</Link>
+          <Link href="/sign-up" className="w-full">
+            Creează cont
+          </Link>
         </Button>
       </div>
     </div>
