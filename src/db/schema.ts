@@ -360,3 +360,29 @@ export const athleteStoryAnswers = pgTable(
 
 export type AthleteStoryAnswer = typeof athleteStoryAnswers.$inferSelect
 export type NewAthleteStoryAnswer = typeof athleteStoryAnswers.$inferInsert
+
+/**
+ * Table for storing admin profile review actions and rejection reasons
+ */
+export const profileReviewActions = pgTable(
+  'ap_profile_review_actions',
+  {
+    id: serial('id').primaryKey(),
+    userId: serial('userId')
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    action: text('action').notNull(), // 'approved' or 'rejected'
+    reason: text('reason'), // rejection reason, null for approvals
+    reviewedBy: serial('reviewed_by')
+      .notNull()
+      .references(() => users.id),
+    createdAt: timestamp('created_at').notNull().defaultNow()
+  },
+  (table) => ({
+    userIdIdx: index('profile_review_actions_user_id_idx').on(table.userId),
+    reviewedByIdx: index('profile_review_actions_reviewed_by_idx').on(table.reviewedBy)
+  })
+)
+
+export type ProfileReviewAction = typeof profileReviewActions.$inferSelect
+export type NewProfileReviewAction = typeof profileReviewActions.$inferInsert

@@ -3,6 +3,8 @@ import { env } from '@/env'
 import { assertAdmin } from '@/lib/admin'
 import AdminLayout from './admin-internal/layout'
 import AdminOverview from './admin-internal/overview'
+import ProfilesList from './admin-internal/profiles/profiles-list'
+import ProfileReview from './admin-internal/profiles/profile-review'
 
 export default async function DynamicAdminPage({ params }: { params: { slug: string[] } }) {
   console.log('params', params.slug[0])
@@ -22,6 +24,34 @@ export default async function DynamicAdminPage({ params }: { params: { slug: str
     return (
       <AdminLayout>
         <AdminOverview />
+      </AdminLayout>
+    )
+  }
+
+  // Handle profiles routes
+  if (adminPath === 'profiles') {
+    return (
+      <AdminLayout>
+        <ProfilesList status="pending_approval" />
+      </AdminLayout>
+    )
+  }
+
+  if (adminPath === 'profiles/all') {
+    return (
+      <AdminLayout>
+        <ProfilesList status="all" />
+      </AdminLayout>
+    )
+  }
+
+  // Handle profile review route: profiles/review/[userId]
+  const profileReviewMatch = adminPath.match(/^profiles\/review\/(\d+)$/)
+  if (profileReviewMatch) {
+    const userId = parseInt(profileReviewMatch[1])
+    return (
+      <AdminLayout>
+        <ProfileReview userId={userId} />
       </AdminLayout>
     )
   }

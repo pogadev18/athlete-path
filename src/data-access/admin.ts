@@ -1,6 +1,6 @@
 import { database } from '@/db'
-import { users, athleteAchievements, athleteMedia, athleteStoryAnswers } from '@/db/schema'
-import { eq, desc, count } from 'drizzle-orm'
+import { users, athleteAchievements, athleteMedia, athleteStoryAnswers, profileReviewActions } from '@/db/schema'
+import { eq, desc, count, and, or, ilike } from 'drizzle-orm'
 
 export async function getPendingProfiles() {
   return await database.query.users.findMany({
@@ -12,6 +12,44 @@ export async function getPendingProfiles() {
 export async function getAllProfiles() {
   return await database.query.users.findMany({
     where: eq(users.role, 'athlete'),
+    orderBy: desc(users.id)
+  })
+}
+
+export async function getProfilesByStatus(status: string) {
+  if (status === 'all') {
+    return await database.query.users.findMany({
+      where: eq(users.role, 'athlete'),
+      orderBy: desc(users.id)
+    })
+  }
+  
+  return await database.query.users.findMany({
+    where: and(
+      eq(users.role, 'athlete'),
+      eq(users.profileStatus, status as any)
+    ),
+    orderBy: desc(users.id)
+  })
+}
+
+export async function searchProfiles(searchTerm: string, status?: string) {
+  const conditions = [
+    eq(users.role, 'athlete'),
+    or(
+      ilike(users.fullName, `%${searchTerm}%`),
+      ilike(users.email, `%${searchTerm}%`),
+      ilike(users.sport, `%${searchTerm}%`),
+      ilike(users.city, `%${searchTerm}%`)
+    )
+  ]
+
+  if (status && status !== 'all') {
+    conditions.push(eq(users.profileStatus, status as any))
+  }
+
+  return await database.query.users.findMany({
+    where: and(...conditions),
     orderBy: desc(users.id)
   })
 }
@@ -59,6 +97,22 @@ export async function updateUserProfileStatus(
     .update(users)
     .set({ profileStatus: status })
     .where(eq(users.id, userId))
+}
+
+export async function logProfileReviewAction(
+  userId: number,
+  action: 'approved' | 'rejected',
+  reviewedBy: number,
+  reason?: string
+) {
+  return await database
+    .insert(profileReviewActions)
+    .values({
+      userId,
+      action,
+      reviewedBy,
+      reason
+    })
 }
 
 export async function getAdminStats() {

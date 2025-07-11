@@ -1,0 +1,324 @@
+import { getProfileWithDetails } from '@/data-access/admin'
+import { notFound } from 'next/navigation'
+import { format } from 'date-fns'
+import { ro } from 'date-fns/locale'
+import Link from 'next/link'
+import { env } from '@/env'
+import Image from 'next/image'
+
+import ProfileApprovalActions from './profile-approval-actions'
+
+interface ProfileReviewProps {
+  userId: number
+}
+
+export default async function ProfileReview({ userId }: ProfileReviewProps) {
+  const profileData = await getProfileWithDetails(userId)
+
+  if (!profileData) {
+    notFound()
+  }
+
+  const { user, achievements, media, storyAnswers } = profileData
+
+  console.log('story answers', storyAnswers)
+
+  const getStatusBadge = (profileStatus: string | null) => {
+    switch (profileStatus) {
+      case 'pending_approval':
+        return (
+          <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-yellow-100 text-yellow-800">
+            În așteptare
+          </span>
+        )
+      case 'approved':
+        return (
+          <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">
+            Aprobat
+          </span>
+        )
+      case 'rejected':
+        return (
+          <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-red-100 text-red-800">
+            Respins
+          </span>
+        )
+      case 'incomplete':
+        return (
+          <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-gray-100 text-gray-800">
+            Incomplet
+          </span>
+        )
+      default:
+        return (
+          <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-gray-100 text-gray-800">
+            Necunoscut
+          </span>
+        )
+    }
+  }
+
+  const isMinor = user.dateOfBirth && new Date().getFullYear() - new Date(user.dateOfBirth).getFullYear() < 18
+
+  // Helper function to get media URL with proper extension
+  const getMediaUrl = (item: any) => {
+    // Use the API route which handles authentication and proper user-specific paths
+    const extension = item.originalFilename?.split('.').pop()?.toLowerCase() || 'jpg'
+    return `/api/media/${item.mediaId}.${extension}`
+  }
+
+  // Helper function to get thumbnail URL for videos
+  const getThumbnailUrl = (item: any) => {
+    if (item.type === 'video' && item.thumbnailId) {
+      return `/api/thumbnail/${item.thumbnailId}.jpg`
+    }
+    return null
+  }
+
+  return (
+    <div className="s:px-4 2s:px-6 l:px-8">
+      {/* Header Section */}
+      <div className="2s:flex 2s:items-start 2s:justify-between">
+        <div className="min-w-0 flex-1">
+          <h2 className="font-bold text-gray-900 truncate">Revizuire profil: {user.fullName}</h2>
+          <div className="mt-2 flex flex-col 2s:flex-row 2s:items-center 2s:space-x-6">
+            <div className="flex items-center  text-gray-500">
+              <svg className="mr-1.5 h-4 w-4 flex-shrink-0 text-gray-400" viewBox="0 0 20 20" fill="currentColor">
+                <path
+                  fillRule="evenodd"
+                  d="M6 2a1 1 0 00-1 1v1H4a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2h-1V3a1 1 0 10-2 0v1H7V3a1 1 0 00-1-1zm0 5a1 1 0 000 2h8a1 1 0 100-2H6z"
+                  clipRule="evenodd"
+                />
+              </svg>
+              ID: {user.id}
+            </div>
+            <div className="mt-2 2s:mt-0 flex items-center">{getStatusBadge(user.profileStatus)}</div>
+          </div>
+        </div>
+        <div className="mt-4 2s:mt-0 2s:ml-4 flex-shrink-0">
+          <Link
+            href={`/dashboard/${env.ADMIN_SECRET_PATH}/profiles`}
+            className="inline-flex items-center px-4 py-2 border border-gray-300 rounded-md shadow-sm  font-medium text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 transition-colors duration-200"
+          >
+            ← Înapoi la listă
+          </Link>
+        </div>
+      </div>
+
+      {/* Action Buttons */}
+      <div className="mt-8 bg-white rounded-lg shadow-sm border border-gray-200">
+        <div className="p-6">
+          <h3 className="text-lg font-medium text-gray-900 mb-4">Acțiuni</h3>
+          <ProfileApprovalActions userId={user.id} currentStatus={user.profileStatus} />
+        </div>
+      </div>
+
+      {/* Main Content Grid */}
+      <div className="mt-8 grid grid-cols-1 gap-6 2s:grid-cols-2 l:grid-cols-3">
+        {/* Personal Information */}
+        <div className="bg-white rounded-lg shadow-sm border border-gray-200">
+          <div className="p-6">
+            <h3 className="text-lg font-medium text-gray-900 mb-4">Informații personale</h3>
+            <div className="space-y-4">
+              <div className="flex flex-col 2s:flex-row 2s:justify-between">
+                <span className=" font-medium text-gray-500">Nume complet</span>
+                <span className=" text-gray-900 2s:text-right">{user.fullName}</span>
+              </div>
+              <div className="flex flex-col 2s:flex-row 2s:justify-between">
+                <span className=" font-medium text-gray-500">Email</span>
+                <span className=" text-gray-900 2s:text-right truncate">{user.email}</span>
+              </div>
+              <div className="flex flex-col 2s:flex-row 2s:justify-between">
+                <span className=" font-medium text-gray-500">Telefon</span>
+                <span className=" text-gray-900 2s:text-right">{user.phone || 'Nespecificat'}</span>
+              </div>
+              <div className="flex flex-col 2s:flex-row 2s:justify-between">
+                <span className=" font-medium text-gray-500">Data nașterii</span>
+                <span className=" text-gray-900 2s:text-right">
+                  {user.dateOfBirth
+                    ? format(new Date(user.dateOfBirth), 'dd MMMM yyyy', { locale: ro })
+                    : 'Nespecificat'}
+                </span>
+              </div>
+              <div className="flex flex-col 2s:flex-row 2s:justify-between">
+                <span className=" font-medium text-gray-500">Sport</span>
+                <span className=" text-gray-900 2s:text-right">{user.sport || 'Nespecificat'}</span>
+              </div>
+              <div className="flex flex-col 2s:flex-row 2s:justify-between">
+                <span className=" font-medium text-gray-500">Oraș</span>
+                <span className=" text-gray-900 2s:text-right">{user.city || 'Nespecificat'}</span>
+              </div>
+              <div className="flex flex-col 2s:flex-row 2s:justify-between">
+                <span className=" font-medium text-gray-500">Club</span>
+                <span className=" text-gray-900 2s:text-right">{user.clubAffiliation || 'Nespecificat'}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Parent Contact (if minor) */}
+        {isMinor && (
+          <div className="bg-white rounded-lg shadow-sm border border-gray-200">
+            <div className="p-6">
+              <h3 className="text-lg font-medium text-gray-900 mb-4">Contact părinte/tutor</h3>
+              <div className="space-y-4">
+                <div className="flex flex-col 2s:flex-row 2s:justify-between">
+                  <span className=" font-medium text-gray-500">Email părinte</span>
+                  <span className=" text-gray-900 2s:text-right truncate">{user.parentEmail || 'Nespecificat'}</span>
+                </div>
+                <div className="flex flex-col 2s:flex-row 2s:justify-between">
+                  <span className=" font-medium text-gray-500">Telefon părinte</span>
+                  <span className=" text-gray-900 2s:text-right">{user.parentPhone || 'Nespecificat'}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* Achievements */}
+        <div className="bg-white rounded-lg shadow-sm border border-gray-200 2s:col-span-2 l:col-span-3">
+          <div className="p-6">
+            <h3 className="text-lg font-medium text-gray-900 mb-4">Realizări sportive</h3>
+            {achievements.length > 0 ? (
+              <div className="grid gap-4 s:grid-cols-1 2s:grid-cols-2 l:grid-cols-3">
+                {achievements.map((achievement) => (
+                  <div
+                    key={achievement.id}
+                    className="border border-gray-200 rounded-lg p-4 hover:shadow-sm transition-shadow"
+                  >
+                    <div className="flex items-center justify-between mb-3">
+                      <h4 className=" font-medium text-gray-900 truncate">{achievement.competitionName}</h4>
+                      <span className=" text-gray-500 font-medium">{achievement.year}</span>
+                    </div>
+                    <div className="space-y-2">
+                      <div className="flex justify-between">
+                        <span className=" text-gray-500">Categorie:</span>
+                        <span className=" text-gray-900">{achievement.category || 'Nespecificat'}</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className=" text-gray-500">Loc:</span>
+                        <span className=" text-gray-900 font-medium">{achievement.place || 'Nespecificat'}</span>
+                      </div>
+                      {achievement.additionalInfo && (
+                        <div className="pt-2 border-t border-gray-100">
+                          <p className=" text-gray-500 mb-1">Detalii:</p>
+                          <p className=" text-gray-900">{achievement.additionalInfo}</p>
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <div className="text-center py-8">
+                <p className=" text-gray-500">Nu au fost adăugate realizări sportive.</p>
+              </div>
+            )}
+          </div>
+        </div>
+
+        {/* Media Gallery */}
+        <div className="bg-white rounded-lg shadow-sm border border-gray-200 2s:col-span-2 l:col-span-3">
+          <div className="p-6">
+            <h3 className="text-lg font-medium text-gray-900 mb-4">Media</h3>
+            {media.length > 0 ? (
+              <div className="grid gap-4 s:grid-cols-2 2s:grid-cols-3 l:grid-cols-4 xl:grid-cols-5">
+                {media.map((item) => (
+                  <div key={item.id} className="group relative">
+                    <div className="aspect-square w-full overflow-hidden rounded-lg bg-gray-100 hover:shadow-md transition-shadow">
+                      {item.type === 'photo' ? (
+                        <Image
+                          src={getMediaUrl(item)}
+                          alt="Media"
+                          fill
+                          className="object-cover group-hover:opacity-75 transition-opacity"
+                        />
+                      ) : (
+                        <div className="flex items-center justify-center h-full bg-gray-50 relative">
+                          <video controls className="w-full h-full" src={getMediaUrl(item)}>
+                            Browser-ul tău nu suportă redarea video.
+                          </video>
+                          {item.thumbnailId ? (
+                            <Image src={getThumbnailUrl(item)!} alt="Video thumbnail" fill className="object-cover" />
+                          ) : (
+                            <svg
+                              className="h-10 w-10 text-gray-400"
+                              fill="none"
+                              viewBox="0 0 24 24"
+                              stroke="currentColor"
+                            >
+                              <path
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                                strokeWidth={2}
+                                d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"
+                              />
+                            </svg>
+                          )}
+                        </div>
+                      )}
+                    </div>
+                    <div className="mt-2">
+                      <p className=" font-medium text-gray-900 truncate">
+                        {item.type === 'photo' ? 'Fotografie' : 'Video'}
+                      </p>
+                      <p className=" text-gray-500 truncate">{item.originalFilename}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <div className="text-center py-8">
+                <svg className="mx-auto h-12 w-12 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"
+                  />
+                </svg>
+                <p className="mt-2  text-gray-500">Nu au fost încărcate fișiere media.</p>
+              </div>
+            )}
+          </div>
+        </div>
+
+        {/* Story Answers */}
+        <div className="bg-white rounded-lg shadow-sm border border-gray-200 2s:col-span-2 l:col-span-3">
+          <div className="p-6">
+            <h3 className="text-lg font-medium text-gray-900 mb-4">Răspunsuri la întrebări</h3>
+            {storyAnswers.length > 0 ? (
+              <div className="grid gap-4 s:grid-cols-1 2s:grid-cols-2 l:grid-cols-3">
+                {storyAnswers.map((answer) => (
+                  <div
+                    key={answer.id}
+                    className="border border-gray-200 rounded-lg p-4 hover:shadow-sm transition-shadow"
+                  >
+                    <h4 className=" font-medium text-gray-900 mb-2">Întrebarea {answer.questionId}</h4>
+                    <p className=" text-gray-700 mb-3">{answer.answer}</p>
+                    <div className="flex items-center justify-between text-xs text-gray-500">
+                      <span>{answer.charCount} caractere</span>
+                      <span>{format(new Date(answer.lastUpdated), 'dd MMM yyyy HH:mm', { locale: ro })}</span>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <div className="text-center py-8">
+                <svg className="mx-auto h-12 w-12 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"
+                  />
+                </svg>
+                <p className="mt-2  text-gray-500">Nu au fost completate răspunsuri la întrebări.</p>
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+    </div>
+  )
+}

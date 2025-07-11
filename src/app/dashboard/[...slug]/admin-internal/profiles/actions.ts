@@ -1,15 +1,40 @@
 'use server'
 
 import { adminAction } from '@/lib/safe-action'
-import { updateUserProfileStatus } from '@/data-access/admin'
+import { updateUserProfileStatus, logProfileReviewAction } from '@/data-access/admin'
+import { getUser } from '@/data-access/users'
+import { sendEmail } from '@/lib/send-email'
+import { ProfileApproved } from '@/emails/profile-approved'
+import { ProfileRejected } from '@/emails/profile-rejected'
 import { z } from 'zod'
 import { revalidatePath } from 'next/cache'
 
 export const approveProfileAction = adminAction
   .createServerAction()
   .input(z.object({ userId: z.number() }))
-  .handler(async ({ input }) => {
+  .handler(async ({ input, ctx }) => {
+    // Get the user details
+    const user = await getUser(input.userId)
+    if (!user) {
+      throw new Error('User not found')
+    }
+
+    // Update profile status
     await updateUserProfileStatus(input.userId, 'approved')
+    
+    // Log the review action
+    await logProfileReviewAction(input.userId, 'approved', ctx.user.id)
+    
+    // Send approval email
+    try {
+      await sendEmail({
+        email: user.email!,
+        subject: 'Profilul tău a fost aprobat pe AthletePath!',
+        body: ProfileApproved({ athleteName: user.fullName || 'Sportiv' })
+      })
+    } catch (error) {
+      console.error('Failed to send approval email:', error)
+    }
     
     // Revalidate the admin paths
     revalidatePath('/dashboard')
@@ -23,11 +48,29 @@ export const rejectProfileAction = adminAction
     userId: z.number(),
     reason: z.string().min(10, 'Reason must be at least 10 characters')
   }))
-  .handler(async ({ input }) => {
+  .handler(async ({ input, ctx }) => {
+    // Get the user details
+    const user = await getUser(input.userId)
+    if (!user) {
+      throw new Error('User not found')
+    }
+
+    // Update profile status
     await updateUserProfileStatus(input.userId, 'rejected')
     
-    // Store rejection reason (we could add this to the database later)
-    // For now, just update the status
+    // Log the review action with reason
+    await logProfileReviewAction(input.userId, 'rejected', ctx.user.id, input.reason)
+    
+    // Send rejection email
+    try {
+      await sendEmail({
+        email: user.email!,
+        subject: 'Profilul tău necesită ajustări pe AthletePath',
+        body: ProfileRejected({ athleteName: user.fullName || 'Sportiv', reason: input.reason })
+      })
+    } catch (error) {
+      console.error('Failed to send rejection email:', error)
+    }
     
     // Revalidate the admin paths
     revalidatePath('/dashboard')
