@@ -14,8 +14,6 @@ export default async function AthletesPage() {
   // Fetch approved athletes from database
   const athletes = await getApprovedAthletesWithBasicInfo()
 
-  console.log('athletes', athletes)
-
   return (
     <div className="container py-10 m:max-w-[1000px] m-auto">
       <section className="mb-12">
