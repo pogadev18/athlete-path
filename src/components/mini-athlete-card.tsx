@@ -6,11 +6,24 @@ import { cn } from '@/lib/utils'
 import Link from 'next/link'
 import { Star } from 'lucide-react'
 
-import type { Athlete } from '@/util/campaign/campaign-utils'
-
 type AthleteCardProps = {
   className?: string
-} & Athlete
+  id: string
+  name: string
+  sport?: string
+  city?: string
+  profileImageId?: string | null
+  profileImageExtension?: string
+  buttonText?: string
+  // Legacy fields from campaign data
+  age?: number
+  type?: string
+  specialty?: string | null
+  dream?: string
+  imageSrc?: string
+  imageAlt?: string
+  campaigns?: any[]
+}
 
 export const MiniAthleteCard: FC<AthleteCardProps> = ({
   className,
@@ -19,11 +32,14 @@ export const MiniAthleteCard: FC<AthleteCardProps> = ({
   age,
   type,
   sport,
+  city,
+  profileImageId,
+  profileImageExtension = 'jpg',
   specialty = null,
   dream,
   imageSrc,
   imageAlt,
-  buttonText,
+  buttonText = 'Vezi detalii',
   campaigns
 }) => {
   const isBrandAmbassador = type === 'brand-ambassador'
@@ -39,13 +55,27 @@ export const MiniAthleteCard: FC<AthleteCardProps> = ({
     >
       {/* Image Container - Full width with aspect ratio */}
       <div className="relative w-full aspect-square">
-        <Image
-          src={imageSrc}
-          alt={imageAlt || `${name} photo`}
-          fill
-          className="object-cover"
-          sizes="(max-width: 640px) 100vw, (max-width: 768px) 50vw, (max-width: 1024px) 33vw, 25vw"
-        />
+        {profileImageId ? (
+          <Image
+            src={`/api/media/${profileImageId}.${profileImageExtension}`}
+            alt={`${name} photo`}
+            fill
+            className="object-cover"
+            sizes="(max-width: 640px) 100vw, (max-width: 768px) 50vw, (max-width: 1024px) 33vw, 25vw"
+          />
+        ) : imageSrc ? (
+          <Image
+            src={imageSrc}
+            alt={imageAlt || `${name} photo`}
+            fill
+            className="object-cover"
+            sizes="(max-width: 640px) 100vw, (max-width: 768px) 50vw, (max-width: 1024px) 33vw, 25vw"
+          />
+        ) : (
+          <div className="w-full h-full bg-gray-200 flex items-center justify-center">
+            <span className="text-gray-400 text-4xl font-bold">{name.charAt(0).toUpperCase()}</span>
+          </div>
+        )}
         {hasUrgentCampaign && (
           <div className="absolute bottom-2 right-2 left-2 text-center font-bold bg-red-500 text-white px-2 py-1 rounded">
             Prioritar - nevoie de mănuși noi
@@ -67,13 +97,16 @@ export const MiniAthleteCard: FC<AthleteCardProps> = ({
             </p>
           )}
           <p>
-            {age && `${age} ani`} • {sport}
+            {age && `${age} ani`}
+            {age && sport && ' • '}
+            {sport}
             {specialty && ` • ${specialty}`}
+            {!age && city && `${city}`}
           </p>
         </div>
 
         {/* Dream Quote - Limited height with ellipsis */}
-        <p className="text-sm mb-4 line-clamp-3 flex-grow">"{dream}"</p>
+        {dream && <p className="text-sm mb-4 line-clamp-3 flex-grow">"{dream}"</p>}
 
         {/* Button */}
         <Button

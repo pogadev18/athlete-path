@@ -33,6 +33,8 @@ export async function GET(request: NextRequest, { params }: { params: { mediaId:
       key: getMediaPath(user.id, media.type, media.mediaId, extension)
     })
 
+    console.log('media url!!', mediaUrl)
+
     // Redirect to the signed URL
     return streamImageFromUrl(mediaUrl)
   } catch (error) {
