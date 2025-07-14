@@ -50,6 +50,20 @@
       "when": 1751974895603,
       "tag": "0006_marvelous_machine_man",
       "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "6",
+      "when": 1752217403991,
+      "tag": "0007_warm_runaways",
+      "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "6",
+      "when": 1752219769398,
+      "tag": "0008_friendly_secret_warriors",
+      "breakpoints": true
     }
   ]
 }

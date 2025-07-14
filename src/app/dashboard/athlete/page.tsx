@@ -108,12 +108,14 @@ export default async function AthleteDashboardPage() {
       )}
 
       {/* Information Note */}
-      <div className="my-8 p-4 bg-blue-50 border border-blue-200 rounded-lg">
-        <p>
-          <strong>Notă:</strong> Profilul tău va fi vizibil public doar după ce va fi aprobat de echipa noastră. Acest
-          proces durează de obicei 1-2 zile lucrătoare după primirea documentelor de consimțământ.
-        </p>
-      </div>
+      {!isApproved && (
+        <div className="my-8 p-4 bg-blue-50 border border-blue-200 rounded-lg">
+          <p>
+            <strong>Notă:</strong> Profilul tău va fi vizibil public doar după ce va fi aprobat de echipa noastră. Acest
+            proces durează de obicei 1-2 zile lucrătoare după primirea documentelor de consimțământ.
+          </p>
+        </div>
+      )}
 
       {/* Dashboard Sections Grid */}
       <div className="grid m:grid-cols-2 l:grid-cols-3 gap-6">

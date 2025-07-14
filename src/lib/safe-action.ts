@@ -1,6 +1,7 @@
 import { env } from '@/env'
 import { rateLimitByKey } from '@/lib/limiter'
 import { assertAuthenticated } from '@/lib/session'
+import { assertAdmin } from '@/lib/admin'
 import { PublicError } from '@/use-cases/errors'
 import { createServerActionProcedure } from 'zsa'
 
@@ -51,4 +52,21 @@ export const unauthenticatedAction = createServerActionProcedure()
       limit: 10,
       window: 10000
     })
+  })
+
+// this can be used for actions that require admin authentication
+export const adminAction = createServerActionProcedure()
+  .experimental_shapeError(shapeErrors)
+  .handler(async () => {
+    const user = await assertAdmin()
+
+    console.log('user!', user)
+
+    await rateLimitByKey({
+      key: `${user.id}-admin`,
+      limit: 30,
+      window: 60000 // 1 minute
+    })
+
+    return { user }
   })

@@ -57,7 +57,7 @@ export function DashboardSectionCard({
       className={cn(
         'block transition-all',
         !disabled && 'hover:scale-[1.02] hover:shadow-lg cursor-pointer',
-        disabled && 'cursor-not-allowed'
+        disabled && 'cursor-not-allowed opacity-70'
       )}
     >
       <Card className="h-full rounded-md">

@@ -19,7 +19,8 @@ export const env = createEnv({
     CLOUDFLARE_ACCESS_KEY_ID: z.string().min(1),
     CLOUDFLARE_SECRET_ACCESS_KEY: z.string().min(1),
     CLOUDFLARE_BUCKET_NAME: z.string().min(1),
-    RESEND_AUDIENCE_ID: z.string().min(1)
+    RESEND_AUDIENCE_ID: z.string().min(1),
+    ADMIN_SECRET_PATH: z.string().min(1)
   },
   client: {
     NEXT_PUBLIC_STRIPE_KEY: z.string().min(1),
@@ -57,6 +58,7 @@ export const env = createEnv({
     CLOUDFLARE_SECRET_ACCESS_KEY: process.env.CLOUDFLARE_SECRET_ACCESS_KEY,
     CLOUDFLARE_BUCKET_NAME: process.env.CLOUDFLARE_BUCKET_NAME,
     RESEND_AUDIENCE_ID: process.env.RESEND_AUDIENCE_ID,
+    ADMIN_SECRET_PATH: process.env.ADMIN_SECRET_PATH,
     NEXT_PUBLIC_POSTHOG_KEY: process.env.NEXT_PUBLIC_POSTHOG_KEY,
     NEXT_PUBLIC_POSTHOG_HOST: process.env.NEXT_PUBLIC_POSTHOG_HOST,
     NEXT_PUBLIC_POSTHOG_TEST_MODE: process.env.NEXT_PUBLIC_POSTHOG_TEST_MODE,
