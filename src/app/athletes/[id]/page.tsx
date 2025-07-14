@@ -16,7 +16,7 @@ import { AthleteAchievements } from './components/athlete-achievements'
 
 export async function generateMetadata({ params }: { params: { id: string } }): Promise<Metadata> {
   const athleteId = parseInt(params.id, 10)
-  
+
   if (isNaN(athleteId)) {
     return {
       title: 'Atlet inexistent'
@@ -39,7 +39,7 @@ export async function generateMetadata({ params }: { params: { id: string } }): 
 
 export default async function AthletePage(props: { params: { id: string } }) {
   const athleteId = parseInt(props.params.id, 10)
-  
+
   if (isNaN(athleteId)) {
     redirect('/athletes')
   }
@@ -51,7 +51,7 @@ export default async function AthletePage(props: { params: { id: string } }) {
   }
 
   // Get first photo for display if available
-  const profilePhoto = athlete.media.find(m => m.type === 'photo')
+  const profilePhoto = athlete.media.find((m) => m.type === 'photo')
 
   return (
     <div className="container py-10 m:max-w-[1000px] m-auto">
@@ -69,10 +69,10 @@ export default async function AthletePage(props: { params: { id: string } }) {
       <div className="bg-white rounded-md shadow-md overflow-hidden mb-8">
         <div className="flex flex-col gap-5 m:gap-0 m:flex-row">
           {/* Image Container - Fixed height on mobile, responsive on larger screens */}
-          <div className="relative w-full m:w-2/5 h-80 m:h-auto">
+          <div className="relative w-full m:w-2/5 h-80 m:h-[400px]">
             {profilePhoto ? (
               <Image
-                src={`/api/media/${profilePhoto.mediaId}.${profilePhoto.originalFilename?.split('.').pop()?.toLowerCase() || 'jpg'}`}
+                src={`https://assets.athletepath.pro/users/${athlete.id}/media/photos/${profilePhoto.mediaId}.${profilePhoto.originalFilename?.split('.').pop()?.toLowerCase() || 'jpg'}`}
                 alt={`${athlete.fullName} photo`}
                 fill
                 className="object-cover"
@@ -103,7 +103,9 @@ export default async function AthletePage(props: { params: { id: string } }) {
                 <span className="bg-primaryOrange px-3 py-1 rounded-full text-sm text-white">{athlete.city}</span>
               )}
               {athlete.clubAffiliation && (
-                <span className="bg-primaryOrange px-3 py-1 rounded-full text-sm text-white">Club: {athlete.clubAffiliation}</span>
+                <span className="bg-primaryOrange px-3 py-1 rounded-full text-sm text-white">
+                  Club: {athlete.clubAffiliation}
+                </span>
               )}
             </div>
 
@@ -127,7 +129,7 @@ export default async function AthletePage(props: { params: { id: string } }) {
           <AthleteAchievements achievements={athlete.achievements} />
         </AchievementsTab>
         <MediaTab>
-          <AthleteMediaGallery media={athlete.media} />
+          <AthleteMediaGallery media={athlete.media} athleteId={athlete.id} />
         </MediaTab>
       </GeneralInfoTabs>
     </div>

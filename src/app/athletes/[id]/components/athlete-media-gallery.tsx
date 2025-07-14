@@ -5,19 +5,21 @@ import type { AthleteMedia } from '@/db/schema'
 
 interface AthleteMediaGalleryProps {
   media: AthleteMedia[]
+  athleteId: number
   className?: string
 }
 
-export function AthleteMediaGallery({ media, className }: AthleteMediaGalleryProps) {
-  // Helper function to get media URL (same pattern as dashboard)
+export function AthleteMediaGallery({ media, athleteId, className }: AthleteMediaGalleryProps) {
+  // Helper function to get media URL using direct asset access
   const getMediaUrl = (item: AthleteMedia) => {
     const extension = item.originalFilename?.split('.').pop()?.toLowerCase() || 'jpg'
-    return `/api/media/${item.mediaId}.${extension}`
+    const folder = item.type === 'photo' ? 'photos' : 'videos'
+    return `https://assets.athletepath.pro/users/${athleteId}/media/${folder}/${item.mediaId}.${extension}`
   }
 
   const getThumbnailUrl = (item: AthleteMedia) => {
     if (item.type === 'video' && item.thumbnailId) {
-      return `/api/thumbnail/${item.thumbnailId}.jpg`
+      return `https://assets.athletepath.pro/users/${athleteId}/media/photos/${item.thumbnailId}.jpg`
     }
     return null
   }
@@ -31,9 +33,8 @@ export function AthleteMediaGallery({ media, className }: AthleteMediaGalleryPro
       alt: item.originalFilename || `Media ${item.mediaId}`,
       thumbnail: getThumbnailUrl(item) || undefined,
       title: item.originalFilename || undefined,
-      description: item.type === 'video' && item.durationSeconds 
-        ? `Durată: ${Math.round(item.durationSeconds)}s`
-        : undefined
+      description:
+        item.type === 'video' && item.durationSeconds ? `Durată: ${Math.round(item.durationSeconds)}s` : undefined
     }
   })
 
@@ -53,8 +54,8 @@ export function AthleteMediaGallery({ media, className }: AthleteMediaGalleryPro
           {mediaItems.length} fișier{mediaItems.length !== 1 ? 'e' : ''} disponibil{mediaItems.length !== 1 ? 'e' : ''}
         </p>
       </div>
-      
-      <MediaGallery 
+
+      <MediaGallery
         items={mediaItems}
         columns={{ sm: 1, md: 2, lg: 3 }}
         gap="gap-4"

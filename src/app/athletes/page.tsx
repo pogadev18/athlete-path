@@ -37,6 +37,7 @@ export default async function AthletesPage() {
                 city={athlete.city || ''}
                 profileImageId={athlete.profileImageId}
                 profileImageExtension={athlete.profileImageExtension}
+                userId={athlete.userId}
                 buttonText="Vezi detalii"
               />
             ))}

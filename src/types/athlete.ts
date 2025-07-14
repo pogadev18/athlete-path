@@ -26,6 +26,7 @@ export interface AthleteBasicInfo {
   city: string | null
   profileImageId: string | null
   profileImageExtension?: string
+  userId?: number
 }
 
 export interface AthleteListItem extends AthleteBasicInfo {

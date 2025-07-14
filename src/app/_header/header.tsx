@@ -56,6 +56,9 @@ async function ProfileAvatar({ userId }: { userId: number }) {
 async function HeaderActions() {
   const user = await getCurrentUser()
   const isSignedIn = !!user
+  console.log('user', user)
+
+  const userRole = user?.role
 
   return (
     <>
@@ -77,8 +80,8 @@ async function HeaderActions() {
             </DropdownMenuTrigger>
             <DropdownMenuContent className="space-y-2">
               <DropdownMenuItem asChild>
-                <Link href="/dashboard/settings" className="flex gap-2 items-center cursor-pointer">
-                  <Settings2Icon className="w-4 h-4" /> Setări
+                <Link href={`/dashboard/${userRole}`} className="flex gap-2 items-center cursor-pointer">
+                  <Settings2Icon className="w-4 h-4" /> Dashboard
                 </Link>
               </DropdownMenuItem>
               <SignOutItem />

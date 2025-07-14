@@ -126,7 +126,8 @@ export async function getApprovedAthletesWithBasicInfo() {
         sport: athlete.sport,
         city: athlete.city,
         profileImageId: profileImage?.mediaId || null,
-        profileImageExtension: profileImage?.originalFilename?.split('.').pop()?.toLowerCase() || 'jpg'
+        profileImageExtension: profileImage?.originalFilename?.split('.').pop()?.toLowerCase() || 'jpg',
+        userId: athlete.id // Add userId for direct asset access
       }
     })
   )

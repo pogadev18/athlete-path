@@ -14,6 +14,7 @@ type AthleteCardProps = {
   city?: string
   profileImageId?: string | null
   profileImageExtension?: string
+  userId?: number
   buttonText?: string
   // Legacy fields from campaign data
   age?: number
@@ -35,6 +36,7 @@ export const MiniAthleteCard: FC<AthleteCardProps> = ({
   city,
   profileImageId,
   profileImageExtension = 'jpg',
+  userId,
   specialty = null,
   dream,
   imageSrc,
@@ -55,9 +57,9 @@ export const MiniAthleteCard: FC<AthleteCardProps> = ({
     >
       {/* Image Container - Full width with aspect ratio */}
       <div className="relative w-full aspect-square">
-        {profileImageId ? (
+        {profileImageId && userId ? (
           <Image
-            src={`/api/media/${profileImageId}.${profileImageExtension}`}
+            src={`https://assets.athletepath.pro/users/${userId}/media/photos/${profileImageId}.${profileImageExtension}`}
             alt={`${name} photo`}
             fill
             className="object-cover"
