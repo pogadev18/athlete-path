@@ -23,6 +23,8 @@ export async function getProfileCompletionUseCase() {
 export async function sendProfileForApprovalUseCase() {
   const user = await assertAuthenticated()
 
+  console.log('user!!', user)
+
   if (user.role !== 'athlete') {
     throw new Error('Only athletes can send profiles for approval')
   }
@@ -35,7 +37,7 @@ export async function sendProfileForApprovalUseCase() {
   }
 
   // Check current status
-  if (user.profileStatus !== 'incomplete') {
+  if (user.profileStatus !== 'incomplete' && user.profileStatus !== 'rejected') {
     throw new Error(`Profile is already ${user.profileStatus}`)
   }
 

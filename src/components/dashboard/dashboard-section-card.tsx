@@ -14,6 +14,7 @@ interface DashboardSectionCardProps {
     value?: string | number
   }
   disabled?: boolean
+  mandatory?: boolean
 }
 
 export function DashboardSectionCard({
@@ -22,7 +23,8 @@ export function DashboardSectionCard({
   href,
   icon: Icon,
   status,
-  disabled = false
+  disabled = false,
+  mandatory = false
 }: DashboardSectionCardProps) {
   const getStatusBadge = () => {
     switch (status.type) {
@@ -66,7 +68,14 @@ export function DashboardSectionCard({
             <div className="p-2 bg-primaryOrange/10 rounded-lg">
               <Icon className="h-6 w-6 text-primaryOrange" />
             </div>
-            {getStatusBadge()}
+            <div className="flex flex-col items-end gap-1">
+              {mandatory && (
+                <Badge variant="outline" className="text-xs bg-orange-50  border-primaryOrange mb-2">
+                  Obligatoriu
+                </Badge>
+              )}
+              {getStatusBadge()}
+            </div>
           </div>
           <h3 className="mb-2">{title}</h3>
           <p>{description}</p>

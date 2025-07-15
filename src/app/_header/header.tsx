@@ -56,7 +56,6 @@ async function ProfileAvatar({ userId }: { userId: number }) {
 async function HeaderActions() {
   const user = await getCurrentUser()
   const isSignedIn = !!user
-  console.log('user', user)
 
   const userRole = user?.role
 

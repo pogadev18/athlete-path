@@ -60,8 +60,6 @@ export const adminAction = createServerActionProcedure()
   .handler(async () => {
     const user = await assertAdmin()
 
-    console.log('user!', user)
-
     await rateLimitByKey({
       key: `${user.id}-admin`,
       limit: 30,

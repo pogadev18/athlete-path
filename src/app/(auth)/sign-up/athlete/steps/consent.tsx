@@ -124,10 +124,6 @@ export default function ConsentStep({ data, updateData, onBack }: ConsentStepPro
                   <Info className="h-4 w-4 shrink-0" />
                   <span>Formular de consimțământ pentru prelucrarea datelor personale</span>
                 </li>
-                <li className="flex items-center gap-2">
-                  <Info className="h-4 w-4 shrink-0" />
-                  <span>Acord de utilizare a imaginii în scop de promovare</span>
-                </li>
                 {isMinor && (
                   <li className="flex items-center gap-2">
                     <Info className="h-4 w-4 mt-0.5 shrink-0" />

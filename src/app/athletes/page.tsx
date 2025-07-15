@@ -31,13 +31,7 @@ export default async function AthletesPage() {
             {athletes.map((athlete) => (
               <MiniAthleteCard
                 key={athlete.id}
-                id={athlete.id.toString()}
-                name={athlete.fullName || 'Atlet'}
-                sport={athlete.sport || 'Sport'}
-                city={athlete.city || ''}
-                profileImageId={athlete.profileImageId}
-                profileImageExtension={athlete.profileImageExtension}
-                userId={athlete.userId}
+                athleteId={athlete.id}
                 buttonText="Vezi detalii"
               />
             ))}

@@ -20,6 +20,8 @@ export default async function AthleteDashboardPage() {
 
   const completionData = await getProfileCompletionUseCase()
 
+  console.log('completion data', completionData)
+
   const getProfileStatus = () => {
     if (completionData.profilePhoto.completed) return { type: 'complete' as const }
     return { type: 'incomplete' as const }
@@ -39,13 +41,19 @@ export default async function AthleteDashboardPage() {
     if (completionData.achievements.completed) return { type: 'complete' as const }
     return {
       type: completionData.achievements.count > 0 ? ('in-progress' as const) : ('incomplete' as const),
-      value: `${completionData.achievements.count} realizări`
+      value:
+        completionData.achievements.count === 1
+          ? `${completionData.achievements.count} realizare`
+          : `${completionData.achievements.count} realizări`
     }
   }
 
-  const showApprovalButton = completionData.profileStatus === 'incomplete' && completionData.overallPercentage > 0
   const isPendingApproval = completionData.profileStatus === 'pending_approval'
   const isApproved = completionData.profileStatus === 'approved'
+  const isRejected = completionData.profileStatus === 'rejected'
+  const isIncomplete = completionData.profileStatus === 'incomplete'
+
+  const showApprovalButton = isIncomplete || (isRejected && completionData.overallPercentage > 0)
 
   return (
     <div className="container py-10 m:max-w-[1000px] m-auto">
@@ -57,11 +65,21 @@ export default async function AthleteDashboardPage() {
 
       {/* Profile Status Alert */}
       {isPendingApproval && (
-        <Alert className="mb-6 border-yellow-200 bg-yellow-50">
+        <Alert className="mb-6 border-primaryOrange bg-orange-50">
           <AlertCircle className="h-4 w-4 text-yellow-600" />
-          <AlertDescription className="text-yellow-800">
+          <AlertDescription>
             <strong>Profil în curs de verificare:</strong> Profilul tău a fost trimis pentru aprobare. Vei primi un
             email când verificarea este completă (1-2 zile lucrătoare).
+          </AlertDescription>
+        </Alert>
+      )}
+
+      {isRejected && (
+        <Alert className="mb-6 border-primaryOrange bg-orange-50">
+          <AlertCircle className="h-4 w-4 text-yellow-600" />
+          <AlertDescription>
+            <strong>Profilul neaprobat:</strong> Profilul tău nu a fost aprobat. Te rugăm să verifici adresa de e-mail
+            pentru mai multe detalii și să urmezi pașii indicați pentru a remedia situația.
           </AlertDescription>
         </Alert>
       )}
@@ -86,7 +104,7 @@ export default async function AthleteDashboardPage() {
             {showApprovalButton && <SendForApprovalButton isDisabled={!completionData.isReadyForApproval} />}
           </div>
           {!completionData.isReadyForApproval && (
-            <p className="text-sm text-muted-foreground mt-4">
+            <p className="mt-4 text-sm font-bold">
               Completează toate secțiunile obligatorii pentru a putea trimite profilul spre aprobare.
             </p>
           )}
@@ -95,14 +113,16 @@ export default async function AthleteDashboardPage() {
 
       {/* Welcome Message for New Athletes */}
       {completionData.overallPercentage === 0 && (
-        <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-6 mb-8">
+        <div className="bg-orange-50 border border-primaryOrange rounded-lg p-6 mb-8">
           <h2 className="mb-2">Bine ai venit!</h2>
-          <p className="">Contul tău a fost creat cu succes. Pentru a-ți activa profilul complet, te rugăm să:</p>
+          <h3>Contul tău a fost creat cu succes. Pentru a-ți activa profilul complet, te rugăm să:</h3>
           <ol className="list-decimal list-inside mt-3 space-y-2">
-            <li>Verifică-ți email-ul și confirmă adresa</li>
-            <li>Descarcă și completează formularele de consimțământ din email</li>
-            <li>Trimite formularele semnate la contact@athletepath.pro</li>
-            <li>Completează-ți profilul cu informații suplimentare</li>
+            <li>Verifici email-ul și confirmi adresa de email</li>
+            <li>Descarci și completezi formularele de consimțământ din email</li>
+            <li>
+              Trimiți formularele semnate la <span className="font-bold">contact@athletepath.pro</span>
+            </li>
+            <li>Îți completezi profilul cu informații suplimentare</li>
           </ol>
         </div>
       )}
@@ -125,6 +145,7 @@ export default async function AthleteDashboardPage() {
           href="/dashboard/athlete/profile"
           icon={User}
           status={getProfileStatus()}
+          mandatory={true}
         />
 
         <DashboardSectionCard
@@ -133,6 +154,7 @@ export default async function AthleteDashboardPage() {
           href="/dashboard/athlete/media"
           icon={ImageIcon}
           status={getMediaStatus()}
+          mandatory={true}
         />
 
         <DashboardSectionCard
@@ -141,6 +163,7 @@ export default async function AthleteDashboardPage() {
           href="/dashboard/athlete/story"
           icon={FileText}
           status={getStoryStatus()}
+          mandatory={true}
         />
 
         <DashboardSectionCard
@@ -149,6 +172,7 @@ export default async function AthleteDashboardPage() {
           href="/dashboard/athlete/achievements"
           icon={Trophy}
           status={getAchievementsStatus()}
+          mandatory={true}
         />
 
         <DashboardSectionCard
