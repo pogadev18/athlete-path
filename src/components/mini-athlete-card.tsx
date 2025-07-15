@@ -5,30 +5,40 @@ import { Button } from './ui/button'
 import { cn } from '@/lib/utils'
 import Link from 'next/link'
 import { Star } from 'lucide-react'
-
-import type { Athlete } from '@/util/campaign/campaign-utils'
+import { getAthleteById } from '@/data-access/athletes'
 
 type AthleteCardProps = {
   className?: string
-} & Athlete
+  athleteId: number
+  buttonText?: string
+  // Legacy campaign fields for backward compatibility
+  type?: string
+  campaigns?: any[]
+}
 
-export const MiniAthleteCard: FC<AthleteCardProps> = ({
+export const MiniAthleteCard: FC<AthleteCardProps> = async ({
   className,
-  name,
-  id,
-  age,
+  athleteId,
   type,
-  sport,
-  specialty = null,
-  dream,
-  imageSrc,
-  imageAlt,
-  buttonText,
+  buttonText = 'Vezi detalii',
   campaigns
 }) => {
-  const isBrandAmbassador = type === 'brand-ambassador'
+  const athlete = await getAthleteById(athleteId)
 
+  if (!athlete) {
+    return null
+  }
+
+  const isBrandAmbassador = type === 'brand-ambassador'
   const hasUrgentCampaign = campaigns?.some((campaign) => campaign.isUrgent && campaign.isRunning)
+  
+  // Get first photo for display if available
+  const profilePhoto = athlete.media.find((m) => m.type === 'photo')
+  
+  // Calculate age from dateOfBirth
+  const age = athlete.dateOfBirth ? 
+    new Date().getFullYear() - new Date(athlete.dateOfBirth).getFullYear() : 
+    null
 
   return (
     <div
@@ -39,13 +49,21 @@ export const MiniAthleteCard: FC<AthleteCardProps> = ({
     >
       {/* Image Container - Full width with aspect ratio */}
       <div className="relative w-full aspect-square">
-        <Image
-          src={imageSrc}
-          alt={imageAlt || `${name} photo`}
-          fill
-          className="object-cover"
-          sizes="(max-width: 640px) 100vw, (max-width: 768px) 50vw, (max-width: 1024px) 33vw, 25vw"
-        />
+        {profilePhoto ? (
+          <Image
+            src={`https://assets.athletepath.pro/users/${athlete.id}/media/photos/${profilePhoto.mediaId}.${profilePhoto.originalFilename?.split('.').pop()?.toLowerCase() || 'jpg'}`}
+            alt={`${athlete.fullName} photo`}
+            fill
+            className="object-cover"
+            sizes="(max-width: 640px) 100vw, (max-width: 768px) 50vw, (max-width: 1024px) 33vw, 25vw"
+          />
+        ) : (
+          <div className="w-full h-full bg-gray-200 flex items-center justify-center">
+            <span className="text-gray-400 text-4xl font-bold">
+              {athlete.fullName?.charAt(0).toUpperCase() || 'A'}
+            </span>
+          </div>
+        )}
         {hasUrgentCampaign && (
           <div className="absolute bottom-2 right-2 left-2 text-center font-bold bg-red-500 text-white px-2 py-1 rounded">
             Prioritar - nevoie de mănuși noi
@@ -57,7 +75,7 @@ export const MiniAthleteCard: FC<AthleteCardProps> = ({
       <div className="p-4 flex-grow flex flex-col">
         {/* Athlete Details */}
         <div className="mb-2">
-          <h3 className="line-clamp-1">{name}</h3>
+          <h3 className="line-clamp-1">{athlete.fullName || 'Atlet'}</h3>
           {isBrandAmbassador && (
             <p className="text-orange-700 mb-2 font-bold flex items-center gap-1">
               Ambasador Athlete Path{' '}
@@ -67,20 +85,20 @@ export const MiniAthleteCard: FC<AthleteCardProps> = ({
             </p>
           )}
           <p>
-            {age && `${age} ani`} • {sport}
-            {specialty && ` • ${specialty}`}
+            {age && `${age} ani`}
+            {age && athlete.sport && ' • '}
+            {athlete.sport}
+            {athlete.city && (!age || !athlete.sport) && athlete.city}
+            {athlete.city && age && athlete.sport && ` • ${athlete.city}`}
           </p>
         </div>
-
-        {/* Dream Quote - Limited height with ellipsis */}
-        <p className="text-sm mb-4 line-clamp-3 flex-grow">"{dream}"</p>
 
         {/* Button */}
         <Button
           asChild
           className="w-full bg-primaryOrange text-white rounded-md hover:bg-orange-700 transition-colors mt-auto"
         >
-          <Link href={`/athletes/${id}`}>{buttonText}</Link>
+          <Link href={`/athletes/${athlete.id}`}>{buttonText}</Link>
         </Button>
       </div>
     </div>

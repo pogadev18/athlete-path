@@ -47,7 +47,7 @@ export function VerifyEmail({
                   </Text>
                 </Section>
               ) : (
-                <Section className="text-center mt-[32px] mb-[32px]">
+                <Section className="text-center mb-[32px]">
                   <Text className="text-black font-medium text-[14px] leading-[24px] mb-8">
                     Accesează următorul link pentru a-ți verifica adresa de email și contul.
                   </Text>
@@ -64,7 +64,7 @@ export function VerifyEmail({
                 </Section>
               )}
 
-              <Section className="text-center mt-[32px] mb-[32px]">
+              <Section className="text-center mb-[32px]">
                 <Text className="text-black font-medium text-[14px] leading-[24px]">
                   {isParentEmail ? (
                     <>
@@ -73,7 +73,7 @@ export function VerifyEmail({
                     </>
                   ) : (
                     <>
-                      Atașat vei găsi formularul de consimțământ care trebuie completate și semnat de către atlet, dacă
+                      Atașat vei găsi formularul de consimțământ care trebuie completat și semnat de către atlet, dacă
                       este major sau de către părinte/tutore, dacă atletul este minor.
                     </>
                   )}

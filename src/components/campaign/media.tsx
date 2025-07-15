@@ -32,6 +32,7 @@ export const MediaGallery: React.FC<MediaGalleryProps> = ({
   gap = 'gap-4',
   className = ''
 }) => {
+  console.log('items!!', items)
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null)
   const [isLightboxOpen, setIsLightboxOpen] = useState(false)
   const [isMuted, setIsMuted] = useState(false)

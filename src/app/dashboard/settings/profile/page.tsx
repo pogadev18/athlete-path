@@ -26,7 +26,6 @@ export default async function SettingsPage() {
 
 export async function BioFormWrapper() {
   const user = await assertAuthenticated()
-  console.log('user', user)
   const profile = await getUserProfileLoader(user.id)
   console.log('profile', profile)
   return <EditBioForm bio={profile.bio} />
