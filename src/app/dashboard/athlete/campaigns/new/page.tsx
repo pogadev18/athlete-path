@@ -1,0 +1,102 @@
+import { getCurrentUser } from '@/lib/session'
+import { redirect } from 'next/navigation'
+import Link from 'next/link'
+import {
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
+  BreadcrumbSeparator
+} from '@/components/ui/breadcrumb'
+import { canCreateCampaignAction } from '../actions'
+import { CampaignCreationForm } from './components/campaign-creation-form'
+
+export default async function NewCampaignPage() {
+  const user = await getCurrentUser()
+
+  if (!user) {
+    redirect('/sign-in')
+  }
+
+  if (user.role !== 'athlete') {
+    redirect('/dashboard')
+  }
+
+  // Check if user can create a campaign
+  const [canCreate] = await canCreateCampaignAction()
+
+  if (!canCreate || !canCreate.canCreate) {
+    return (
+      <div className="container py-10">
+        <div className="max-w-4xl mx-auto">
+          {/* Breadcrumb Navigation */}
+          <Breadcrumb className="mb-6">
+            <BreadcrumbList>
+              <BreadcrumbItem>
+                <BreadcrumbLink asChild>
+                  <Link href="/dashboard/athlete">Dashboard</Link>
+                </BreadcrumbLink>
+              </BreadcrumbItem>
+              <BreadcrumbSeparator />
+              <BreadcrumbItem>
+                <BreadcrumbLink asChild>
+                  <Link href="/dashboard/athlete/campaigns">Campaniile Mele</Link>
+                </BreadcrumbLink>
+              </BreadcrumbItem>
+              <BreadcrumbSeparator />
+              <BreadcrumbItem>
+                <BreadcrumbPage>Campanie Nouă</BreadcrumbPage>
+              </BreadcrumbItem>
+            </BreadcrumbList>
+          </Breadcrumb>
+
+          {/* Cannot create campaign message */}
+          <div className="bg-red-50 border border-red-200 rounded-lg p-8 text-center">
+            <h2 className="text-lg font-semibold mb-2">Nu poți crea o campanie</h2>
+            <p className="text-sm text-red-700 mb-4">{canCreate?.reason || 'Nu poți crea o campanie'}</p>
+            <Link href="/dashboard/athlete/campaigns" className="text-blue-600 hover:underline">
+              ← Înapoi la campaniile mele
+            </Link>
+          </div>
+        </div>
+      </div>
+    )
+  }
+
+  return (
+    <div className="container py-10">
+      <div className="max-w-4xl mx-auto">
+        {/* Breadcrumb Navigation */}
+        <Breadcrumb className="mb-6">
+          <BreadcrumbList>
+            <BreadcrumbItem>
+              <BreadcrumbLink asChild>
+                <Link href="/dashboard/athlete">Dashboard</Link>
+              </BreadcrumbLink>
+            </BreadcrumbItem>
+            <BreadcrumbSeparator />
+            <BreadcrumbItem>
+              <BreadcrumbLink asChild>
+                <Link href="/dashboard/athlete/campaigns">Campaniile Mele</Link>
+              </BreadcrumbLink>
+            </BreadcrumbItem>
+            <BreadcrumbSeparator />
+            <BreadcrumbItem>
+              <BreadcrumbPage>Campanie Nouă</BreadcrumbPage>
+            </BreadcrumbItem>
+          </BreadcrumbList>
+        </Breadcrumb>
+
+        {/* Page Header */}
+        <div className="mb-8">
+          <h2>Creează o campanie nouă</h2>
+          <h3 className="mt-2">Urmează pașii de mai jos pentru a crea o campanie de strângere de fonduri</h3>
+        </div>
+
+        {/* Campaign Creation Form */}
+        <CampaignCreationForm />
+      </div>
+    </div>
+  )
+}

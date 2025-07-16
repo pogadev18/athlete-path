@@ -1,0 +1,283 @@
+import { database } from '@/db'
+import { 
+  campaigns, 
+  campaignNeeds, 
+  campaignPayments,
+  users,
+  Campaign, 
+  NewCampaign, 
+  CampaignNeed, 
+  NewCampaignNeed 
+} from '@/db/schema'
+import { eq, desc, sql, and, or } from 'drizzle-orm'
+import { UserId } from '@/use-cases/types'
+
+/**
+ * Create a new campaign for an athlete
+ */
+export async function createCampaign(campaignData: Omit<NewCampaign, 'id'>) {
+  const [campaign] = await database.insert(campaigns).values(campaignData).returning()
+  return campaign as Campaign
+}
+
+/**
+ * Create campaign needs/budget items
+ */
+export async function createCampaignNeeds(campaignId: number, needs: Array<Omit<NewCampaignNeed, 'id' | 'campaignId'>>) {
+  const needsToInsert = needs.map((need, index) => ({
+    campaignId,
+    title: need.title,
+    amountCents: need.amountCents,
+    orderIndex: index
+  }))
+
+  await database.insert(campaignNeeds).values(needsToInsert)
+}
+
+/**
+ * Get campaign by campaign ID (slug)
+ */
+export async function getCampaignByCampaignId(campaignId: string) {
+  const campaign = await database
+    .select()
+    .from(campaigns)
+    .where(eq(campaigns.campaignId, campaignId))
+    .limit(1)
+
+  return campaign[0]
+}
+
+/**
+ * Get campaign by database ID
+ */
+export async function getCampaignById(id: number) {
+  const campaign = await database
+    .select()
+    .from(campaigns)
+    .where(eq(campaigns.id, id))
+    .limit(1)
+
+  return campaign[0]
+}
+
+/**
+ * Get campaigns by user ID with optional status filter
+ */
+export async function getCampaignsByUserId(userId: UserId, status?: string) {
+  if (status) {
+    return await database
+      .select()
+      .from(campaigns)
+      .where(and(eq(campaigns.userId, userId), eq(campaigns.status, status as any)))
+      .orderBy(desc(campaigns.createdAt))
+  }
+
+  return await database
+    .select()
+    .from(campaigns)
+    .where(eq(campaigns.userId, userId))
+    .orderBy(desc(campaigns.createdAt))
+}
+
+/**
+ * Get campaign needs for a specific campaign
+ */
+export async function getCampaignNeeds(campaignId: number) {
+  const needs = await database
+    .select()
+    .from(campaignNeeds)
+    .where(eq(campaignNeeds.campaignId, campaignId))
+    .orderBy(campaignNeeds.orderIndex)
+
+  return needs
+}
+
+/**
+ * Get campaign with needs and stats
+ */
+export async function getCampaignWithDetails(campaignId: string) {
+  const campaign = await getCampaignByCampaignId(campaignId)
+  if (!campaign) return null
+
+  const needs = await getCampaignNeeds(campaign.id)
+  
+  // Get payment stats for the campaign
+  const stats = await database
+    .select({
+      totalAmountCents: sql`COALESCE(SUM(${campaignPayments.amountCents}), 0)`,
+      supporterCount: sql`COUNT(DISTINCT ${campaignPayments.customerEmail})`,
+      averageAmountCents: sql`COALESCE(ROUND(AVG(${campaignPayments.amountCents})), 0)`
+    })
+    .from(campaignPayments)
+    .where(eq(campaignPayments.campaignId, campaignId))
+    .groupBy(campaignPayments.campaignId)
+
+  const campaignStats = stats[0] || { totalAmountCents: 0, supporterCount: 0, averageAmountCents: 0 }
+
+  return {
+    ...campaign,
+    needs,
+    stats: campaignStats
+  }
+}
+
+/**
+ * Update campaign status
+ */
+export async function updateCampaignStatus(
+  campaignId: string,
+  status: 'draft' | 'pending_approval' | 'approved' | 'rejected' | 'active' | 'completed' | 'expired',
+  options?: {
+    rejectionReason?: string
+    approvedBy?: UserId
+    approvedAt?: Date
+  }
+) {
+  const updateData: any = { status }
+  
+  if (options?.rejectionReason) {
+    updateData.rejectionReason = options.rejectionReason
+  }
+  
+  if (options?.approvedBy) {
+    updateData.approvedBy = options.approvedBy
+    updateData.approvedAt = options.approvedAt || new Date()
+  }
+
+  const [updated] = await database
+    .update(campaigns)
+    .set(updateData)
+    .where(eq(campaigns.campaignId, campaignId))
+    .returning()
+
+  return updated
+}
+
+/**
+ * Update campaign running status
+ */
+export async function updateCampaignRunningStatus(campaignId: string, isRunning: boolean) {
+  const [updated] = await database
+    .update(campaigns)
+    .set({ isRunning })
+    .where(eq(campaigns.campaignId, campaignId))
+    .returning()
+
+  return updated
+}
+
+/**
+ * Get all campaigns pending approval
+ */
+export async function getCampaignsPendingApproval() {
+  const pendingCampaigns = await database
+    .select({
+      id: campaigns.id,
+      campaignId: campaigns.campaignId,
+      objective: campaigns.objective,
+      targetAmountCents: campaigns.targetAmountCents,
+      startDate: campaigns.startDate,
+      endDate: campaigns.endDate,
+      status: campaigns.status,
+      createdAt: campaigns.createdAt,
+      athleteName: users.fullName,
+      athleteEmail: users.email
+    })
+    .from(campaigns)
+    .innerJoin(users, eq(campaigns.userId, users.id))
+    .where(eq(campaigns.status, 'pending_approval'))
+    .orderBy(campaigns.createdAt)
+
+  return pendingCampaigns
+}
+
+/**
+ * Get all active campaigns
+ */
+export async function getActiveCampaigns() {
+  const activeCampaigns = await database
+    .select({
+      id: campaigns.id,
+      campaignId: campaigns.campaignId,
+      objective: campaigns.objective,
+      targetAmountCents: campaigns.targetAmountCents,
+      startDate: campaigns.startDate,
+      endDate: campaigns.endDate,
+      status: campaigns.status,
+      isRunning: campaigns.isRunning,
+      createdAt: campaigns.createdAt,
+      athleteName: users.fullName,
+      athleteEmail: users.email,
+      athleteId: users.id
+    })
+    .from(campaigns)
+    .innerJoin(users, eq(campaigns.userId, users.id))
+    .where(and(
+      eq(campaigns.status, 'active'),
+      eq(campaigns.isRunning, true)
+    ))
+    .orderBy(campaigns.createdAt)
+
+  return activeCampaigns
+}
+
+/**
+ * Delete campaign (and cascade to needs)
+ */
+export async function deleteCampaign(campaignId: string) {
+  await database
+    .delete(campaigns)
+    .where(eq(campaigns.campaignId, campaignId))
+}
+
+/**
+ * Update campaign details
+ */
+export async function updateCampaign(
+  campaignId: string,
+  updates: Partial<Omit<Campaign, 'id' | 'campaignId' | 'createdAt'>>
+) {
+  const [updated] = await database
+    .update(campaigns)
+    .set({ ...updates, updatedAt: new Date() })
+    .where(eq(campaigns.campaignId, campaignId))
+    .returning()
+
+  return updated
+}
+
+/**
+ * Check if athlete has an active campaign
+ */
+export async function hasActiveCampaign(userId: UserId) {
+  const activeCampaign = await database
+    .select({ id: campaigns.id })
+    .from(campaigns)
+    .where(and(
+      eq(campaigns.userId, userId),
+      or(
+        eq(campaigns.status, 'active'),
+        eq(campaigns.status, 'pending_approval')
+      )
+    ))
+    .limit(1)
+
+  return activeCampaign.length > 0
+}
+
+/**
+ * Generate unique campaign ID for an athlete
+ */
+export async function generateCampaignId(athleteSlug: string) {
+  // Start with index 1
+  let index = 1
+  let campaignId = `${athleteSlug}-c-${index}`
+  
+  // Check if campaign ID already exists
+  while (await getCampaignByCampaignId(campaignId)) {
+    index++
+    campaignId = `${athleteSlug}-c-${index}`
+  }
+  
+  return campaignId
+}

@@ -7,6 +7,7 @@ export const userRoleEnum = pgEnum('user_role', ['athlete', 'fan'])
 export const profileStatusEnum = pgEnum('profile_status', ['incomplete', 'pending_approval', 'approved', 'rejected'])
 export const mediaTypeEnum = pgEnum('media_type', ['photo', 'video'])
 export const uploadStatusEnum = pgEnum('upload_status', ['uploading', 'processing', 'completed', 'failed'])
+export const campaignStatusEnum = pgEnum('campaign_status', ['draft', 'pending_approval', 'approved', 'rejected', 'active', 'completed', 'expired'])
 
 /**
  * Table for storing VTS psychological assessment waiting list signups
@@ -39,6 +40,66 @@ export const vtsWaitingList = pgTable(
       createdAtIdx: index('vts_waiting_list_created_at_idx').on(table.createdAt)
     }
   }
+)
+
+/**
+ * Main campaigns table for storing athlete fundraising campaigns
+ */
+export const campaigns = pgTable(
+  'ap_campaigns',
+  {
+    id: serial('id').primaryKey(),
+    campaignId: text('campaign_id').notNull().unique(), // e.g., "athlete-slug-c-1"
+    userId: serial('user_id')
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    
+    // Campaign details
+    objective: text('objective').notNull(),
+    targetAmountCents: integer('target_amount_cents').notNull(), // 30000 to 1000000 (300-10,000 EUR)
+    
+    // Dates
+    startDate: timestamp('start_date', { mode: 'date' }).notNull(),
+    endDate: timestamp('end_date', { mode: 'date' }).notNull(),
+    
+    // Status management
+    status: campaignStatusEnum('status').default('draft'),
+    isRunning: boolean('is_running').default(false),
+    
+    // Admin review
+    rejectionReason: text('rejection_reason'),
+    approvedAt: timestamp('approved_at'),
+    approvedBy: integer('approved_by').references(() => users.id),
+    
+    // Metadata
+    createdAt: timestamp('created_at').notNull().defaultNow(),
+    updatedAt: timestamp('updated_at').notNull().defaultNow()
+  },
+  (table) => ({
+    userIdIdx: index('campaigns_user_id_idx').on(table.userId),
+    statusIdx: index('campaigns_status_idx').on(table.status),
+    campaignIdIdx: uniqueIndex('campaigns_campaign_id_idx').on(table.campaignId)
+  })
+)
+
+/**
+ * Campaign budget items/needs table
+ */
+export const campaignNeeds = pgTable(
+  'ap_campaign_needs',
+  {
+    id: serial('id').primaryKey(),
+    campaignId: serial('campaign_id')
+      .notNull()
+      .references(() => campaigns.id, { onDelete: 'cascade' }),
+    title: text('title').notNull(),
+    amountCents: integer('amount_cents').notNull(),
+    orderIndex: integer('order_index').default(0),
+    createdAt: timestamp('created_at').notNull().defaultNow()
+  },
+  (table) => ({
+    campaignIdIdx: index('campaign_needs_campaign_id_idx').on(table.campaignId)
+  })
 )
 
 /**
@@ -320,6 +381,12 @@ export type Notification = typeof notifications.$inferSelect
 export type Following = typeof following.$inferSelect
 
 export type Session = typeof sessions.$inferSelect
+
+export type Campaign = typeof campaigns.$inferSelect
+export type NewCampaign = typeof campaigns.$inferInsert
+
+export type CampaignNeed = typeof campaignNeeds.$inferSelect
+export type NewCampaignNeed = typeof campaignNeeds.$inferInsert
 
 export type CampaignPayment = typeof campaignPayments.$inferSelect
 export type NewCampaignPayment = typeof campaignPayments.$inferInsert

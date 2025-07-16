@@ -11,6 +11,8 @@ import { ChevronLeft } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 
 import { CampaignCostsContent } from '../components/campaign-costs-content'
+import { getCampaignWithDetails } from '@/data-access/campaigns'
+import { getUser } from '@/data-access/users'
 
 import { formatRomanianDate } from '@/lib/utils'
 
@@ -40,8 +42,46 @@ const getMockCampaignData = (campaignId: string) => {
   return null
 }
 
+const getCampaignData = async (campaignId: string) => {
+  // First, check database campaigns
+  const dbCampaign = await getCampaignWithDetails(campaignId)
+  if (dbCampaign && dbCampaign.status === 'active' && dbCampaign.isRunning) {
+    // Get athlete information
+    const athlete = await getUser(dbCampaign.userId)
+    if (athlete) {
+      return {
+        ...dbCampaign,
+        athleteName: athlete.fullName || 'Unknown',
+        athleteId: athlete.id.toString(),
+        athleteSport: athlete.sport || 'Unknown',
+        athleteClub: athlete.clubAffiliation || 'Unknown',
+        athleteAge: athlete.dateOfBirth ? Math.floor((Date.now() - new Date(athlete.dateOfBirth).getTime()) / (1000 * 60 * 60 * 24 * 365.25)).toString() : 'Unknown',
+        athleteImageSrc: '/default-athlete-image.jpg', // TODO: implement athlete images
+        athleteImageAlt: athlete.fullName || 'Athlete',
+        dream: 'Placeholder dream', // TODO: implement athlete dreams
+        // Convert needs format for compatibility
+        needs: dbCampaign.needs.map(need => ({
+          title: need.title,
+          amount: need.amountCents / 100
+        })),
+        // Convert dates for compatibility
+        createdAt: dbCampaign.createdAt.toISOString().split('T')[0],
+        endDate: dbCampaign.endDate.toISOString().split('T')[0],
+        // Add required fields for compatibility
+        amountRaised: (Number(dbCampaign.stats.totalAmountCents) || 0) / 100,
+        id: dbCampaign.campaignId,
+        isRunning: dbCampaign.isRunning || false,
+        tournaments: undefined
+      }
+    }
+  }
+  
+  // Fallback to mock campaign data
+  return getMockCampaignData(campaignId)
+}
+
 export async function generateMetadata({ params }: { params: { campaignId: string } }): Promise<Metadata> {
-  const campaign = getMockCampaignData(params.campaignId)
+  const campaign = await getCampaignData(params.campaignId)
 
   if (!campaign) {
     return {
@@ -55,7 +95,7 @@ export async function generateMetadata({ params }: { params: { campaignId: strin
 }
 
 export default async function CampaignPage(props: { params: { campaignId: string } }) {
-  const campaign = getMockCampaignData(props.params.campaignId)
+  const campaign = await getCampaignData(props.params.campaignId)
 
   if (!campaign) {
     redirect('/athletes')
@@ -65,7 +105,7 @@ export default async function CampaignPage(props: { params: { campaignId: string
 
   // Fetch campaign progress data
   const campaignProgressFromDB = await cachedCampaignProgress({
-    campaignId: campaign.id,
+    campaignId: props.params.campaignId,
     totalNeeded
   })
 
