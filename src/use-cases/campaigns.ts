@@ -3,6 +3,7 @@ import { AuthenticationError } from '@/use-cases/errors'
 import {
   createCampaign,
   createCampaignNeeds,
+  updateCampaignNeeds,
   getCampaignByCampaignId,
   getCampaignById,
   getCampaignsByUserId,
@@ -64,7 +65,8 @@ const updateCampaignSchema = z
   .object({
     objective: z.string().min(10, 'Objective must be at least 10 characters').max(200, 'Objective too long').optional(),
     startDate: z.date().optional(),
-    endDate: z.date().optional()
+    endDate: z.date().optional(),
+    needs: z.array(campaignNeedSchema).min(1, 'At least one budget item is required').max(10, 'Maximum 10 budget items allowed').optional()
   })
   .refine(
     (data) => {
@@ -76,6 +78,19 @@ const updateCampaignSchema = z
     {
       message: 'End date must be after start date',
       path: ['endDate']
+    }
+  )
+  .refine(
+    (data) => {
+      if (data.needs) {
+        const total = data.needs.reduce((sum, need) => sum + need.amountCents, 0)
+        return total >= 30000 && total <= 1000000
+      }
+      return true
+    },
+    {
+      message: 'Total campaign amount must be between 300 and 10,000 EUR',
+      path: ['needs']
     }
   )
 
@@ -128,7 +143,10 @@ export async function createCampaignUseCase(campaignData: z.infer<typeof createC
     startDate: validatedData.startDate,
     endDate: validatedData.endDate,
     status: 'draft',
-    isRunning: false
+    isRunning: false,
+    approvedBy: null,
+    approvedAt: null,
+    rejectionReason: null
   })
 
   // Create campaign needs
@@ -271,7 +289,24 @@ export async function updateCampaignUseCase(campaignId: string, updates: z.infer
 
   const validatedUpdates = updateCampaignSchema.parse(updates)
 
-  const updatedCampaign = await updateCampaign(campaignId, validatedUpdates)
+  // Extract needs from updates if present
+  const { needs, ...campaignUpdates } = validatedUpdates
+
+  // Update campaign basic info
+  const updatedCampaign = await updateCampaign(campaignId, campaignUpdates)
+
+  // Update needs if provided
+  if (needs && needs.length > 0) {
+    // Calculate new target amount
+    const targetAmountCents = needs.reduce((sum, need) => sum + need.amountCents, 0)
+    
+    // Update campaign with new target amount
+    await updateCampaign(campaignId, { targetAmountCents })
+    
+    // Update the needs
+    await updateCampaignNeeds(campaign.id, needs)
+  }
+
   return updatedCampaign
 }
 

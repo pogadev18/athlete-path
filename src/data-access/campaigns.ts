@@ -35,6 +35,26 @@ export async function createCampaignNeeds(campaignId: number, needs: Array<Omit<
 }
 
 /**
+ * Delete all campaign needs for a campaign
+ */
+export async function deleteCampaignNeeds(campaignId: number) {
+  await database.delete(campaignNeeds).where(eq(campaignNeeds.campaignId, campaignId))
+}
+
+/**
+ * Update campaign needs (delete and recreate)
+ */
+export async function updateCampaignNeeds(campaignId: number, needs: Array<Omit<NewCampaignNeed, 'id' | 'campaignId'>>) {
+  // Delete existing needs
+  await deleteCampaignNeeds(campaignId)
+  
+  // Create new needs
+  if (needs.length > 0) {
+    await createCampaignNeeds(campaignId, needs)
+  }
+}
+
+/**
  * Get campaign by campaign ID (slug)
  */
 export async function getCampaignByCampaignId(campaignId: string) {
