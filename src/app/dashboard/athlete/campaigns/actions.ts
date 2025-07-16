@@ -16,6 +16,7 @@ import {
   createCampaignSchema,
   updateCampaignSchema
 } from '@/use-cases/campaigns'
+import { getCampaignWithDetails } from '@/data-access/campaigns'
 
 const submitForApprovalSchema = z.object({
   campaignId: z.string()
@@ -120,6 +121,35 @@ export const updateCampaignAction = authenticatedAction
 /**
  * Delete campaign (only drafts)
  */
+export const getCampaignForEditAction = authenticatedAction
+  .createServerAction()
+  .input(
+    z.object({
+      campaignId: z.string()
+    })
+  )
+  .handler(async ({ ctx: { user }, input }) => {
+    if (user.role !== 'athlete') {
+      throw new Error('Doar sportivii pot edita campanii')
+    }
+
+    const campaign = await getCampaignWithDetails(input.campaignId)
+    
+    if (!campaign) {
+      throw new Error('Campania nu a fost găsită')
+    }
+
+    if (campaign.userId !== user.id) {
+      throw new Error('Nu ai permisiunea să editezi această campanie')
+    }
+
+    if (campaign.status !== 'draft') {
+      throw new Error('Doar campaniile draft pot fi editate')
+    }
+
+    return campaign
+  })
+
 export const deleteCampaignAction = authenticatedAction
   .createServerAction()
   .input(deleteCampaignSchema)
