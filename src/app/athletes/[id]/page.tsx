@@ -13,6 +13,7 @@ import { AchievementsTab, GeneralInfoTabs, MediaTab, StoryTab } from './componen
 import { AthleteStory } from './components/athlete-story'
 import { AthleteMediaGallery } from './components/athlete-media-gallery'
 import { AthleteAchievements } from './components/athlete-achievements'
+import { getPublicAthleteCampaignsUseCase } from '@/use-cases/campaigns'
 
 export async function generateMetadata({ params }: { params: { id: string } }): Promise<Metadata> {
   const athleteId = parseInt(params.id, 10)
@@ -49,6 +50,9 @@ export default async function AthletePage(props: { params: { id: string } }) {
   if (!athlete) {
     redirect('/athletes')
   }
+
+  // Get active campaigns for this athlete
+  const activeCampaigns = await getPublicAthleteCampaignsUseCase(athleteId)
 
   // Get first photo for display if available
   const profilePhoto = athlete.media.find((m) => m.type === 'photo')
@@ -109,8 +113,13 @@ export default async function AthletePage(props: { params: { id: string } }) {
               )}
             </div>
 
-            {/* Quick access to campaigns - temporarily disabled */}
+            {/* Quick access to campaigns */}
             <div className="flex flex-col 2s:flex-row m:items-center">
+              {activeCampaigns.length > 0 && (
+                <div className="bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm font-medium mb-3">
+                  {activeCampaigns.length} {activeCampaigns.length === 1 ? 'campanie activă' : 'campanii active'}
+                </div>
+              )}
               <Button variant="link" className={clsx('text-black hover:underline p-0 m-0 w-[200px]', {})}>
                 <Link href={`/athletes/${props.params.id}/campaigns/`}>Vezi campaniile</Link>{' '}
                 <ChevronRight className="inline h-4 w-4" />

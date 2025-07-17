@@ -20,8 +20,6 @@ export default async function AthleteDashboardPage() {
 
   const completionData = await getProfileCompletionUseCase()
 
-  console.log('completion data', completionData)
-
   const getProfileStatus = () => {
     if (completionData.profilePhoto.completed) return { type: 'complete' as const }
     return { type: 'incomplete' as const }

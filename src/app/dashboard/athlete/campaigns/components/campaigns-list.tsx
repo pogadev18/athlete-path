@@ -284,8 +284,8 @@ export function CampaignsList({ initialCampaigns }: CampaignsListProps) {
                     )}
                   </div>
                   <div className="flex flex-col 2s:flex-row gap-2 2s:flex-wrap">
-                    {campaign.status === 'draft' ||
-                      (campaign.status === 'rejected' && (
+                    {campaign.status === 'rejected' ||
+                      (campaign.status === 'draft' && (
                         <>
                           <Button
                             variant="outline"

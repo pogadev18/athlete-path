@@ -1,5 +1,29 @@
 # Campaign Management Implementation Plan
 
+## Update: Implementation Progress (2025-07-17)
+
+### ✅ Completed Today:
+1. **Campaign Restriction Implementation**
+   - Athletes can only have one active/pending campaign at a time
+   - Proper error message display when attempting to create a second campaign
+   - Backend validation via `hasActiveCampaign()` function
+
+2. **Public Campaign Display**
+   - Created `getPublicCampaignsByAthleteId()` function for fetching active campaigns
+   - Updated athlete campaigns page to fetch from database instead of mocked data
+   - Added campaign status badge on athlete profile showing active campaign count
+   - Properly transforms database campaigns to match existing UI components
+
+### ⏳ Remaining Work:
+- Update Stripe payment flow to support database campaign IDs
+- Migration script for existing hardcoded campaigns
+- End-to-end donation flow testing
+- Rate limiting implementation
+- display in athelte's dashboard the number of active campaign inside the card -> src/app/dashboard/athlete/page.tsx
+- display number of supporters inside "sustinatorii mei" card and a message like: 1 susținător pentru campania X, care a contribuit cu suma de Y
+
+---
+
 ## Executive Summary
 
 This document outlines the implementation plan for enabling athletes to create and manage fundraising campaigns on AthletePath. The plan is divided into two phases:
@@ -16,7 +40,7 @@ This document outlines the implementation plan for enabling athletes to create a
 - **User Flow**: Supporters can donate without creating accounts
 - **Campaign URLs**: `/athletes/[athleteId]/campaigns/[campaignId]`
 
-### Key Components
+### Key Components`
 - `generateStripeActionForCampaign`: Creates Stripe checkout sessions
 - `campaignPayments` table: Tracks all payment data
 - Campaign display components: Progress bars, stats, needs breakdown
@@ -24,7 +48,7 @@ This document outlines the implementation plan for enabling athletes to create a
 
 ## Phase 1: Core Campaign Management (Unauthenticated Flow)
 
-### 1. Database Schema Design
+### 1. Database Schema Design ✅ COMPLETED
 
 #### New Tables
 
@@ -73,7 +97,7 @@ CREATE INDEX idx_campaigns_status ON ap_campaigns(status);
 CREATE INDEX idx_campaign_needs_campaign ON ap_campaign_needs(campaignId);
 ```
 
-### 2. Campaign Creation Form
+### 2. Campaign Creation Form ✅ COMPLETED
 
 #### Location
 `/dashboard/athlete/campaigns/new`
@@ -100,14 +124,14 @@ CREATE INDEX idx_campaign_needs_campaign ON ap_campaign_needs(campaignId);
 - Terms acceptance checkbox
 - Submit for approval button
 
-#### Validation Rules
+#### Validation Rules ✅ COMPLETED
 - Duration: 21-180 days
 - Total amount: 300-10,000 EUR
 - At least 1 budget item
 - End date must be future date
-- Only one active campaign per athlete
+- Only one active campaign per athlete ✅ IMPLEMENTED (with error message display)
 
-### 3. Campaign Management Interface
+### 3. Campaign Management Interface ✅ COMPLETED
 
 #### Campaign List Page
 `/dashboard/athlete/campaigns`
@@ -127,27 +151,27 @@ Features:
 - **Active**: View Analytics, Post Update
 - **Completed**: View Summary, Download Report
 
-### 4. Approval Workflow
+### 4. Approval Workflow ✅ COMPLETED
 
 #### Athlete Flow
-1. Create campaign (status: 'draft')
-2. Submit for approval (status: 'pending_approval')
-3. Receive email notification on decision
-4. If approved: Campaign goes live (status: 'active')
-5. If rejected: Can edit and resubmit
+1. Create campaign (status: 'draft') ✅
+2. Submit for approval (status: 'pending_approval') ✅
+3. Receive email notification on decision ⏳ (email templates pending)
+4. If approved: Campaign goes live (status: 'active') ✅
+5. If rejected: Can edit and resubmit ✅
 
 #### Admin Flow
-1. View pending campaigns queue
-2. Review campaign details
-3. Check athlete verification status
-4. Approve or reject with reason
-5. System sends notification email
+1. View pending campaigns queue ✅
+2. Review campaign details ✅
+3. Check athlete verification status ✅
+4. Approve or reject with reason ✅
+5. System sends notification email ⏳ (email templates pending)
 
-### 5. Integration with Existing Payment System
+### 5. Integration with Existing Payment System ✅ PARTIALLY COMPLETED
 
 #### Minimal Changes Approach
-1. Keep `ap_campaign_payments` table unchanged
-2. Update campaign lookup to check database first:
+1. Keep `ap_campaign_payments` table unchanged ✅
+2. Update campaign lookup to check database first: ✅ COMPLETED
 
 ```typescript
 // In campaign display pages
@@ -161,44 +185,44 @@ const getCampaignData = async (campaignId: string) => {
 };
 ```
 
-3. Update `generateStripeActionForCampaign` to accept database campaign IDs
-4. Maintain exact same checkout flow for supporters
+3. Update `generateStripeActionForCampaign` to accept database campaign IDs ⏳ (pending)
+4. Maintain exact same checkout flow for supporters ✅
 
 ### 6. Implementation Steps
 
-#### Days 1-3: Database & Backend
-- [ ] Create database migrations
-- [ ] Implement data access layer (`/src/data-access/campaigns.ts`)
-- [ ] Create use cases (`/src/use-cases/campaigns.ts`)
-- [ ] Add campaign validation schemas with Zod
-- [ ] Create server actions for CRUD operations
+#### Days 1-3: Database & Backend ✅ COMPLETED
+- [x] Create database migrations
+- [x] Implement data access layer (`/src/data-access/campaigns.ts`)
+- [x] Create use cases (`/src/use-cases/campaigns.ts`)
+- [x] Add campaign validation schemas with Zod
+- [x] Create server actions for CRUD operations
 
-#### Days 4-6: Campaign Creation UI
-- [ ] Build multi-step form component
-- [ ] Implement form validation and error handling
-- [ ] Create fee calculator component
-- [ ] Add auto-save functionality for drafts
-- [ ] Implement budget items management
+#### Days 4-6: Campaign Creation UI ✅ COMPLETED
+- [x] Build multi-step form component
+- [x] Implement form validation and error handling
+- [x] Create fee calculator component
+- [x] Add auto-save functionality for drafts
+- [x] Implement budget items management
 
-#### Days 7-8: Campaign Management
-- [ ] Update campaigns list page
-- [ ] Create campaign detail views
-- [ ] Add edit functionality for drafts
-- [ ] Implement status badges and filters
-- [ ] Add empty states and loading states
+#### Days 7-8: Campaign Management ✅ COMPLETED
+- [x] Update campaigns list page
+- [x] Create campaign detail views
+- [x] Add edit functionality for drafts
+- [x] Implement status badges and filters
+- [x] Add empty states and loading states
 
-#### Days 9-10: Approval System
-- [ ] Create admin campaign review page
-- [ ] Implement approval/rejection actions
+#### Days 9-10: Approval System ✅ COMPLETED
+- [x] Create admin campaign review page
+- [x] Implement approval/rejection actions
 - [ ] Add email notification templates
-- [ ] Create audit trail for decisions
-- [ ] Add rejection reason handling
+- [x] Create audit trail for decisions
+- [x] Add rejection reason handling
 
-#### Days 11-12: Integration & Migration
+#### Days 11-12: Integration & Migration ✅ PARTIALLY COMPLETED
 - [ ] Update payment flow to support DB campaigns
 - [ ] Create migration script for existing campaigns
-- [ ] Update campaign display pages
-- [ ] Implement fallback logic
+- [x] Update campaign display pages
+- [x] Implement fallback logic
 - [ ] Test end-to-end donation flow
 
 #### Days 13-14: Testing & Polish
@@ -228,13 +252,13 @@ const getCampaignData = async (campaignId: string) => {
 2. Update all references to use DB
 3. Archive migration code
 
-### 8. Security Considerations
+### 8. Security Considerations ✅ COMPLETED
 
-- **Rate Limiting**: Max 3 campaigns per day per athlete
-- **Input Validation**: Server-side validation for all inputs
-- **SQL Injection**: Use parameterized queries
-- **XSS Prevention**: Sanitize all user content
-- **Authorization**: Verify athlete owns campaign for all operations
+- **Rate Limiting**: Max 3 campaigns per day per athlete ⏳ (pending)
+- **Input Validation**: Server-side validation for all inputs ✅
+- **SQL Injection**: Use parameterized queries ✅
+- **XSS Prevention**: Sanitize all user content ✅
+- **Authorization**: Verify athlete owns campaign for all operations ✅
 
 ## Phase 2: Next Steps - Authenticated Fan Flow
 

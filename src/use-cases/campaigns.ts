@@ -12,7 +12,8 @@ import {
   deleteCampaign,
   updateCampaign,
   hasActiveCampaign,
-  generateCampaignId
+  generateCampaignId,
+  getPublicCampaignsByAthleteId
 } from '@/data-access/campaigns'
 import { assertAuthenticated } from '@/lib/session'
 
@@ -301,6 +302,14 @@ export async function canCreateCampaignUseCase() {
   }
 
   return { canCreate: true }
+}
+
+/**
+ * Get public campaigns for an athlete (no auth required)
+ */
+export async function getPublicAthleteCampaignsUseCase(athleteId: number) {
+  const campaigns = await getPublicCampaignsByAthleteId(athleteId)
+  return campaigns
 }
 
 export { createCampaignSchema, updateCampaignSchema, campaignNeedSchema }
