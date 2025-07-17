@@ -19,6 +19,7 @@ import {
 } from '@/data-access/campaigns'
 import { assertAuthenticated } from '@/lib/session'
 import { UserId } from '@/use-cases/types'
+import { getUser } from '@/data-access/users'
 
 // Campaign validation schemas
 const campaignNeedSchema = z.object({
@@ -244,6 +245,12 @@ export async function approveCampaignUseCase(approvalData: z.infer<typeof approv
     throw new Error('Only pending campaigns can be approved or rejected')
   }
 
+  // Get athlete details for email
+  const athlete = await getUser(campaign.userId)
+  if (!athlete) {
+    throw new Error('Athlete not found')
+  }
+
   if (validatedData.approved) {
     // Approve campaign and make it active
     await updateCampaignStatus(validatedData.campaignId, 'approved', {
@@ -261,7 +268,15 @@ export async function approveCampaignUseCase(approvalData: z.infer<typeof approv
     })
   }
 
-  return { success: true, approved: validatedData.approved }
+  return { 
+    success: true, 
+    approved: validatedData.approved,
+    athleteEmail: athlete.email || '',
+    athleteName: athlete.fullName || athlete.email || 'Atlet',
+    campaignObjective: campaign.objective,
+    campaignId: campaign.campaignId,
+    rejectionReason: validatedData.rejectionReason
+  }
 }
 
 /**

@@ -5,6 +5,7 @@ import AdminLayout from './admin-internal/layout'
 import AdminOverview from './admin-internal/overview'
 import ProfilesList from './admin-internal/profiles/profiles-list'
 import ProfileReview from './admin-internal/profiles/profile-review'
+import CampaignsList from './admin-internal/campaigns/campaigns-list'
 
 export default async function DynamicAdminPage({ params }: { params: { slug: string[] } }) {
   console.log('params', params.slug[0])
@@ -52,6 +53,15 @@ export default async function DynamicAdminPage({ params }: { params: { slug: str
     return (
       <AdminLayout>
         <ProfileReview userId={userId} />
+      </AdminLayout>
+    )
+  }
+
+  // Handle campaigns routes
+  if (adminPath === 'campaigns') {
+    return (
+      <AdminLayout>
+        <CampaignsList />
       </AdminLayout>
     )
   }

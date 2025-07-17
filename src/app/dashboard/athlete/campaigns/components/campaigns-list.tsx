@@ -45,16 +45,32 @@ export function CampaignsList({ initialCampaigns }: CampaignsListProps) {
   const getStatusBadge = (status: string) => {
     switch (status) {
       case 'draft':
-        return <Badge variant="secondary">Draft</Badge>
+        return (
+          <Badge className="text-sm" variant="secondary">
+            Draft
+          </Badge>
+        )
       case 'pending_approval':
-        return <Badge variant="outline">În aprobare</Badge>
+        return (
+          <Badge className="text-sm" variant="outline">
+            În aprobare
+          </Badge>
+        )
       case 'approved':
-        return <Badge variant="default">Aprobată</Badge>
+        return (
+          <Badge className="text-sm" variant="default">
+            Aprobată
+          </Badge>
+        )
       case 'rejected':
-        return <Badge variant="destructive">Respinsă</Badge>
+        return (
+          <Badge className="text-sm" variant="destructive">
+            Respinsă
+          </Badge>
+        )
       case 'active':
         return (
-          <Badge variant="default" className="bg-green-500">
+          <Badge variant="default" className="bg-green-500 text-sm">
             Activă
           </Badge>
         )
@@ -131,35 +147,35 @@ export function CampaignsList({ initialCampaigns }: CampaignsListProps) {
                 className="relative px-4 py-3 text-sm font-medium whitespace-nowrap bg-transparent border-b-2 border-transparent transition-colors duration-200 data-[state=active]:border-primaryOrange data-[state=active]:text-primaryOrange hover:text-gray-700 text-gray-500 rounded-none data-[state=active]:bg-transparent hover:bg-transparent flex items-center gap-2"
               >
                 <span>Toate</span>
-                <span className="text-xs text-gray-400">({campaignCounts.all})</span>
+                <span className=" text-gray-400">({campaignCounts.all})</span>
               </TabsTrigger>
               <TabsTrigger
                 value="draft"
                 className="relative px-4 py-3 text-sm font-medium whitespace-nowrap bg-transparent border-b-2 border-transparent transition-colors duration-200 data-[state=active]:border-primaryOrange data-[state=active]:text-primaryOrange hover:text-gray-700 text-gray-500 rounded-none data-[state=active]:bg-transparent hover:bg-transparent flex items-center gap-2"
               >
                 <span>Draft</span>
-                <span className="text-xs text-gray-400">({campaignCounts.draft})</span>
+                <span className=" text-gray-400">({campaignCounts.draft})</span>
               </TabsTrigger>
               <TabsTrigger
                 value="pending"
                 className="relative px-4 py-3 text-sm font-medium whitespace-nowrap bg-transparent border-b-2 border-transparent transition-colors duration-200 data-[state=active]:border-primaryOrange data-[state=active]:text-primaryOrange hover:text-gray-700 text-gray-500 rounded-none data-[state=active]:bg-transparent hover:bg-transparent flex items-center gap-2"
               >
                 <span>În aprobare</span>
-                <span className="text-xs text-gray-400">({campaignCounts.pending})</span>
+                <span className=" text-gray-400">({campaignCounts.pending})</span>
               </TabsTrigger>
               <TabsTrigger
                 value="active"
                 className="relative px-4 py-3 text-sm font-medium whitespace-nowrap bg-transparent border-b-2 border-transparent transition-colors duration-200 data-[state=active]:border-primaryOrange data-[state=active]:text-primaryOrange hover:text-gray-700 text-gray-500 rounded-none data-[state=active]:bg-transparent hover:bg-transparent flex items-center gap-2"
               >
                 <span>Active</span>
-                <span className="text-xs text-gray-400">({campaignCounts.active})</span>
+                <span className=" text-gray-400">({campaignCounts.active})</span>
               </TabsTrigger>
               <TabsTrigger
                 value="completed"
                 className="relative px-4 py-3 text-sm font-medium whitespace-nowrap bg-transparent border-b-2 border-transparent transition-colors duration-200 data-[state=active]:border-primaryOrange data-[state=active]:text-primaryOrange hover:text-gray-700 text-gray-500 rounded-none data-[state=active]:bg-transparent hover:bg-transparent flex items-center gap-2"
               >
                 <span>Finalizate</span>
-                <span className="text-xs text-gray-400">({campaignCounts.completed})</span>
+                <span className=" text-gray-400">({campaignCounts.completed})</span>
               </TabsTrigger>
             </TabsList>
           </div>
@@ -176,7 +192,7 @@ export function CampaignsList({ initialCampaigns }: CampaignsListProps) {
             >
               <div className="flex items-center justify-between">
                 <span className="font-medium">Toate</span>
-                <span className="text-xs text-gray-400">({campaignCounts.all})</span>
+                <span className=" text-gray-400">({campaignCounts.all})</span>
               </div>
             </button>
             <button
@@ -189,7 +205,7 @@ export function CampaignsList({ initialCampaigns }: CampaignsListProps) {
             >
               <div className="flex items-center justify-between">
                 <span className="font-medium">Draft</span>
-                <span className="text-xs text-gray-400">({campaignCounts.draft})</span>
+                <span className=" text-gray-400">({campaignCounts.draft})</span>
               </div>
             </button>
             <button
@@ -202,7 +218,7 @@ export function CampaignsList({ initialCampaigns }: CampaignsListProps) {
             >
               <div className="flex items-center justify-between">
                 <span className="font-medium">În aprobare</span>
-                <span className="text-xs text-gray-400">({campaignCounts.pending})</span>
+                <span className=" text-gray-400">({campaignCounts.pending})</span>
               </div>
             </button>
             <button
@@ -215,7 +231,7 @@ export function CampaignsList({ initialCampaigns }: CampaignsListProps) {
             >
               <div className="flex items-center justify-between">
                 <span className="font-medium">Active</span>
-                <span className="text-xs text-gray-400">({campaignCounts.active})</span>
+                <span className=" text-gray-400">({campaignCounts.active})</span>
               </div>
             </button>
             <button
@@ -228,7 +244,7 @@ export function CampaignsList({ initialCampaigns }: CampaignsListProps) {
             >
               <div className="flex items-center justify-between">
                 <span className="font-medium">Finalizate</span>
-                <span className="text-xs text-gray-400">({campaignCounts.completed})</span>
+                <span className=" text-gray-400">({campaignCounts.completed})</span>
               </div>
             </button>
           </div>
@@ -242,7 +258,7 @@ export function CampaignsList({ initialCampaigns }: CampaignsListProps) {
                   <div className="flex-1">
                     <h3 className="flex flex-col 2s:flex-row 2s:items-center gap-2">
                       <span>{campaign.objective}</span>
-                      <span>{getStatusBadge(campaign.status || 'draft')}</span>
+                      <span className="!text-[20px]">{getStatusBadge(campaign.status || 'draft')}</span>
                     </h3>
                     <div className="flex flex-col 2s:flex-row 2s:items-center gap-2 2s:gap-4 mt-2">
                       <span className="flex items-center gap-1">
@@ -275,7 +291,7 @@ export function CampaignsList({ initialCampaigns }: CampaignsListProps) {
                           onClick={() => submitForApproval({ campaignId: campaign.campaignId })}
                         >
                           <Send className="h-4 w-4 mr-2" />
-                          <span className="text-xs 2s:text-sm">Trimite pentru aprobare</span>
+                          <span className=" 2s:text-sm">Trimite pentru aprobare</span>
                         </Button>
                         <Button
                           variant="outline"
@@ -285,7 +301,7 @@ export function CampaignsList({ initialCampaigns }: CampaignsListProps) {
                         >
                           <Link href={`/dashboard/athlete/campaigns/${campaign.campaignId}/edit`}>
                             <Edit3 className="h-4 w-4 mr-2" />
-                            <span className="text-xs 2s:text-sm">Editează</span>
+                            <span className="text-sm">Editează</span>
                           </Link>
                         </Button>
                         <Button
@@ -295,7 +311,7 @@ export function CampaignsList({ initialCampaigns }: CampaignsListProps) {
                           onClick={() => deleteCampaign({ campaignId: campaign.campaignId })}
                         >
                           <Trash2 className="h-4 w-4 mr-2" />
-                          <span className="text-xs 2s:text-sm">Șterge</span>
+                          <span className="text-sm">Șterge</span>
                         </Button>
                       </>
                     )}
@@ -307,7 +323,7 @@ export function CampaignsList({ initialCampaigns }: CampaignsListProps) {
                         className="w-full 2s:w-auto justify-center 2s:justify-start"
                         disabled
                       >
-                        <span className="text-xs 2s:text-sm">În curs de aprobare...</span>
+                        <span className="text-sm">În curs de aprobare...</span>
                       </Button>
                     )}
 
@@ -320,7 +336,7 @@ export function CampaignsList({ initialCampaigns }: CampaignsListProps) {
                       >
                         <Link href={`/athletes/${campaign.campaignId}`}>
                           <Eye className="h-4 w-4 mr-2" />
-                          <span className="text-xs 2s:text-sm">Vezi campania</span>
+                          <span className=" 2s:text-sm">Vezi campania</span>
                         </Link>
                       </Button>
                     )}
@@ -331,8 +347,8 @@ export function CampaignsList({ initialCampaigns }: CampaignsListProps) {
               {campaign.status === 'rejected' && campaign.rejectionReason && (
                 <CardContent className="p-4 2s:p-6 pt-0">
                   <div className="bg-red-50 p-3 2s:p-4 rounded-lg">
-                    <p className="text-xs 2s:text-sm font-medium text-red-800">Motiv respingere:</p>
-                    <p className="text-xs 2s:text-sm text-red-700 mt-1">{campaign.rejectionReason}</p>
+                    <p className=" 2s:text-sm font-medium text-red-800">Motiv respingere:</p>
+                    <p className=" 2s:text-sm text-red-700 mt-1">{campaign.rejectionReason}</p>
                   </div>
                 </CardContent>
               )}
