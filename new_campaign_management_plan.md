@@ -15,7 +15,7 @@
    - Properly transforms database campaigns to match existing UI components
 
 ### ⏳ Remaining Work:
-- Update Stripe payment flow to support database campaign IDs
+- Update Stripe payment flow to support database campaign IDs (isn't this already done?)
 - Migration script for existing hardcoded campaigns
 - End-to-end donation flow testing
 - Rate limiting implementation
