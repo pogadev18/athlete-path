@@ -66,7 +66,11 @@ const updateCampaignSchema = z
     objective: z.string().min(10, 'Objective must be at least 10 characters').max(200, 'Objective too long').optional(),
     startDate: z.date().optional(),
     endDate: z.date().optional(),
-    needs: z.array(campaignNeedSchema).min(1, 'At least one budget item is required').max(10, 'Maximum 10 budget items allowed').optional()
+    needs: z
+      .array(campaignNeedSchema)
+      .min(1, 'At least one budget item is required')
+      .max(10, 'Maximum 10 budget items allowed')
+      .optional()
   })
   .refine(
     (data) => {
@@ -116,12 +120,8 @@ export async function createCampaignUseCase(campaignData: z.infer<typeof createC
 
   const validatedData = createCampaignSchema.parse(campaignData)
 
-  console.log('validatedData', validatedData)
-
   // Check if athlete already has an active campaign
   const hasActive = await hasActiveCampaign(user.id)
-
-  console.log('has active', hasActive)
 
   if (hasActive) {
     throw new Error('You already have an active or pending campaign')
@@ -299,10 +299,10 @@ export async function updateCampaignUseCase(campaignId: string, updates: z.infer
   if (needs && needs.length > 0) {
     // Calculate new target amount
     const targetAmountCents = needs.reduce((sum, need) => sum + need.amountCents, 0)
-    
+
     // Update campaign with new target amount
     await updateCampaign(campaignId, { targetAmountCents })
-    
+
     // Update the needs
     await updateCampaignNeeds(campaign.id, needs)
   }

@@ -5,27 +5,14 @@ import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { Badge } from '@/components/ui/badge'
-import { 
-  CalendarDays, 
-  Target, 
-  TrendingUp, 
-  Eye, 
-  Edit3, 
-  Trash2,
-  Send,
-  Plus
-} from 'lucide-react'
+import { CalendarDays, Target, TrendingUp, Eye, Edit3, Trash2, Send, Plus } from 'lucide-react'
 import { useServerAction } from 'zsa-react'
 import { format } from 'date-fns'
 import { ro } from 'date-fns/locale'
 import { toast } from 'sonner'
 import Link from 'next/link'
 import { Campaign } from '@/db/schema'
-import { 
-  getAthleteCampaignsAction, 
-  deleteCampaignAction, 
-  submitCampaignForApprovalAction 
-} from '../actions'
+import { getAthleteCampaignsAction, deleteCampaignAction, submitCampaignForApprovalAction } from '../actions'
 
 interface CampaignsListProps {
   initialCampaigns: Campaign[]
@@ -66,9 +53,17 @@ export function CampaignsList({ initialCampaigns }: CampaignsListProps) {
       case 'rejected':
         return <Badge variant="destructive">Respinsă</Badge>
       case 'active':
-        return <Badge variant="default" className="bg-green-500">Activă</Badge>
+        return (
+          <Badge variant="default" className="bg-green-500">
+            Activă
+          </Badge>
+        )
       case 'completed':
-        return <Badge variant="outline" className="bg-blue-500 text-white">Finalizată</Badge>
+        return (
+          <Badge variant="outline" className="bg-blue-500 text-white">
+            Finalizată
+          </Badge>
+        )
       case 'expired':
         return <Badge variant="outline">Expirată</Badge>
       default:
@@ -76,7 +71,7 @@ export function CampaignsList({ initialCampaigns }: CampaignsListProps) {
     }
   }
 
-  const filteredCampaigns = campaigns.filter(campaign => {
+  const filteredCampaigns = campaigns.filter((campaign) => {
     switch (activeTab) {
       case 'draft':
         return campaign.status === 'draft'
@@ -93,10 +88,10 @@ export function CampaignsList({ initialCampaigns }: CampaignsListProps) {
 
   const campaignCounts = {
     all: campaigns.length,
-    draft: campaigns.filter(c => c.status === 'draft').length,
-    pending: campaigns.filter(c => c.status === 'pending_approval').length,
-    active: campaigns.filter(c => c.status === 'active').length,
-    completed: campaigns.filter(c => c.status === 'completed').length
+    draft: campaigns.filter((c) => c.status === 'draft').length,
+    pending: campaigns.filter((c) => c.status === 'pending_approval').length,
+    active: campaigns.filter((c) => c.status === 'active').length,
+    completed: campaigns.filter((c) => c.status === 'completed').length
   }
 
   if (campaigns.length === 0) {
@@ -104,9 +99,7 @@ export function CampaignsList({ initialCampaigns }: CampaignsListProps) {
       <div className="text-center py-12">
         <Target className="h-16 w-16 mx-auto text-gray-400 mb-4" />
         <h3 className="text-lg font-semibold mb-2">Încă nu ai campaniile</h3>
-        <p className="text-muted-foreground mb-6">
-          Creează prima ta campanie de strângere de fonduri
-        </p>
+        <p className="text-muted-foreground mb-6">Creează prima ta campanie de strângere de fonduri</p>
         <Button asChild>
           <Link href="/dashboard/athlete/campaigns/new">
             <Plus className="h-4 w-4 mr-2" />
@@ -118,102 +111,104 @@ export function CampaignsList({ initialCampaigns }: CampaignsListProps) {
   }
 
   return (
-    <div className="space-y-6">
-      <div className="flex justify-between items-center">
-        <h2 className="text-2xl font-bold">Campaniile Mele</h2>
-        <Button asChild>
+    <div className="space-y-4 2s:space-y-6">
+      <div className="flex justify-center m:justify-end items-center">
+        <Button asChild className="w-full 2s:w-auto">
           <Link href="/dashboard/athlete/campaigns/new">
             <Plus className="h-4 w-4 mr-2" />
-            Campanie nouă
+            <span className="text-sm 2s:text-base">Campanie nouă</span>
           </Link>
         </Button>
       </div>
 
       <Tabs value={activeTab} onValueChange={setActiveTab}>
-        <TabsList className="grid w-full grid-cols-5">
-          <TabsTrigger value="all">Toate ({campaignCounts.all})</TabsTrigger>
-          <TabsTrigger value="draft">Draft ({campaignCounts.draft})</TabsTrigger>
-          <TabsTrigger value="pending">În aprobare ({campaignCounts.pending})</TabsTrigger>
-          <TabsTrigger value="active">Active ({campaignCounts.active})</TabsTrigger>
-          <TabsTrigger value="completed">Finalizate ({campaignCounts.completed})</TabsTrigger>
+        <TabsList className="grid w-full grid-cols-1 2s:grid-cols-2 m:grid-cols-3 l:grid-cols-5 gap-1">
+          <TabsTrigger value="all" className="text-xs 2s:text-sm">Toate ({campaignCounts.all})</TabsTrigger>
+          <TabsTrigger value="draft" className="text-xs 2s:text-sm">Draft ({campaignCounts.draft})</TabsTrigger>
+          <TabsTrigger value="pending" className="text-xs 2s:text-sm">În aprobare ({campaignCounts.pending})</TabsTrigger>
+          <TabsTrigger value="active" className="text-xs 2s:text-sm">Active ({campaignCounts.active})</TabsTrigger>
+          <TabsTrigger value="completed" className="text-xs 2s:text-sm">Finalizate ({campaignCounts.completed})</TabsTrigger>
         </TabsList>
 
-        <TabsContent value={activeTab} className="space-y-4">
+        <TabsContent value={activeTab} className="space-y-3 2s:space-y-4 mt-4 2s:mt-6">
           {filteredCampaigns.map((campaign) => (
-            <Card key={campaign.id}>
-              <CardHeader>
-                <div className="flex justify-between items-start">
-                  <div>
-                    <CardTitle className="flex items-center gap-2">
-                      {campaign.objective}
+            <Card key={campaign.id} className="overflow-hidden">
+              <CardHeader className="p-4 2s:p-6">
+                <div className="flex flex-col l:flex-row l:justify-between l:items-start gap-4">
+                  <div className="flex-1">
+                    <h3 className="flex flex-col 2s:flex-row 2s:items-center gap-2">
+                      <span className="text-sm 2s:text-base">{campaign.objective}</span>
                       {getStatusBadge(campaign.status || 'draft')}
-                    </CardTitle>
-                    <CardDescription className="flex items-center gap-4 mt-2">
+                    </h3>
+                    <CardDescription className="flex flex-col 2s:flex-row 2s:items-center gap-2 2s:gap-4 mt-2">
                       <span className="flex items-center gap-1">
                         <CalendarDays className="h-4 w-4" />
-                        {format(new Date(campaign.startDate), 'PPP', { locale: ro })} - {format(new Date(campaign.endDate), 'PPP', { locale: ro })}
+                        <span className="text-xs 2s:text-sm">
+                          {format(new Date(campaign.startDate), 'PPP', { locale: ro })} -{' '}
+                          {format(new Date(campaign.endDate), 'PPP', { locale: ro })}
+                        </span>
                       </span>
                       <span className="flex items-center gap-1">
                         <Target className="h-4 w-4" />
-                        {(campaign.targetAmountCents / 100).toFixed(2)} EUR
+                        <span className="text-xs 2s:text-sm">
+                          {(campaign.targetAmountCents / 100).toFixed(2)} EUR
+                        </span>
                       </span>
                     </CardDescription>
                   </div>
-                  <div className="flex gap-2">
+                  <div className="flex flex-col 2s:flex-row gap-2 2s:flex-wrap">
                     {campaign.status === 'draft' && (
                       <>
                         <Button
                           variant="outline"
                           size="sm"
+                          className="w-full 2s:w-auto justify-center 2s:justify-start"
                           onClick={() => submitForApproval({ campaignId: campaign.campaignId })}
                         >
                           <Send className="h-4 w-4 mr-2" />
-                          Trimite pentru aprobare
+                          <span className="text-xs 2s:text-sm">Trimite pentru aprobare</span>
                         </Button>
-                        <Button
-                          variant="outline"
-                          size="sm"
-                          asChild
-                        >
+                        <Button variant="outline" size="sm" className="w-full 2s:w-auto justify-center 2s:justify-start" asChild>
                           <Link href={`/dashboard/athlete/campaigns/${campaign.campaignId}/edit`}>
                             <Edit3 className="h-4 w-4 mr-2" />
-                            Editează
+                            <span className="text-xs 2s:text-sm">Editează</span>
                           </Link>
                         </Button>
                         <Button
                           variant="outline"
                           size="sm"
+                          className="w-full 2s:w-auto justify-center 2s:justify-start"
                           onClick={() => deleteCampaign({ campaignId: campaign.campaignId })}
                         >
                           <Trash2 className="h-4 w-4 mr-2" />
-                          Șterge
+                          <span className="text-xs 2s:text-sm">Șterge</span>
                         </Button>
                       </>
                     )}
-                    
+
                     {campaign.status === 'pending_approval' && (
-                      <Button variant="outline" size="sm" disabled>
-                        În curs de aprobare...
+                      <Button variant="outline" size="sm" className="w-full 2s:w-auto justify-center 2s:justify-start" disabled>
+                        <span className="text-xs 2s:text-sm">În curs de aprobare...</span>
                       </Button>
                     )}
-                    
+
                     {campaign.status === 'active' && (
-                      <Button variant="outline" size="sm" asChild>
+                      <Button variant="outline" size="sm" className="w-full 2s:w-auto justify-center 2s:justify-start" asChild>
                         <Link href={`/athletes/${campaign.campaignId}`}>
                           <Eye className="h-4 w-4 mr-2" />
-                          Vezi campania
+                          <span className="text-xs 2s:text-sm">Vezi campania</span>
                         </Link>
                       </Button>
                     )}
                   </div>
                 </div>
               </CardHeader>
-              
+
               {campaign.status === 'rejected' && campaign.rejectionReason && (
-                <CardContent>
-                  <div className="bg-red-50 p-4 rounded-lg">
-                    <p className="text-sm font-medium text-red-800">Motiv respingere:</p>
-                    <p className="text-sm text-red-700">{campaign.rejectionReason}</p>
+                <CardContent className="p-4 2s:p-6 pt-0">
+                  <div className="bg-red-50 p-3 2s:p-4 rounded-lg">
+                    <p className="text-xs 2s:text-sm font-medium text-red-800">Motiv respingere:</p>
+                    <p className="text-xs 2s:text-sm text-red-700 mt-1">{campaign.rejectionReason}</p>
                   </div>
                 </CardContent>
               )}
