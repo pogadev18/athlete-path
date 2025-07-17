@@ -2,10 +2,10 @@
 
 import { useState } from 'react'
 import { Button } from '@/components/ui/button'
-import { Card, CardContent, CardDescription, CardHeader } from '@/components/ui/card'
+import { Card, CardContent } from '@/components/ui/card'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { Badge } from '@/components/ui/badge'
-import { CalendarDays, Target, Eye, Edit3, Trash2, Send, Plus } from 'lucide-react'
+import { CalendarDays, Target, Eye, Edit3, Trash2, Send, Plus, Clock } from 'lucide-react'
 import { useServerAction } from 'zsa-react'
 import { format } from 'date-fns'
 import { ro } from 'date-fns/locale'
@@ -242,7 +242,7 @@ export function CampaignsList({ initialCampaigns }: CampaignsListProps) {
                   <div className="flex-1">
                     <h3 className="flex flex-col 2s:flex-row 2s:items-center gap-2">
                       <span>{campaign.objective}</span>
-                      {getStatusBadge(campaign.status || 'draft')}
+                      <span>{getStatusBadge(campaign.status || 'draft')}</span>
                     </h3>
                     <div className="flex flex-col 2s:flex-row 2s:items-center gap-2 2s:gap-4 mt-2">
                       <span className="flex items-center gap-1">
@@ -257,6 +257,13 @@ export function CampaignsList({ initialCampaigns }: CampaignsListProps) {
                         <p>{(campaign.targetAmountCents / 100).toFixed(2)} EUR</p>
                       </span>
                     </div>
+                    {campaign.status === 'pending_approval' && (
+                      <p className="bg-orange-50 text-sm mt-5 p-2 rounded-md flex items-start gap-2">
+                        <Clock className="h-5 w-5" />
+                        Campania ta este acum în curs de aprobare. Echipa noastră o verifică și te anunță prin e-mail
+                        îndată ce finalizează procesul.
+                      </p>
+                    )}
                   </div>
                   <div className="flex flex-col 2s:flex-row gap-2 2s:flex-wrap">
                     {campaign.status === 'draft' && (

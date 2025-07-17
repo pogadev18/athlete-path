@@ -352,17 +352,17 @@ export async function canCreateCampaignUseCase() {
   const user = await assertAuthenticated()
 
   if (user.role !== 'athlete') {
-    return { canCreate: false, reason: 'Only athletes can create campaigns' }
+    return { canCreate: false, reason: 'Doar atleții pot crea campanii de crowdfunding.' }
   }
 
   if (user.profileStatus !== 'approved') {
-    return { canCreate: false, reason: 'Your profile must be approved before creating campaigns' }
+    return { canCreate: false, reason: 'Profiul tău trebuie aprobat înainte să poți creea campanii de crowdfunding.' }
   }
 
   const hasActive = await hasActiveCampaign(user.id)
 
   if (hasActive) {
-    return { canCreate: false, reason: 'You already have an active or pending campaign' }
+    return { canCreate: false, reason: 'Deja există o campanie activă sau una care este în curs de aprobare.' }
   }
 
   return { canCreate: true }

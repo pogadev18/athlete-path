@@ -52,10 +52,10 @@ export default async function NewCampaignPage() {
           </Breadcrumb>
 
           {/* Cannot create campaign message */}
-          <div className="bg-red-50 border border-red-200 rounded-lg p-8 text-center">
-            <h2 className="text-lg font-semibold mb-2">Nu poți crea o campanie</h2>
-            <p className="text-sm text-red-700 mb-4">{canCreate?.reason || 'Nu poți crea o campanie'}</p>
-            <Link href="/dashboard/athlete/campaigns" className="text-blue-600 hover:underline">
+          <div className="bg-orange-50 border border-red-200 rounded-md p-8 text-center">
+            <h2 className="mb-5">Nu poți crea o campanie</h2>
+            <p className=" mb-4">{canCreate?.reason || 'Nu poți crea o campanie'}</p>
+            <Link href="/dashboard/athlete/campaigns" className="text-primaryOrange hover:underline">
               ← Înapoi la campaniile mele
             </Link>
           </div>
