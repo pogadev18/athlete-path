@@ -1,11 +1,11 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useState } from 'react'
 import { Button } from '@/components/ui/button'
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
+import { Card, CardContent, CardDescription, CardHeader } from '@/components/ui/card'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { Badge } from '@/components/ui/badge'
-import { CalendarDays, Target, TrendingUp, Eye, Edit3, Trash2, Send, Plus } from 'lucide-react'
+import { CalendarDays, Target, Eye, Edit3, Trash2, Send, Plus } from 'lucide-react'
 import { useServerAction } from 'zsa-react'
 import { format } from 'date-fns'
 import { ro } from 'date-fns/locale'
@@ -122,39 +122,141 @@ export function CampaignsList({ initialCampaigns }: CampaignsListProps) {
       </div>
 
       <Tabs value={activeTab} onValueChange={setActiveTab}>
-        <TabsList className="grid w-full grid-cols-1 2s:grid-cols-2 m:grid-cols-3 l:grid-cols-5 gap-1">
-          <TabsTrigger value="all" className="text-xs 2s:text-sm">Toate ({campaignCounts.all})</TabsTrigger>
-          <TabsTrigger value="draft" className="text-xs 2s:text-sm">Draft ({campaignCounts.draft})</TabsTrigger>
-          <TabsTrigger value="pending" className="text-xs 2s:text-sm">În aprobare ({campaignCounts.pending})</TabsTrigger>
-          <TabsTrigger value="active" className="text-xs 2s:text-sm">Active ({campaignCounts.active})</TabsTrigger>
-          <TabsTrigger value="completed" className="text-xs 2s:text-sm">Finalizate ({campaignCounts.completed})</TabsTrigger>
-        </TabsList>
+        <div className="mb-6">
+          {/* Desktop: Horizontal scrolling tabs */}
+          <div className="hidden l:block">
+            <TabsList className="inline-flex w-auto min-w-full bg-transparent border-b border-gray-200 rounded-none p-0 h-auto overflow-x-auto">
+              <TabsTrigger
+                value="all"
+                className="relative px-4 py-3 text-sm font-medium whitespace-nowrap bg-transparent border-b-2 border-transparent transition-colors duration-200 data-[state=active]:border-primaryOrange data-[state=active]:text-primaryOrange hover:text-gray-700 text-gray-500 rounded-none data-[state=active]:bg-transparent hover:bg-transparent flex items-center gap-2"
+              >
+                <span>Toate</span>
+                <span className="text-xs text-gray-400">({campaignCounts.all})</span>
+              </TabsTrigger>
+              <TabsTrigger
+                value="draft"
+                className="relative px-4 py-3 text-sm font-medium whitespace-nowrap bg-transparent border-b-2 border-transparent transition-colors duration-200 data-[state=active]:border-primaryOrange data-[state=active]:text-primaryOrange hover:text-gray-700 text-gray-500 rounded-none data-[state=active]:bg-transparent hover:bg-transparent flex items-center gap-2"
+              >
+                <span>Draft</span>
+                <span className="text-xs text-gray-400">({campaignCounts.draft})</span>
+              </TabsTrigger>
+              <TabsTrigger
+                value="pending"
+                className="relative px-4 py-3 text-sm font-medium whitespace-nowrap bg-transparent border-b-2 border-transparent transition-colors duration-200 data-[state=active]:border-primaryOrange data-[state=active]:text-primaryOrange hover:text-gray-700 text-gray-500 rounded-none data-[state=active]:bg-transparent hover:bg-transparent flex items-center gap-2"
+              >
+                <span>În aprobare</span>
+                <span className="text-xs text-gray-400">({campaignCounts.pending})</span>
+              </TabsTrigger>
+              <TabsTrigger
+                value="active"
+                className="relative px-4 py-3 text-sm font-medium whitespace-nowrap bg-transparent border-b-2 border-transparent transition-colors duration-200 data-[state=active]:border-primaryOrange data-[state=active]:text-primaryOrange hover:text-gray-700 text-gray-500 rounded-none data-[state=active]:bg-transparent hover:bg-transparent flex items-center gap-2"
+              >
+                <span>Active</span>
+                <span className="text-xs text-gray-400">({campaignCounts.active})</span>
+              </TabsTrigger>
+              <TabsTrigger
+                value="completed"
+                className="relative px-4 py-3 text-sm font-medium whitespace-nowrap bg-transparent border-b-2 border-transparent transition-colors duration-200 data-[state=active]:border-primaryOrange data-[state=active]:text-primaryOrange hover:text-gray-700 text-gray-500 rounded-none data-[state=active]:bg-transparent hover:bg-transparent flex items-center gap-2"
+              >
+                <span>Finalizate</span>
+                <span className="text-xs text-gray-400">({campaignCounts.completed})</span>
+              </TabsTrigger>
+            </TabsList>
+          </div>
 
-        <TabsContent value={activeTab} className="space-y-3 2s:space-y-4 mt-4 2s:mt-6">
+          {/* Mobile: Vertical tabs */}
+          <div className="block l:hidden space-y-2">
+            <button
+              onClick={() => setActiveTab('all')}
+              className={`w-full text-left px-4 py-3 rounded-lg border transition-colors duration-200 ${
+                activeTab === 'all'
+                  ? 'bg-primary/5 border-primaryOrange text-primaryOrange'
+                  : 'bg-white border-gray-200 text-gray-700 hover:bg-gray-50'
+              }`}
+            >
+              <div className="flex items-center justify-between">
+                <span className="font-medium">Toate</span>
+                <span className="text-xs text-gray-400">({campaignCounts.all})</span>
+              </div>
+            </button>
+            <button
+              onClick={() => setActiveTab('draft')}
+              className={`w-full text-left px-4 py-3 rounded-lg border transition-colors duration-200 ${
+                activeTab === 'draft'
+                  ? 'bg-primary/5 border-primaryOrange text-primaryOrange'
+                  : 'bg-white border-gray-200 text-gray-700 hover:bg-gray-50'
+              }`}
+            >
+              <div className="flex items-center justify-between">
+                <span className="font-medium">Draft</span>
+                <span className="text-xs text-gray-400">({campaignCounts.draft})</span>
+              </div>
+            </button>
+            <button
+              onClick={() => setActiveTab('pending')}
+              className={`w-full text-left px-4 py-3 rounded-lg border transition-colors duration-200 ${
+                activeTab === 'pending'
+                  ? 'bg-primary/5 border-primaryOrange text-primaryOrange'
+                  : 'bg-white border-gray-200 text-gray-700 hover:bg-gray-50'
+              }`}
+            >
+              <div className="flex items-center justify-between">
+                <span className="font-medium">În aprobare</span>
+                <span className="text-xs text-gray-400">({campaignCounts.pending})</span>
+              </div>
+            </button>
+            <button
+              onClick={() => setActiveTab('active')}
+              className={`w-full text-left px-4 py-3 rounded-lg border transition-colors duration-200 ${
+                activeTab === 'active'
+                  ? 'bg-primary/5 border-primaryOrange text-primaryOrange'
+                  : 'bg-white border-gray-200 text-gray-700 hover:bg-gray-50'
+              }`}
+            >
+              <div className="flex items-center justify-between">
+                <span className="font-medium">Active</span>
+                <span className="text-xs text-gray-400">({campaignCounts.active})</span>
+              </div>
+            </button>
+            <button
+              onClick={() => setActiveTab('completed')}
+              className={`w-full text-left px-4 py-3 rounded-lg border transition-colors duration-200 ${
+                activeTab === 'completed'
+                  ? 'bg-primary/5 border-primaryOrange text-primaryOrange'
+                  : 'bg-white border-gray-200 text-gray-700 hover:bg-gray-50'
+              }`}
+            >
+              <div className="flex items-center justify-between">
+                <span className="font-medium">Finalizate</span>
+                <span className="text-xs text-gray-400">({campaignCounts.completed})</span>
+              </div>
+            </button>
+          </div>
+        </div>
+
+        <TabsContent value={activeTab} className="space-y-3 2s:space-y-4">
           {filteredCampaigns.map((campaign) => (
             <Card key={campaign.id} className="overflow-hidden">
-              <CardHeader className="p-4 2s:p-6">
+              <div className="p-4 2s:p-6">
                 <div className="flex flex-col l:flex-row l:justify-between l:items-start gap-4">
                   <div className="flex-1">
                     <h3 className="flex flex-col 2s:flex-row 2s:items-center gap-2">
-                      <span className="text-sm 2s:text-base">{campaign.objective}</span>
+                      <span>{campaign.objective}</span>
                       {getStatusBadge(campaign.status || 'draft')}
                     </h3>
-                    <CardDescription className="flex flex-col 2s:flex-row 2s:items-center gap-2 2s:gap-4 mt-2">
+                    <div className="flex flex-col 2s:flex-row 2s:items-center gap-2 2s:gap-4 mt-2">
                       <span className="flex items-center gap-1">
                         <CalendarDays className="h-4 w-4" />
-                        <span className="text-xs 2s:text-sm">
+                        <p>
                           {format(new Date(campaign.startDate), 'PPP', { locale: ro })} -{' '}
                           {format(new Date(campaign.endDate), 'PPP', { locale: ro })}
-                        </span>
+                        </p>
                       </span>
                       <span className="flex items-center gap-1">
                         <Target className="h-4 w-4" />
-                        <span className="text-xs 2s:text-sm">
-                          {(campaign.targetAmountCents / 100).toFixed(2)} EUR
-                        </span>
+                        <p>{(campaign.targetAmountCents / 100).toFixed(2)} EUR</p>
                       </span>
-                    </CardDescription>
+                    </div>
                   </div>
                   <div className="flex flex-col 2s:flex-row gap-2 2s:flex-wrap">
                     {campaign.status === 'draft' && (
@@ -168,7 +270,12 @@ export function CampaignsList({ initialCampaigns }: CampaignsListProps) {
                           <Send className="h-4 w-4 mr-2" />
                           <span className="text-xs 2s:text-sm">Trimite pentru aprobare</span>
                         </Button>
-                        <Button variant="outline" size="sm" className="w-full 2s:w-auto justify-center 2s:justify-start" asChild>
+                        <Button
+                          variant="outline"
+                          size="sm"
+                          className="w-full 2s:w-auto justify-center 2s:justify-start"
+                          asChild
+                        >
                           <Link href={`/dashboard/athlete/campaigns/${campaign.campaignId}/edit`}>
                             <Edit3 className="h-4 w-4 mr-2" />
                             <span className="text-xs 2s:text-sm">Editează</span>
@@ -187,13 +294,23 @@ export function CampaignsList({ initialCampaigns }: CampaignsListProps) {
                     )}
 
                     {campaign.status === 'pending_approval' && (
-                      <Button variant="outline" size="sm" className="w-full 2s:w-auto justify-center 2s:justify-start" disabled>
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        className="w-full 2s:w-auto justify-center 2s:justify-start"
+                        disabled
+                      >
                         <span className="text-xs 2s:text-sm">În curs de aprobare...</span>
                       </Button>
                     )}
 
                     {campaign.status === 'active' && (
-                      <Button variant="outline" size="sm" className="w-full 2s:w-auto justify-center 2s:justify-start" asChild>
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        className="w-full 2s:w-auto justify-center 2s:justify-start"
+                        asChild
+                      >
                         <Link href={`/athletes/${campaign.campaignId}`}>
                           <Eye className="h-4 w-4 mr-2" />
                           <span className="text-xs 2s:text-sm">Vezi campania</span>
@@ -202,7 +319,7 @@ export function CampaignsList({ initialCampaigns }: CampaignsListProps) {
                     )}
                   </div>
                 </div>
-              </CardHeader>
+              </div>
 
               {campaign.status === 'rejected' && campaign.rejectionReason && (
                 <CardContent className="p-4 2s:p-6 pt-0">
