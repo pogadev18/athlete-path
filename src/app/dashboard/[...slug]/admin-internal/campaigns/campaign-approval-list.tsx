@@ -12,7 +12,7 @@ import { useServerAction } from 'zsa-react'
 import { format } from 'date-fns'
 import { ro } from 'date-fns/locale'
 import { toast } from 'sonner'
-import { approveCampaignAction, getCampaignsPendingApprovalAction } from './actions'
+import { approveCampaignAction } from './actions'
 
 interface CampaignApprovalListProps {
   initialCampaigns: any[]
@@ -25,13 +25,10 @@ export function CampaignApprovalList({ initialCampaigns }: CampaignApprovalListP
   const { execute: approveCampaign, isPending: isApproving } = useServerAction(approveCampaignAction, {
     onSuccess: () => {
       toast.success('Campania a fost procesată cu succes')
-      refreshCampaigns()
+      // Remove the campaign from the list after approval/rejection
+      window.location.reload()
     },
     onError: ({ err }) => toast.error(err.message)
-  })
-
-  const { execute: refreshCampaigns } = useServerAction(getCampaignsPendingApprovalAction, {
-    onSuccess: ({ data }) => setCampaigns(data)
   })
 
   const handleApprove = (campaignId: string) => {
@@ -76,7 +73,7 @@ export function CampaignApprovalList({ initialCampaigns }: CampaignApprovalListP
     <div className="space-y-6">
       <div className="flex justify-between items-center">
         <h2 className="text-xl font-semibold">Campaniile în așteptare ({campaigns.length})</h2>
-        <Button variant="outline" onClick={() => refreshCampaigns()}>
+        <Button variant="outline" onClick={() => window.location.reload()}>
           Reîmprospătează
         </Button>
       </div>

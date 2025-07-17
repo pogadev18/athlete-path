@@ -5,12 +5,9 @@ import {
   createCampaignNeeds,
   updateCampaignNeeds,
   getCampaignByCampaignId,
-  getCampaignById,
   getCampaignsByUserId,
   getCampaignWithDetails,
   updateCampaignStatus,
-  updateCampaignRunningStatus,
-  getCampaignsPendingApproval,
   getActiveCampaigns,
   deleteCampaign,
   updateCampaign,
@@ -18,8 +15,6 @@ import {
   generateCampaignId
 } from '@/data-access/campaigns'
 import { assertAuthenticated } from '@/lib/session'
-import { UserId } from '@/use-cases/types'
-import { getUser } from '@/data-access/users'
 
 // Campaign validation schemas
 const campaignNeedSchema = z.object({
@@ -99,11 +94,6 @@ const updateCampaignSchema = z
     }
   )
 
-const approveCampaignSchema = z.object({
-  campaignId: z.string(),
-  approved: z.boolean(),
-  rejectionReason: z.string().optional()
-})
 
 /**
  * Create a new campaign for an athlete
@@ -210,74 +200,6 @@ export async function getCampaignDetailsUseCase(campaignId: string) {
   return campaign
 }
 
-/**
- * Admin: Get campaigns pending approval
- */
-export async function getCampaignsPendingApprovalUseCase() {
-  const user = await assertAuthenticated()
-
-  if (!user.isAdmin) {
-    throw new AuthenticationError()
-  }
-
-  const campaigns = await getCampaignsPendingApproval()
-  return campaigns
-}
-
-/**
- * Admin: Approve or reject campaign
- */
-export async function approveCampaignUseCase(approvalData: z.infer<typeof approveCampaignSchema>) {
-  const user = await assertAuthenticated()
-
-  if (!user.isAdmin) {
-    throw new AuthenticationError()
-  }
-
-  const validatedData = approveCampaignSchema.parse(approvalData)
-
-  const campaign = await getCampaignByCampaignId(validatedData.campaignId)
-  if (!campaign) {
-    throw new Error('Campaign not found')
-  }
-
-  if (campaign.status !== 'pending_approval') {
-    throw new Error('Only pending campaigns can be approved or rejected')
-  }
-
-  // Get athlete details for email
-  const athlete = await getUser(campaign.userId)
-  if (!athlete) {
-    throw new Error('Athlete not found')
-  }
-
-  if (validatedData.approved) {
-    // Approve campaign and make it active
-    await updateCampaignStatus(validatedData.campaignId, 'approved', {
-      approvedBy: user.id,
-      approvedAt: new Date()
-    })
-
-    // Make campaign active and running
-    await updateCampaignStatus(validatedData.campaignId, 'active')
-    await updateCampaignRunningStatus(validatedData.campaignId, true)
-  } else {
-    // Reject campaign
-    await updateCampaignStatus(validatedData.campaignId, 'rejected', {
-      rejectionReason: validatedData.rejectionReason || 'No reason provided'
-    })
-  }
-
-  return { 
-    success: true, 
-    approved: validatedData.approved,
-    athleteEmail: athlete.email || '',
-    athleteName: athlete.fullName || athlete.email || 'Atlet',
-    campaignObjective: campaign.objective,
-    campaignId: campaign.campaignId,
-    rejectionReason: validatedData.rejectionReason
-  }
-}
 
 /**
  * Update campaign (only drafts)
@@ -383,4 +305,4 @@ export async function canCreateCampaignUseCase() {
   return { canCreate: true }
 }
 
-export { createCampaignSchema, updateCampaignSchema, approveCampaignSchema, campaignNeedSchema }
+export { createCampaignSchema, updateCampaignSchema, campaignNeedSchema }

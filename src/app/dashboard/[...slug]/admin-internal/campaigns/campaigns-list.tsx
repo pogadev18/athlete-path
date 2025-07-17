@@ -7,16 +7,13 @@ import {
   BreadcrumbPage,
   BreadcrumbSeparator
 } from '@/components/ui/breadcrumb'
-import { getCampaignsPendingApprovalAction } from './actions'
+import { getCampaignsPendingApproval } from '@/data-access/campaigns'
 import { CampaignApprovalList } from './campaign-approval-list'
 import { env } from '@/env'
 
 export default async function CampaignsList() {
-  // Get campaigns pending approval
-  const pendingCampaigns = await getCampaignsPendingApprovalAction()
-
-  // why is this pendingCampigns returing such a weird data strucutre
-  console.log('pendingCampaignszzzz', pendingCampaigns)
+  // Get campaigns pending approval - direct data access like profiles
+  const pendingCampaigns = await getCampaignsPendingApproval()
 
   return (
     <div>
