@@ -19,7 +19,7 @@ interface CampaignApprovalListProps {
 }
 
 export function CampaignApprovalList({ initialCampaigns }: CampaignApprovalListProps) {
-  const [campaigns, setCampaigns] = useState(initialCampaigns)
+  const [campaigns] = useState(initialCampaigns)
   const [rejectionReasons, setRejectionReasons] = useState<Record<string, string>>({})
 
   const { execute: approveCampaign, isPending: isApproving } = useServerAction(approveCampaignAction, {
@@ -63,16 +63,18 @@ export function CampaignApprovalList({ initialCampaigns }: CampaignApprovalListP
     return (
       <div className="text-center py-12">
         <Clock className="h-16 w-16 mx-auto text-gray-400 mb-4" />
-        <h3 className="text-lg font-semibold mb-2">Nicio campanie în așteptare</h3>
-        <p className="text-muted-foreground">Toate campaniile au fost procesate.</p>
+        <h3 className=" mb-2">Nicio campanie în așteptare</h3>
+        <p>Toate campaniile au fost procesate.</p>
       </div>
     )
   }
 
+  console.log('campaigns', campaigns)
+
   return (
     <div className="space-y-6">
       <div className="flex justify-between items-center">
-        <h2 className="text-xl font-semibold">Campaniile în așteptare ({campaigns.length})</h2>
+        <h2>Campaniile în așteptare ({campaigns.length})</h2>
         <Button variant="outline" onClick={() => window.location.reload()}>
           Reîmprospătează
         </Button>
@@ -84,11 +86,11 @@ export function CampaignApprovalList({ initialCampaigns }: CampaignApprovalListP
             <CardHeader>
               <div className="flex justify-between items-start">
                 <div className="space-y-2">
-                  <CardTitle className="flex items-center gap-2">
+                  <h3 className="flex items-center gap-2">
                     {campaign.objective}
                     <Badge variant="outline">În aprobare</Badge>
-                  </CardTitle>
-                  <CardDescription className="space-y-1">
+                  </h3>
+                  <div className="space-y-1">
                     <div className="flex items-center gap-4">
                       <span className="flex items-center gap-1">
                         <User className="h-4 w-4" />
@@ -110,7 +112,7 @@ export function CampaignApprovalList({ initialCampaigns }: CampaignApprovalListP
                         {(campaign.targetAmountCents / 100).toFixed(2)} EUR
                       </span>
                     </div>
-                  </CardDescription>
+                  </div>
                 </div>
                 <div className="text-sm text-muted-foreground">
                   Trimis: {format(new Date(campaign.createdAt), 'PPP', { locale: ro })}
@@ -121,7 +123,7 @@ export function CampaignApprovalList({ initialCampaigns }: CampaignApprovalListP
             <CardContent className="space-y-4">
               {/* Campaign Details */}
               <div className="space-y-3">
-                <h4 className="font-medium">Detalii campanie</h4>
+                <h3>Detalii campanie</h3>
                 <div className="bg-gray-50 p-4 rounded-lg">
                   <p className="text-sm">{campaign.objective}</p>
                 </div>
@@ -131,7 +133,7 @@ export function CampaignApprovalList({ initialCampaigns }: CampaignApprovalListP
 
               {/* Campaign Budget */}
               <div className="space-y-3">
-                <h4 className="font-medium">Detalii buget</h4>
+                <h3>Detalii buget</h3>
                 <div className="space-y-2">
                   <div className="flex justify-between items-center p-3 bg-gray-50 rounded-lg">
                     <span className="font-medium">Obiectiv total:</span>
@@ -147,6 +149,26 @@ export function CampaignApprovalList({ initialCampaigns }: CampaignApprovalListP
                   </div>
                 </div>
               </div>
+
+              {/* Campaign Needs */}
+              {campaign.needs && campaign.needs.length > 0 && (
+                <>
+                  <Separator />
+                  <div className="space-y-3">
+                    <h3>Detaliere buget campanie</h3>
+                    <div className="space-y-2">
+                      {campaign.needs.map((need: any, index: number) => (
+                        <div key={need.id} className="flex justify-between items-center p-3 bg-gray-50 rounded-lg">
+                          <span className="text-sm">
+                            {index + 1}. {need.title}
+                          </span>
+                          <span className="font-medium">{(need.amountCents / 100).toFixed(2)} EUR</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </>
+              )}
 
               <Separator />
 

@@ -1,13 +1,13 @@
 import { database } from '@/db'
-import { 
-  campaigns, 
-  campaignNeeds, 
+import {
+  campaigns,
+  campaignNeeds,
   campaignPayments,
   users,
-  Campaign, 
-  NewCampaign, 
-  CampaignNeed, 
-  NewCampaignNeed 
+  Campaign,
+  NewCampaign,
+  CampaignNeed,
+  NewCampaignNeed
 } from '@/db/schema'
 import { eq, desc, sql, and, or } from 'drizzle-orm'
 import { UserId } from '@/use-cases/types'
@@ -23,7 +23,10 @@ export async function createCampaign(campaignData: Omit<NewCampaign, 'id'>) {
 /**
  * Create campaign needs/budget items
  */
-export async function createCampaignNeeds(campaignId: number, needs: Array<Omit<NewCampaignNeed, 'id' | 'campaignId'>>) {
+export async function createCampaignNeeds(
+  campaignId: number,
+  needs: Array<Omit<NewCampaignNeed, 'id' | 'campaignId'>>
+) {
   const needsToInsert = needs.map((need, index) => ({
     campaignId,
     title: need.title,
@@ -44,10 +47,13 @@ export async function deleteCampaignNeeds(campaignId: number) {
 /**
  * Update campaign needs (delete and recreate)
  */
-export async function updateCampaignNeeds(campaignId: number, needs: Array<Omit<NewCampaignNeed, 'id' | 'campaignId'>>) {
+export async function updateCampaignNeeds(
+  campaignId: number,
+  needs: Array<Omit<NewCampaignNeed, 'id' | 'campaignId'>>
+) {
   // Delete existing needs
   await deleteCampaignNeeds(campaignId)
-  
+
   // Create new needs
   if (needs.length > 0) {
     await createCampaignNeeds(campaignId, needs)
@@ -58,11 +64,7 @@ export async function updateCampaignNeeds(campaignId: number, needs: Array<Omit<
  * Get campaign by campaign ID (slug)
  */
 export async function getCampaignByCampaignId(campaignId: string) {
-  const campaign = await database
-    .select()
-    .from(campaigns)
-    .where(eq(campaigns.campaignId, campaignId))
-    .limit(1)
+  const campaign = await database.select().from(campaigns).where(eq(campaigns.campaignId, campaignId)).limit(1)
 
   return campaign[0]
 }
@@ -71,11 +73,7 @@ export async function getCampaignByCampaignId(campaignId: string) {
  * Get campaign by database ID
  */
 export async function getCampaignById(id: number) {
-  const campaign = await database
-    .select()
-    .from(campaigns)
-    .where(eq(campaigns.id, id))
-    .limit(1)
+  const campaign = await database.select().from(campaigns).where(eq(campaigns.id, id)).limit(1)
 
   return campaign[0]
 }
@@ -92,11 +90,7 @@ export async function getCampaignsByUserId(userId: UserId, status?: string) {
       .orderBy(desc(campaigns.createdAt))
   }
 
-  return await database
-    .select()
-    .from(campaigns)
-    .where(eq(campaigns.userId, userId))
-    .orderBy(desc(campaigns.createdAt))
+  return await database.select().from(campaigns).where(eq(campaigns.userId, userId)).orderBy(desc(campaigns.createdAt))
 }
 
 /**
@@ -120,7 +114,7 @@ export async function getCampaignWithDetails(campaignId: string) {
   if (!campaign) return null
 
   const needs = await getCampaignNeeds(campaign.id)
-  
+
   // Get payment stats for the campaign
   const stats = await database
     .select({
@@ -154,11 +148,11 @@ export async function updateCampaignStatus(
   }
 ) {
   const updateData: any = { status }
-  
+
   if (options?.rejectionReason) {
     updateData.rejectionReason = options.rejectionReason
   }
-  
+
   if (options?.approvedBy) {
     updateData.approvedBy = options.approvedBy
     updateData.approvedAt = options.approvedAt || new Date()
@@ -208,7 +202,36 @@ export async function getCampaignsPendingApproval() {
     .where(eq(campaigns.status, 'pending_approval'))
     .orderBy(campaigns.createdAt)
 
-  return pendingCampaigns
+  // Get campaign needs for all pending campaigns
+  const campaignIds = pendingCampaigns.map(c => c.id)
+  
+  if (campaignIds.length === 0) {
+    return []
+  }
+
+  // Fetch all needs for these campaigns
+  const allNeeds = await database
+    .select()
+    .from(campaignNeeds)
+    .where(sql`${campaignNeeds.campaignId} IN ${campaignIds}`)
+    .orderBy(campaignNeeds.orderIndex)
+
+  // Group needs by campaign ID
+  const needsByCampaignId = allNeeds.reduce((acc, need) => {
+    if (!acc[need.campaignId]) {
+      acc[need.campaignId] = []
+    }
+    acc[need.campaignId].push(need)
+    return acc
+  }, {} as Record<number, typeof allNeeds>)
+
+  // Map needs to campaigns
+  const campaignsWithNeeds = pendingCampaigns.map(campaign => ({
+    ...campaign,
+    needs: needsByCampaignId[campaign.id] || []
+  }))
+
+  return campaignsWithNeeds
 }
 
 /**
@@ -232,10 +255,7 @@ export async function getActiveCampaigns() {
     })
     .from(campaigns)
     .innerJoin(users, eq(campaigns.userId, users.id))
-    .where(and(
-      eq(campaigns.status, 'active'),
-      eq(campaigns.isRunning, true)
-    ))
+    .where(and(eq(campaigns.status, 'active'), eq(campaigns.isRunning, true)))
     .orderBy(campaigns.createdAt)
 
   return activeCampaigns
@@ -245,9 +265,7 @@ export async function getActiveCampaigns() {
  * Delete campaign (and cascade to needs)
  */
 export async function deleteCampaign(campaignId: string) {
-  await database
-    .delete(campaigns)
-    .where(eq(campaigns.campaignId, campaignId))
+  await database.delete(campaigns).where(eq(campaigns.campaignId, campaignId))
 }
 
 /**
@@ -273,13 +291,9 @@ export async function hasActiveCampaign(userId: UserId) {
   const activeCampaign = await database
     .select({ id: campaigns.id })
     .from(campaigns)
-    .where(and(
-      eq(campaigns.userId, userId),
-      or(
-        eq(campaigns.status, 'active'),
-        eq(campaigns.status, 'pending_approval')
-      )
-    ))
+    .where(
+      and(eq(campaigns.userId, userId), or(eq(campaigns.status, 'active'), eq(campaigns.status, 'pending_approval')))
+    )
     .limit(1)
 
   return activeCampaign.length > 0
@@ -292,12 +306,12 @@ export async function generateCampaignId(athleteSlug: string) {
   // Start with index 1
   let index = 1
   let campaignId = `${athleteSlug}-c-${index}`
-  
+
   // Check if campaign ID already exists
   while (await getCampaignByCampaignId(campaignId)) {
     index++
     campaignId = `${athleteSlug}-c-${index}`
   }
-  
+
   return campaignId
 }

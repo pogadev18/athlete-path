@@ -134,7 +134,7 @@ export const getCampaignForEditAction = authenticatedAction
     }
 
     const campaign = await getCampaignWithDetails(input.campaignId)
-    
+
     if (!campaign) {
       throw new Error('Campania nu a fost găsită')
     }
@@ -143,8 +143,8 @@ export const getCampaignForEditAction = authenticatedAction
       throw new Error('Nu ai permisiunea să editezi această campanie')
     }
 
-    if (campaign.status !== 'draft') {
-      throw new Error('Doar campaniile draft pot fi editate')
+    if (campaign.status !== 'draft' && campaign.status !== 'rejected') {
+      throw new Error('Doar campaniile draft sau respinse pot fi editate')
     }
 
     return campaign

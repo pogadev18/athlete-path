@@ -94,7 +94,6 @@ const updateCampaignSchema = z
     }
   )
 
-
 /**
  * Create a new campaign for an athlete
  */
@@ -165,7 +164,7 @@ export async function submitCampaignForApprovalUseCase(campaignId: string) {
     throw new AuthenticationError()
   }
 
-  if (campaign.status !== 'draft') {
+  if (campaign.status !== 'draft' && campaign.status !== 'rejected') {
     throw new Error('Only draft campaigns can be submitted for approval')
   }
 
@@ -200,7 +199,6 @@ export async function getCampaignDetailsUseCase(campaignId: string) {
   return campaign
 }
 
-
 /**
  * Update campaign (only drafts)
  */
@@ -220,7 +218,7 @@ export async function updateCampaignUseCase(campaignId: string, updates: z.infer
     throw new AuthenticationError()
   }
 
-  if (campaign.status !== 'draft') {
+  if (campaign.status !== 'draft' && campaign.status !== 'rejected') {
     throw new Error('Only draft campaigns can be updated')
   }
 
