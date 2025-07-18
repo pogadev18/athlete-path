@@ -1,7 +1,6 @@
 import { redirect } from 'next/navigation'
 import type { Metadata } from 'next'
 import { applicationName } from '@/app-config'
-import Image from 'next/image'
 
 import { HeroCampaign } from '../components/hero-campaign'
 import { cachedCampaignProgress } from '@/components/campaign/actions'
@@ -113,23 +112,25 @@ export default async function CampaignPage(props: { params: { campaignId: string
       </Button>
 
       {/* Campaign header info */}
-      <div>
-        <h1 className="mb-2">{campaign.title || campaign.objective}</h1>
-        <p className="text-lg text-gray-700 mb-4">{campaign.objective}</p>
-        <div className="mb-6 flex flex-col gap-2 p-4 rounded-md shadow-md">
-          <p>Campanie creată în data de {formattedStartDate}</p>
-          <p>Se va finaliza în data de {formattedEndDate}</p>
+      <div className="grid grid-cols-1 l:grid-cols-10 gap-5">
+        <div className="title-media-and-objective l:col-span-7">
+          <h2 className="mb-5">{campaign.title}</h2>
+
+          {/* Athlete media carousel */}
+          {campaign.athleteMedia && campaign.athleteMedia.length > 0 && (
+            <CampaignMediaCarousel
+              media={campaign.athleteMedia}
+              athleteId={parseInt(campaign.athleteId)}
+              athleteName={campaign.athleteName}
+            />
+          )}
+          <hr className="mb-6 block" />
+          <p className="mb-4">{campaign.objective}</p>
+        </div>
+        <div className="supporters-list l:col-span-3">
+          <div className="w-full h-[500px] bg-primaryOrange rounded-md" />
         </div>
       </div>
-
-      {/* Athlete media carousel */}
-      {campaign.athleteMedia && campaign.athleteMedia.length > 0 && (
-        <CampaignMediaCarousel
-          media={campaign.athleteMedia}
-          athleteId={parseInt(campaign.athleteId)}
-          athleteName={campaign.athleteName}
-        />
-      )}
 
       <HeroCampaign
         campaign={campaign} // athlete and campaing info in the same object
@@ -140,6 +141,11 @@ export default async function CampaignPage(props: { params: { campaignId: string
 
       <div className="mt-10">
         <CampaignCostsContent needs={campaign.needs} objective={campaign.objective} />
+      </div>
+
+      <div className="mb-6 flex flex-col gap-2 p-4 rounded-md shadow-md">
+        <p>Campanie creată în data de {formattedStartDate}</p>
+        <p>Se va finaliza în data de {formattedEndDate}</p>
       </div>
     </div>
   )

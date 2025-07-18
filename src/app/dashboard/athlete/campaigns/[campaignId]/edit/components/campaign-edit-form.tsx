@@ -42,6 +42,8 @@ export function CampaignEditForm({ campaign }: CampaignEditFormProps) {
   // Initialize state with campaign data
   const [title, setTitle] = useState(campaign.title)
   const [objective, setObjective] = useState(campaign.objective)
+  const [titleError, setTitleError] = useState('')
+  const [objectiveError, setObjectiveError] = useState('')
   const [startDate, setStartDate] = useState<Date>(new Date(campaign.startDate))
   const [endDate, setEndDate] = useState<Date>(new Date(campaign.endDate))
   const [needs, setNeeds] = useState(
@@ -61,17 +63,48 @@ export function CampaignEditForm({ campaign }: CampaignEditFormProps) {
     }
   })
 
+  const validateTitle = (value: string) => {
+    if (!value.trim()) {
+      setTitleError('Titlul este obligatoriu')
+      return false
+    }
+    if (value.length < 5) {
+      setTitleError('Titlul trebuie să aibă cel puțin 5 caractere')
+      return false
+    }
+    if (value.length > 60) {
+      setTitleError('Titlul nu poate avea mai mult de 60 de caractere')
+      return false
+    }
+    setTitleError('')
+    return true
+  }
+
+  const validateObjective = (value: string) => {
+    if (!value.trim()) {
+      setObjectiveError('Descrierea este obligatorie')
+      return false
+    }
+    if (value.length < 50) {
+      setObjectiveError('Descrierea trebuie să aibă cel puțin 50 de caractere')
+      return false
+    }
+    if (value.length > 650) {
+      setObjectiveError('Descrierea nu poate avea mai mult de 650 de caractere')
+      return false
+    }
+    setObjectiveError('')
+    return true
+  }
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()
 
     // Validate data
-    if (!title.trim()) {
-      toast.error('Te rugăm să completezi titlul campaniei')
-      return
-    }
+    const isTitleValid = validateTitle(title)
+    const isObjectiveValid = validateObjective(objective)
 
-    if (!objective.trim()) {
-      toast.error('Te rugăm să completezi obiectivul campaniei')
+    if (!isTitleValid || !isObjectiveValid) {
       return
     }
 
@@ -134,23 +167,39 @@ export function CampaignEditForm({ campaign }: CampaignEditFormProps) {
             <Input
               id="title"
               value={title}
-              onChange={(e) => setTitle(e.target.value)}
+              onChange={(e) => {
+                setTitle(e.target.value)
+                if (titleError) validateTitle(e.target.value)
+              }}
+              onBlur={(e) => validateTitle(e.target.value)}
               placeholder="Ex: Participare la Campionatul European de Atletism 2025"
-              className="mt-1"
+              className={`mt-1 ${titleError ? 'border-red-500' : ''}`}
               required
             />
+            <div className="flex justify-between text-sm text-muted-foreground mt-1">
+              <span>{titleError && <span className="text-red-500">{titleError}</span>}</span>
+              <span>{title.length}/60</span>
+            </div>
           </div>
           <div>
             <Label htmlFor="objective">Obiectiv</Label>
             <Textarea
               id="objective"
               value={objective}
-              onChange={(e) => setObjective(e.target.value)}
-              placeholder="Ex: Participare la Campionatul European de Atletism 2025"
-              className="mt-1"
+              onChange={(e) => {
+                setObjective(e.target.value)
+                if (objectiveError) validateObjective(e.target.value)
+              }}
+              onBlur={(e) => validateObjective(e.target.value)}
+              placeholder="Ex: Sunt Maria Popescu, atletă de 16 ani din București. Am nevoie de sprijin pentru a putea participa la Campionatul European de Juniori din iulie 2024..."
+              className={`mt-1 ${objectiveError ? 'border-red-500' : ''}`}
               rows={10}
               required
             />
+            <div className="flex justify-between text-sm text-muted-foreground mt-1">
+              <span>{objectiveError ? <span className="text-red-500">{objectiveError}</span> : ''}</span>
+              <span>{objective.length}/650</span>
+            </div>
           </div>
 
           <div className="grid grid-cols-2 gap-4">

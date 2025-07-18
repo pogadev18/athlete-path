@@ -22,6 +22,8 @@ export function CampaignApprovalList({ initialCampaigns }: CampaignApprovalListP
   const [campaigns] = useState(initialCampaigns)
   const [rejectionReasons, setRejectionReasons] = useState<Record<string, string>>({})
 
+  console.log('campaigns', campaigns)
+
   const { execute: approveCampaign, isPending: isApproving } = useServerAction(approveCampaignAction, {
     onSuccess: () => {
       toast.success('Campania a fost procesată cu succes')
@@ -74,7 +76,7 @@ export function CampaignApprovalList({ initialCampaigns }: CampaignApprovalListP
   return (
     <div className="space-y-6">
       <div className="flex justify-between items-center">
-        <h2>Campaniile în așteptare ({campaigns.length})</h2>
+        <h3>Campaniile în așteptare ({campaigns.length})</h3>
         <Button variant="outline" onClick={() => window.location.reload()}>
           Reîmprospătează
         </Button>
@@ -86,10 +88,9 @@ export function CampaignApprovalList({ initialCampaigns }: CampaignApprovalListP
             <CardHeader>
               <div className="flex justify-between items-start">
                 <div className="space-y-2">
-                  <h3 className="flex items-center gap-2">
-                    {campaign.objective}
+                  <p className="flex items-center gap-2">
                     <Badge variant="outline">În aprobare</Badge>
-                  </h3>
+                  </p>
                   <div className="space-y-1">
                     <div className="flex items-center gap-4">
                       <span className="flex items-center gap-1">
@@ -124,6 +125,9 @@ export function CampaignApprovalList({ initialCampaigns }: CampaignApprovalListP
               {/* Campaign Details */}
               <div className="space-y-3">
                 <h3>Detalii campanie</h3>
+                <p>
+                  Titlu: <span className="font-bold">{campaign.title}</span>
+                </p>
                 <div className="bg-gray-50 p-4 rounded-lg">
                   <p className="text-sm">{campaign.objective}</p>
                 </div>

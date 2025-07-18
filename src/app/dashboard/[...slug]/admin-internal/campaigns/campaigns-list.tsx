@@ -34,8 +34,8 @@ export default async function CampaignsList() {
 
       {/* Page Header */}
       <div className="mb-8">
-        <h1 className="text-3xl font-bold">Aprobare Campanii</h1>
-        <p className="text-muted-foreground mt-2">Revizuiește și aprobă campaniile trimise de atleți</p>
+        <h2>Aprobare campanii</h2>
+        <p className="mt-2">Revizuiește și aprobă campaniile trimise de atleți</p>
       </div>
 
       {/* Campaign Approval List */}

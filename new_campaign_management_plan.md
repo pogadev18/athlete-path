@@ -24,7 +24,7 @@
 
 ### 📸 Campaign Page Humanization (New Priority)
 
-#### 1. Add Athlete Photo to Campaign Page
+#### 1. Add Athlete Photo to Campaign Page - COMPLETED
 **Location**: `/athletes/[id]/campaigns/[campaignId]/page.tsx`
 - Display athlete profile photo prominently at the top of the campaign
 - Similar to GoFundMe's layout with photo next to campaign title
@@ -34,7 +34,7 @@
   - Add responsive image component with proper sizing
   - Position alongside campaign objective for visual appeal
 
-#### 2. Display Platform Fee Information
+#### 2. Display Platform Fee Information - COMPLETED
 **Location**: Campaign progress section
 - Show transparent fee breakdown:
   - "Obiectivul atletului: X EUR"

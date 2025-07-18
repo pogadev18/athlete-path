@@ -188,6 +188,7 @@ export async function getCampaignsPendingApproval() {
     .select({
       id: campaigns.id,
       campaignId: campaigns.campaignId,
+      title: campaigns.title,
       objective: campaigns.objective,
       targetAmountCents: campaigns.targetAmountCents,
       startDate: campaigns.startDate,
@@ -203,8 +204,8 @@ export async function getCampaignsPendingApproval() {
     .orderBy(campaigns.createdAt)
 
   // Get campaign needs for all pending campaigns
-  const campaignIds = pendingCampaigns.map(c => c.id)
-  
+  const campaignIds = pendingCampaigns.map((c) => c.id)
+
   if (campaignIds.length === 0) {
     return []
   }
@@ -217,16 +218,19 @@ export async function getCampaignsPendingApproval() {
     .orderBy(campaignNeeds.orderIndex)
 
   // Group needs by campaign ID
-  const needsByCampaignId = allNeeds.reduce((acc, need) => {
-    if (!acc[need.campaignId]) {
-      acc[need.campaignId] = []
-    }
-    acc[need.campaignId].push(need)
-    return acc
-  }, {} as Record<number, typeof allNeeds>)
+  const needsByCampaignId = allNeeds.reduce(
+    (acc, need) => {
+      if (!acc[need.campaignId]) {
+        acc[need.campaignId] = []
+      }
+      acc[need.campaignId].push(need)
+      return acc
+    },
+    {} as Record<number, typeof allNeeds>
+  )
 
   // Map needs to campaigns
-  const campaignsWithNeeds = pendingCampaigns.map(campaign => ({
+  const campaignsWithNeeds = pendingCampaigns.map((campaign) => ({
     ...campaign,
     needs: needsByCampaignId[campaign.id] || []
   }))
@@ -333,18 +337,12 @@ export async function getPublicCampaignsByAthleteId(athleteId: number) {
       createdAt: campaigns.createdAt
     })
     .from(campaigns)
-    .where(
-      and(
-        eq(campaigns.userId, athleteId),
-        eq(campaigns.status, 'active'),
-        eq(campaigns.isRunning, true)
-      )
-    )
+    .where(and(eq(campaigns.userId, athleteId), eq(campaigns.status, 'active'), eq(campaigns.isRunning, true)))
     .orderBy(desc(campaigns.createdAt))
 
   // Get payment stats for each campaign
-  const campaignIds = publicCampaigns.map(c => c.campaignId)
-  
+  const campaignIds = publicCampaigns.map((c) => c.campaignId)
+
   if (campaignIds.length === 0) {
     return []
   }
@@ -355,23 +353,26 @@ export async function getPublicCampaignsByAthleteId(athleteId: number) {
       .select({
         campaignId: campaignPayments.campaignId,
         totalAmountCents: sql`COALESCE(SUM(${campaignPayments.amountCents}), 0)`,
-        supporterCount: sql`COUNT(DISTINCT ${campaignPayments.customerEmail})`,
+        supporterCount: sql`COUNT(DISTINCT ${campaignPayments.customerEmail})`
       })
       .from(campaignPayments)
       .where(eq(campaignPayments.campaignId, campaignId))
       .groupBy(campaignPayments.campaignId)
-    
+
     return stats[0] || { campaignId, totalAmountCents: 0, supporterCount: 0 }
   })
 
   const allStats = await Promise.all(statsPromises)
-  const statsByCampaignId = allStats.reduce((acc, stat) => {
-    acc[stat.campaignId] = stat
-    return acc
-  }, {} as Record<string, typeof allStats[0]>)
+  const statsByCampaignId = allStats.reduce(
+    (acc, stat) => {
+      acc[stat.campaignId] = stat
+      return acc
+    },
+    {} as Record<string, (typeof allStats)[0]>
+  )
 
   // Map stats to campaigns
-  const campaignsWithStats = publicCampaigns.map(campaign => ({
+  const campaignsWithStats = publicCampaigns.map((campaign) => ({
     ...campaign,
     stats: statsByCampaignId[campaign.campaignId] || { totalAmountCents: 0, supporterCount: 0 }
   }))

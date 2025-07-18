@@ -26,6 +26,7 @@ export type AthleteInfo = {
   athleteImageSrc: string
   athleteImageAlt: string
   objective: string
+  title: string
   dream: string
 } & Campaing
 
@@ -52,7 +53,7 @@ export const HeroCampaign: React.FC<HeroCampaignProps> = ({
   campaignProgressData,
   daysRemaining
 }) => {
-  const { objective } = campaign
+  const { title } = campaign
   const [selectedAthlete, setSelectedAthlete] = useState<SelectedAthlete | null>(null)
 
   // Determine campaign state
@@ -172,11 +173,6 @@ export const HeroCampaign: React.FC<HeroCampaignProps> = ({
             {/* Right side - Athlete Info */}
             <div className="p-6 flex flex-col justify-center">
               <div className="space-y-6">
-                {/* Objective section */}
-                <div className="mb-10">
-                  <CampaignObjective objective={objective} />
-                </div>
-
                 {renderCampaignProgress()}
 
                 {/* Conditional button rendering based on campaign state */}
