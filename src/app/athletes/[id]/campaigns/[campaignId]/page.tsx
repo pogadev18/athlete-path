@@ -1,53 +1,31 @@
 import { redirect } from 'next/navigation'
 import type { Metadata } from 'next'
 import { applicationName } from '@/app-config'
+import Image from 'next/image'
 
 import { HeroCampaign } from '../components/hero-campaign'
-import { ACTIVE_ATHLETES } from '@/util/athletes'
 import { cachedCampaignProgress } from '@/components/campaign/actions'
-import { getCampaignState, calculateDaysRemaining, Campaing } from '@/util/campaign/campaign-utils'
+import { calculateDaysRemaining } from '@/util/campaign/campaign-utils'
 import Link from 'next/link'
 import { ChevronLeft } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 
 import { CampaignCostsContent } from '../components/campaign-costs-content'
 import { getCampaignWithDetails } from '@/data-access/campaigns'
-import { getUser } from '@/data-access/users'
 
 import { formatRomanianDate } from '@/lib/utils'
-
-const getMockCampaignData = (campaignId: string) => {
-  // Look through all athletes to find matching campaign
-  for (const athlete of ACTIVE_ATHLETES) {
-    // Find the specific running campaign with matching ID
-    const matchingCampaign = athlete.campaigns.find((campaign) => campaign.id === campaignId) as Campaing
-
-    // If found, return the campaign with athlete info
-    if (matchingCampaign) {
-      return {
-        ...matchingCampaign,
-        athleteName: athlete.name,
-        athleteId: athlete.id,
-        athleteSport: athlete.sport,
-        athleteClub: athlete.club,
-        athleteAge: athlete.age,
-        athleteImageSrc: athlete.imageSrc,
-        athleteImageAlt: athlete.imageAlt,
-        dream: athlete.dream
-      }
-    }
-  }
-
-  // Return null if no matching campaign is found
-  return null
-}
+import { getAthleteById } from '@/data-access/athletes'
 
 const getCampaignData = async (campaignId: string) => {
   // First, check database campaigns
   const dbCampaign = await getCampaignWithDetails(campaignId)
   if (dbCampaign && dbCampaign.status === 'active' && dbCampaign.isRunning) {
     // Get athlete information
-    const athlete = await getUser(dbCampaign.userId)
+    const athlete = await getAthleteById(dbCampaign.userId)
+
+    // Get first photo for display if available
+    const profilePhoto = athlete?.media.find((m) => m.type === 'photo')
+
     if (athlete) {
       return {
         ...dbCampaign,
@@ -55,12 +33,16 @@ const getCampaignData = async (campaignId: string) => {
         athleteId: athlete.id.toString(),
         athleteSport: athlete.sport || 'Unknown',
         athleteClub: athlete.clubAffiliation || 'Unknown',
-        athleteAge: athlete.dateOfBirth ? Math.floor((Date.now() - new Date(athlete.dateOfBirth).getTime()) / (1000 * 60 * 60 * 24 * 365.25)).toString() : 'Unknown',
-        athleteImageSrc: '/default-athlete-image.jpg', // TODO: implement athlete images
-        athleteImageAlt: athlete.fullName || 'Athlete',
+        athleteAge: athlete.dateOfBirth
+          ? Math.floor(
+              (Date.now() - new Date(athlete.dateOfBirth).getTime()) / (1000 * 60 * 60 * 24 * 365.25)
+            ).toString()
+          : 'Unknown',
+        athleteImageSrc: `https://assets.athletepath.pro/users/${athlete.id}/media/photos/${profilePhoto?.mediaId}.${profilePhoto?.originalFilename?.split('.').pop()?.toLowerCase() || 'jpg'}`, // TODO: implement athlete images
+        athleteImageAlt: athlete.fullName || 'Poza atlet',
         dream: 'Placeholder dream', // TODO: implement athlete dreams
         // Convert needs format for compatibility
-        needs: dbCampaign.needs.map(need => ({
+        needs: dbCampaign.needs.map((need) => ({
           title: need.title,
           amount: need.amountCents / 100
         })),
@@ -75,9 +57,6 @@ const getCampaignData = async (campaignId: string) => {
       }
     }
   }
-  
-  // Fallback to mock campaign data
-  return getMockCampaignData(campaignId)
 }
 
 export async function generateMetadata({ params }: { params: { campaignId: string } }): Promise<Metadata> {
@@ -128,21 +107,30 @@ export default async function CampaignPage(props: { params: { campaignId: string
           Înapoi
         </Link>
       </Button>
-      <h2 className="mb-2"> {campaign.objective}</h2>
-      {campaign.tournaments && campaign.tournaments.length > 0 && (
-        <ul className="my-4 list-disc pl-6 flex flex-col gap-2">
-          {campaign.tournaments.map((tournament, index) => (
-            <li key={index} className="">
-              {tournament}
-            </li>
-          ))}
-        </ul>
-      )}
 
-      <div className="mb-6 flex flex-col gap-2  p-4 text-gray-600 m:w-[400px] rounded-md shadow-md">
-        <p>Campanie creată în data de {formattedStartDate}</p>
-        <p>Se va finaliza în data de {formattedEndDate}</p>
+      {/* Athlete photo and campaign header section */}
+      <div className="mb-8 flex flex-col m:flex-row gap-6 items-start">
+        {/* Athlete photo */}
+        <div className="relative w-full m:w-[320px] h-48 m:h-[320px] rounded-md overflow-hidden shadow-lg flex-shrink-0">
+          <Image src={campaign.athleteImageSrc} alt={campaign.athleteImageAlt} fill className="object-cover" priority />
+        </div>
+
+        {/* Campaign header info */}
+        <div className="flex-1">
+          <h2 className="text-2xl m:text-3xl font-bold mb-3">{campaign.objective}</h2>
+          <div className="flex flex-wrap gap-4 text-gray-600 mb-4">
+            <p className="font-medium">{campaign.athleteName}</p>
+            <p>{campaign.athleteSport}</p>
+            <p>{campaign.athleteAge} ani</p>
+            <p>{campaign.athleteClub}</p>
+          </div>
+          <div className="mb-6 flex flex-col gap-2 p-4 text-gray-600 m:w-[400px] rounded-md shadow-md">
+            <p>Campanie creată în data de {formattedStartDate}</p>
+            <p>Se va finaliza în data de {formattedEndDate}</p>
+          </div>
+        </div>
       </div>
+
       <HeroCampaign
         campaign={campaign} // athlete and campaing info in the same object
         totalNeeded={totalNeeded}
