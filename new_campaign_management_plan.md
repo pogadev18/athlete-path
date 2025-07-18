@@ -22,6 +22,139 @@
 - display number of supporters inside "sustinatorii mei" card and a message like: 1 susținător pentru campania X, care a contribuit cu suma de Y
 - make the campaign page more "human" and display also the platform fee information
 
+### 📸 Campaign Page Humanization (New Priority)
+
+#### 1. Add Athlete Photo to Campaign Page
+**Location**: `/athletes/[id]/campaigns/[campaignId]/page.tsx`
+- Display athlete profile photo prominently at the top of the campaign
+- Similar to GoFundMe's layout with photo next to campaign title
+- Fallback to default athlete image if no photo available
+- Implementation:
+  - Use existing `athleteImageSrc` from campaign data
+  - Add responsive image component with proper sizing
+  - Position alongside campaign objective for visual appeal
+
+#### 2. Display Platform Fee Information
+**Location**: Campaign progress section
+- Show transparent fee breakdown:
+  - "Obiectivul atletului: X EUR"
+  - "Taxa platformei (20%): Y EUR"  
+  - "Total necesar: X + Y EUR"
+- Add info tooltip explaining why platform fee exists
+- Update progress bar to show both athlete goal and total needed
+
+#### 3. Enhanced Donation Experience with Messages
+
+##### A. Database Schema Updates
+```sql
+-- Modify ap_campaign_payments table
+ALTER TABLE ap_campaign_payments
+ADD COLUMN donor_display_name TEXT, -- Name to show (real name or "Anonim")
+ADD COLUMN is_anonymous BOOLEAN DEFAULT false,
+ADD COLUMN support_message TEXT, -- Optional message from donor
+ADD COLUMN message_approved BOOLEAN DEFAULT true; -- For future moderation
+```
+
+##### B. Donation Form Updates
+**Location**: Stripe checkout metadata
+- Add fields before payment:
+  - Checkbox: "Doresc să rămân anonim" 
+  - Text input: "Nume de afișat" (prefilled with email/name)
+  - Textarea: "Mesaj de susținere (opțional)" - max 200 chars
+  - Example placeholder: "Mult succes! Continuă să muncești din greu!"
+- Pass data through Stripe metadata:
+  ```typescript
+  metadata: {
+    athleteName,
+    campaignId,
+    donorDisplayName: isAnonymous ? 'Anonim' : displayName,
+    isAnonymous: isAnonymous.toString(),
+    supportMessage: message || ''
+  }
+  ```
+
+##### C. Webhook Handler Updates
+**Location**: `/src/app/webhooks/stripe/route.ts`
+- Extract new fields from metadata
+- Save to database with payment record:
+  ```typescript
+  await createCampaignPayment({
+    // ... existing fields
+    donorDisplayName: metadata.donorDisplayName || 'Anonim',
+    isAnonymous: metadata.isAnonymous === 'true',
+    supportMessage: metadata.supportMessage || null
+  })
+  ```
+
+#### 4. Supporters Section on Campaign Page
+
+##### A. Component Structure
+**New Component**: `/athletes/[id]/campaigns/components/supporters-section.tsx`
+- Fetch recent donations with messages
+- Display similar to GoFundMe:
+  - Avatar/Initial circle
+  - Donor name (or "Anonim")
+  - Donation amount
+  - Time ago (e.g., "acum 2 zile")
+  - Support message (if provided)
+- Show latest 10 donations, with "Vezi mai mult" button
+
+##### B. Data Fetching
+```typescript
+// New function in data-access/campaigns.ts
+export async function getCampaignSupporters(campaignId: string) {
+  return await db
+    .select({
+      donorDisplayName: campaignPayments.donorDisplayName,
+      amountCents: campaignPayments.amountCents,
+      supportMessage: campaignPayments.supportMessage,
+      paidAt: campaignPayments.paidAt
+    })
+    .from(campaignPayments)
+    .where(eq(campaignPayments.campaignId, campaignId))
+    .orderBy(desc(campaignPayments.paidAt))
+    .limit(10)
+}
+```
+
+##### C. Privacy Considerations
+- Always respect `isAnonymous` flag
+- Never expose email for anonymous donors
+- Sanitize support messages for XSS
+- Consider future moderation needs
+
+#### 5. Implementation Steps
+
+**Day 1: Database & Backend**
+- [ ] Create migration for new columns
+- [ ] Update campaign payment types
+- [ ] Modify webhook handler
+- [ ] Create data access functions
+
+**Day 2: Donation Flow**
+- [ ] Design donation options UI
+- [ ] Update Stripe checkout session
+- [ ] Add form validation
+- [ ] Test metadata passing
+
+**Day 3: Campaign Page Updates**
+- [ ] Add athlete photo section
+- [ ] Create platform fee display
+- [ ] Build supporters component
+- [ ] Implement time-ago formatting
+
+**Day 4: Testing & Polish**
+- [ ] Test anonymous donations
+- [ ] Verify message display
+- [ ] Check responsive design
+- [ ] Add loading states
+
+#### 6. Future Enhancements
+- Message moderation system
+- Donor badges (first supporter, top supporter)
+- Thank you messages from athletes
+- Social sharing of donations
+
 ---
 
 ## Executive Summary
