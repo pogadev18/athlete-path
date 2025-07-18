@@ -11,6 +11,7 @@ import { ChevronLeft } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 
 import { CampaignCostsContent } from '../components/campaign-costs-content'
+import { CampaignMediaCarousel } from '../components/campaign-media-carousel'
 import { getCampaignWithDetails } from '@/data-access/campaigns'
 
 import { formatRomanianDate } from '@/lib/utils'
@@ -53,7 +54,9 @@ const getCampaignData = async (campaignId: string) => {
         amountRaised: (Number(dbCampaign.stats.totalAmountCents) || 0) / 100,
         id: dbCampaign.campaignId,
         isRunning: dbCampaign.isRunning || false,
-        tournaments: undefined
+        tournaments: undefined,
+        // Include athlete media for the carousel
+        athleteMedia: athlete.media || []
       }
     }
   }
@@ -108,28 +111,23 @@ export default async function CampaignPage(props: { params: { campaignId: string
         </Link>
       </Button>
 
-      {/* Athlete photo and campaign header section */}
-      <div className="mb-8 flex flex-col m:flex-row gap-6 items-start">
-        {/* Athlete photo */}
-        <div className="relative w-full m:w-[320px] h-48 m:h-[320px] rounded-md overflow-hidden shadow-lg flex-shrink-0">
-          <Image src={campaign.athleteImageSrc} alt={campaign.athleteImageAlt} fill className="object-cover" priority />
-        </div>
-
-        {/* Campaign header info */}
-        <div className="flex-1">
-          <h2 className="text-2xl m:text-3xl font-bold mb-3">{campaign.objective}</h2>
-          <div className="flex flex-wrap gap-4 text-gray-600 mb-4">
-            <p className="font-medium">{campaign.athleteName}</p>
-            <p>{campaign.athleteSport}</p>
-            <p>{campaign.athleteAge} ani</p>
-            <p>{campaign.athleteClub}</p>
-          </div>
-          <div className="mb-6 flex flex-col gap-2 p-4 text-gray-600 m:w-[400px] rounded-md shadow-md">
-            <p>Campanie creată în data de {formattedStartDate}</p>
-            <p>Se va finaliza în data de {formattedEndDate}</p>
-          </div>
+      {/* Campaign header info */}
+      <div>
+        <h2 className="mb-3">{campaign.objective}</h2>
+        <div className="mb-6 flex flex-col gap-2 p-4 rounded-md shadow-md">
+          <p>Campanie creată în data de {formattedStartDate}</p>
+          <p>Se va finaliza în data de {formattedEndDate}</p>
         </div>
       </div>
+
+      {/* Athlete media carousel */}
+      {campaign.athleteMedia && campaign.athleteMedia.length > 0 && (
+        <CampaignMediaCarousel
+          media={campaign.athleteMedia}
+          athleteId={parseInt(campaign.athleteId)}
+          athleteName={campaign.athleteName}
+        />
+      )}
 
       <HeroCampaign
         campaign={campaign} // athlete and campaing info in the same object
