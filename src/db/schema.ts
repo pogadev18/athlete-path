@@ -55,6 +55,7 @@ export const campaigns = pgTable(
       .references(() => users.id, { onDelete: 'cascade' }),
     
     // Campaign details
+    title: text('title').notNull(),
     objective: text('objective').notNull(),
     targetAmountCents: integer('target_amount_cents').notNull(), // 30000 to 1000000 (300-10,000 EUR)
     

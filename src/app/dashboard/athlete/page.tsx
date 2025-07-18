@@ -176,14 +176,14 @@ export default async function AthleteDashboardPage() {
           icon={Trophy}
           status={getAchievementsStatus()}
           mandatory={true}
-      />
+        />
 
         <DashboardSectionCard
           title="Campaniile Mele"
           description="Creează și gestionează campanii de strângere de fonduri"
           href="/dashboard/athlete/campaigns"
           icon={Target}
-          status={{ type: 'count', value: `${numberOfActiveCampaigns.length} activă` }}
+          status={{ type: 'count', value: `${numberOfActiveCampaigns.length === 0 ? '0 active' : '1 activă'}` }}
           disabled={!isApproved}
         />
 

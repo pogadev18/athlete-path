@@ -44,8 +44,13 @@ export function CampaignReviewStep({ data, onBack, onSubmit, isSubmitting }: Cam
           <h3 className="font-semibold">Detalii Campanie</h3>
 
           <div className="grid grid-cols-1 m:grid-cols-2 gap-4">
-            <div>
-              <Label className="text-sm font-medium text-muted-foreground">Obiectiv</Label>
+            <div className="m:col-span-2">
+              <Label className="text-sm font-medium text-muted-foreground">Titlu campanie</Label>
+              <p className="mt-1 text-lg font-semibold">{data.title}</p>
+            </div>
+
+            <div className="m:col-span-2">
+              <Label className="text-sm font-medium text-muted-foreground">Descriere</Label>
               <p className="mt-1">{data.objective}</p>
             </div>
 

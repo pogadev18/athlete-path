@@ -25,7 +25,8 @@ const campaignNeedSchema = z.object({
 
 const createCampaignSchema = z
   .object({
-    objective: z.string().min(10, 'Objective must be at least 10 characters').max(200, 'Objective too long'),
+    title: z.string().min(5, 'Title must be at least 5 characters').max(60, 'Title too long'),
+    objective: z.string().min(50, 'Objective must be at least 50 characters').max(650, 'Objective too long'),
     startDate: z.date(),
     endDate: z.date(),
     needs: z
@@ -60,7 +61,8 @@ const createCampaignSchema = z
 
 const updateCampaignSchema = z
   .object({
-    objective: z.string().min(10, 'Objective must be at least 10 characters').max(200, 'Objective too long').optional(),
+    title: z.string().min(5, 'Title must be at least 5 characters').max(60, 'Title too long'),
+    objective: z.string().min(50, 'Objective must be at least 50 characters').max(650, 'Objective too long'),
     startDate: z.date().optional(),
     endDate: z.date().optional(),
     needs: z
@@ -129,6 +131,7 @@ export async function createCampaignUseCase(campaignData: z.infer<typeof createC
   const campaign = await createCampaign({
     campaignId,
     userId: user.id,
+    title: validatedData.title,
     objective: validatedData.objective,
     targetAmountCents,
     startDate: validatedData.startDate,

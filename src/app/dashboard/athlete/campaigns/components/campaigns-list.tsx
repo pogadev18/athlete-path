@@ -114,8 +114,8 @@ export function CampaignsList({ initialCampaigns }: CampaignsListProps) {
     return (
       <div className="text-center py-12">
         <Target className="h-16 w-16 mx-auto text-gray-400 mb-4" />
-        <h3 className="text-lg font-semibold mb-2">Încă nu ai campaniile</h3>
-        <p className="text-muted-foreground mb-6">Creează prima ta campanie de strângere de fonduri</p>
+        <h3 className="mb-2">Încă nu ai campanii</h3>
+        <p className=" mb-6">Creează prima ta campanie de strângere de fonduri</p>
         <Button asChild>
           <Link href="/dashboard/athlete/campaigns/new">
             <Plus className="h-4 w-4 mr-2" />
@@ -259,9 +259,10 @@ export function CampaignsList({ initialCampaigns }: CampaignsListProps) {
                 <div className="flex flex-col l:flex-row l:justify-between l:items-start gap-4">
                   <div className="flex-1">
                     <h3 className="flex flex-col 2s:flex-row 2s:items-center gap-2">
-                      <span>{campaign.objective}</span>
+                      <span>{campaign.title || campaign.objective}</span>
                       <span className="!text-[20px]">{getStatusBadge(campaign.status || 'draft')}</span>
                     </h3>
+                    <p className="text-sm text-gray-600 mt-1 line-clamp-2">{campaign.objective}</p>
                     <div className="flex flex-col 2s:flex-row 2s:items-center gap-2 2s:gap-4 mt-2">
                       <span className="flex items-center gap-1">
                         <CalendarDays className="h-4 w-4" />

@@ -30,6 +30,7 @@ const getCampaignData = async (campaignId: string) => {
     if (athlete) {
       return {
         ...dbCampaign,
+        title: dbCampaign.title,
         athleteName: athlete.fullName || 'Unknown',
         athleteId: athlete.id.toString(),
         athleteSport: athlete.sport || 'Unknown',
@@ -113,7 +114,8 @@ export default async function CampaignPage(props: { params: { campaignId: string
 
       {/* Campaign header info */}
       <div>
-        <h2 className="mb-3">{campaign.objective}</h2>
+        <h1 className="mb-2">{campaign.title || campaign.objective}</h1>
+        <p className="text-lg text-gray-700 mb-4">{campaign.objective}</p>
         <div className="mb-6 flex flex-col gap-2 p-4 rounded-md shadow-md">
           <p>Campanie creată în data de {formattedStartDate}</p>
           <p>Se va finaliza în data de {formattedEndDate}</p>

@@ -20,6 +20,7 @@ import { ro } from 'date-fns/locale'
 interface CampaignEditFormProps {
   campaign: {
     id: number
+    title: string
     campaignId: string
     objective: string
     targetAmountCents: number
@@ -36,7 +37,10 @@ interface CampaignEditFormProps {
 export function CampaignEditForm({ campaign }: CampaignEditFormProps) {
   const router = useRouter()
 
+  console.log('campaing', campaign)
+
   // Initialize state with campaign data
+  const [title, setTitle] = useState(campaign.title)
   const [objective, setObjective] = useState(campaign.objective)
   const [startDate, setStartDate] = useState<Date>(new Date(campaign.startDate))
   const [endDate, setEndDate] = useState<Date>(new Date(campaign.endDate))
@@ -61,6 +65,11 @@ export function CampaignEditForm({ campaign }: CampaignEditFormProps) {
     e.preventDefault()
 
     // Validate data
+    if (!title.trim()) {
+      toast.error('Te rugăm să completezi titlul campaniei')
+      return
+    }
+
     if (!objective.trim()) {
       toast.error('Te rugăm să completezi obiectivul campaniei')
       return
@@ -81,6 +90,7 @@ export function CampaignEditForm({ campaign }: CampaignEditFormProps) {
     updateCampaign({
       campaignId: campaign.campaignId,
       updates: {
+        title,
         objective,
         startDate,
         endDate,
@@ -118,11 +128,18 @@ export function CampaignEditForm({ campaign }: CampaignEditFormProps) {
     <form onSubmit={handleSubmit} className="space-y-6">
       {/* Objective Section */}
       <Card>
-        <CardHeader>
-          <h3>Obiectivul campaniei</h3>
-          <p>Descrie clar și concis pentru ce strângi fonduri</p>
-        </CardHeader>
-        <CardContent className="space-y-4">
+        <CardContent className="space-y-4 py-4">
+          <div>
+            <Label htmlFor="title">Titlu</Label>
+            <Input
+              id="title"
+              value={title}
+              onChange={(e) => setTitle(e.target.value)}
+              placeholder="Ex: Participare la Campionatul European de Atletism 2025"
+              className="mt-1"
+              required
+            />
+          </div>
           <div>
             <Label htmlFor="objective">Obiectiv</Label>
             <Textarea
@@ -131,7 +148,7 @@ export function CampaignEditForm({ campaign }: CampaignEditFormProps) {
               onChange={(e) => setObjective(e.target.value)}
               placeholder="Ex: Participare la Campionatul European de Atletism 2025"
               className="mt-1"
-              rows={3}
+              rows={10}
               required
             />
           </div>
