@@ -19,8 +19,8 @@
 - Migration script for existing hardcoded campaigns
 - End-to-end donation flow testing
 - Rate limiting implementation
-- display in athelte's dashboard the number of active campaign inside the card -> src/app/dashboard/athlete/page.tsx
 - display number of supporters inside "sustinatorii mei" card and a message like: 1 susținător pentru campania X, care a contribuit cu suma de Y
+- make the campaign page more "human" and display also the platform fee information
 
 ---
 

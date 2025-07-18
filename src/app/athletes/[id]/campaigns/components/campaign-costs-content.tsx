@@ -39,7 +39,7 @@ export const CampaignCostsContent: React.FC<CampaignCostsProps> = ({ needs }) =>
       </div>
 
       <div className="bg-orange-50 rounded-lg p-4 flex justify-between items-center">
-        <span className="font-semibold">Total costuri</span>
+        <span className="font-semibold">Total costuri pentru sportiv</span>
         <span className="font-bold text-lg">{totalAmount.toLocaleString()}€</span>
       </div>
 

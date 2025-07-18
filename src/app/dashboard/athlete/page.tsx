@@ -6,6 +6,7 @@ import { DashboardSectionCard } from '@/components/dashboard/dashboard-section-c
 import { Alert, AlertDescription } from '@/components/ui/alert'
 import { User, Image as ImageIcon, FileText, Trophy, Target, Users, CheckCircle, AlertCircle } from 'lucide-react'
 import { SendForApprovalButton } from './send-for-approval-button'
+import { getActiveCampaignsUseCase } from '@/use-cases/campaigns'
 
 export default async function AthleteDashboardPage() {
   const user = await getCurrentUser()
@@ -52,6 +53,10 @@ export default async function AthleteDashboardPage() {
   const isIncomplete = completionData.profileStatus === 'incomplete'
 
   const showApprovalButton = isIncomplete || (isRejected && completionData.overallPercentage > 0)
+
+  const numberOfActiveCampaigns = await getActiveCampaignsUseCase()
+
+  console.log('number of acrtive campaigns', numberOfActiveCampaigns)
 
   return (
     <div className="container py-10 m:max-w-[1000px] m-auto">
@@ -171,14 +176,14 @@ export default async function AthleteDashboardPage() {
           icon={Trophy}
           status={getAchievementsStatus()}
           mandatory={true}
-        />
+      />
 
         <DashboardSectionCard
           title="Campaniile Mele"
           description="Creează și gestionează campanii de strângere de fonduri"
           href="/dashboard/athlete/campaigns"
           icon={Target}
-          status={{ type: 'count', value: '0 active' }}
+          status={{ type: 'count', value: `${numberOfActiveCampaigns.length} activă` }}
           disabled={!isApproved}
         />
 
