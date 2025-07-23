@@ -37,8 +37,8 @@ export function CampaignObjectiveStep({ data, updateData, onNext }: CampaignObje
 
     if (!data.objective.trim()) {
       newErrors.objective = 'Descrierea este obligatorie'
-    } else if (data.objective.length < 50) {
-      newErrors.objective = 'Descrierea trebuie să aibă cel puțin 50 de caractere'
+    } else if (data.objective.length < 150) {
+      newErrors.objective = 'Descrierea trebuie să aibă cel puțin 150 de caractere'
     } else if (data.objective.length > 650) {
       newErrors.objective = 'Descrierea nu poate avea mai mult de 650 de caractere'
     }

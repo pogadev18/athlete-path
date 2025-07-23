@@ -3,13 +3,13 @@ import { Tailwind } from '@react-email/tailwind'
 
 interface CampaignRejectedEmailProps {
   athleteName: string
-  campaignObjective: string
+  campaignTitle: string
   rejectionReason: string
 }
 
 export const CampaignRejectedEmail = ({
   athleteName,
-  campaignObjective,
+  campaignTitle,
   rejectionReason
 }: CampaignRejectedEmailProps) => {
   const previewText = `Campania ta necesită ajustări`
@@ -34,7 +34,7 @@ export const CampaignRejectedEmail = ({
               Salut {athleteName},
             </Text>
             <Text className="text-black text-[14px] leading-[24px]">
-              Îți mulțumim pentru că ai trimis campania de crowdfunding <strong>"{campaignObjective}"</strong> spre aprobare.
+              Îți mulțumim pentru că ai trimis campania de crowdfunding <strong>"{campaignTitle}"</strong> spre aprobare.
             </Text>
             <Text className="text-black text-[14px] leading-[24px]">
               După o analiză atentă, campania ta necesită câteva ajustări înainte de a putea fi publicată pe platformă.
@@ -83,8 +83,8 @@ export const CampaignRejectedEmail = ({
             </Text>
             <Text className="text-gray-500 text-[12px] leading-[20px] mt-[32px]">
               Pentru întrebări sau asistență, contactează-ne la{' '}
-              <Link href="mailto:support@athletepath.com" className="text-blue-600 no-underline">
-                support@athletepath.com
+              <Link href="mailto:contact@athletepath.com" className="text-primaryOrange underline">
+                contact@athletepath.com
               </Link>
             </Text>
           </Container>
@@ -96,7 +96,7 @@ export const CampaignRejectedEmail = ({
 
 CampaignRejectedEmail.PreviewProps = {
   athleteName: 'Maria',
-  campaignObjective: 'Participare la Campionatul European de Atletism',
+  campaignTitle: 'Participare la Campionatul European de Atletism',
   rejectionReason: 'Obiectivul campaniei nu este suficient de detaliat. Te rugăm să specifici competiția exactă, data și locația evenimentului, precum și o defalcare mai clară a bugetului necesar.'
 } as CampaignRejectedEmailProps
 

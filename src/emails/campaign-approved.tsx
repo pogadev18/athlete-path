@@ -3,16 +3,16 @@ import { Tailwind } from '@react-email/tailwind'
 
 interface CampaignApprovedEmailProps {
   athleteName: string
-  campaignObjective: string
+  campaignTitle: string
   campaignId: string
 }
 
 export const CampaignApprovedEmail = ({
   athleteName,
-  campaignObjective,
+  campaignTitle,
   campaignId
 }: CampaignApprovedEmailProps) => {
-  const previewText = `Campania ta "${campaignObjective}" a fost aprobată!`
+  const previewText = `Campania ta "${campaignTitle}" a fost aprobată!`
 
   return (
     <Html>
@@ -37,7 +37,7 @@ export const CampaignApprovedEmail = ({
               Am vești extraordinare! 🎉
             </Text>
             <Text className="text-black text-[14px] leading-[24px]">
-              Campania ta de crowdfunding <strong>"{campaignObjective}"</strong> a fost aprobată și este acum activă pe platformă!
+              Campania ta de crowdfunding <strong>"{campaignTitle}"</strong> a fost aprobată și este acum activă pe platformă!
             </Text>
             <Text className="text-black text-[14px] leading-[24px]">
               Aceasta înseamnă că:
@@ -67,7 +67,7 @@ export const CampaignApprovedEmail = ({
             </Text>
             <Text className="text-black text-[14px] leading-[24px]">
               Link-ul campaniei tale:<br />
-              <Link href={`${process.env.NEXT_PUBLIC_APP_URL}/campaigns/${campaignId}`} className="text-blue-600 no-underline">
+              <Link href={`${process.env.NEXT_PUBLIC_APP_URL}/campaigns/${campaignId}`} className="text-primaryOrange underline">
                 {process.env.NEXT_PUBLIC_APP_URL}/campaigns/{campaignId}
               </Link>
             </Text>
@@ -80,8 +80,8 @@ export const CampaignApprovedEmail = ({
             </Text>
             <Text className="text-gray-500 text-[12px] leading-[20px] mt-[32px]">
               Dacă ai întrebări sau ai nevoie de ajutor, nu ezita să ne contactezi la{' '}
-              <Link href="mailto:support@athletepath.com" className="text-blue-600 no-underline">
-                support@athletepath.com
+              <Link href="mailto:contact@athletepath.com" className="text-primaryOrange underline">
+                contact@athletepath.com
               </Link>
             </Text>
           </Container>
@@ -93,7 +93,7 @@ export const CampaignApprovedEmail = ({
 
 CampaignApprovedEmail.PreviewProps = {
   athleteName: 'Maria',
-  campaignObjective: 'Participare la Campionatul European de Atletism',
+  campaignTitle: 'Participare la Campionatul European de Atletism',
   campaignId: 'maria-popescu-campionat-european-2024'
 } as CampaignApprovedEmailProps
 

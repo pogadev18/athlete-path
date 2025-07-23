@@ -285,8 +285,8 @@ export function CampaignsList({ initialCampaigns }: CampaignsListProps) {
                     )}
                   </div>
                   <div className="flex flex-col 2s:flex-row gap-2 2s:flex-wrap">
-                    {campaign.status === 'rejected' ||
-                      (campaign.status === 'draft' && (
+                    {(campaign.status === 'rejected' ||
+                      campaign.status === 'draft') && (
                         <>
                           <Button
                             variant="outline"
@@ -318,7 +318,7 @@ export function CampaignsList({ initialCampaigns }: CampaignsListProps) {
                             <span className="text-sm">Șterge</span>
                           </Button>
                         </>
-                      ))}
+                      )}
 
                     {campaign.status === 'pending_approval' && (
                       <Button
@@ -338,7 +338,7 @@ export function CampaignsList({ initialCampaigns }: CampaignsListProps) {
                         className="w-full 2s:w-auto justify-center 2s:justify-start"
                         asChild
                       >
-                        <Link href={`/athletes/${campaign.campaignId}`}>
+                        <Link href={`/athletes/${campaign.userId}/campaigns/${campaign.campaignId}`}>
                           <Eye className="h-4 w-4 mr-2" />
                           <span className=" 2s:text-sm">Vezi campania</span>
                         </Link>

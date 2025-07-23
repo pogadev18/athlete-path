@@ -4,11 +4,7 @@ import { adminAction } from '@/lib/safe-action'
 import { z } from 'zod'
 import { revalidatePath } from 'next/cache'
 import { rateLimitByKey } from '@/lib/limiter'
-import {
-  getCampaignByCampaignId,
-  updateCampaignStatus,
-  updateCampaignRunningStatus
-} from '@/data-access/campaigns'
+import { getCampaignByCampaignId, updateCampaignStatus, updateCampaignRunningStatus } from '@/data-access/campaigns'
 import { getUser } from '@/data-access/users'
 import { sendEmail } from '@/lib/send-email'
 import CampaignApprovedEmail from '@/emails/campaign-approved'
@@ -65,10 +61,10 @@ export const approveCampaignAction = adminAction
       try {
         await sendEmail({
           email: athlete.email!,
-          subject: `Campania ta "${campaign.objective}" a fost aprobată!`,
+          subject: `Campania ta "${campaign.title}" a fost aprobată!`,
           body: CampaignApprovedEmail({
             athleteName: athlete.fullName || athlete.email || 'Atlet',
-            campaignObjective: campaign.objective,
+            campaignTitle: campaign.title,
             campaignId: campaign.campaignId
           })
         })
@@ -88,7 +84,7 @@ export const approveCampaignAction = adminAction
           subject: 'Campania ta necesită ajustări',
           body: CampaignRejectedEmail({
             athleteName: athlete.fullName || athlete.email || 'Atlet',
-            campaignObjective: campaign.objective,
+            campaignTitle: campaign.title,
             rejectionReason: input.rejectionReason || 'No reason provided'
           })
         })

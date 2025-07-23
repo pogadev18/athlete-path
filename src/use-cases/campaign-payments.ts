@@ -83,6 +83,9 @@ export async function getCampaignProgressUseCase(
 
   // Calculate progress percentage, capped at 100%
   const progressPercentage = Math.min((netAmountForAthlete / totalNeeded) * 100, 100)
+
+  console.log('progressPercentage', progressPercentage)
+
   return {
     amountRaised,
     netAmountForAthlete,

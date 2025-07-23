@@ -66,7 +66,7 @@ export function CampaignBudgetStep({ data, updateData, onNext, onBack }: Campaig
 
     const totalAmountCents = data.needs.reduce((sum, need) => sum + need.amountCents, 0)
     if (totalAmountCents < 30000) {
-      newErrors.total = 'Suma totală trebuie să fie cel puțin 300 EUR'
+      newErrors.total = 'rebuie să ai costuri de cel puțin 300 EUR (taxa platformei se calculează separat).'
     } else if (totalAmountCents > 1000000) {
       newErrors.total = 'Suma totală nu poate depăși 10,000 EUR'
     }

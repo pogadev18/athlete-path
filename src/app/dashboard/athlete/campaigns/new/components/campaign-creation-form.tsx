@@ -35,7 +35,7 @@ export function CampaignCreationForm() {
   const router = useRouter()
   const [currentStep, setCurrentStep] = useState(1)
   const [showAutoSaveNotice, setShowAutoSaveNotice] = useState(false)
-  
+
   // Initialize form data from localStorage
   const [formData, setFormData] = useState<CampaignFormData>(() => {
     if (typeof window !== 'undefined') {
@@ -54,7 +54,7 @@ export function CampaignCreationForm() {
         }
       }
     }
-    
+
     return {
       title: '',
       objective: '',
@@ -69,15 +69,15 @@ export function CampaignCreationForm() {
     const saveTimer = setTimeout(() => {
       if (typeof window !== 'undefined') {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(formData))
-        
+
         // Show auto-save notice briefly
         setShowAutoSaveNotice(true)
         const hideTimer = setTimeout(() => setShowAutoSaveNotice(false), 2000)
-        
+
         return () => clearTimeout(hideTimer)
       }
-    }, 500) // Debounce for 500ms
-    
+    }, 1000) // Debounce for 1s
+
     return () => clearTimeout(saveTimer)
   }, [formData])
 
@@ -133,16 +133,18 @@ export function CampaignCreationForm() {
       )}
 
       {/* Info message about auto-save */}
-      <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
+      <div className="bg-blue-50 p-4 rounded-lg">
         <div className="flex items-start justify-between">
-          <p className="text-sm text-blue-800 flex-1">
-            <strong>💡 Notă:</strong> Informațiile tale sunt salvate automat local în browser. 
-            Poți închide această pagină și reveni mai târziu pentru a continua de unde ai rămas.
+          <p className="text-sm  flex-1">
+            <strong>💡 Notă:</strong> Informațiile tale sunt salvate automat. Poți închide această pagină și reveni mai
+            târziu pentru a continua de unde ai rămas.
           </p>
           {(formData.title || formData.objective || formData.needs.length > 0) && (
             <button
               onClick={() => {
-                if (window.confirm('Ești sigur că vrei să ștergi toate informațiile salvate și să începi de la zero?')) {
+                if (
+                  window.confirm('Ești sigur că vrei să ștergi toate informațiile salvate și să începi de la zero?')
+                ) {
                   localStorage.removeItem(STORAGE_KEY)
                   setFormData({
                     title: '',
@@ -155,7 +157,7 @@ export function CampaignCreationForm() {
                   toast.info('Formular resetat')
                 }
               }}
-              className="ml-4 text-xs text-blue-600 hover:text-blue-800 underline whitespace-nowrap"
+              className="ml-4 text-xs text-primaryOrange underline whitespace-nowrap"
             >
               Șterge datele salvate
             </button>

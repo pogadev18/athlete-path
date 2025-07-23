@@ -85,8 +85,8 @@ export function CampaignEditForm({ campaign }: CampaignEditFormProps) {
       setObjectiveError('Descrierea este obligatorie')
       return false
     }
-    if (value.length < 50) {
-      setObjectiveError('Descrierea trebuie să aibă cel puțin 50 de caractere')
+    if (value.length < 150) {
+      setObjectiveError('Descrierea trebuie să aibă cel puțin 150 de caractere')
       return false
     }
     if (value.length > 650) {
