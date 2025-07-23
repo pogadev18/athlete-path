@@ -19,7 +19,7 @@ import { getAthleteById } from '@/data-access/athletes'
 const getCampaignData = async (campaignId: string) => {
   // First, check database campaigns
   const dbCampaign = await getCampaignWithDetails(campaignId)
-  if (dbCampaign && dbCampaign.status === 'active' && dbCampaign.isRunning) {
+  if (dbCampaign && (dbCampaign.status === 'active' || dbCampaign.status === 'completed' || dbCampaign.status === 'expired')) {
     // Get athlete information
     const athlete = await getAthleteById(dbCampaign.userId)
 
@@ -50,8 +50,14 @@ const getCampaignData = async (campaignId: string) => {
         // Convert dates for compatibility
         createdAt: dbCampaign.createdAt.toISOString().split('T')[0],
         endDate: dbCampaign.endDate.toISOString().split('T')[0],
+        // Add campaign status information
+        status: dbCampaign.status,
+        completedAt: (dbCampaign.status === 'completed' || dbCampaign.status === 'expired') ? 
+          dbCampaign.updatedAt?.toISOString().split('T')[0] : undefined,
+        updatedAt: dbCampaign.updatedAt?.toISOString().split('T')[0],
         // Add required fields for compatibility
         amountRaised: (Number(dbCampaign.stats.totalAmountCents) || 0) / 100,
+        supporterCount: Number(dbCampaign.stats.supporterCount) || 0,
         id: dbCampaign.campaignId,
         isRunning: dbCampaign.isRunning || false,
         tournaments: undefined,

@@ -33,7 +33,40 @@ export const CampaignPreview: FC<CampaignPreviewProps> = async ({
 
   const campaignProgressData = campaignProgressFromDB[0]
   const daysRemaining = calculateDaysRemaining(campaign)
-  const campaignState = getCampaignState(campaignProgressData, daysRemaining)
+  
+  // Use database status if available, otherwise calculate state
+  let campaignState = getCampaignState(campaignProgressData, daysRemaining)
+  
+  // Override with database status if available (more reliable than calculated state)
+  if (campaign.status) {
+    switch (campaign.status) {
+      case 'completed':
+        campaignState = {
+          state: 'completed',
+          isActive: false,
+          isCompleted: true,
+          isExpired: false,
+          buttonDisabled: true,
+          statusMessage: 'Obiectiv atins! Mulțumim tuturor susținătorilor!',
+          statusColor: 'green-600'
+        }
+        break
+      case 'expired':
+        campaignState = {
+          state: 'expired',
+          isActive: false,
+          isCompleted: false,
+          isExpired: true,
+          buttonDisabled: true,
+          statusMessage: 'Perioada de finanțare s-a încheiat',
+          statusColor: 'red-600'
+        }
+        break
+      case 'active':
+        // Keep calculated state for active campaigns to show progress
+        break
+    }
+  }
 
   return (
     <div
@@ -77,7 +110,7 @@ export const CampaignPreview: FC<CampaignPreviewProps> = async ({
 
         {/* Content */}
         <div className={clsx(' w-full ', {})}>
-          <h3 className="mb-5 line-clamp-2">{campaign.objective}</h3>
+          <h3 className="mb-5 line-clamp-2">{campaign.title}</h3>
           {/* Progress Section */}
           <CampaignProgressWithData campaignProgressData={campaignProgressData} totalNeeded={totalNeeded} />
 

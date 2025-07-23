@@ -11,12 +11,17 @@ export type Campaing = {
   createdAt: string
   endDate: string
   id: string
+  title: string
   isUrgent?: boolean
   amountRaised: number
   isRunning: boolean
   objective: string
   needs: Need[]
   tournaments?: string[]
+  status?: 'active' | 'completed' | 'expired'
+  updatedAt?: string
+  completedAt?: string
+  supporterCount?: number
 }
 
 export type Athlete = {

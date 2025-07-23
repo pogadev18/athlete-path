@@ -1,4 +1,527 @@
+TODOS:
+1. see all campaigns from admin
+2. add a list of supporters in athelte dashbaord from all campaigns and money obtained from all of them (date and so on, without name)
+3. add the supporters section in  the campaing page plus ecnorugmanet message
+4. add social media button share for campaign
+5. emails for completed campaings and expired campaigs
+6. check all emails to have logo and correct links and stylings
+
 # Campaign Management Implementation Plan
+
+## Critical Update: Automated Campaign State Management (2025-07-23) - COMPLETED
+
+### Problem Statement
+
+Currently, campaign statuses are NOT automatically updated in the database when:
+- A campaign reaches 100% funding → Should change from `active` to `completed`
+- A campaign passes its end date → Should change from `active` to `expired`
+
+This creates inconsistencies where the database shows `active` but the UI calculates and displays different statuses.
+
+### Solution: GitHub Actions Cron Job Implementation
+
+We'll implement a dual approach:
+1. **Real-time updates** via Stripe webhook (for completed campaigns)
+2. **Scheduled updates** via GitHub Actions cron job (for expired campaigns and missed completions)
+
+### Complete Implementation Guide
+
+#### Step 1: Environment Setup
+
+**1.1 Generate a secure cron secret**
+```bash
+# Run this command to generate a 32-character random string
+openssl rand -hex 32
+# Example output: a4f8c2e9b3d7f1a5e8c4b9d2f6a3e7c1d8b5f2a9e4c7b1d3f8a2e5c9b4d7f1a6
+```
+
+**1.2 Add secrets to GitHub repository**
+1. Go to your GitHub repository
+2. Navigate to Settings → Secrets and variables → Actions
+3. Click "New repository secret"
+4. Add these secrets:
+   - Name: `PRODUCTION_URL` | Value: `https://athletepath.pro` (your production URL)
+   - Name: `CRON_SECRET` | Value: The generated secret from step 1.1
+
+**1.3 Add environment variable to production**
+In your hosting platform (Railway), add:
+```
+CRON_SECRET=a4f8c2e9b3d7f1a5e8c4b9d2f6a3e7c1d8b5f2a9e4c7b1d3f8a2e5c9b4d7f1a6
+```
+
+#### Step 2: Create the Cron API Endpoint
+
+**2.1 Create the API route file**
+```bash
+# Create the directory structure
+mkdir -p src/app/api/cron/update-campaign-status
+```
+
+**2.2 Implement the endpoint**
+```typescript
+// src/app/api/cron/update-campaign-status/route.ts
+import { NextRequest } from 'next/server'
+import { updateExpiredCampaigns, updateCompletedCampaigns } from '@/use-cases/campaigns'
+
+export async function POST(request: NextRequest) {
+  // Step 1: Verify the request is from GitHub Actions
+  const authHeader = request.headers.get('authorization')
+  const expectedAuth = `Bearer ${process.env.CRON_SECRET}`
+  
+  if (!authHeader || authHeader !== expectedAuth) {
+    console.error('[CRON] Unauthorized attempt to call campaign status update')
+    return new Response('Unauthorized', { status: 401 })
+  }
+
+  console.log('[CRON] Starting campaign status update job...')
+  
+  try {
+    // Step 2: Update expired campaigns
+    console.log('[CRON] Checking for expired campaigns...')
+    const expiredResult = await updateExpiredCampaigns()
+    console.log(`[CRON] Updated ${expiredResult.length} expired campaigns`)
+    
+    // Step 3: Update completed campaigns
+    console.log('[CRON] Checking for completed campaigns...')
+    const completedResult = await updateCompletedCampaigns()
+    console.log(`[CRON] Updated ${completedResult.length} completed campaigns`)
+    
+    // Step 4: Return success response
+    const response = {
+      success: true,
+      timestamp: new Date().toISOString(),
+      results: {
+        expired: expiredResult.length,
+        completed: completedResult.length,
+        expiredCampaigns: expiredResult.map(c => c.campaignId),
+        completedCampaigns: completedResult.map(c => c.campaignId)
+      }
+    }
+    
+    console.log('[CRON] Campaign status update completed successfully', response)
+    return Response.json(response)
+    
+  } catch (error) {
+    console.error('[CRON] Error updating campaign statuses:', error)
+    return new Response(
+      JSON.stringify({ 
+        error: 'Internal server error', 
+        message: error instanceof Error ? error.message : 'Unknown error' 
+      }), 
+      { status: 500 }
+    )
+  }
+}
+
+// Optional: Add GET method for manual testing
+export async function GET() {
+  return Response.json({ 
+    message: 'Campaign status update endpoint. Use POST with proper authentication.' 
+  })
+}
+```
+
+#### Step 3: Implement Status Update Functions
+
+**3.1 Add the update functions to use-cases**
+```typescript
+// src/use-cases/campaigns.ts
+// Add these imports at the top
+import { and, eq, lte, gte } from 'drizzle-orm'
+import { db } from '@/db'
+import { campaigns } from '@/db/schema'
+import { getCampaignProgress } from '@/use-cases/campaign-payments'
+// Import email functions when implemented
+// import { sendCampaignExpiredEmail, sendCampaignCompletedEmail } from '@/emails'
+
+export async function updateExpiredCampaigns() {
+  const now = new Date()
+  
+  try {
+    // Find all active campaigns that have passed their end date
+    const expiredCampaigns = await db
+      .update(campaigns)
+      .set({ 
+        status: 'expired',
+        isRunning: false,
+        updatedAt: now
+      })
+      .where(
+        and(
+          eq(campaigns.status, 'active'),
+          lte(campaigns.endDate, now.toISOString().split('T')[0]) // Convert to YYYY-MM-DD
+        )
+      )
+      .returning({ 
+        id: campaigns.id, 
+        userId: campaigns.userId,
+        campaignId: campaigns.campaignId,
+        objective: campaigns.objective 
+      })
+
+    // Log each expired campaign
+    for (const campaign of expiredCampaigns) {
+      console.log(`[CRON] Expired campaign: ${campaign.campaignId} (${campaign.objective})`)
+      
+      // TODO: Send email notification when email system is ready
+      // await sendCampaignExpiredEmail(campaign.userId, campaign.id)
+    }
+
+    return expiredCampaigns
+  } catch (error) {
+    console.error('[CRON] Error updating expired campaigns:', error)
+    throw error
+  }
+}
+
+export async function updateCompletedCampaigns() {
+  const now = new Date()
+  
+  try {
+    // Get all active campaigns
+    const activeCampaigns = await db
+      .select({
+        id: campaigns.id,
+        userId: campaigns.userId,
+        targetAmountCents: campaigns.targetAmountCents,
+        campaignId: campaigns.campaignId,
+        objective: campaigns.objective
+      })
+      .from(campaigns)
+      .where(eq(campaigns.status, 'active'))
+
+    const completedCampaigns = []
+
+    // Check each active campaign's progress
+    for (const campaign of activeCampaigns) {
+      try {
+        const progress = await getCampaignProgress(campaign.campaignId)
+        
+        if (progress && progress.progressPercentage >= 100) {
+          // Update campaign status to completed
+          await db
+            .update(campaigns)
+            .set({ 
+              status: 'completed',
+              isRunning: false,
+              updatedAt: now
+            })
+            .where(eq(campaigns.id, campaign.id))
+          
+          completedCampaigns.push(campaign)
+          console.log(`[CRON] Completed campaign: ${campaign.campaignId} (${campaign.objective})`)
+          
+          // TODO: Send email notification when email system is ready
+          // await sendCampaignCompletedEmail(campaign.userId, campaign.id)
+        }
+      } catch (error) {
+        console.error(`[CRON] Error checking progress for campaign ${campaign.campaignId}:`, error)
+        // Continue with other campaigns even if one fails
+      }
+    }
+
+    return completedCampaigns
+  } catch (error) {
+    console.error('[CRON] Error updating completed campaigns:', error)
+    throw error
+  }
+}
+```
+
+#### Step 4: Create GitHub Actions Workflow
+
+**4.1 Create workflow file**
+```bash
+# Create the directory structure
+mkdir -p .github/workflows
+```
+
+**4.2 Implement the workflow**
+```yaml
+# .github/workflows/update-campaign-status.yml
+name: Update Campaign Status
+
+on:
+  schedule:
+    # Runs at 00:00, 06:00, 12:00, 18:00 UTC every day
+    - cron: '0 */6 * * *'
+  
+  # Allows manual triggering from GitHub Actions tab
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: 'Environment to run against'
+        required: true
+        default: 'production'
+        type: choice
+        options:
+          - production
+          - staging
+
+jobs:
+  update-campaign-status:
+    runs-on: ubuntu-latest
+    name: Update Campaign Status
+    
+    steps:
+      - name: Call Campaign Status Update Endpoint
+        id: update_status
+        run: |
+          echo "🚀 Starting campaign status update..."
+          echo "Environment: ${{ github.event.inputs.environment || 'production' }}"
+          echo "Time: $(date)"
+          
+          # Make the API call
+          response=$(curl -X POST "${{ secrets.PRODUCTION_URL }}/api/cron/update-campaign-status" \
+            -H "Authorization: Bearer ${{ secrets.CRON_SECRET }}" \
+            -H "Content-Type: application/json" \
+            -w "\n%{http_code}" \
+            -s)
+          
+          # Extract body and status code
+          body=$(echo "$response" | head -n -1)
+          status_code=$(echo "$response" | tail -n 1)
+          
+          echo "Response status: $status_code"
+          echo "Response body: $body"
+          
+          # Check if request was successful
+          if [ "$status_code" -ne 200 ]; then
+            echo "❌ Campaign status update failed with status $status_code"
+            exit 1
+          fi
+          
+          echo "✅ Campaign status update completed successfully"
+          
+      - name: Send notification on failure
+        if: failure()
+        run: |
+          echo "⚠️ Campaign status update job failed!"
+          # Add notification logic here (Slack, email, etc.)
+```
+
+#### Step 5: Enhance Stripe Webhook for Real-time Updates
+
+**5.1 Update the Stripe webhook**
+```typescript
+// src/app/webhooks/stripe/route.ts
+// Add this after successfully creating a campaign payment
+
+// Import at the top
+import { db } from '@/db'
+import { campaigns } from '@/db/schema'
+import { eq } from 'drizzle-orm'
+
+// After creating campaign payment (around line where payment is recorded)
+try {
+  // Check if campaign reached 100% funding
+  const updatedProgress = await getCampaignProgress(campaignId)
+  
+  if (updatedProgress && updatedProgress.progressPercentage >= 100) {
+    console.log(`[WEBHOOK] Campaign ${campaignId} reached 100% funding`)
+    
+    // Get campaign details
+    const campaign = await db
+      .select()
+      .from(campaigns)
+      .where(eq(campaigns.campaignId, campaignId))
+      .limit(1)
+    
+    if (campaign[0] && campaign[0].status === 'active') {
+      // Update campaign status immediately
+      await db
+        .update(campaigns)
+        .set({ 
+          status: 'completed',
+          isRunning: false,
+          updatedAt: new Date()
+        })
+        .where(eq(campaigns.campaignId, campaignId))
+      
+      console.log(`[WEBHOOK] Updated campaign ${campaignId} status to completed`)
+      
+      // TODO: Send completion email
+      // await sendCampaignCompletedEmail(campaign[0].userId, campaign[0].id)
+    }
+  }
+} catch (error) {
+  // Log error but don't fail the webhook
+  console.error('[WEBHOOK] Error checking campaign completion:', error)
+}
+```
+
+#### Step 6: Testing Guide
+
+**6.1 Test the cron endpoint locally**
+```bash
+# First, set your local environment variable
+export CRON_SECRET=test-secret-for-local-development
+
+# Start your dev server
+npm run dev
+
+# In another terminal, test the endpoint
+curl -X POST http://localhost:3000/api/cron/update-campaign-status \
+  -H "Authorization: Bearer test-secret-for-local-development" \
+  -H "Content-Type: application/json"
+```
+
+**6.2 Test GitHub Action manually**
+1. Go to your GitHub repository
+2. Click on "Actions" tab
+3. Select "Update Campaign Status" workflow
+4. Click "Run workflow"
+5. Select branch and click "Run workflow" button
+6. Monitor the execution logs
+
+**6.3 Verify in production**
+```bash
+# Check your production logs after the cron runs
+# Look for messages starting with [CRON]
+
+# You can also manually check a specific campaign's status
+# by querying your database
+```
+
+#### Step 7: Monitoring and Maintenance
+
+**7.1 Add health check endpoint**
+```typescript
+// src/app/api/health/campaign-status/route.ts
+import { db } from '@/db'
+import { campaigns } from '@/db/schema'
+import { eq, and } from 'drizzle-orm'
+import { getCampaignProgress } from '@/use-cases/campaign-payments'
+import { calculateDaysRemaining } from '@/util/campaign/campaign-utils'
+
+export async function GET() {
+  try {
+    // Get all active campaigns
+    const activeCampaigns = await db
+      .select()
+      .from(campaigns)
+      .where(eq(campaigns.status, 'active'))
+    
+    const inconsistencies = []
+    
+    for (const campaign of activeCampaigns) {
+      // Check if should be expired
+      const daysRemaining = calculateDaysRemaining({
+        endDate: campaign.endDate,
+        // ... other required fields
+      })
+      
+      if (daysRemaining <= 0) {
+        inconsistencies.push({
+          campaignId: campaign.campaignId,
+          issue: 'should_be_expired',
+          currentStatus: 'active',
+          expectedStatus: 'expired'
+        })
+      }
+      
+      // Check if should be completed
+      const progress = await getCampaignProgress(campaign.campaignId)
+      if (progress && progress.progressPercentage >= 100) {
+        inconsistencies.push({
+          campaignId: campaign.campaignId,
+          issue: 'should_be_completed',
+          currentStatus: 'active',
+          expectedStatus: 'completed'
+        })
+      }
+    }
+    
+    return Response.json({
+      healthy: inconsistencies.length === 0,
+      inconsistencies,
+      checkedAt: new Date().toISOString()
+    })
+  } catch (error) {
+    return Response.json({ 
+      healthy: false, 
+      error: 'Failed to check campaign status consistency' 
+    }, { status: 500 })
+  }
+}
+```
+
+**7.2 Add manual sync action for admins**
+```typescript
+// src/app/dashboard/[...slug]/admin-internal/campaigns/actions.ts
+// Add this server action
+
+export async function forceSyncCampaignStatus(campaignId: string) {
+  'use server'
+  
+  try {
+    const campaign = await db
+      .select()
+      .from(campaigns)
+      .where(eq(campaigns.id, parseInt(campaignId)))
+      .limit(1)
+    
+    if (!campaign[0]) {
+      throw new Error('Campaign not found')
+    }
+    
+    const progress = await getCampaignProgress(campaign[0].campaignId)
+    const daysRemaining = calculateDaysRemaining(campaign[0])
+    
+    let newStatus = campaign[0].status
+    
+    if (progress?.progressPercentage >= 100) {
+      newStatus = 'completed'
+    } else if (daysRemaining <= 0) {
+      newStatus = 'expired'
+    }
+    
+    if (newStatus !== campaign[0].status) {
+      await db
+        .update(campaigns)
+        .set({ 
+          status: newStatus,
+          isRunning: newStatus === 'active',
+          updatedAt: new Date()
+        })
+        .where(eq(campaigns.id, parseInt(campaignId)))
+      
+      return { success: true, oldStatus: campaign[0].status, newStatus }
+    }
+    
+    return { success: true, message: 'Status already correct' }
+  } catch (error) {
+    console.error('Error syncing campaign status:', error)
+    return { success: false, error: 'Failed to sync status' }
+  }
+}
+```
+
+#### Step 8: Deployment Checklist
+
+- [ ] Generate secure CRON_SECRET
+- [ ] Add PRODUCTION_URL and CRON_SECRET to GitHub Secrets
+- [ ] Add CRON_SECRET to production environment variables
+- [ ] Deploy the cron endpoint code
+- [ ] Deploy the status update functions
+- [ ] Deploy the enhanced webhook code
+- [ ] Commit and push the GitHub Actions workflow
+- [ ] Test manual workflow execution
+- [ ] Monitor first automatic execution
+- [ ] Check health endpoint after first run
+- [ ] Document the cron schedule for team
+
+### How It All Works Together
+
+1. **Every 6 hours**: GitHub Actions calls your API endpoint
+2. **API endpoint**: Updates expired campaigns and checks for completed ones
+3. **Real-time**: Stripe webhook immediately updates campaigns that reach 100%
+4. **Monitoring**: Health check endpoint shows any inconsistencies
+5. **Manual override**: Admins can force sync specific campaigns
+
+This ensures campaign statuses are always accurate, providing a consistent experience across all dashboards.
+
+---
 
 ## Update: Implementation Progress (2025-07-17)
 

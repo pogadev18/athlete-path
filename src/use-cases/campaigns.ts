@@ -13,9 +13,14 @@ import {
   updateCampaign,
   hasActiveCampaign,
   generateCampaignId,
-  getPublicCampaignsByAthleteId
+  getPublicCampaignsByAthleteId,
+  getAllPublicCampaignsByAthleteId
 } from '@/data-access/campaigns'
 import { assertAuthenticated } from '@/lib/session'
+import { and, eq, lte } from 'drizzle-orm'
+import { database } from '@/db'
+import { campaigns } from '@/db/schema'
+import { getCampaignProgressUseCase } from '@/use-cases/campaign-payments'
 
 // Campaign validation schemas
 const campaignNeedSchema = z.object({
@@ -313,6 +318,114 @@ export async function canCreateCampaignUseCase() {
 export async function getPublicAthleteCampaignsUseCase(athleteId: number) {
   const campaigns = await getPublicCampaignsByAthleteId(athleteId)
   return campaigns
+}
+
+/**
+ * Get all public campaigns for an athlete including completed and expired (no auth required)
+ */
+export async function getAllPublicAthleteCampaignsUseCase(athleteId: number) {
+  const campaigns = await getAllPublicCampaignsByAthleteId(athleteId)
+  return campaigns
+}
+
+/**
+ * Update expired campaigns (for cron job)
+ */
+export async function updateExpiredCampaigns() {
+  const now = new Date()
+  
+  try {
+    // Find all active campaigns that have passed their end date
+    const expiredCampaigns = await database
+      .update(campaigns)
+      .set({ 
+        status: 'expired',
+        isRunning: false,
+        updatedAt: now
+      })
+      .where(
+        and(
+          eq(campaigns.status, 'active'),
+          lte(campaigns.endDate, now)
+        )
+      )
+      .returning({ 
+        id: campaigns.id, 
+        userId: campaigns.userId,
+        campaignId: campaigns.campaignId,
+        objective: campaigns.objective 
+      })
+
+    // Log each expired campaign
+    for (const campaign of expiredCampaigns) {
+      console.log(`[CRON] Expired campaign: ${campaign.campaignId} (${campaign.objective})`)
+      
+      // TODO: Send email notification when email system is ready
+      // await sendCampaignExpiredEmail(campaign.userId, campaign.id)
+    }
+
+    return expiredCampaigns
+  } catch (error) {
+    console.error('[CRON] Error updating expired campaigns:', error)
+    throw error
+  }
+}
+
+/**
+ * Update completed campaigns (for cron job)
+ */
+export async function updateCompletedCampaigns() {
+  const now = new Date()
+  
+  try {
+    // Get all active campaigns
+    const activeCampaigns = await database
+      .select({
+        id: campaigns.id,
+        userId: campaigns.userId,
+        targetAmountCents: campaigns.targetAmountCents,
+        campaignId: campaigns.campaignId,
+        objective: campaigns.objective
+      })
+      .from(campaigns)
+      .where(eq(campaigns.status, 'active'))
+
+    const completedCampaigns = []
+
+    // Check each active campaign's progress
+    for (const campaign of activeCampaigns) {
+      try {
+        const targetAmountEur = campaign.targetAmountCents / 100
+        const progress = await getCampaignProgressUseCase(campaign.campaignId, targetAmountEur)
+        
+        if (progress && progress.progressPercentage >= 100) {
+          // Update campaign status to completed
+          await database
+            .update(campaigns)
+            .set({ 
+              status: 'completed',
+              isRunning: false,
+              updatedAt: now
+            })
+            .where(eq(campaigns.id, campaign.id))
+          
+          completedCampaigns.push(campaign)
+          console.log(`[CRON] Completed campaign: ${campaign.campaignId} (${campaign.objective})`)
+          
+          // TODO: Send email notification when email system is ready
+          // await sendCampaignCompletedEmail(campaign.userId, campaign.id)
+        }
+      } catch (error) {
+        console.error(`[CRON] Error checking progress for campaign ${campaign.campaignId}:`, error)
+        // Continue with other campaigns even if one fails
+      }
+    }
+
+    return completedCampaigns
+  } catch (error) {
+    console.error('[CRON] Error updating completed campaigns:', error)
+    throw error
+  }
 }
 
 export { createCampaignSchema, updateCampaignSchema, campaignNeedSchema }

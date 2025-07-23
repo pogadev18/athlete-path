@@ -321,6 +321,73 @@ export async function generateCampaignId(athleteSlug: string) {
 }
 
 /**
+ * Get all public campaigns for an athlete (active, completed, and expired)
+ */
+export async function getAllPublicCampaignsByAthleteId(athleteId: number) {
+  const publicCampaigns = await database
+    .select({
+      id: campaigns.id,
+      campaignId: campaigns.campaignId,
+      objective: campaigns.objective,
+      title: campaigns.title,
+      targetAmountCents: campaigns.targetAmountCents,
+      startDate: campaigns.startDate,
+      endDate: campaigns.endDate,
+      status: campaigns.status,
+      isRunning: campaigns.isRunning,
+      createdAt: campaigns.createdAt,
+      updatedAt: campaigns.updatedAt
+    })
+    .from(campaigns)
+    .where(
+      and(
+        eq(campaigns.userId, athleteId),
+        or(eq(campaigns.status, 'active'), eq(campaigns.status, 'completed'), eq(campaigns.status, 'expired'))
+      )
+    )
+    .orderBy(desc(campaigns.createdAt))
+
+  // Get payment stats for each campaign
+  const campaignIds = publicCampaigns.map((c) => c.campaignId)
+
+  if (campaignIds.length === 0) {
+    return []
+  }
+
+  // Fetch stats for all campaigns
+  const statsPromises = campaignIds.map(async (campaignId) => {
+    const stats = await database
+      .select({
+        campaignId: campaignPayments.campaignId,
+        totalAmountCents: sql`COALESCE(SUM(${campaignPayments.amountCents}), 0)`,
+        supporterCount: sql`COUNT(DISTINCT ${campaignPayments.customerEmail})`
+      })
+      .from(campaignPayments)
+      .where(eq(campaignPayments.campaignId, campaignId))
+      .groupBy(campaignPayments.campaignId)
+
+    return stats[0] || { campaignId, totalAmountCents: 0, supporterCount: 0 }
+  })
+
+  const allStats = await Promise.all(statsPromises)
+  const statsByCampaignId = allStats.reduce(
+    (acc, stat) => {
+      acc[stat.campaignId] = stat
+      return acc
+    },
+    {} as Record<string, (typeof allStats)[0]>
+  )
+
+  // Map stats to campaigns
+  const campaignsWithStats = publicCampaigns.map((campaign) => ({
+    ...campaign,
+    stats: statsByCampaignId[campaign.campaignId] || { totalAmountCents: 0, supporterCount: 0 }
+  }))
+
+  return campaignsWithStats
+}
+
+/**
  * Get public campaigns for an athlete (active campaigns only)
  */
 export async function getPublicCampaignsByAthleteId(athleteId: number) {

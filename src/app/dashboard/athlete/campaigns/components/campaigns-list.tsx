@@ -331,7 +331,7 @@ export function CampaignsList({ initialCampaigns }: CampaignsListProps) {
                       </Button>
                     )}
 
-                    {campaign.status === 'active' && (
+                    {(campaign.status === 'active' || campaign.status === 'completed' || campaign.status === 'expired') && (
                       <Button
                         variant="outline"
                         size="sm"
@@ -340,7 +340,9 @@ export function CampaignsList({ initialCampaigns }: CampaignsListProps) {
                       >
                         <Link href={`/athletes/${campaign.userId}/campaigns/${campaign.campaignId}`}>
                           <Eye className="h-4 w-4 mr-2" />
-                          <span className=" 2s:text-sm">Vezi campania</span>
+                          <span className=" 2s:text-sm">
+                            {campaign.status === 'active' ? 'Vezi campania' : 'Vezi detalii'}
+                          </span>
                         </Link>
                       </Button>
                     )}

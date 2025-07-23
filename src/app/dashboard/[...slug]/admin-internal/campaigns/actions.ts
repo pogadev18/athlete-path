@@ -5,11 +5,16 @@ import { z } from 'zod'
 import { revalidatePath } from 'next/cache'
 import { rateLimitByKey } from '@/lib/limiter'
 import { getCampaignByCampaignId, updateCampaignStatus, updateCampaignRunningStatus } from '@/data-access/campaigns'
+import { getCampaignById } from '@/data-access/campaigns'
 import { getUser } from '@/data-access/users'
 import { sendEmail } from '@/lib/send-email'
 import CampaignApprovedEmail from '@/emails/campaign-approved'
 import CampaignRejectedEmail from '@/emails/campaign-rejected'
 import { env } from '@/env'
+import { database } from '@/db'
+import { campaigns } from '@/db/schema'
+import { eq } from 'drizzle-orm'
+import { getCampaignProgressUseCase } from '@/use-cases/campaign-payments'
 
 const approveCampaignSchema = z.object({
   campaignId: z.string(),
@@ -98,4 +103,82 @@ export const approveCampaignAction = adminAction
     revalidatePath('/dashboard/athlete/campaigns')
 
     return { success: true, approved: input.approved }
+  })
+
+const forceSyncCampaignStatusSchema = z.object({
+  campaignId: z.string()
+})
+
+/**
+ * Force sync campaign status (admin only)
+ */
+export const forceSyncCampaignStatusAction = adminAction
+  .createServerAction()
+  .input(forceSyncCampaignStatusSchema)
+  .handler(async ({ input, ctx }) => {
+    await rateLimitByKey({
+      key: `force-sync-campaign-${input.campaignId}`,
+      limit: 10,
+      window: 60 * 60 * 1000 // 1 hour
+    })
+
+    try {
+      const campaign = await getCampaignByCampaignId(input.campaignId)
+      if (!campaign) {
+        throw new Error('Campaign not found')
+      }
+
+      const now = new Date()
+      const endDate = new Date(campaign.endDate)
+      let newStatus = campaign.status
+      let statusChanged = false
+
+      // Check if campaign should be expired
+      if (campaign.status === 'active' && endDate <= now) {
+        newStatus = 'expired'
+        statusChanged = true
+      }
+      // Check if campaign should be completed  
+      else if (campaign.status === 'active') {
+        const targetAmountEur = campaign.targetAmountCents / 100
+        const progress = await getCampaignProgressUseCase(campaign.campaignId, targetAmountEur)
+        
+        if (progress && progress.progressPercentage >= 100) {
+          newStatus = 'completed'
+          statusChanged = true
+        }
+      }
+
+      if (statusChanged) {
+        await database
+          .update(campaigns)
+          .set({ 
+            status: newStatus,
+            isRunning: newStatus === 'active',
+            updatedAt: now
+          })
+          .where(eq(campaigns.campaignId, input.campaignId))
+
+        // Revalidate paths
+        revalidatePath(`/dashboard/${env.ADMIN_SECRET_PATH}/campaigns`)
+        revalidatePath('/dashboard/athlete/campaigns')
+
+        return { 
+          success: true, 
+          statusChanged: true,
+          oldStatus: campaign.status, 
+          newStatus 
+        }
+      }
+
+      return { 
+        success: true, 
+        statusChanged: false,
+        message: 'Status already correct' 
+      }
+      
+    } catch (error) {
+      console.error('Error syncing campaign status:', error)
+      throw new Error('Failed to sync campaign status')
+    }
   })

@@ -6,9 +6,13 @@ import type Stripe from 'stripe'
 import {
   createCampaignPaymentUseCase,
   updateCampaignPaymentUseCase,
-  checkPaymentExistsUseCase
+  checkPaymentExistsUseCase,
+  getCampaignProgressUseCase
 } from '@/use-cases/campaign-payments'
 import { revalidatePath, revalidateTag } from 'next/cache'
+import { database } from '@/db'
+import { campaigns } from '@/db/schema'
+import { eq } from 'drizzle-orm'
 
 function getCustomFieldValue(session: Stripe.Checkout.Session, fieldKey: string): string | null {
   if (!session.custom_fields || !Array.isArray(session.custom_fields)) {
@@ -77,6 +81,43 @@ export async function POST(req: Request) {
             console.log(`💾 Payment data stored in database for campaign: ${campaignId}`)
           } else {
             console.log(`⏩ Payment ${paymentIntent.id} already exists in database, skipping insertion`)
+          }
+
+          // After recording payment, check if campaign is now completed
+          try {
+            // Get campaign details to check for completion
+            const campaign = await database
+              .select()
+              .from(campaigns)
+              .where(eq(campaigns.campaignId, campaignId))
+              .limit(1)
+            
+            if (campaign[0] && campaign[0].status === 'active') {
+              const targetAmountEur = campaign[0].targetAmountCents / 100
+              const progress = await getCampaignProgressUseCase(campaignId, targetAmountEur)
+              
+              if (progress && progress.progressPercentage >= 100) {
+                console.log(`[WEBHOOK] Campaign ${campaignId} reached 100% funding`)
+                
+                // Update campaign status immediately
+                await database
+                  .update(campaigns)
+                  .set({ 
+                    status: 'completed',
+                    isRunning: false,
+                    updatedAt: new Date()
+                  })
+                  .where(eq(campaigns.campaignId, campaignId))
+                
+                console.log(`[WEBHOOK] Updated campaign ${campaignId} status to completed`)
+                
+                // TODO: Send completion email
+                // await sendCampaignCompletedEmail(campaign[0].userId, campaign[0].id)
+              }
+            }
+          } catch (error) {
+            // Log error but don't fail the webhook
+            console.error('[WEBHOOK] Error checking campaign completion:', error)
           }
 
           revalidateTag(`campaign-progress`)
