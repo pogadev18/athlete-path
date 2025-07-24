@@ -14,6 +14,7 @@ import type { CampaignProgressData } from '@/use-cases/campaign-payments'
 import { getCampaignState } from '@/util/campaign/campaign-utils'
 import { captureEvent } from '@/lib/posthog'
 import { CampaignDetailsModal } from './campaign-details-modal'
+import { ShareModal } from './share-modal'
 
 import { Sheet, SheetContent } from '@/components/ui/sheet'
 import { SupportSelection } from '@/components/support-flow/steps/support-selection'
@@ -202,9 +203,15 @@ export const DonationSidebar: React.FC<DonationSidebarProps> = ({
 
           <div>
             {/* Share button */}
-            <Button className="w-full mt-5" variant="secondary">
-              Share
-            </Button>
+            <ShareModal
+              campaignUrl={`${typeof window !== 'undefined' ? window.location.origin : 'https://athletepath.pro'}/athletes/${campaign.athleteId}/campaigns/${campaign.id}`}
+              campaignTitle={campaign.title}
+              athleteName={campaign.athleteName}
+            >
+              <Button className="w-full mt-5" variant="secondary">
+                Share
+              </Button>
+            </ShareModal>
           </div>
 
           {/* Support button */}

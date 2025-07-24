@@ -1,11 +1,9 @@
 TODOS:
 1. see all campaigns from admin
-2. add a list of supporters in athelte dashbaord from all campaigns and money obtained from all of them (date and so on, without name)
-3. add the supporters section in  the campaing page plus ecnorugmanet message
-4. add social media button share for campaign
-5. emails for completed campaings and expired campaigs
-6. check all emails to have logo and correct links and stylings
-7. add costs for sports psychologist using our partner Mihaela (checkbox and info about her)
+3. add a list of supporters in athelte dashbaord from all campaigns and money obtained from all of them (date and so on, without name)
+4. emails for completed campaings and expired campaigs
+5. check all emails to have logo and correct links and stylings
+6. add costs for sports psychologist using our partner Mihaela (checkbox and info about her)
 
 # Campaign Management Implementation Plan
 
