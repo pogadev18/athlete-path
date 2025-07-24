@@ -21,7 +21,10 @@ import { DonationSidebar } from '../components/donation-sidebar'
 const getCampaignData = async (campaignId: string) => {
   // First, check database campaigns
   const dbCampaign = await getCampaignWithDetails(campaignId)
-  if (dbCampaign && (dbCampaign.status === 'active' || dbCampaign.status === 'completed' || dbCampaign.status === 'expired')) {
+  if (
+    dbCampaign &&
+    (dbCampaign.status === 'active' || dbCampaign.status === 'completed' || dbCampaign.status === 'expired')
+  ) {
     // Get athlete information
     const athlete = await getAthleteById(dbCampaign.userId)
 
@@ -54,8 +57,10 @@ const getCampaignData = async (campaignId: string) => {
         endDate: dbCampaign.endDate.toISOString().split('T')[0],
         // Add campaign status information
         status: dbCampaign.status,
-        completedAt: (dbCampaign.status === 'completed' || dbCampaign.status === 'expired') ? 
-          dbCampaign.updatedAt?.toISOString().split('T')[0] : undefined,
+        completedAt:
+          dbCampaign.status === 'completed' || dbCampaign.status === 'expired'
+            ? dbCampaign.updatedAt?.toISOString().split('T')[0]
+            : undefined,
         updatedAt: dbCampaign.updatedAt?.toISOString().split('T')[0],
         // Add required fields for compatibility
         amountRaised: (Number(dbCampaign.stats.totalAmountCents) || 0) / 100,
@@ -124,7 +129,7 @@ export default async function CampaignPage(props: { params: { campaignId: string
 
       {/* Campaign header info */}
       <div className="grid grid-cols-1 l:grid-cols-10 gap-5">
-        <div className="title-media-and-objective l:col-span-7">
+        <div className="title-media-and-objective l:col-span-6">
           <h2 className="mb-5">{campaign.title}</h2>
 
           {/* Athlete media carousel */}
@@ -138,7 +143,7 @@ export default async function CampaignPage(props: { params: { campaignId: string
           <hr className="mb-6 block" />
           <p className="mb-4">{campaign.objective}</p>
         </div>
-        <div className="supporters-list l:col-span-3">
+        <div className="supporters-list l:col-span-4">
           <DonationSidebar
             campaign={campaign}
             totalNeeded={totalNeeded}

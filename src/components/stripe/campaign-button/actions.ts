@@ -24,7 +24,11 @@ const campaignSchema = z
     athleteSport: z.string(),
     athleteId: z.string(),
     customAmount: z.string().optional(),
-    campaignId: z.string()
+    campaignId: z.string(),
+    // Donor information fields
+    donorDisplayName: z.string().optional(),
+    isAnonymous: z.boolean().optional(),
+    supportMessage: z.string().optional()
   })
   .refine(
     (data) => {
@@ -40,7 +44,7 @@ const campaignSchema = z
 export const generateStripeActionForCampaign = unauthenticatedAction
   .createServerAction()
   .input(campaignSchema)
-  .handler(async ({ input: { priceId, athleteName, athleteSport, customAmount, campaignId, athleteId } }) => {
+  .handler(async ({ input: { priceId, athleteName, athleteSport, customAmount, campaignId, athleteId, donorDisplayName, isAnonymous, supportMessage } }) => {
     console.log('🔍 Server Action Started:', { priceId, athleteName, customAmount })
     if (!athleteName) {
       console.error('❌ Missing athlete name')
@@ -156,40 +160,6 @@ export const generateStripeActionForCampaign = unauthenticatedAction
         },
         custom_fields: [
           {
-            key: 'donor_display_name',
-            label: {
-              type: 'custom',
-              custom: 'Cum vrei să fii afișat în lista de susținători?'
-            },
-            type: 'text',
-            optional: true
-          },
-          {
-            key: 'is_anonymous',
-            label: {
-              type: 'custom',
-              custom: 'Donez anonim'
-            },
-            type: 'dropdown',
-            dropdown: {
-              default_value: 'no',
-              options: [
-                { label: 'Nu, vreau să fiu afișat', value: 'no' },
-                { label: 'Da, doresc să rămân anonim', value: 'yes' }
-              ]
-            },
-            optional: true
-          },
-          {
-            key: 'support_message',
-            label: {
-              type: 'custom',
-              custom: 'Mesaj de susținere pentru atlet (opțional)'
-            },
-            type: 'text',
-            optional: true
-          },
-          {
             key: 'subscribed_to_newsletter',
             label: {
               type: 'custom',
@@ -226,13 +196,19 @@ export const generateStripeActionForCampaign = unauthenticatedAction
           metadata: {
             athleteName,
             customAmount: customAmount || undefined,
-            campaignId
+            campaignId,
+            donorDisplayName: donorDisplayName || undefined,
+            isAnonymous: isAnonymous?.toString() || 'false',
+            supportMessage: supportMessage || undefined
           }
         },
         metadata: {
           athleteName,
           customAmount: customAmount || undefined,
-          campaignId
+          campaignId,
+          donorDisplayName: donorDisplayName || undefined,
+          isAnonymous: isAnonymous?.toString() || 'false',
+          supportMessage: supportMessage || undefined
         }
       }
 

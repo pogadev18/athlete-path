@@ -70,19 +70,33 @@ export async function POST(req: Request) {
           const paymentExists = await checkPaymentExistsUseCase(paymentIntent.id)
 
           if (!paymentExists) {
-            await createCampaignPaymentUseCase({
-              campaignId,
-              paymentIntentId: paymentIntent.id,
-              amountCents: paymentIntent.amount,
-              customAmount: !!paymentIntent.metadata.customAmount,
-              currency: paymentIntent.currency,
-              athleteName: athleteName || '',
-              customerEmail: paymentIntent.receipt_email || null,
-              // Note: subscribedToNewsletter and donor info will be updated in checkout.session.completed
-              paidAt: new Date(paymentIntent.created * 1000),
-              createdAt: new Date()
-            })
-            console.log(`💾 Payment data stored in database for campaign: ${campaignId}`)
+            try {
+              await createCampaignPaymentUseCase({
+                campaignId,
+                paymentIntentId: paymentIntent.id,
+                amountCents: paymentIntent.amount,
+                customAmount: !!paymentIntent.metadata.customAmount,
+                currency: paymentIntent.currency,
+                athleteName: athleteName || '',
+                customerEmail: paymentIntent.receipt_email || null,
+                // Note: subscribedToNewsletter and donor info will be updated in checkout.session.completed
+                paidAt: new Date(paymentIntent.created * 1000),
+                createdAt: new Date()
+              })
+              console.log(`💾 Payment data stored in database for campaign: ${campaignId}`)
+            } catch (error) {
+              // Handle race condition where payment was inserted between check and insert
+              const errorMessage = error instanceof Error ? error.message : String(error)
+              if (errorMessage.includes('duplicate key value violates unique constraint') || 
+                  errorMessage.includes('ap_campaign_payments_payment_intent_id_unique')) {
+                console.log(`⚡ Race condition detected: Payment ${paymentIntent.id} was already inserted by another webhook call`)
+                // Continue execution - this is not a real error, just a race condition
+              } else {
+                // Re-throw other errors
+                console.error(`❌ Unexpected error creating payment record:`, error)
+                throw error
+              }
+            }
           } else {
             console.log(`⏩ Payment ${paymentIntent.id} already exists in database, skipping insertion`)
           }
@@ -146,14 +160,14 @@ export async function POST(req: Request) {
 
               // Also update the email on the Stripe payment intent for consistency
               if (email) {
-                // Get all custom field values
+                // Get newsletter preference from custom fields
                 const newsletterValue = getCustomFieldValue(session, 'subscribed_to_newsletter')
                 const subscribedToNewsletter = newsletterValue === 'yes'
 
-                const donorDisplayName = getCustomFieldValue(session, 'donor_display_name')
-                const isAnonymousValue = getCustomFieldValue(session, 'is_anonymous')
-                const isAnonymous = isAnonymousValue === 'yes'
-                const supportMessage = getCustomFieldValue(session, 'support_message')
+                // Get donor information from session metadata (passed from our form)
+                const donorDisplayName = session.metadata?.donorDisplayName || null
+                const isAnonymous = session.metadata?.isAnonymous === 'true'
+                const supportMessage = session.metadata?.supportMessage || null
 
                 console.log(`📝 Donor info: displayName="${donorDisplayName}", anonymous=${isAnonymous}, message="${supportMessage}"`)
 

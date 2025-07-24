@@ -15,7 +15,10 @@ export function CheckoutCampaignButton({
   athleteId,
   campaignId,
   isDisabled,
-  customAmount
+  customAmount,
+  donorDisplayName,
+  isAnonymous,
+  supportMessage
 }: {
   className?: string
   children: ReactNode
@@ -26,6 +29,9 @@ export function CheckoutCampaignButton({
   campaignId: string
   isDisabled?: boolean
   customAmount?: string
+  donorDisplayName?: string
+  isAnonymous?: boolean
+  supportMessage?: string
 }) {
   const { execute, isPending, isError } = useServerAction(generateStripeActionForCampaign)
   const handleSubmit = async (e: React.FormEvent) => {
@@ -33,9 +39,15 @@ export function CheckoutCampaignButton({
 
     const numAmount = customAmount ? Number(customAmount) : 0
 
+    const donorInfo = {
+      donorDisplayName,
+      isAnonymous,
+      supportMessage
+    }
+
     if (priceId && (!customAmount || customAmount === '0')) {
       // Case 1: Using a predefined package
-      await execute({ priceId, athleteName, athleteSport, campaignId, athleteId })
+      await execute({ priceId, athleteName, athleteSport, campaignId, athleteId, ...donorInfo })
     } else if (customAmount && numAmount > 0) {
       // Case 2: Using a custom amount
       // Check if this custom amount actually matches a predefined package
@@ -43,10 +55,10 @@ export function CheckoutCampaignButton({
 
       if (matchingPriceId) {
         // Case 2a: Custom amount matches a predefined package, use that price ID
-        await execute({ priceId: matchingPriceId, athleteName, athleteSport, athleteId, campaignId })
+        await execute({ priceId: matchingPriceId, athleteName, athleteSport, athleteId, campaignId, ...donorInfo })
       } else {
         // Case 2b: True custom amount, pass it as customAmount
-        await execute({ athleteName, athleteSport, athleteId, customAmount, campaignId })
+        await execute({ athleteName, athleteSport, athleteId, customAmount, campaignId, ...donorInfo })
       }
     } else {
       // Fallback case - this shouldn't happen if button is properly disabled

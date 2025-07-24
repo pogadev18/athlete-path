@@ -14,6 +14,8 @@ import { CalendarIcon, CheckCircleIcon, ClockIcon, XCircleIcon } from 'lucide-re
 import type { SupportOption } from '@/components/support-flow/components/support-option-card'
 
 import { SupportSelection } from '@/components/support-flow/steps/support-selection'
+import { DonorInformation } from '@/components/support-flow/steps/donor-information'
+import { CheckoutConfirmation } from '@/components/support-flow/steps/checkout-confirmation'
 import type { CampaignProgressData } from '@/use-cases/campaign-payments'
 import type { Campaing } from '@/util/campaign/campaign-utils'
 
@@ -43,6 +45,11 @@ export type SelectedAthlete = {
   selectedSupport?: {
     option: SupportOption | null
     amount: number
+  }
+  donorInfo?: {
+    donorDisplayName?: string
+    isAnonymous: boolean
+    supportMessage?: string
   }
   paymentMethod?: 'card' | 'paypal'
 }
@@ -104,6 +111,29 @@ export const HeroCampaign: React.FC<HeroCampaignProps> = ({
             }
           />
         )
+      case 2:
+        return (
+          <DonorInformation
+            campaign={selectedAthlete.athlete}
+            amount={selectedAthlete.selectedSupport?.amount || 0}
+            onBack={() => setSelectedAthlete((prev) => (prev ? { ...prev, step: 1 } : null))}
+            onContinue={(donorInfo) =>
+              setSelectedAthlete((prev) => (prev ? { ...prev, step: 3, donorInfo } : null))
+            }
+          />
+        )
+      case 3:
+        if (selectedAthlete.selectedSupport && selectedAthlete.donorInfo) {
+          return (
+            <CheckoutConfirmation
+              campaign={selectedAthlete.athlete}
+              selectedSupport={selectedAthlete.selectedSupport}
+              donorInfo={selectedAthlete.donorInfo}
+              onBack={() => setSelectedAthlete((prev) => (prev ? { ...prev, step: 2 } : null))}
+            />
+          )
+        }
+        return null
     }
   }
 
