@@ -2,19 +2,16 @@ import { redirect } from 'next/navigation'
 import type { Metadata } from 'next'
 import { applicationName } from '@/app-config'
 
-import { HeroCampaign } from '../components/hero-campaign'
 import { cachedCampaignProgress } from '@/components/campaign/actions'
 import { calculateDaysRemaining } from '@/util/campaign/campaign-utils'
 import Link from 'next/link'
 import { ChevronLeft } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 
-import { CampaignCostsContent } from '../components/campaign-costs-content'
 import { CampaignMediaCarousel } from '../components/campaign-media-carousel'
 import { getCampaignWithDetails } from '@/data-access/campaigns'
 import { getCampaignSupporters } from '@/data-access/campaign-payments'
 
-import { formatRomanianDate } from '@/lib/utils'
 import { getAthleteById } from '@/data-access/athletes'
 import { DonationSidebar } from '../components/donation-sidebar'
 
@@ -112,9 +109,6 @@ export default async function CampaignPage(props: { params: { campaignId: string
   // Fetch recent supporters for the sidebar
   const supporters = await getCampaignSupporters(props.params.campaignId, 10)
 
-  const formattedStartDate = formatRomanianDate(campaign.createdAt)
-  const formattedEndDate = formatRomanianDate(campaign.endDate)
-
   return (
     <div className="container py-10 m:max-w-[1000px] mx-auto">
       <Button
@@ -152,22 +146,6 @@ export default async function CampaignPage(props: { params: { campaignId: string
             supporters={supporters}
           />
         </div>
-      </div>
-
-      <HeroCampaign
-        campaign={campaign} // athlete and campaing info in the same object
-        totalNeeded={totalNeeded}
-        campaignProgressData={campaignProgressData}
-        daysRemaining={daysRemaining}
-      />
-
-      <div className="mt-10">
-        <CampaignCostsContent needs={campaign.needs} objective={campaign.objective} />
-      </div>
-
-      <div className="mb-6 flex flex-col gap-2 p-4 rounded-md shadow-md">
-        <p>Campanie creată în data de {formattedStartDate}</p>
-        <p>Se va finaliza în data de {formattedEndDate}</p>
       </div>
     </div>
   )

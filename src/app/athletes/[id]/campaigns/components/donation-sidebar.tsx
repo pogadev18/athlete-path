@@ -4,14 +4,16 @@ import { useState } from 'react'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
-import { Heart, User, Clock } from 'lucide-react'
+import { Heart, User, Clock, Info } from 'lucide-react'
 import { formatDistanceToNow } from 'date-fns'
 import { ro } from 'date-fns/locale'
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog'
 
 import type { AthleteInfo, SelectedAthlete } from './hero-campaign'
 import type { CampaignProgressData } from '@/use-cases/campaign-payments'
 import { getCampaignState } from '@/util/campaign/campaign-utils'
 import { captureEvent } from '@/lib/posthog'
+import { CampaignDetailsModal } from './campaign-details-modal'
 
 import { Sheet, SheetContent } from '@/components/ui/sheet'
 import { SupportSelection } from '@/components/support-flow/steps/support-selection'
@@ -19,7 +21,11 @@ import { DonorInformation } from '@/components/support-flow/steps/donor-informat
 import { CheckoutConfirmation } from '@/components/support-flow/steps/checkout-confirmation'
 
 type DonationSidebarProps = {
-  campaign: AthleteInfo
+  campaign: AthleteInfo & {
+    needs: Array<{ title: string; amount: number }>
+    createdAt: string
+    endDate: string
+  }
   totalNeeded: number
   campaignProgressData: CampaignProgressData | null
   daysRemaining: number
@@ -40,6 +46,7 @@ export const DonationSidebar: React.FC<DonationSidebarProps> = ({
   supporters
 }) => {
   const [selectedAthlete, setSelectedAthlete] = useState<SelectedAthlete | null>(null)
+  const [showAllSupporters, setShowAllSupporters] = useState(false)
 
   // Determine campaign state
   let campaignState = getCampaignState(campaignProgressData, daysRemaining)
@@ -131,13 +138,18 @@ export const DonationSidebar: React.FC<DonationSidebarProps> = ({
   const formatAmount = (amountCents: number) => {
     return `${(amountCents / 100).toFixed(0)} EUR`
   }
-  console.log('supporterCount', campaignProgressData?.supporterCount)
+
+  const numberOfDonations = supporters.length
+  const numberOfUniqueSupporters = campaignProgressData?.supporterCount
+  const displayedSupporters = supporters.slice(0, 3)
+  const hasMoreSupporters = supporters.length > 3
+
   return (
     <>
-      <Card className="h-fit max-h-[600px] flex flex-col">
+      <Card className="h-fit max-h-[620px] flex flex-col">
         <CardHeader className="pb-4">
           {/* Amount raised display */}
-          <div className="text-center space-y-2">
+          <div className="text-center space-y-1">
             <h3 className="text-primaryOrange font-bold">
               {campaignProgressData ? `${Math.round(campaignProgressData.netAmountForAthlete)} EUR` : '0 EUR'}
             </h3>
@@ -154,17 +166,49 @@ export const DonationSidebar: React.FC<DonationSidebarProps> = ({
             )}
 
             {/* Campaign stats */}
-            <div className="flex justify-between text-sm text-gray-600 pt-2">
-              <p>
-                {campaignProgressData?.supporterCount}&nbsp;
-                {Number(campaignProgressData?.supporterCount) === 1 ? 'susținător' : 'susținători'}
+            <div className="space-y-2 pt-2">
+              <p className="text-sm flex justify-between">
+                <span>
+                  <span className="font-bold">{numberOfDonations}</span>&nbsp;
+                  {Number(numberOfDonations) === 1 ? 'susținere' : 'susțineri'}
+                </span>
+                <span>{daysRemaining > 0 ? `${daysRemaining} zile rămase` : 'Campanie încheiată'}</span>
               </p>
-              <span>{daysRemaining > 0 ? `${daysRemaining} zile rămase` : 'Campanie încheiată'}</span>
+
+              {/* Average donation and info button */}
+              <div className="flex justify-between items-center text-sm">
+                <p className="text-sm">
+                  Susținere medie:{' '}
+                  <span className="font-bold">
+                    {campaignProgressData?.averageAmountCents
+                      ? `${Math.round(campaignProgressData.averageAmountCents / 100)} EUR`
+                      : '0 EUR'}
+                  </span>
+                </p>
+                <CampaignDetailsModal
+                  campaign={campaign}
+                  totalNeeded={totalNeeded}
+                  campaignProgressData={campaignProgressData}
+                  daysRemaining={daysRemaining}
+                >
+                  <button className="flex items-center gap-1 text-primaryOrange hover:text-orange-700 transition-colors text-xs font-medium">
+                    <Info className="h-3 w-3" />
+                    Detalii
+                  </button>
+                </CampaignDetailsModal>
+              </div>
             </div>
           </div>
 
+          <div>
+            {/* Share button */}
+            <Button className="w-full mt-5" variant="secondary">
+              Share
+            </Button>
+          </div>
+
           {/* Support button */}
-          <div className="pt-4">
+          <div className="mb-5">
             {campaignState.isCompleted ? (
               <div className="text-center p-3 bg-green-50 border border-green-200 text-green-700 rounded-lg text-sm">
                 Obiectiv atins! Mulțumim susținătorilor!
@@ -191,8 +235,8 @@ export const DonationSidebar: React.FC<DonationSidebarProps> = ({
             <div className="space-y-3">
               <p className="flex items-center gap-2 font-medium">Activitate recentă</p>
 
-              <div className="space-y-3 max-h-80 overflow-y-auto">
-                {supporters.map((supporter) => (
+              <div className="space-y-3">
+                {displayedSupporters.map((supporter) => (
                   <div key={supporter.id} className="border-b border-gray-100 pb-3 last:border-b-0">
                     <div className="flex items-start gap-3">
                       {/* Avatar */}
@@ -225,12 +269,54 @@ export const DonationSidebar: React.FC<DonationSidebarProps> = ({
                 ))}
               </div>
 
-              {/* View all supporters link */}
-              {supporters.length >= 10 && (
-                <div className="text-center pt-2">
-                  <button className="text-sm text-primaryOrange hover:text-orange-700 font-medium">
-                    Vezi toți susținătorii
-                  </button>
+              {/* View all supporters button */}
+              {hasMoreSupporters && (
+                <div className="text-center pt-2 border-t border-gray-100 mt-3">
+                  <Dialog>
+                    <DialogTrigger asChild>
+                      <button className="text-sm text-primaryOrange hover:text-orange-700 font-medium py-2">
+                        Vezi toate susținerile ({supporters.length})
+                      </button>
+                    </DialogTrigger>
+                    <DialogContent className="max-w-2xl max-h-[80vh] overflow-hidden">
+                      <DialogHeader>
+                        <DialogTitle>Toate susținerile ({supporters.length})</DialogTitle>
+                      </DialogHeader>
+                      <div className="overflow-y-auto max-h-[60vh] space-y-3">
+                        {supporters.map((supporter) => (
+                          <div key={supporter.id} className="border-b border-gray-100 pb-3 last:border-b-0">
+                            <div className="flex items-start gap-3">
+                              {/* Avatar */}
+                              <div className="flex-shrink-0 w-8 h-8 bg-gray-200 rounded-full flex items-center justify-center">
+                                <User className="h-4 w-4 text-gray-500" />
+                              </div>
+
+                              {/* Content */}
+                              <div className="flex-1 min-w-0">
+                                <div className="flex items-center justify-between">
+                                  <span className="text-sm font-medium text-gray-900">{supporter.displayName}</span>
+                                  <Badge variant="secondary" className="text-xs">
+                                    {formatAmount(supporter.amountCents)}
+                                  </Badge>
+                                </div>
+
+                                {/* Support message */}
+                                {supporter.message && (
+                                  <p className="text-xs text-gray-600 mt-1">"{supporter.message}"</p>
+                                )}
+
+                                {/* Timestamp */}
+                                <div className="flex items-center gap-1 mt-1 text-xs text-gray-500">
+                                  <Clock className="h-3 w-3" />
+                                  {formatTimeAgo(supporter.paidAt)}
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    </DialogContent>
+                  </Dialog>
                 </div>
               )}
             </div>

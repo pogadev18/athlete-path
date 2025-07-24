@@ -27,7 +27,7 @@ export const DonorInformation: React.FC<DonorInformationProps> = ({ campaign, am
   const isFormValid = () => {
     // If anonymous, validation always passes
     if (isAnonymous) return true
-    
+
     // If not anonymous, display name is required
     return donorDisplayName.trim().length > 0
   }
@@ -86,7 +86,9 @@ export const DonorInformation: React.FC<DonorInformationProps> = ({ campaign, am
           <div>
             <div>
               <h3 className="flex items-center gap-2">Personalizează susținerea</h3>
-              <p>Ajută-ne să facem această experiență mai personală și să îi arătăm atletului că îl susții.</p>
+              <p>
+                Ajută-ne să facem această experiență mai personală și lasă, dacă dorești, un scurt mesaj de susținere.
+              </p>
             </div>
             <div className="px-2">
               <form onSubmit={handleSubmit}>
@@ -136,9 +138,7 @@ export const DonorInformation: React.FC<DonorInformationProps> = ({ campaign, am
                         Te rugăm să introduci cum vrei să fii afișat în lista de susținători
                       </p>
                     )}
-                    <p className="text-sm text-gray-500 mt-1">
-                      Numele tău va fi afișat public pe pagina campaniei
-                    </p>
+                    <p className="text-sm text-gray-500 mt-1">Numele tău va fi afișat public pe pagina campaniei</p>
                   </div>
                 )}
 
@@ -174,17 +174,15 @@ export const DonorInformation: React.FC<DonorInformationProps> = ({ campaign, am
 
       {/* Fixed Footer */}
       <div className="sticky bottom-0 px-6 py-5 bg-white border-t border-gray-300">
-        <Button 
-          onClick={handleSubmit} 
+        <Button
+          onClick={handleSubmit}
           disabled={!isFormValid()}
           className="w-full bg-primaryOrange hover:bg-orange-700 text-white font-medium disabled:bg-gray-300 disabled:cursor-not-allowed"
         >
           Continuă la plată
         </Button>
         {!isFormValid() && !isAnonymous && (
-          <p className="text-sm text-gray-600 text-center mt-2">
-            Completează numele pentru a continua
-          </p>
+          <p className="text-sm text-gray-600 text-center mt-2">Completează numele pentru a continua</p>
         )}
       </div>
     </div>
