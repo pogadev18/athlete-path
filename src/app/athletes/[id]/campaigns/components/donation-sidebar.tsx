@@ -1,0 +1,255 @@
+'use client'
+
+import { useState } from 'react'
+import { Button } from '@/components/ui/button'
+import { Card, CardContent, CardHeader } from '@/components/ui/card'
+import { Badge } from '@/components/ui/badge'
+import { Heart, User, Clock } from 'lucide-react'
+import { formatDistanceToNow } from 'date-fns'
+import { ro } from 'date-fns/locale'
+
+import type { AthleteInfo, SelectedAthlete } from './hero-campaign'
+import type { CampaignProgressData } from '@/use-cases/campaign-payments'
+import { getCampaignState } from '@/util/campaign/campaign-utils'
+import { captureEvent } from '@/lib/posthog'
+
+import { Sheet, SheetContent } from '@/components/ui/sheet'
+import { SupportSelection } from '@/components/support-flow/steps/support-selection'
+import type { SupportOption } from '@/components/support-flow/components/support-option-card'
+
+type DonationSidebarProps = {
+  campaign: AthleteInfo
+  totalNeeded: number
+  campaignProgressData: CampaignProgressData | null
+  daysRemaining: number
+  supporters: Array<{
+    id: number
+    displayName: string
+    amountCents: number
+    message: string | null
+    paidAt: Date
+  }>
+}
+
+export const DonationSidebar: React.FC<DonationSidebarProps> = ({
+  campaign,
+  totalNeeded,
+  campaignProgressData,
+  daysRemaining,
+  supporters
+}) => {
+  const [selectedAthlete, setSelectedAthlete] = useState<SelectedAthlete | null>(null)
+
+  // Determine campaign state
+  let campaignState = getCampaignState(campaignProgressData, daysRemaining)
+  
+  // Override with database status if available
+  if (campaign.status) {
+    switch (campaign.status) {
+      case 'completed':
+        campaignState = {
+          state: 'completed',
+          isActive: false,
+          isCompleted: true,
+          isExpired: false,
+          buttonDisabled: true,
+          statusMessage: 'Obiectiv atins!',
+          statusColor: 'green-600'
+        }
+        break
+      case 'expired':
+        campaignState = {
+          state: 'expired',
+          isActive: false,
+          isCompleted: false,
+          isExpired: true,
+          buttonDisabled: true,
+          statusMessage: 'Campanie încheiată',
+          statusColor: 'red-600'
+        }
+        break
+    }
+  }
+
+  const renderContent = () => {
+    if (!selectedAthlete) return null
+
+    switch (selectedAthlete.step) {
+      case 1:
+        return (
+          <SupportSelection
+            campaign={selectedAthlete.athlete}
+            onBack={() => setSelectedAthlete(null)}
+            onContinue={(option, amount) =>
+              setSelectedAthlete((prev) => (prev ? { ...prev, step: 2, selectedSupport: { option, amount } } : null))
+            }
+          />
+        )
+    }
+  }
+
+  const onAthleteSelect = async (athlete: AthleteInfo) => {
+    if (campaignState.buttonDisabled) return
+
+    setSelectedAthlete({ athlete, step: 1 })
+
+    await captureEvent('support_started', {
+      actionType: 'click',
+      component: 'donation_sidebar',
+      athleteName: athlete.athleteName,
+      step: 1,
+      description: 'User selected an athlete to support from sidebar'
+    })
+  }
+
+  const formatTimeAgo = (date: Date) => {
+    return formatDistanceToNow(date, { addSuffix: true, locale: ro })
+  }
+
+  const formatAmount = (amountCents: number) => {
+    return `${(amountCents / 100).toFixed(0)} EUR`
+  }
+
+  return (
+    <>
+      <Card className="h-fit max-h-[600px] flex flex-col">
+        <CardHeader className="pb-4">
+          {/* Amount raised display */}
+          <div className="text-center space-y-2">
+            <div className="text-2xl font-bold text-gray-900">
+              {campaignProgressData ? `${Math.round(campaignProgressData.amountRaised)} EUR` : '0 EUR'}
+            </div>
+            <div className="text-sm text-gray-600">
+              strânși din {Math.round(totalNeeded)} EUR
+            </div>
+            
+            {/* Progress percentage */}
+            {campaignProgressData && (
+              <div className="w-full bg-gray-200 rounded-full h-2 mt-2">
+                <div 
+                  className="bg-primaryOrange h-2 rounded-full transition-all duration-300"
+                  style={{ width: `${Math.min(campaignProgressData.progressPercentage, 100)}%` }}
+                ></div>
+              </div>
+            )}
+
+            {/* Campaign stats */}
+            <div className="flex justify-between text-sm text-gray-600 pt-2">
+              <span>{campaignProgressData?.supporterCount || 0} susținători</span>
+              <span>
+                {daysRemaining > 0 
+                  ? `${daysRemaining} zile rămase`
+                  : 'Campanie încheiată'
+                }
+              </span>
+            </div>
+          </div>
+
+          {/* Support button */}
+          <div className="pt-4">
+            {campaignState.isCompleted ? (
+              <div className="text-center p-3 bg-green-50 border border-green-200 text-green-700 rounded-lg text-sm">
+                Obiectiv atins! Mulțumim susținătorilor!
+              </div>
+            ) : campaignState.isExpired ? (
+              <div className="text-center p-3 bg-red-50 border border-red-200 text-red-700 rounded-lg text-sm">
+                Campanie încheiată
+              </div>
+            ) : (
+              <Button
+                className="w-full bg-primaryOrange hover:bg-orange-700 text-white font-medium py-2"
+                onClick={() => onAthleteSelect(campaign)}
+                disabled={campaignState.buttonDisabled}
+              >
+                Susține acum
+              </Button>
+            )}
+          </div>
+        </CardHeader>
+
+        <CardContent className="pt-0 flex-1 overflow-hidden">
+          {/* Recent activity */}
+          {supporters.length > 0 && (
+            <div className="space-y-3">
+              <div className="flex items-center gap-2 text-sm font-medium text-gray-700">
+                <Heart className="h-4 w-4 text-primaryOrange" />
+                Activitate recentă
+              </div>
+              
+              <div className="space-y-3 max-h-80 overflow-y-auto">
+                {supporters.map((supporter) => (
+                  <div key={supporter.id} className="border-b border-gray-100 pb-3 last:border-b-0">
+                    <div className="flex items-start gap-3">
+                      {/* Avatar */}
+                      <div className="flex-shrink-0 w-8 h-8 bg-gray-200 rounded-full flex items-center justify-center">
+                        <User className="h-4 w-4 text-gray-500" />
+                      </div>
+                      
+                      {/* Content */}
+                      <div className="flex-1 min-w-0">
+                        <div className="flex items-center justify-between">
+                          <span className="text-sm font-medium text-gray-900">
+                            {supporter.displayName}
+                          </span>
+                          <Badge variant="secondary" className="text-xs">
+                            {formatAmount(supporter.amountCents)}
+                          </Badge>
+                        </div>
+                        
+                        {/* Support message */}
+                        {supporter.message && (
+                          <p className="text-xs text-gray-600 mt-1 line-clamp-2">
+                            "{supporter.message}"
+                          </p>
+                        )}
+                        
+                        {/* Timestamp */}
+                        <div className="flex items-center gap-1 mt-1 text-xs text-gray-500">
+                          <Clock className="h-3 w-3" />
+                          {formatTimeAgo(supporter.paidAt)}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              {/* View all supporters link */}
+              {supporters.length >= 10 && (
+                <div className="text-center pt-2">
+                  <button className="text-sm text-primaryOrange hover:text-orange-700 font-medium">
+                    Vezi toți susținătorii
+                  </button>
+                </div>
+              )}
+            </div>
+          )}
+
+          {/* Empty state */}
+          {supporters.length === 0 && (
+            <div className="text-center py-8 text-gray-500">
+              <Heart className="h-8 w-8 mx-auto mb-2 text-gray-300" />
+              <p className="text-sm">Fii primul susținător!</p>
+            </div>
+          )}
+        </CardContent>
+      </Card>
+
+      {/* Support flow sheet */}
+      <Sheet
+        modal
+        open={!!selectedAthlete}
+        onOpenChange={(open) => {
+          if (!open) setSelectedAthlete(null)
+        }}
+      >
+        <SheetContent
+          side="left"
+          className="h-[100dvh] overflow-y-auto m:h-[100vh] w-[90%] m:max-w-3xl m:mx-auto py-0 pt-5 m:pt-10"
+        >
+          {renderContent()}
+        </SheetContent>
+      </Sheet>
+    </>
+  )
+}

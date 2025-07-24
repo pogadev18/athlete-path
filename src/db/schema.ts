@@ -126,6 +126,12 @@ export const campaignPayments = pgTable(
     customerEmail: text('customer_email'),
     subscribedToNewsletter: boolean('subscribed_to_newsletter').default(false),
 
+    // Donor message support (for enhanced GoFundMe-style experience)
+    donorDisplayName: text('donor_display_name'), // Name to show publicly (or "Anonim")
+    isAnonymous: boolean('is_anonymous').default(false), // Whether donor wants to remain anonymous
+    supportMessage: text('support_message'), // Optional message from donor to athlete
+    messageApproved: boolean('message_approved').default(true), // For future moderation
+
     // Timestamps
     paidAt: timestamp('paid_at').notNull().defaultNow(),
     createdAt: timestamp('created_at').notNull().defaultNow()

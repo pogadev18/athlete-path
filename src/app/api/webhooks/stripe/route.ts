@@ -9,7 +9,7 @@ import {
   checkPaymentExistsUseCase,
   getCampaignProgressUseCase
 } from '@/use-cases/campaign-payments'
-import { revalidatePath, revalidateTag } from 'next/cache'
+import { revalidateTag } from 'next/cache'
 import { database } from '@/db'
 import { campaigns } from '@/db/schema'
 import { eq } from 'drizzle-orm'
@@ -28,6 +28,10 @@ function getCustomFieldValue(session: Stripe.Checkout.Session, fieldKey: string)
   // Handle different field types
   if ('dropdown' in field && field.dropdown) {
     return field.dropdown.value
+  }
+
+  if ('text' in field && field.text) {
+    return field.text.value
   }
 
   return null
@@ -74,7 +78,7 @@ export async function POST(req: Request) {
               currency: paymentIntent.currency,
               athleteName: athleteName || '',
               customerEmail: paymentIntent.receipt_email || null,
-              // subscribedToNewsletter: paymentIntent.metadata.subscribedToNewsletter === 'true',
+              // Note: subscribedToNewsletter and donor info will be updated in checkout.session.completed
               paidAt: new Date(paymentIntent.created * 1000),
               createdAt: new Date()
             })
@@ -91,26 +95,26 @@ export async function POST(req: Request) {
               .from(campaigns)
               .where(eq(campaigns.campaignId, campaignId))
               .limit(1)
-            
+
             if (campaign[0] && campaign[0].status === 'active') {
               const targetAmountEur = campaign[0].targetAmountCents / 100
               const progress = await getCampaignProgressUseCase(campaignId, targetAmountEur)
-              
+
               if (progress && progress.progressPercentage >= 100) {
                 console.log(`[WEBHOOK] Campaign ${campaignId} reached 100% funding`)
-                
+
                 // Update campaign status immediately
                 await database
                   .update(campaigns)
-                  .set({ 
+                  .set({
                     status: 'completed',
                     isRunning: false,
                     updatedAt: new Date()
                   })
                   .where(eq(campaigns.campaignId, campaignId))
-                
+
                 console.log(`[WEBHOOK] Updated campaign ${campaignId} status to completed`)
-                
+
                 // TODO: Send completion email
                 // await sendCampaignCompletedEmail(campaign[0].userId, campaign[0].id)
               }
@@ -142,19 +146,31 @@ export async function POST(req: Request) {
 
               // Also update the email on the Stripe payment intent for consistency
               if (email) {
-                // Get newsletter preference from custom fields
+                // Get all custom field values
                 const newsletterValue = getCustomFieldValue(session, 'subscribed_to_newsletter')
                 const subscribedToNewsletter = newsletterValue === 'yes'
+
+                const donorDisplayName = getCustomFieldValue(session, 'donor_display_name')
+                const isAnonymousValue = getCustomFieldValue(session, 'is_anonymous')
+                const isAnonymous = isAnonymousValue === 'yes'
+                const supportMessage = getCustomFieldValue(session, 'support_message')
+
+                console.log(`📝 Donor info: displayName="${donorDisplayName}", anonymous=${isAnonymous}, message="${supportMessage}"`)
 
                 await stripe.paymentIntents.update(session.payment_intent, {
                   receipt_email: email
                 })
-                // Update both newsletter preference and email in one operation
+                
+                // Update payment record with all collected information
                 await updateCampaignPaymentUseCase(session.payment_intent, {
                   subscribedToNewsletter,
-                  customerEmail: email
+                  customerEmail: email,
+                  donorDisplayName: donorDisplayName || null,
+                  isAnonymous: isAnonymous,
+                  supportMessage: supportMessage || null,
+                  messageApproved: true // Default to approved, can add moderation later
                 })
-                console.log(`📧 Updated Stripe payment intent with email: ${email}`)
+                console.log(`📧 Updated payment record with email and donor info: ${email}`)
               }
             } catch (err) {
               console.error('❌ Error updating payment record:', err)

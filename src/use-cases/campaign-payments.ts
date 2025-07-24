@@ -20,6 +20,10 @@ export async function createCampaignPaymentUseCase(paymentData: {
   athleteName: string
   customerEmail?: string | null
   subscribedToNewsletter?: boolean
+  donorDisplayName?: string | null
+  isAnonymous?: boolean
+  supportMessage?: string | null
+  messageApproved?: boolean
   paidAt?: Date
   createdAt?: Date
 }): Promise<CampaignPayment> {
@@ -34,6 +38,10 @@ export async function updateCampaignPaymentUseCase(
   paymentData: {
     customerEmail?: string | null
     subscribedToNewsletter?: boolean
+    donorDisplayName?: string | null
+    isAnonymous?: boolean
+    supportMessage?: string | null
+    messageApproved?: boolean
     paidAt?: Date
   }
 ): Promise<CampaignPayment> {

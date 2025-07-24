@@ -156,6 +156,40 @@ export const generateStripeActionForCampaign = unauthenticatedAction
         },
         custom_fields: [
           {
+            key: 'donor_display_name',
+            label: {
+              type: 'custom',
+              custom: 'Cum vrei să fii afișat în lista de susținători?'
+            },
+            type: 'text',
+            optional: true
+          },
+          {
+            key: 'is_anonymous',
+            label: {
+              type: 'custom',
+              custom: 'Donez anonim'
+            },
+            type: 'dropdown',
+            dropdown: {
+              default_value: 'no',
+              options: [
+                { label: 'Nu, vreau să fiu afișat', value: 'no' },
+                { label: 'Da, doresc să rămân anonim', value: 'yes' }
+              ]
+            },
+            optional: true
+          },
+          {
+            key: 'support_message',
+            label: {
+              type: 'custom',
+              custom: 'Mesaj de susținere pentru atlet (opțional)'
+            },
+            type: 'text',
+            optional: true
+          },
+          {
             key: 'subscribed_to_newsletter',
             label: {
               type: 'custom',

@@ -12,9 +12,11 @@ import { Button } from '@/components/ui/button'
 import { CampaignCostsContent } from '../components/campaign-costs-content'
 import { CampaignMediaCarousel } from '../components/campaign-media-carousel'
 import { getCampaignWithDetails } from '@/data-access/campaigns'
+import { getCampaignSupporters } from '@/data-access/campaign-payments'
 
 import { formatRomanianDate } from '@/lib/utils'
 import { getAthleteById } from '@/data-access/athletes'
+import { DonationSidebar } from '../components/donation-sidebar'
 
 const getCampaignData = async (campaignId: string) => {
   // First, check database campaigns
@@ -102,6 +104,9 @@ export default async function CampaignPage(props: { params: { campaignId: string
   // Calculate days remaining for this campaign
   const daysRemaining = calculateDaysRemaining(campaign)
 
+  // Fetch recent supporters for the sidebar
+  const supporters = await getCampaignSupporters(props.params.campaignId, 10)
+
   const formattedStartDate = formatRomanianDate(campaign.createdAt)
   const formattedEndDate = formatRomanianDate(campaign.endDate)
 
@@ -134,7 +139,13 @@ export default async function CampaignPage(props: { params: { campaignId: string
           <p className="mb-4">{campaign.objective}</p>
         </div>
         <div className="supporters-list l:col-span-3">
-          <div className="w-full h-[500px] bg-primaryOrange rounded-md" />
+          <DonationSidebar
+            campaign={campaign}
+            totalNeeded={totalNeeded}
+            campaignProgressData={campaignProgressData}
+            daysRemaining={daysRemaining}
+            supporters={supporters}
+          />
         </div>
       </div>
 
