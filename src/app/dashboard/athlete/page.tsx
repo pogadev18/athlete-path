@@ -143,7 +143,7 @@ export default async function AthleteDashboardPage() {
       {/* Dashboard Sections Grid */}
       <div className="grid m:grid-cols-2 l:grid-cols-3 gap-6">
         <DashboardSectionCard
-          title="Profilul Meu"
+          title="Profilul meu"
           description="Administrează informațiile personale și fotografia de profil"
           href="/dashboard/athlete/profile"
           icon={User}
@@ -161,7 +161,7 @@ export default async function AthleteDashboardPage() {
         />
 
         <DashboardSectionCard
-          title="Povestea Mea"
+          title="Povestea mea"
           description="Spune-ți povestea sportivă și conectează-te cu susținătorii"
           href="/dashboard/athlete/story"
           icon={FileText}
@@ -170,7 +170,7 @@ export default async function AthleteDashboardPage() {
         />
 
         <DashboardSectionCard
-          title="Realizările Mele"
+          title="Realizările mele"
           description="Afișează-ți performanțele și realizările sportive"
           href="/dashboard/athlete/achievements"
           icon={Trophy}
@@ -179,7 +179,7 @@ export default async function AthleteDashboardPage() {
         />
 
         <DashboardSectionCard
-          title="Campaniile Mele"
+          title="Campaniile mele"
           description="Creează și gestionează campanii de strângere de fonduri"
           href="/dashboard/athlete/campaigns"
           icon={Target}
@@ -188,11 +188,11 @@ export default async function AthleteDashboardPage() {
         />
 
         <DashboardSectionCard
-          title="Susținătorii Mei"
-          description="Vezi cine te susține și comunică cu ei"
+          title="Susținătorii mei"
+          description="Vezi cine te susține și evoluția comunității"
           href="/dashboard/athlete/supporters"
           icon={Users}
-          status={{ type: 'count', value: '0 susținători' }}
+          status={{ type: 'empty' }}
         />
       </div>
     </div>

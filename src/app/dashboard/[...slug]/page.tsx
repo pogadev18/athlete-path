@@ -6,6 +6,7 @@ import AdminOverview from './admin-internal/overview'
 import ProfilesList from './admin-internal/profiles/profiles-list'
 import ProfileReview from './admin-internal/profiles/profile-review'
 import CampaignsList from './admin-internal/campaigns/campaigns-list'
+import SupportersOverview from './admin-internal/supporters/supporters-overview'
 
 export default async function DynamicAdminPage({ params }: { params: { slug: string[] } }) {
   console.log('params', params.slug[0])
@@ -62,6 +63,17 @@ export default async function DynamicAdminPage({ params }: { params: { slug: str
     return (
       <AdminLayout>
         <CampaignsList />
+      </AdminLayout>
+    )
+  }
+
+  // Handle supporters route: supporters/[athleteId]
+  const supportersMatch = adminPath.match(/^supporters\/(\d+)$/)
+  if (supportersMatch) {
+    const athleteId = supportersMatch[1]
+    return (
+      <AdminLayout>
+        <SupportersOverview athleteId={athleteId} />
       </AdminLayout>
     )
   }
