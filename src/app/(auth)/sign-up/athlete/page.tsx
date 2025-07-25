@@ -16,16 +16,7 @@ export type AthleteRegistrationData = {
   parentEmail?: string
   parentPhone?: string
 
-  // Step 2: Achievements
-  achievements: Array<{
-    competitionName: string
-    year: number
-    category: string
-    place: number
-    additionalInfo?: string
-  }>
-
-  // Step 3: Consent
+  // Step 2: Consent
   agreedToTerms: boolean
   agreedToPrivacy: boolean
   parentConsent?: boolean

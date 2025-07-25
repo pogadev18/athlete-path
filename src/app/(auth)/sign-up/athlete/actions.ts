@@ -30,7 +30,7 @@ const athleteSignUpSchema = z.object({
         additionalInfo: z.string().optional()
       })
     )
-    .min(1)
+    .default([])
 })
 
 export const athleteSignUpAction = unauthenticatedAction

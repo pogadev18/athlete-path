@@ -11,11 +11,13 @@ export const BASE_URL = env.HOST_NAME
 export function VerifyEmail({
   token,
   athleteName,
-  isParentEmail = false
+  isParentEmail = false,
+  includeDocuments = false
 }: {
   token: string
   athleteName?: string
   isParentEmail?: boolean
+  includeDocuments?: boolean
 }) {
   return (
     <Html>
@@ -66,21 +68,25 @@ export function VerifyEmail({
               </>
             )}
 
-            <Text className="text-black text-[14px] leading-[24px]">
-              {isParentEmail
-                ? 'Atașat vei găsi formularul de consimțământ care trebuie completat și semnat de către părinte/tutore, dacă atletul este minor.'
-                : 'Atașat vei găsi formularul de consimțământ care trebuie completat și semnat de către atlet, dacă este major sau de către părinte/tutore, dacă atletul este minor.'}
-            </Text>
-            <Text className="text-black text-[14px] leading-[24px]">
-              Vă rugăm să completați formularul corespunzător situației și să îl trimiteți la{' '}
-              <Link href="mailto:contact@athletepath.com" className="text-primaryOrange underline">
-                contact@athletepath.com
-              </Link>
-              , având ca subiect: "Consimțământ Atlet – NUME_ATLET".
-            </Text>
-            <Text className="text-black text-[14px] leading-[24px]">
-              Vă mulțumim! Revenim cu un răspuns imediat ce contul a fost aprobat.
-            </Text>
+            {includeDocuments && (
+              <>
+                <Text className="text-black text-[14px] leading-[24px]">
+                  {isParentEmail
+                    ? 'Atașat vei găsi formularul de consimțământ care trebuie completat și semnat de către părinte/tutore, dacă atletul este minor.'
+                    : 'Atașat vei găsi formularul de consimțământ care trebuie completat și semnat de către atlet, dacă este major sau de către părinte/tutore, dacă atletul este minor.'}
+                </Text>
+                <Text className="text-black text-[14px] leading-[24px]">
+                  Vă rugăm să completați formularul corespunzător situației și să îl trimiteți la{' '}
+                  <Link href="mailto:contact@athletepath.com" className="text-primaryOrange underline">
+                    contact@athletepath.com
+                  </Link>
+                  , având ca subiect: "Consimțământ Atlet – NUME_ATLET".
+                </Text>
+                <Text className="text-black text-[14px] leading-[24px]">
+                  Vă mulțumim! Revenim cu un răspuns imediat ce contul a fost aprobat.
+                </Text>
+              </>
+            )}
             <Text className="text-black text-[14px] leading-[24px]">
               Cu drag,
               <br />

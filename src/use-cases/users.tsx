@@ -61,17 +61,7 @@ export async function registerUserUseCase(email: string, password: string) {
     const emailParameters = {
       email,
       subject: `Verificare email pentru ${applicationName}`,
-      body: <VerifyEmail token={token} />,
-      attachments: [
-        {
-          path: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/docs/formulare/formular_consimtamant_majori.docx`,
-          filename: 'formular_consimtamant_majori.docx'
-        },
-        {
-          path: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/docs/formulare/formular_consimtamant_minori.docx`,
-          filename: 'formular_consimtamant_minori.docx'
-        }
-      ]
+      body: <VerifyEmail token={token} />
     }
 
     await sendEmail(emailParameters)
@@ -148,7 +138,7 @@ export async function registerAthleteUseCase(data: {
     const emailParameters = {
       email: data.email,
       subject: `Bine ai venit pe ${applicationName}, ${data.fullName}!`,
-      body: <VerifyEmail token={token} athleteName={data.fullName} />,
+      body: <VerifyEmail token={token} athleteName={data.fullName} includeDocuments={true} />,
       attachments: [
         {
           path: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/docs/formulare/formular_consimtamant_majori.docx`,
@@ -168,7 +158,7 @@ export async function registerAthleteUseCase(data: {
       const parentEmailParameters = {
         email: data.parentEmail,
         subject: `${data.fullName} s-a înregistrat pe ${applicationName}`,
-        body: <VerifyEmail token={token} athleteName={data.fullName} isParentEmail={true} />,
+        body: <VerifyEmail token={token} athleteName={data.fullName} isParentEmail={true} includeDocuments={true} />,
         attachments: [
           {
             path: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/docs/formulare/formular_consimtamant_minori.docx`,
@@ -196,6 +186,45 @@ export async function signInUseCase(email: string, password: string) {
 
   if (!isPasswordCorrect) {
     throw new LoginError()
+  }
+
+  return { id: user.id }
+}
+
+export async function createUserWithMinimalData(data: {
+  email: string
+  password: string
+  role: 'athlete' | 'fan'
+}) {
+  const existingUser = await getUserByEmail(data.email)
+  if (existingUser) {
+    throw new PublicError('Un utilizator cu acest email există deja.')
+  }
+
+  // Create user with minimal data
+  const user = await createUser(data.email)
+  
+  // Update user role and set email as unverified
+  await updateUser(user.id, {
+    role: data.role,
+    emailVerified: null,
+    profileCompletionStep: 'email_verification'
+  })
+
+  // Create account with password
+  await createAccount(user.id, data.password)
+
+  // Send verification email
+  try {
+    const token = await createVerifyEmailToken(user.id)
+    const emailParameters = {
+      email: data.email,
+      subject: `Verificare email pentru ${applicationName}`,
+      body: <VerifyEmail token={token} />
+    }
+    await sendEmail(emailParameters)
+  } catch (error) {
+    console.error('Failed to send verification email:', error)
   }
 
   return { id: user.id }

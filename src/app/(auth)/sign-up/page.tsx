@@ -19,7 +19,7 @@ export default function RoleSelectionPage() {
         {/* Athlete Card */}
         <Card
           className="cursor-pointer hover:shadow-lg transition-shadow duration-200 hover:border-primaryOrange"
-          onClick={() => router.push('/sign-up/athlete')}
+          onClick={() => router.push('/sign-up/athlete/create-account')}
         >
           <CardHeader className="text-center">
             <div className="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">

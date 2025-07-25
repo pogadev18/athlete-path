@@ -86,7 +86,7 @@ export default function ConsentStep({ data, updateData, onBack }: ConsentStepPro
       clubAffiliation: completeData.clubAffiliation,
       parentEmail: completeData.parentEmail || undefined,
       parentPhone: completeData.parentPhone || undefined,
-      achievements: completeData.achievements!
+      achievements: []
     })
   }
 

@@ -3,7 +3,6 @@
 import { useRouter, useSearchParams } from 'next/navigation'
 import { useState } from 'react'
 import PersonalInfoStep from '../steps/personal-info'
-import AchievementsStep from '../steps/achievements'
 import ConsentStep from '../steps/consent'
 import ProgressBar from '../components/progress-bar'
 import StepNavigation from '../components/step-navigation'
@@ -11,8 +10,7 @@ import { AthleteRegistrationData } from '../page'
 
 const STEPS = [
   { id: 1, name: 'Informații Personale', component: PersonalInfoStep },
-  { id: 2, name: 'Realizări Sportive', component: AchievementsStep },
-  { id: 3, name: 'Consimțământ Legal', component: ConsentStep }
+  { id: 2, name: 'Consimțământ Legal', component: ConsentStep }
 ]
 
 export default function AthleteRegistrationContent() {

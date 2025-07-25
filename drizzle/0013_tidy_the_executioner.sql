@@ -1,0 +1,1 @@
+ALTER TABLE "ap_user" ADD COLUMN "profile_completion_step" text;

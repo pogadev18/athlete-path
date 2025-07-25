@@ -161,6 +161,7 @@ export const users = pgTable('ap_user', {
   parentEmail: text('parent_email'),
   parentPhone: text('parent_phone'),
   profileStatus: profileStatusEnum('profile_status').default('incomplete'),
+  profileCompletionStep: text('profile_completion_step'),
   isAdmin: boolean('is_admin').default(false)
 })
 
