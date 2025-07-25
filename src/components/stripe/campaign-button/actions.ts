@@ -24,7 +24,11 @@ const campaignSchema = z
     athleteSport: z.string(),
     athleteId: z.string(),
     customAmount: z.string().optional(),
-    campaignId: z.string()
+    campaignId: z.string(),
+    // Donor information fields
+    donorDisplayName: z.string().optional(),
+    isAnonymous: z.boolean().optional(),
+    supportMessage: z.string().optional()
   })
   .refine(
     (data) => {
@@ -40,7 +44,7 @@ const campaignSchema = z
 export const generateStripeActionForCampaign = unauthenticatedAction
   .createServerAction()
   .input(campaignSchema)
-  .handler(async ({ input: { priceId, athleteName, athleteSport, customAmount, campaignId, athleteId } }) => {
+  .handler(async ({ input: { priceId, athleteName, athleteSport, customAmount, campaignId, athleteId, donorDisplayName, isAnonymous, supportMessage } }) => {
     console.log('🔍 Server Action Started:', { priceId, athleteName, customAmount })
     if (!athleteName) {
       console.error('❌ Missing athlete name')
@@ -192,13 +196,19 @@ export const generateStripeActionForCampaign = unauthenticatedAction
           metadata: {
             athleteName,
             customAmount: customAmount || undefined,
-            campaignId
+            campaignId,
+            donorDisplayName: donorDisplayName || undefined,
+            isAnonymous: isAnonymous?.toString() || 'false',
+            supportMessage: supportMessage || undefined
           }
         },
         metadata: {
           athleteName,
           customAmount: customAmount || undefined,
-          campaignId
+          campaignId,
+          donorDisplayName: donorDisplayName || undefined,
+          isAnonymous: isAnonymous?.toString() || 'false',
+          supportMessage: supportMessage || undefined
         }
       }
 

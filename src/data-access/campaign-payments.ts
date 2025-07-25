@@ -92,3 +92,31 @@ export async function getNewsletterSubscribers() {
   const uniqueEmails = [...new Set(subscribers.map((s) => s.email))]
   return uniqueEmails
 }
+
+/**
+ * Get campaign supporters with their messages for display on campaign page
+ */
+export async function getCampaignSupporters(campaignId: string, limit: number = 10) {
+  const supporters = await database
+    .select({
+      id: campaignPayments.id,
+      donorDisplayName: campaignPayments.donorDisplayName,
+      amountCents: campaignPayments.amountCents,
+      supportMessage: campaignPayments.supportMessage,
+      isAnonymous: campaignPayments.isAnonymous,
+      paidAt: campaignPayments.paidAt,
+      messageApproved: campaignPayments.messageApproved
+    })
+    .from(campaignPayments)
+    .where(eq(campaignPayments.campaignId, campaignId))
+    .orderBy(sql`${campaignPayments.paidAt} DESC`)
+    .limit(limit)
+
+  return supporters.map(supporter => ({
+    ...supporter,
+    // Show "Anonim" if anonymous or no display name provided
+    displayName: supporter.isAnonymous || !supporter.donorDisplayName ? 'Anonim' : supporter.donorDisplayName,
+    // Only show message if approved (for future moderation)
+    message: supporter.messageApproved ? supporter.supportMessage : null
+  }))
+}

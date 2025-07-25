@@ -6,6 +6,7 @@ import { DashboardSectionCard } from '@/components/dashboard/dashboard-section-c
 import { Alert, AlertDescription } from '@/components/ui/alert'
 import { User, Image as ImageIcon, FileText, Trophy, Target, Users, CheckCircle, AlertCircle } from 'lucide-react'
 import { SendForApprovalButton } from './send-for-approval-button'
+import { getActiveCampaignsUseCase } from '@/use-cases/campaigns'
 
 export default async function AthleteDashboardPage() {
   const user = await getCurrentUser()
@@ -19,8 +20,6 @@ export default async function AthleteDashboardPage() {
   }
 
   const completionData = await getProfileCompletionUseCase()
-
-  console.log('completion data', completionData)
 
   const getProfileStatus = () => {
     if (completionData.profilePhoto.completed) return { type: 'complete' as const }
@@ -54,6 +53,10 @@ export default async function AthleteDashboardPage() {
   const isIncomplete = completionData.profileStatus === 'incomplete'
 
   const showApprovalButton = isIncomplete || (isRejected && completionData.overallPercentage > 0)
+
+  const numberOfActiveCampaigns = await getActiveCampaignsUseCase()
+
+  console.log('number of acrtive campaigns', numberOfActiveCampaigns)
 
   return (
     <div className="container py-10 m:max-w-[1000px] m-auto">
@@ -140,7 +143,7 @@ export default async function AthleteDashboardPage() {
       {/* Dashboard Sections Grid */}
       <div className="grid m:grid-cols-2 l:grid-cols-3 gap-6">
         <DashboardSectionCard
-          title="Profilul Meu"
+          title="Profilul meu"
           description="Administrează informațiile personale și fotografia de profil"
           href="/dashboard/athlete/profile"
           icon={User}
@@ -158,7 +161,7 @@ export default async function AthleteDashboardPage() {
         />
 
         <DashboardSectionCard
-          title="Povestea Mea"
+          title="Povestea mea"
           description="Spune-ți povestea sportivă și conectează-te cu susținătorii"
           href="/dashboard/athlete/story"
           icon={FileText}
@@ -167,7 +170,7 @@ export default async function AthleteDashboardPage() {
         />
 
         <DashboardSectionCard
-          title="Realizările Mele"
+          title="Realizările mele"
           description="Afișează-ți performanțele și realizările sportive"
           href="/dashboard/athlete/achievements"
           icon={Trophy}
@@ -176,20 +179,20 @@ export default async function AthleteDashboardPage() {
         />
 
         <DashboardSectionCard
-          title="Campaniile Mele"
+          title="Campaniile mele"
           description="Creează și gestionează campanii de strângere de fonduri"
           href="/dashboard/athlete/campaigns"
           icon={Target}
-          status={{ type: 'count', value: '0 active' }}
+          status={{ type: 'count', value: `${numberOfActiveCampaigns.length === 0 ? '0 active' : '1 activă'}` }}
           disabled={!isApproved}
         />
 
         <DashboardSectionCard
-          title="Susținătorii Mei"
-          description="Vezi cine te susține și comunică cu ei"
+          title="Susținătorii mei"
+          description="Vezi cine te susține și evoluția comunității"
           href="/dashboard/athlete/supporters"
           icon={Users}
-          status={{ type: 'count', value: '0 susținători' }}
+          status={{ type: 'empty' }}
         />
       </div>
     </div>

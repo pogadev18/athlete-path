@@ -87,7 +87,7 @@ async function HeaderActions() {
             </DropdownMenuContent>
           </DropdownMenu>
 
-          <div className="md:hidden">
+          <div className="hidden">
             <MenuButton />
           </div>
         </>
@@ -111,5 +111,6 @@ export async function NotificationsWrapper() {
 
   const notifications = await getUnreadNotificationsForUserUseCase(user.id)
 
-  return <Notifications notifications={notifications} />
+  return null
+  // return <Notifications notifications={notifications} />
 }

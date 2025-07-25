@@ -24,13 +24,6 @@ export const GeneralInfoTabs: React.FC<CampaignTabsProps> = ({ defaultTab = 'sto
           >
             Realizări
           </TabsTrigger>
-
-          <TabsTrigger
-            value="media"
-            className="m:text-lg w-full justify-start m:justify-center py-2 m:py-4 px-6 data-[state=active]:border-b-2 data-[state=active]:border-primaryOrange rounded-none"
-          >
-            Media
-          </TabsTrigger>
         </TabsList>
         {children}
       </Tabs>

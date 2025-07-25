@@ -47,69 +47,71 @@ export default function ResetPasswordPage({ searchParams }: { searchParams: { to
   }
 
   return (
-    <div className="py-24 max-w-[400px] space-y-6 mx-auto">
+    <div className="container py-10 m:max-w-[1000px] m-auto">
       {isSuccess && (
         <>
-          <h1 className={cn(pageTitleStyles, 'text-center')}>Password Updated</h1>
+          <h1 className="text-center">Parola schimbată</h1>
           <Alert variant="success">
             <Terminal className="h-4 w-4" />
-            <AlertTitle>Password updated</AlertTitle>
-            <AlertDescription>Your password has been successfully updated.</AlertDescription>
+            <AlertTitle>Parola a fost schimbată</AlertTitle>
+            <AlertDescription>Parola ta a fost schimbată cu succes</AlertDescription>
           </Alert>
 
           <Button variant="default" asChild className="w-full">
-            <Link href="/sign-in/email">Login with New Password</Link>
+            <Link href="/sign-in/email">Conectează-te cu noua parolă</Link>
           </Button>
         </>
       )}
 
       {!isSuccess && (
         <>
-          <h1 className={cn(pageTitleStyles, 'text-center')}>Change Password</h1>
+          <h1 className={cn('text-center')}>Schimbă parola</h1>
 
           {error && (
             <Alert variant="destructive">
               <Terminal className="h-4 w-4" />
-              <AlertTitle>Uh-oh, something went wrong</AlertTitle>
+              <AlertTitle>Ceva nu a funcționat</AlertTitle>
               <AlertDescription>{error.message}</AlertDescription>
             </Alert>
           )}
 
-          <Form {...form}>
-            <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
-              <FormField
-                control={form.control}
-                name="password"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>Password</FormLabel>
-                    <FormControl>
-                      <Input {...field} className="w-full" placeholder="Enter your new password" type="password" />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
+          <div className="m:w-[400px] mt-10 mx-auto">
+            <Form {...form}>
+              <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
+                <FormField
+                  control={form.control}
+                  name="password"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Parolă</FormLabel>
+                      <FormControl>
+                        <Input {...field} className="w-full" placeholder="Introdu noua ta parolă" type="password" />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
 
-              <FormField
-                control={form.control}
-                name="passwordConfirmation"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>Confirm Password</FormLabel>
-                    <FormControl>
-                      <Input {...field} className="w-full" placeholder="Enter Confirm your Password" type="password" />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
+                <FormField
+                  control={form.control}
+                  name="passwordConfirmation"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Confirmă parola</FormLabel>
+                      <FormControl>
+                        <Input {...field} className="w-full" placeholder="Confirmă parola ta" type="password" />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
 
-              <LoaderButton isLoading={isPending} className="w-full" type="submit">
-                Change Password
-              </LoaderButton>
-            </form>
-          </Form>
+                <LoaderButton isLoading={isPending} className="w-full" type="submit">
+                  Schimbă parola
+                </LoaderButton>
+              </form>
+            </Form>
+          </div>
         </>
       )}
     </div>

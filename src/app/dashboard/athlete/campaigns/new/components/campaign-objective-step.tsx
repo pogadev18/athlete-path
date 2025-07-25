@@ -1,0 +1,229 @@
+'use client'
+
+import { useState } from 'react'
+import { Button } from '@/components/ui/button'
+import { Card, CardContent, CardHeader } from '@/components/ui/card'
+import { Input } from '@/components/ui/input'
+import { Label } from '@/components/ui/label'
+import { Textarea } from '@/components/ui/textarea'
+import { Calendar } from '@/components/ui/calendar'
+import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
+import { CalendarIcon, ChevronDownIcon, ChevronUpIcon } from 'lucide-react'
+import { format } from 'date-fns'
+import { ro } from 'date-fns/locale'
+import { cn } from '@/lib/utils'
+import { CampaignFormData } from './campaign-creation-form'
+
+interface CampaignObjectiveStepProps {
+  data: CampaignFormData
+  updateData: (updates: Partial<CampaignFormData>) => void
+  onNext: () => void
+}
+
+export function CampaignObjectiveStep({ data, updateData, onNext }: CampaignObjectiveStepProps) {
+  const [errors, setErrors] = useState<Record<string, string>>({})
+  const [showExample, setShowExample] = useState(false)
+
+  const validateStep = () => {
+    const newErrors: Record<string, string> = {}
+
+    if (!data.title.trim()) {
+      newErrors.title = 'Titlul este obligatoriu'
+    } else if (data.title.length < 5) {
+      newErrors.title = 'Titlul trebuie să aibă cel puțin 5 caractere'
+    } else if (data.title.length > 60) {
+      newErrors.title = 'Titlul nu poate avea mai mult de 60 de caractere'
+    }
+
+    if (!data.objective.trim()) {
+      newErrors.objective = 'Descrierea este obligatorie'
+    } else if (data.objective.length < 150) {
+      newErrors.objective = 'Descrierea trebuie să aibă cel puțin 150 de caractere'
+    } else if (data.objective.length > 650) {
+      newErrors.objective = 'Descrierea nu poate avea mai mult de 650 de caractere'
+    }
+
+    if (!data.startDate) {
+      newErrors.startDate = 'Data de început este obligatorie'
+    }
+
+    if (!data.endDate) {
+      newErrors.endDate = 'Data de sfârșit este obligatorie'
+    } else if (data.endDate <= data.startDate) {
+      newErrors.endDate = 'Data de sfârșit trebuie să fie după data de început'
+    } else {
+      const diffDays = Math.ceil((data.endDate.getTime() - data.startDate.getTime()) / (1000 * 60 * 60 * 24))
+      if (diffDays < 21) {
+        newErrors.endDate = 'Campania trebuie să dureze cel puțin 21 de zile'
+      } else if (diffDays > 180) {
+        newErrors.endDate = 'Campania nu poate dura mai mult de 180 de zile'
+      }
+    }
+
+    setErrors(newErrors)
+    return Object.keys(newErrors).length === 0
+  }
+
+  const handleNext = () => {
+    if (validateStep()) {
+      onNext()
+    }
+  }
+
+  return (
+    <Card>
+      <CardHeader>
+        <h3>Titlul și obiectivul campaniei</h3>
+        <p>Definește titlul, scopul campaniei tale și perioada de desfășurare</p>
+      </CardHeader>
+      <CardContent className="space-y-6">
+        {/* Title */}
+        <div className="space-y-2">
+          <Label htmlFor="title">
+            Titlul campaniei <span className="text-red-500">*</span>
+          </Label>
+          <Input
+            id="title"
+            placeholder="Ex: Susține-mă spre Campionatul European"
+            value={data.title}
+            onChange={(e) => updateData({ title: e.target.value })}
+            className={cn(errors.title && 'border-red-500')}
+          />
+          <div className="flex justify-between text-sm text-muted-foreground">
+            <span>{errors.title && <span className="text-red-500">{errors.title}</span>}</span>
+            <span>{data.title.length}/60</span>
+          </div>
+        </div>
+
+        {/* Objective */}
+        {/* Objective */}
+        <div className="space-y-2">
+          <Label htmlFor="objective">
+            Descriere detaliată <span className="text-red-500">*</span>
+          </Label>
+          <Textarea
+            id="objective"
+            placeholder="Ex: Sunt Maria Popescu, atletă de 16 ani din București. Am nevoie de sprijin pentru a putea participa la Campionatul European de Juniori din iulie 2024..."
+            value={data.objective}
+            onChange={(e) => updateData({ objective: e.target.value })}
+            className={cn(errors.objective && 'border-red-500', 'min-h-[120px]')}
+          />
+          <div className="flex justify-between text-sm text-muted-foreground">
+            <span>{errors.objective ? <span className="text-red-500">{errors.objective}</span> : ''}</span>
+            <span>{data.objective.length}/650</span>
+          </div>
+          <p>
+            <strong>Notă:</strong> Descrie cine ești, ce sport practici sau ce obiective ai. O descriere detaliată
+            crește șansele de a primi susținere.
+          </p>
+
+          {/* Toggle example */}
+          <button
+            type="button"
+            onClick={() => setShowExample((prev) => !prev)}
+            className="text-primaryOrange hover:underline flex items-center text-sm"
+          >
+            {showExample ? (
+              <>
+                Ascunde exemplul <ChevronUpIcon className="ml-1 h-4 w-4" />
+              </>
+            ) : (
+              <>
+                Vezi exemplu <ChevronDownIcon className="ml-1 h-4 w-4" />
+              </>
+            )}
+          </button>
+
+          {showExample && (
+            <div className="mt-2 p-3 border rounded-md text-sm">
+              <p>
+                <strong>Exemplu:</strong> Sunt Andrei Ionescu, înotător de 14 ani din Cluj-Napoca și practic acest sport
+                de la vârsta de 6 ani. Mă antrenez zilnic cu pasiune și am obținut deja mai multe medalii la nivel
+                național. În această vară, am fost selecționat să reprezint România la Cupa Balcanică din Turcia, o
+                competiție extrem de importantă pentru parcursul meu sportiv. Pentru a putea participa, am nevoie de
+                sprijin financiar pentru acoperirea cheltuielilor de transport, cazare și taxă de înscriere. Cu ajutorul
+                tău, pot transforma acest vis în realitate și pot face un pas important spre performanță internațională.
+                Îți mulțumesc pentru susținere!
+              </p>
+            </div>
+          )}
+        </div>
+
+        {/* Start Date */}
+        <div className="space-y-2">
+          <Label>
+            Data de început <span className="text-red-500">*</span>
+          </Label>
+          <Popover>
+            <PopoverTrigger asChild>
+              <Button
+                variant="outline"
+                className={cn(
+                  'w-full justify-start text-left font-normal',
+                  !data.startDate && 'text-muted-foreground',
+                  errors.startDate && 'border-red-500'
+                )}
+              >
+                <CalendarIcon className="mr-2 h-4 w-4" />
+                {data.startDate ? format(data.startDate, 'PPP', { locale: ro }) : 'Selectează data'}
+              </Button>
+            </PopoverTrigger>
+            <PopoverContent className="w-auto p-0">
+              <Calendar
+                mode="single"
+                selected={data.startDate}
+                onSelect={(date) => date && updateData({ startDate: date })}
+                disabled={(date) => date < new Date()}
+                initialFocus
+              />
+            </PopoverContent>
+          </Popover>
+          {errors.startDate && <p className="text-sm text-red-500">{errors.startDate}</p>}
+        </div>
+
+        {/* End Date */}
+        <div className="space-y-2">
+          <Label>
+            Data de sfârșit <span className="text-red-500">*</span>
+          </Label>
+          <Popover>
+            <PopoverTrigger asChild>
+              <Button
+                variant="outline"
+                className={cn(
+                  'w-full justify-start text-left font-normal',
+                  !data.endDate && 'text-muted-foreground',
+                  errors.endDate && 'border-red-500'
+                )}
+              >
+                <CalendarIcon className="mr-2 h-4 w-4" />
+                {data.endDate ? format(data.endDate, 'PPP', { locale: ro }) : 'Selectează data'}
+              </Button>
+            </PopoverTrigger>
+            <PopoverContent className="w-auto p-0 min-w-[300px]" align="start">
+              <Calendar
+                mode="single"
+                selected={data.endDate}
+                onSelect={(date) => date && updateData({ endDate: date })}
+                disabled={(date) => date <= data.startDate}
+                initialFocus
+              />
+            </PopoverContent>
+          </Popover>
+          {errors.endDate && <p className="text-sm text-red-500">{errors.endDate}</p>}
+          {data.startDate && data.endDate && data.endDate > data.startDate && (
+            <p>
+              Durata campaniei: {Math.ceil((data.endDate.getTime() - data.startDate.getTime()) / (1000 * 60 * 60 * 24))}{' '}
+              zile
+            </p>
+          )}
+        </div>
+
+        {/* Navigation */}
+        <div className="flex justify-end">
+          <Button onClick={handleNext}>Continuă</Button>
+        </div>
+      </CardContent>
+    </Card>
+  )
+}

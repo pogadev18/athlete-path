@@ -1,50 +1,62 @@
-import * as React from 'react'
-
-import { Body, Container, Head, Hr, Html, Img, Link, Preview, Section, Tailwind, Text } from '@react-email/components'
-
+import { Body, Container, Head, Html, Img, Link, Preview, Section, Text } from '@react-email/components'
+import { Tailwind } from '@react-email/tailwind'
 import { env } from '@/env'
-import { applicationName } from '@/app-config'
 
 export const BASE_URL = env.HOST_NAME
 
 export function MagicLinkEmail({ token }: { token: string }) {
-  const previewText = `You're been invted to a group!`
+  const previewText = `Link-ul tău magic de autentificare`
+  
   return (
     <Html>
       <Head />
       <Preview>{previewText}</Preview>
       <Tailwind>
-        <React.Fragment>
-          <Body className="bg-white my-auto mx-auto font-sans">
-            <Container className="border border-solid border-[#eaeaea] rounded my-[40px] mx-auto p-[20px] w-[465px]">
-              <Section className="mt-[32px]">
-                <Img src={`${BASE_URL}/group.jpeg`} width="160" height="48" alt="StarterKit" className="my-0 mx-auto" />
-              </Section>
-
-              <Section className="text-center mt-[32px] mb-[32px]">
-                <Text className="text-black font-medium text-[14px] leading-[24px] mb-8">
-                  You&apos;re magic link login is below, click to login. group.
-                </Text>
-
-                <Text className="text-black font-medium text-[14px] leading-[24px]">
-                  <Link
-                    href={`${BASE_URL}/api/login/magic?token=${token}`}
-                    target="_blank"
-                    className="text-[#2754C5] underline"
-                  >
-                    Login using Magic Link
-                  </Link>
-                </Text>
-              </Section>
-
-              <Hr className="border border-solid border-[#eaeaea] my-[26px] mx-0 w-full" />
-
-              <Text className="text-[#666666] text-[12px] leading-[24px] flex items-center justify-center">
-                © 2024 {applicationName}. All rights reserved.
-              </Text>
-            </Container>
-          </Body>
-        </React.Fragment>
+        <Body className="bg-white my-auto mx-auto font-sans px-2">
+          <Container className="border border-solid border-[#eaeaea] rounded my-[40px] mx-auto p-[20px] max-w-[465px]">
+            <Section className="mt-[32px]">
+              <Img
+                src={`${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/misc/logo_AP.png`}
+                width="210"
+                height="30"
+                alt="Athlete Path Logo"
+                className="my-0 mx-auto"
+              />
+            </Section>
+            <Text className="text-black text-[14px] leading-[24px]">Salut,</Text>
+            <Text className="text-black text-[14px] leading-[24px]">
+              Ai solicitat un link magic pentru a te autentifica în contul tău AthletePath.
+            </Text>
+            <Text className="text-black text-[14px] leading-[24px]">
+              Apasă pe butonul de mai jos pentru a te autentifica:
+            </Text>
+            <Section className="text-center mt-[32px] mb-[32px]">
+              <Link
+                className="text-[#fff] bg-[#CC5500] rounded text-[12px] font-semibold no-underline text-center px-5 py-3 inline-block"
+                href={`${BASE_URL}/api/login/magic?token=${token}`}
+              >
+                Autentifică-te
+              </Link>
+            </Section>
+            <Text className="text-black text-[14px] leading-[24px]">
+              <strong>Important:</strong> Acest link este valabil pentru o singură utilizare și expiră în 10 minute.
+            </Text>
+            <Text className="text-black text-[14px] leading-[24px]">
+              Dacă nu ai solicitat acest link, te rugăm să ignori acest email.
+            </Text>
+            <Text className="text-black text-[14px] leading-[24px]">
+              Cu drag,
+              <br />
+              Echipa AthletePath
+            </Text>
+            <Text className="text-gray-500 text-[12px] leading-[20px] mt-[32px]">
+              Dacă ai întrebări sau ai nevoie de ajutor, nu ezita să ne contactezi la{' '}
+              <Link href="mailto:contact@athletepath.com" className="text-primaryOrange underline">
+                contact@athletepath.com
+              </Link>
+            </Text>
+          </Container>
+        </Body>
       </Tailwind>
     </Html>
   )

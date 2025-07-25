@@ -15,22 +15,21 @@ export function AthleteAchievements({ achievements }: AthleteAchievementsProps) 
   const [expandedYears, setExpandedYears] = useState<number[]>([])
 
   const toggleYear = (year: number) => {
-    setExpandedYears(prev => 
-      prev.includes(year) 
-        ? prev.filter(y => y !== year)
-        : [...prev, year]
-    )
+    setExpandedYears((prev) => (prev.includes(year) ? prev.filter((y) => y !== year) : [...prev, year]))
   }
 
   // Group achievements by year (newest first)
-  const achievementsByYear = achievements.reduce((acc, achievement) => {
-    const year = achievement.year
-    if (!acc[year]) {
-      acc[year] = []
-    }
-    acc[year].push(achievement)
-    return acc
-  }, {} as Record<number, AthleteAchievement[]>)
+  const achievementsByYear = achievements.reduce(
+    (acc, achievement) => {
+      const year = achievement.year
+      if (!acc[year]) {
+        acc[year] = []
+      }
+      acc[year].push(achievement)
+      return acc
+    },
+    {} as Record<number, AthleteAchievement[]>
+  )
 
   // Sort years in descending order
   const sortedYears = Object.keys(achievementsByYear)
@@ -39,10 +38,10 @@ export function AthleteAchievements({ achievements }: AthleteAchievementsProps) 
 
   const getPlaceBadge = (place: number | null) => {
     if (!place) return null
-    
+
     let variant: 'default' | 'secondary' | 'destructive' | 'outline' = 'default'
     let icon = <Award className="h-3 w-3" />
-    
+
     switch (place) {
       case 1:
         variant = 'default'
@@ -81,10 +80,8 @@ export function AthleteAchievements({ achievements }: AthleteAchievementsProps) 
   return (
     <div className="space-y-4">
       <div className="text-center mb-6">
-        <h2 className="text-2xl font-bold mb-2">Realizări sportive</h2>
-        <p className="text-gray-600">
-          Parcursul competițional și rezultatele obținute
-        </p>
+        <h2 className="mb-2">Realizări sportive</h2>
+        <p>Parcursul competițional și rezultatele obținute</p>
       </div>
 
       {sortedYears.map((year) => {
@@ -96,12 +93,9 @@ export function AthleteAchievements({ achievements }: AthleteAchievementsProps) 
             <CardHeader className="pb-3">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-3">
-                  <div className="bg-primaryOrange text-white rounded-full w-10 h-10 flex items-center justify-center font-bold">
-                    {year}
-                  </div>
                   <div>
-                    <CardTitle className="text-lg">{year}</CardTitle>
-                    <p className="text-sm text-gray-600">
+                    <h3>{year}</h3>
+                    <p className="mt-1">
                       {yearAchievements.length} realizare{yearAchievements.length !== 1 ? 'i' : ''}
                     </p>
                   </div>
@@ -110,16 +104,11 @@ export function AthleteAchievements({ achievements }: AthleteAchievementsProps) 
                   <Badge variant="secondary" className="text-xs">
                     {yearAchievements.length} rezultat{yearAchievements.length !== 1 ? 'e' : ''}
                   </Badge>
-                  <Button
-                    variant="ghost"
-                    size="sm"
-                    onClick={() => toggleYear(year)}
-                    className="h-8 w-8 p-0"
-                  >
+                  <Button variant="ghost" size="sm" onClick={() => toggleYear(year)} className="h-8 w-8 p-0">
                     {isExpanded ? (
-                      <ChevronUp className="h-4 w-4" />
+                      <ChevronUp className="h-[30px] w-[30px]" />
                     ) : (
-                      <ChevronDown className="h-4 w-4" />
+                      <ChevronDown className="h-[30px] w-[30px]" />
                     )}
                   </Button>
                 </div>
@@ -132,14 +121,12 @@ export function AthleteAchievements({ achievements }: AthleteAchievementsProps) 
                   {yearAchievements
                     .sort((a, b) => (a.place || 999) - (b.place || 999)) // Sort by place (better places first)
                     .map((achievement) => (
-                      <div 
-                        key={achievement.id} 
+                      <div
+                        key={achievement.id}
                         className="flex items-start justify-between p-3 rounded-lg border-l-4 border-primaryOrange bg-orange-50"
                       >
                         <div className="flex-1">
-                          <h4 className="font-semibold text-gray-900 mb-1">
-                            {achievement.competitionName}
-                          </h4>
+                          <h4 className="font-semibold text-gray-900 mb-1">{achievement.competitionName}</h4>
                           <div className="flex items-center gap-2 mb-2">
                             {getPlaceBadge(achievement.place)}
                             {achievement.category && (
@@ -149,9 +136,7 @@ export function AthleteAchievements({ achievements }: AthleteAchievementsProps) 
                             )}
                           </div>
                           {achievement.additionalInfo && (
-                            <p className="text-sm text-gray-600 mt-2">
-                              {achievement.additionalInfo}
-                            </p>
+                            <p className="text-sm text-gray-600 mt-2">{achievement.additionalInfo}</p>
                           )}
                         </div>
                       </div>

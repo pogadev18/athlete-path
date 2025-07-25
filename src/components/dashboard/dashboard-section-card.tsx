@@ -10,7 +10,7 @@ interface DashboardSectionCardProps {
   href: string
   icon: LucideIcon
   status: {
-    type: 'incomplete' | 'in-progress' | 'complete' | 'count'
+    type: 'incomplete' | 'in-progress' | 'complete' | 'count' | 'empty'
     value?: string | number
   }
   disabled?: boolean
@@ -48,6 +48,8 @@ export function DashboardSectionCard({
             {status.value || 0}
           </Badge>
         )
+      case 'empty':
+        return null
     }
   }
 

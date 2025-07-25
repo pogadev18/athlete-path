@@ -25,6 +25,7 @@ AthletePath is a crowdfunding platform for Romanian athletes built with Next.js 
 
 ### Feature Documentation
 - `/docs/AUTHENTICATION.md` - Authentication flows, registration, and security
+- `/docs/CAMPAIGNS.md` - Campaign management, automated status updates, and testing
 - `/docs/DASHBOARD.md` - Athlete dashboard features and implementation
 - `/docs/STRIPE_INTEGRATION.md` - Payment processing and webhook handling
 - `/docs/SECURITY.md` - Security best practices and rate limiting
@@ -73,6 +74,7 @@ All detailed documentation is organized in the `/docs/` folder:
 - Architecture details → `/docs/ARCHITECTURE.md`
 - Database schema → `/docs/DATABASE.md`
 - Authentication flows → `/docs/AUTHENTICATION.md`
+- Campaign management → `/docs/CAMPAIGNS.md`
 - Dashboard features → `/docs/DASHBOARD.md`
 - And more...
 

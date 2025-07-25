@@ -64,6 +64,34 @@
       "when": 1752219769398,
       "tag": "0008_friendly_secret_warriors",
       "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "6",
+      "when": 1752669684743,
+      "tag": "0009_mysterious_sharon_carter",
+      "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "6",
+      "when": 1752669720268,
+      "tag": "0010_useful_ted_forrester",
+      "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "6",
+      "when": 1752857799130,
+      "tag": "0011_reflective_ben_parker",
+      "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "6",
+      "when": 1753352692622,
+      "tag": "0012_illegal_otto_octavius",
+      "breakpoints": true
     }
   ]
 }

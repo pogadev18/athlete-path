@@ -95,7 +95,13 @@ export default async function ProfileReview({ userId }: ProfileReviewProps) {
             <div className="mt-2 2s:mt-0 flex items-center">{getStatusBadge(user.profileStatus)}</div>
           </div>
         </div>
-        <div className="mt-4 2s:mt-0 2s:ml-4 flex-shrink-0">
+        <div className="mt-4 2s:mt-0 2s:ml-4 flex-shrink-0 flex gap-2">
+          <Link
+            href={`/dashboard/${env.ADMIN_SECRET_PATH}/supporters/${user.id}`}
+            className="inline-flex items-center px-4 py-2 border border-transparent rounded-md shadow-sm font-medium text-white bg-primaryOrange hover:bg-orange-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-orange-500 transition-colors duration-200"
+          >
+            Vezi Susținători
+          </Link>
           <Link
             href={`/dashboard/${env.ADMIN_SECRET_PATH}/profiles`}
             className="inline-flex items-center px-4 py-2 border border-gray-300 rounded-md shadow-sm  font-medium text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 transition-colors duration-200"

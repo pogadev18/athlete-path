@@ -1,9 +1,6 @@
-import * as React from 'react'
-
-import { Body, Container, Head, Hr, Html, Img, Link, Preview, Section, Tailwind, Text } from '@react-email/components'
-
+import { Body, Container, Head, Html, Img, Link, Preview, Section, Text } from '@react-email/components'
+import { Tailwind } from '@react-email/tailwind'
 import { env } from '@/env'
-import { applicationName } from '@/app-config'
 
 export const BASE_URL = env.HOST_NAME
 
@@ -17,9 +14,8 @@ export function ProfileApproved({
       <Head />
       <Preview>Profilul tău a fost aprobat!</Preview>
       <Tailwind>
-        <React.Fragment>
-          <Body className="bg-white my-auto mx-auto font-sans">
-            <Container className="border border-solid border-[#eaeaea] rounded my-[40px] mx-auto p-[20px] w-[900px]">
+        <Body className="bg-white my-auto mx-auto font-sans px-2">
+          <Container className="border border-solid border-[#eaeaea] rounded my-[40px] mx-auto p-[20px] max-w-[465px]">
               <Section className="mt-[32px]">
                 <Img
                   src={`${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/misc/logo_AP.png`}
@@ -30,56 +26,49 @@ export function ProfileApproved({
                 />
               </Section>
 
-              <Section className="text-center mt-[32px] mb-[32px]">
-                <Text className="text-black font-bold text-[24px] leading-[32px] mb-8">
-                  🎉 Felicitări, {athleteName}!
-                </Text>
-
-                <Text className="text-black font-medium text-[16px] leading-[24px] mb-8">
-                  Profilul tău a fost aprobat și este acum vizibil pe {applicationName}!
-                </Text>
-
-                <Text className="text-black font-medium text-[14px] leading-[24px] mb-8">
-                  Acum poți începe să creezi campanii de strângere de fonduri și să îți dezvolți comunitatea de susținători.
-                </Text>
-
-                <Text className="text-black font-medium text-[14px] leading-[24px] mb-8">
-                  <Link
-                    href={`${BASE_URL}/dashboard/athlete`}
-                    target="_blank"
-                    className="text-[#fff] bg-[#CC5500] p-3 rounded-[10px] inline-block"
-                  >
-                    Accesează dashboard-ul
-                  </Link>
-                </Text>
-              </Section>
-
-              <Section className="text-center mt-[32px] mb-[32px]">
-                <Text className="text-black font-medium text-[14px] leading-[24px] mb-4">
-                  <strong>Următorii pași:</strong>
-                </Text>
-                <Text className="text-black text-[14px] leading-[24px] mb-2">
-                  • Completează-ți povestea în secțiunea Story
-                </Text>
-                <Text className="text-black text-[14px] leading-[24px] mb-2">
-                  • Adaugă mai multe fotografii și video-uri
-                </Text>
-                <Text className="text-black text-[14px] leading-[24px] mb-2">
-                  • Creează prima ta campanie de strângere de fonduri
-                </Text>
-                <Text className="text-black text-[14px] leading-[24px] mb-2">
-                  • Distribuie profilul cu familia și prietenii
-                </Text>
-              </Section>
-
-              <Hr className="border border-solid border-[#eaeaea] my-[26px] mx-0 w-full" />
-
-              <Text className="text-[#666666] text-[12px] leading-[24px] flex items-center justify-center">
-                © 2025 {applicationName} S.R.L | Construim viitorul sportului românesc.
-              </Text>
+            <Text className="text-black text-[14px] leading-[24px]">Salut {athleteName},</Text>
+            <Text className="text-black text-[14px] leading-[24px]">Avem vești extraordinare! 🎉</Text>
+            <Text className="text-black text-[14px] leading-[24px]">
+              Profilul tău a fost aprobat și este acum vizibil pe AthletePath!
+            </Text>
+            <Text className="text-black text-[14px] leading-[24px]">
+              Acum poți începe să creezi campanii de strângere de fonduri și să îți dezvolți comunitatea de susținători.
+            </Text>
+            <Section className="text-center mt-[32px] mb-[32px]">
+              <Link
+                className="text-[#fff] bg-[#CC5500] rounded text-[12px] font-semibold no-underline text-center px-5 py-3 inline-block"
+                href={`${BASE_URL}/dashboard/athlete`}
+              >
+                Accesează dashboard-ul
+              </Link>
+            </Section>
+            <Text className="text-black text-[14px] leading-[24px]">
+              <strong>Următorii pași:</strong>
+            </Text>
+            <Text className="text-black text-[14px] leading-[24px] ml-4">
+              • Completează-ți povestea în secțiunea Story
+              <br />
+              • Adaugă mai multe fotografii și video-uri
+              <br />
+              • Creează prima ta campanie de strângere de fonduri
+              <br />• Distribuie profilul cu familia și prietenii
+            </Text>
+            <Text className="text-black text-[14px] leading-[24px]">
+              Mult succes cu noua ta călătorie pe AthletePath!
+            </Text>
+            <Text className="text-black text-[14px] leading-[24px]">
+              Cu drag,
+              <br />
+              Echipa AthletePath
+            </Text>
+            <Text className="text-gray-500 text-[12px] leading-[20px] mt-[32px]">
+              Dacă ai întrebări sau ai nevoie de ajutor, nu ezita să ne contactezi la{' '}
+              <Link href="mailto:contact@athletepath.com" className="text-primaryOrange underline">
+                contact@athletepath.com
+              </Link>
+            </Text>
             </Container>
           </Body>
-        </React.Fragment>
       </Tailwind>
     </Html>
   )

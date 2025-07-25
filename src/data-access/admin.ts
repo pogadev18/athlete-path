@@ -1,5 +1,12 @@
 import { database } from '@/db'
-import { users, athleteAchievements, athleteMedia, athleteStoryAnswers, profileReviewActions } from '@/db/schema'
+import {
+  users,
+  athleteAchievements,
+  athleteMedia,
+  athleteStoryAnswers,
+  profileReviewActions,
+  campaigns
+} from '@/db/schema'
 import { eq, desc, count, and, or, ilike } from 'drizzle-orm'
 
 export async function getPendingProfiles() {
@@ -23,12 +30,9 @@ export async function getProfilesByStatus(status: string) {
       orderBy: desc(users.id)
     })
   }
-  
+
   return await database.query.users.findMany({
-    where: and(
-      eq(users.role, 'athlete'),
-      eq(users.profileStatus, status as any)
-    ),
+    where: and(eq(users.role, 'athlete'), eq(users.profileStatus, status as any)),
     orderBy: desc(users.id)
   })
 }
@@ -89,14 +93,8 @@ export async function getProfileWithDetails(userId: number) {
   }
 }
 
-export async function updateUserProfileStatus(
-  userId: number, 
-  status: 'approved' | 'rejected'
-) {
-  return await database
-    .update(users)
-    .set({ profileStatus: status })
-    .where(eq(users.id, userId))
+export async function updateUserProfileStatus(userId: number, status: 'approved' | 'rejected') {
+  return await database.update(users).set({ profileStatus: status }).where(eq(users.id, userId))
 }
 
 export async function logProfileReviewAction(
@@ -105,39 +103,49 @@ export async function logProfileReviewAction(
   reviewedBy: number,
   reason?: string
 ) {
-  return await database
-    .insert(profileReviewActions)
-    .values({
-      userId,
-      action,
-      reviewedBy,
-      reason
-    })
+  return await database.insert(profileReviewActions).values({
+    userId,
+    action,
+    reviewedBy,
+    reason
+  })
 }
 
 export async function getAdminStats() {
-  const pendingCount = await database
+  const pendingProfilesCount = await database
     .select({ count: count() })
     .from(users)
     .where(eq(users.profileStatus, 'pending_approval'))
 
-  const approvedCount = await database
+  // Get registrations from this week
+  const oneWeekAgo = new Date()
+  oneWeekAgo.setDate(oneWeekAgo.getDate() - 7)
+
+  // profiles
+  const approvedProfilesCount = await database
     .select({ count: count() })
     .from(users)
     .where(eq(users.profileStatus, 'approved'))
 
-  // Get registrations from this week
-  const oneWeekAgo = new Date()
-  oneWeekAgo.setDate(oneWeekAgo.getDate() - 7)
-  
-  const thisWeekCount = await database
+  const totalAthletesCount = await database.select({ count: count() }).from(users).where(eq(users.role, 'athlete'))
+
+  //  campaigns
+  const campaignsPendingCount = await database
     .select({ count: count() })
-    .from(users)
-    .where(eq(users.role, 'athlete'))
+    .from(campaigns)
+    .where(eq(campaigns.status, 'pending_approval'))
+  const campaignsApprovedCount = await database
+    .select({ count: count() })
+    .from(campaigns)
+    .where(eq(campaigns.status, 'approved'))
+  const totalCampaignsCount = await database.select({ count: count() }).from(campaigns)
 
   return {
-    pendingCount: pendingCount[0]?.count || 0,
-    approvedCount: approvedCount[0]?.count || 0,
-    thisWeekCount: thisWeekCount[0]?.count || 0
+    pendingProfilesCount: pendingProfilesCount[0]?.count || 0,
+    approvedProfilesCount: approvedProfilesCount[0]?.count || 0,
+    totalAthletesCount: totalAthletesCount[0]?.count || 0,
+    campaignsPendingCount: campaignsPendingCount[0]?.count || 0,
+    campaignsApprovedCount: campaignsApprovedCount[0]?.count || 0,
+    totalCampaignsCount: totalCampaignsCount[0]?.count || 0
   }
 }

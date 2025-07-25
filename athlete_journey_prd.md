@@ -792,6 +792,14 @@ All dashboard CRUD operations across the platform now include rate limiting:
 - As an athlete, I can track campaign progress in real-time
 - As an athlete, I can post updates to my campaign
 
+- Only one active campaign allowed at a time
+- Campaigns require approval before going live
+- Minimum goal: 300 EUR
+- Maximum goal: 10,000 EUR
+- Platform fee: 20% (transparently displayed)
+- Minimum duration: 21 days
+- Maximum duration: 180 days (3 months). I am not 100% sure yet about the max duration but this needs to be easy to change anytime.
+
 **Technical Requirements**:
 1. **Campaign Creation**
    - Form fields:
@@ -817,8 +825,8 @@ All dashboard CRUD operations across the platform now include rate limiting:
    - View counts
    - Conversion rates
    - Average donation
-   - Daily/weekly trends
-   - Donor demographics
+   - Daily/weekly trends (nice to have, not a priority for now)
+   - Donor demographics (nice to have, not a priority for now)
 
 **Integration Requirements**:
 - Stripe payment processing

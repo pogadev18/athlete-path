@@ -14,6 +14,8 @@ import { CalendarIcon, CheckCircleIcon, ClockIcon, XCircleIcon } from 'lucide-re
 import type { SupportOption } from '@/components/support-flow/components/support-option-card'
 
 import { SupportSelection } from '@/components/support-flow/steps/support-selection'
+import { DonorInformation } from '@/components/support-flow/steps/donor-information'
+import { CheckoutConfirmation } from '@/components/support-flow/steps/checkout-confirmation'
 import type { CampaignProgressData } from '@/use-cases/campaign-payments'
 import type { Campaing } from '@/util/campaign/campaign-utils'
 
@@ -26,6 +28,7 @@ export type AthleteInfo = {
   athleteImageSrc: string
   athleteImageAlt: string
   objective: string
+  title: string
   dream: string
 } & Campaing
 
@@ -43,6 +46,11 @@ export type SelectedAthlete = {
     option: SupportOption | null
     amount: number
   }
+  donorInfo?: {
+    donorDisplayName?: string
+    isAnonymous: boolean
+    supportMessage?: string
+  }
   paymentMethod?: 'card' | 'paypal'
 }
 
@@ -52,11 +60,42 @@ export const HeroCampaign: React.FC<HeroCampaignProps> = ({
   campaignProgressData,
   daysRemaining
 }) => {
-  const { objective } = campaign
+  const { title } = campaign
   const [selectedAthlete, setSelectedAthlete] = useState<SelectedAthlete | null>(null)
 
   // Determine campaign state
-  const campaignState = getCampaignState(campaignProgressData, daysRemaining)
+  let campaignState = getCampaignState(campaignProgressData, daysRemaining)
+  
+  // Override with database status if available (more reliable than calculated state)
+  if (campaign.status) {
+    switch (campaign.status) {
+      case 'completed':
+        campaignState = {
+          state: 'completed',
+          isActive: false,
+          isCompleted: true,
+          isExpired: false,
+          buttonDisabled: true,
+          statusMessage: 'Obiectiv atins! Mulțumim tuturor susținătorilor!',
+          statusColor: 'green-600'
+        }
+        break
+      case 'expired':
+        campaignState = {
+          state: 'expired',
+          isActive: false,
+          isCompleted: false,
+          isExpired: true,
+          buttonDisabled: true,
+          statusMessage: 'Perioada de finanțare s-a încheiat',
+          statusColor: 'red-600'
+        }
+        break
+      case 'active':
+        // Keep calculated state for active campaigns to show progress
+        break
+    }
+  }
 
   const renderContent = () => {
     if (!selectedAthlete) return null
@@ -72,6 +111,29 @@ export const HeroCampaign: React.FC<HeroCampaignProps> = ({
             }
           />
         )
+      case 2:
+        return (
+          <DonorInformation
+            campaign={selectedAthlete.athlete}
+            amount={selectedAthlete.selectedSupport?.amount || 0}
+            onBack={() => setSelectedAthlete((prev) => (prev ? { ...prev, step: 1 } : null))}
+            onContinue={(donorInfo) =>
+              setSelectedAthlete((prev) => (prev ? { ...prev, step: 3, donorInfo } : null))
+            }
+          />
+        )
+      case 3:
+        if (selectedAthlete.selectedSupport && selectedAthlete.donorInfo) {
+          return (
+            <CheckoutConfirmation
+              campaign={selectedAthlete.athlete}
+              selectedSupport={selectedAthlete.selectedSupport}
+              donorInfo={selectedAthlete.donorInfo}
+              onBack={() => setSelectedAthlete((prev) => (prev ? { ...prev, step: 2 } : null))}
+            />
+          )
+        }
+        return null
     }
   }
 
@@ -172,12 +234,36 @@ export const HeroCampaign: React.FC<HeroCampaignProps> = ({
             {/* Right side - Athlete Info */}
             <div className="p-6 flex flex-col justify-center">
               <div className="space-y-6">
-                {/* Objective section */}
-                <div className="mb-10">
-                  <CampaignObjective objective={objective} />
-                </div>
-
                 {renderCampaignProgress()}
+
+                {/* Campaign completion stats */}
+                {(campaignState.isCompleted || campaignState.isExpired) && campaignProgressData && (
+                  <div className="space-y-3">
+                    {/* Stats summary */}
+                    <div className="grid grid-cols-2 gap-4 p-4 bg-gray-50 rounded-lg">
+                      <div className="text-center">
+                        <div className="text-2xl font-bold text-gray-900">
+                          {Math.round(campaignProgressData.progressPercentage)}%
+                        </div>
+                        <div className="text-sm text-gray-600">Obiectiv atins</div>
+                      </div>
+                      <div className="text-center">
+                        <div className="text-2xl font-bold text-gray-900">{campaignProgressData.supporterCount}</div>
+                        <div className="text-sm text-gray-600">Susținători</div>
+                      </div>
+                    </div>
+                    
+                    {/* Final amount raised */}
+                    <div className="text-center p-3 bg-gray-100 rounded-md">
+                      <div className="text-lg font-semibold text-gray-900">
+                        {campaignProgressData.amountRaised.toFixed(2)} EUR strânși
+                      </div>
+                      <div className="text-sm text-gray-600">
+                        din {totalNeeded} EUR necesari
+                      </div>
+                    </div>
+                  </div>
+                )}
 
                 {/* Conditional button rendering based on campaign state */}
                 {campaignState.isCompleted ? (
@@ -186,7 +272,7 @@ export const HeroCampaign: React.FC<HeroCampaignProps> = ({
                   </p>
                 ) : campaignState.isExpired ? (
                   <p className="text-center p-3 border-2 border-red-600 text-red-600 rounded-md">
-                    Obiectiv neatins - timpul a expirat.
+                    Perioada de finanțare s-a încheiat
                   </p>
                 ) : (
                   <Button
@@ -201,11 +287,26 @@ export const HeroCampaign: React.FC<HeroCampaignProps> = ({
                 {/* Campaign timing info */}
                 {!campaignState.isActive && (
                   <div className="flex items-center justify-center text-gray-500 text-sm mt-2">
-                    {campaignState.isCompleted && (
-                      <>
-                        <CalendarIcon className="h-4 w-4 mr-1" />
-                        <p>Obiectiv atins în avans</p>
-                      </>
+                    <CalendarIcon className="h-4 w-4 mr-1" />
+                    {campaignState.isCompleted ? (
+                      <p>
+                        Finalizată în {campaign.completedAt ? 
+                          new Date(campaign.completedAt).toLocaleDateString('ro-RO', {
+                            day: 'numeric',
+                            month: 'long',
+                            year: 'numeric'
+                          }) : 
+                          'data necunoscută'
+                        }
+                      </p>
+                    ) : (
+                      <p>
+                        Expirată la {new Date(campaign.endDate).toLocaleDateString('ro-RO', {
+                          day: 'numeric',
+                          month: 'long',
+                          year: 'numeric'
+                        })}
+                      </p>
                     )}
                   </div>
                 )}

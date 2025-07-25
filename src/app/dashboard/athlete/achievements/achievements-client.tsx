@@ -76,7 +76,7 @@ export default function AchievementsClientPage({ achievements }: AchievementsCli
         <div className="flex items-center justify-between">
           <div>
             <h1 className="mb-3">Realizările mele</h1>
-            <h3 className="">Gestionează-ți performanțele și realizările sportive</h3>
+            <h3>Gestionează-ți performanțele și realizările sportive</h3>
           </div>
         </div>
 

@@ -53,10 +53,10 @@ export const HeroSection = async () => {
               </div>
             </div>
 
-            <div className="w-full hero-expenses">
-              {/* Progress Section */}
-              <AthleteCard {...ACTIVE_ATHLETES[0]} className="mt-10" isOnHero buttonText="Vezi detalii" />
-            </div>
+            {/* <div className="w-full hero-expenses"> */}
+            {/* Progress Section */}
+            {/* <AthleteCard {...ACTIVE_ATHLETES[0]} className="mt-10" isOnHero buttonText="Vezi detalii" /> */}
+            {/* </div> */}
           </div>
         </div>
       </div>

@@ -6,9 +6,13 @@ import type Stripe from 'stripe'
 import {
   createCampaignPaymentUseCase,
   updateCampaignPaymentUseCase,
-  checkPaymentExistsUseCase
+  checkPaymentExistsUseCase,
+  getCampaignProgressUseCase
 } from '@/use-cases/campaign-payments'
-import { revalidatePath, revalidateTag } from 'next/cache'
+import { revalidateTag } from 'next/cache'
+import { database } from '@/db'
+import { campaigns } from '@/db/schema'
+import { eq } from 'drizzle-orm'
 
 function getCustomFieldValue(session: Stripe.Checkout.Session, fieldKey: string): string | null {
   if (!session.custom_fields || !Array.isArray(session.custom_fields)) {
@@ -24,6 +28,10 @@ function getCustomFieldValue(session: Stripe.Checkout.Session, fieldKey: string)
   // Handle different field types
   if ('dropdown' in field && field.dropdown) {
     return field.dropdown.value
+  }
+
+  if ('text' in field && field.text) {
+    return field.text.value
   }
 
   return null
@@ -62,21 +70,72 @@ export async function POST(req: Request) {
           const paymentExists = await checkPaymentExistsUseCase(paymentIntent.id)
 
           if (!paymentExists) {
-            await createCampaignPaymentUseCase({
-              campaignId,
-              paymentIntentId: paymentIntent.id,
-              amountCents: paymentIntent.amount,
-              customAmount: !!paymentIntent.metadata.customAmount,
-              currency: paymentIntent.currency,
-              athleteName: athleteName || '',
-              customerEmail: paymentIntent.receipt_email || null,
-              // subscribedToNewsletter: paymentIntent.metadata.subscribedToNewsletter === 'true',
-              paidAt: new Date(paymentIntent.created * 1000),
-              createdAt: new Date()
-            })
-            console.log(`💾 Payment data stored in database for campaign: ${campaignId}`)
+            try {
+              await createCampaignPaymentUseCase({
+                campaignId,
+                paymentIntentId: paymentIntent.id,
+                amountCents: paymentIntent.amount,
+                customAmount: !!paymentIntent.metadata.customAmount,
+                currency: paymentIntent.currency,
+                athleteName: athleteName || '',
+                customerEmail: paymentIntent.receipt_email || null,
+                // Note: subscribedToNewsletter and donor info will be updated in checkout.session.completed
+                paidAt: new Date(paymentIntent.created * 1000),
+                createdAt: new Date()
+              })
+              console.log(`💾 Payment data stored in database for campaign: ${campaignId}`)
+            } catch (error) {
+              // Handle race condition where payment was inserted between check and insert
+              const errorMessage = error instanceof Error ? error.message : String(error)
+              if (errorMessage.includes('duplicate key value violates unique constraint') || 
+                  errorMessage.includes('ap_campaign_payments_payment_intent_id_unique')) {
+                console.log(`⚡ Race condition detected: Payment ${paymentIntent.id} was already inserted by another webhook call`)
+                // Continue execution - this is not a real error, just a race condition
+              } else {
+                // Re-throw other errors
+                console.error(`❌ Unexpected error creating payment record:`, error)
+                throw error
+              }
+            }
           } else {
             console.log(`⏩ Payment ${paymentIntent.id} already exists in database, skipping insertion`)
+          }
+
+          // After recording payment, check if campaign is now completed
+          try {
+            // Get campaign details to check for completion
+            const campaign = await database
+              .select()
+              .from(campaigns)
+              .where(eq(campaigns.campaignId, campaignId))
+              .limit(1)
+
+            if (campaign[0] && campaign[0].status === 'active') {
+              const targetAmountEur = campaign[0].targetAmountCents / 100
+              const progress = await getCampaignProgressUseCase(campaignId, targetAmountEur)
+
+              if (progress && progress.progressPercentage >= 100) {
+                console.log(`[WEBHOOK] Campaign ${campaignId} reached 100% funding`)
+
+                // Update campaign status immediately
+                await database
+                  .update(campaigns)
+                  .set({
+                    status: 'completed',
+                    isRunning: false,
+                    updatedAt: new Date()
+                  })
+                  .where(eq(campaigns.campaignId, campaignId))
+
+                console.log(`[WEBHOOK] Updated campaign ${campaignId} status to completed`)
+
+                // TODO: Send completion email
+                // await sendCampaignCompletedEmail(campaign[0].userId, campaign[0].id)
+              }
+            }
+          } catch (error) {
+            // Log error but don't fail the webhook
+            console.error('[WEBHOOK] Error checking campaign completion:', error)
           }
 
           revalidateTag(`campaign-progress`)
@@ -105,15 +164,27 @@ export async function POST(req: Request) {
                 const newsletterValue = getCustomFieldValue(session, 'subscribed_to_newsletter')
                 const subscribedToNewsletter = newsletterValue === 'yes'
 
+                // Get donor information from session metadata (passed from our form)
+                const donorDisplayName = session.metadata?.donorDisplayName || null
+                const isAnonymous = session.metadata?.isAnonymous === 'true'
+                const supportMessage = session.metadata?.supportMessage || null
+
+                console.log(`📝 Donor info: displayName="${donorDisplayName}", anonymous=${isAnonymous}, message="${supportMessage}"`)
+
                 await stripe.paymentIntents.update(session.payment_intent, {
                   receipt_email: email
                 })
-                // Update both newsletter preference and email in one operation
+                
+                // Update payment record with all collected information
                 await updateCampaignPaymentUseCase(session.payment_intent, {
                   subscribedToNewsletter,
-                  customerEmail: email
+                  customerEmail: email,
+                  donorDisplayName: donorDisplayName || null,
+                  isAnonymous: isAnonymous,
+                  supportMessage: supportMessage || null,
+                  messageApproved: true // Default to approved, can add moderation later
                 })
-                console.log(`📧 Updated Stripe payment intent with email: ${email}`)
+                console.log(`📧 Updated payment record with email and donor info: ${email}`)
               }
             } catch (err) {
               console.error('❌ Error updating payment record:', err)

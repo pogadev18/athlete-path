@@ -29,10 +29,34 @@ export const CampaignProgress: FC<CampaignProgressProps> = ({
   const boundedProgress = Math.min(Math.max(progressPercentage, 0), 100)
 
   // Calculate the additional amount needed due to platform fees
-  const platformFeePercentage = 20 // 20%
+  const platformFee = totalNeeded * 0.2
+  const totalForSupportersEUR = totalNeeded + platformFee
 
   return (
     <div className="bg-orange-50/50 rounded-lg p-3 sm:p-4 text-sm mb-6">
+      {/* Platform fee information - displayed prominently at the top */}
+      {!isOnHomePage && (
+        <div className="bg-white rounded-lg p-3 mb-4 border border-orange-200">
+          <div className="flex items-start gap-2">
+            <InfoIcon className="h-4 w-4 text-orange-600 mt-0.5 flex-shrink-0" />
+            <div className="text-sm space-y-1">
+              <p className="mb-2">Structura transparentă a campaniei:</p>
+              <ul className="list-inside list-disc space-y-2">
+                <li>
+                  Obiectiv atlet: <span className="font-bold ">{totalNeeded.toLocaleString()}€</span>
+                </li>
+                <li>
+                  Taxa platformei (20%): <span className="font-bold ">{platformFee.toLocaleString()}€</span>
+                </li>
+                <li>
+                  Total necesar: <span className="font-bold">{totalForSupportersEUR.toLocaleString()}€</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      )}
+
       {/* Header with progress percentage */}
       <div className="flex justify-between mb-2">
         <p>Progres</p>
@@ -55,45 +79,31 @@ export const CampaignProgress: FC<CampaignProgressProps> = ({
         <span className="whitespace-nowrap">din {totalNeeded.toLocaleString()}€</span>
       </div>
 
-      {/* Net amount - always visible */}
+      {/* Additional details section */}
       {!isOnHomePage && showNetAmount && netAmountForAthlete !== undefined && (
-        <div className="mt-3 text-[13px] border-t pt-2 border-gray-200">
-          <div className="flex items-center gap-1 text-gray-700 my-3">
-            <InfoIcon className="h-3.5 w-3.5" />
-            <span className="font-medium">Suma brută strânsă: {amountRaised.toLocaleString()}€</span>
+        <div className="mt-3 text-sm border-t pt-3 border-gray-200 space-y-2">
+          <div>
+            <p className="mb-2">Detalii:</p>
+            <ul className="list-inside list-disc space-y-2 pl-2">
+              <li>
+                Suma brută strânsă: <span className="font-bold">{amountRaised.toLocaleString()}€</span>
+              </li>
+              <li>
+                Suma netă pentru atlet: <span className="font-bold">{netAmountForAthlete.toLocaleString()}€</span>
+              </li>
+              <li>Progresul reprezintă raportul dintre suma netă și obiectivul atletului</li>
+            </ul>
           </div>
-
-          {/* Net amount with icon */}
-          <div className="flex items-center gap-1 text-gray-700 mb-1">
-            <InfoIcon className="h-3.5 w-3.5" />
-            <span className="font-medium">Suma netă pentru sportiv: {netAmountForAthlete.toLocaleString()}€</span>
-          </div>
-
-          {/* Always visible explanation */}
-          <p className="text-gray-700 ml-4">
-            Această sumă reprezintă ceea ce primește sportivul după deducerea comisionului platformei (
-            {platformFeePercentage}%).
-          </p>
-
-          {/* Progress calculation explanation - always visible */}
-          <p className="text-gray-700 mt-1 ml-4">
-            Progresul arată raportul dintre suma netă ({netAmountForAthlete.toLocaleString()}€) și obiectivul
-            sportivului ({totalNeeded.toLocaleString()}€).
-          </p>
 
           {averageAmountCents !== 0 && averageAmountCents && (
-            <>
-              <div className="flex items-center gap-1 text-gray-700 mt-3">
-                <InfoIcon className="h-3.5 w-3.5" />
+            <div className="flex items-start gap-1.5 pt-2">
+              <InfoIcon className="h-3.5 w-3.5 mt-0.5 flex-shrink-0" />
+              <div>
                 <span className="font-medium">
-                  Susținere medie per persoană: {(averageAmountCents / 100)?.toLocaleString()}€
+                  Susținere medie: {(averageAmountCents / 100)?.toLocaleString()}€ per persoană
                 </span>
               </div>
-              {/* Always visible explanation */}
-              <p className="text-gray-700 ml-4">
-                Această sumă reprezintă valoarea medie a unei susțineri în această campanie.
-              </p>
-            </>
+            </div>
           )}
         </div>
       )}
