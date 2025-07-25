@@ -329,6 +329,51 @@ export async function getAllPublicAthleteCampaignsUseCase(athleteId: number) {
 }
 
 /**
+ * Activate campaigns that have reached their start date (for cron job)
+ */
+export async function activatePendingCampaigns() {
+  const now = new Date()
+  
+  try {
+    // Find all approved campaigns that have reached their start date but are not yet active
+    const campaignsToActivate = await database
+      .update(campaigns)
+      .set({ 
+        status: 'active',
+        isRunning: true,
+        updatedAt: now
+      })
+      .where(
+        and(
+          eq(campaigns.status, 'approved'),
+          lte(campaigns.startDate, now),
+          eq(campaigns.isRunning, false)
+        )
+      )
+      .returning({ 
+        id: campaigns.id, 
+        userId: campaigns.userId,
+        campaignId: campaigns.campaignId,
+        title: campaigns.title,
+        objective: campaigns.objective 
+      })
+
+    // Log each activated campaign
+    for (const campaign of campaignsToActivate) {
+      console.log(`[CRON] Activated campaign: ${campaign.campaignId} (${campaign.title})`)
+      
+      // TODO: Send email notification when email system is ready
+      // await sendCampaignActivatedEmail(campaign.userId, campaign.id)
+    }
+
+    return campaignsToActivate
+  } catch (error) {
+    console.error('[CRON] Error activating pending campaigns:', error)
+    throw error
+  }
+}
+
+/**
  * Update expired campaigns (for cron job)
  */
 export async function updateExpiredCampaigns() {

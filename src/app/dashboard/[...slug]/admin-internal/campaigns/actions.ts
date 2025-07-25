@@ -58,9 +58,18 @@ export const approveCampaignAction = adminAction
         approvedAt: new Date()
       })
 
-      // Make campaign active and running
-      await updateCampaignStatus(input.campaignId, 'active')
-      await updateCampaignRunningStatus(input.campaignId, true)
+      // Check if campaign start date is in the future
+      const now = new Date()
+      const startDate = new Date(campaign.startDate)
+
+      if (startDate > now) {
+        // Campaign starts in the future, keep it as approved but not active
+        // It will be activated by a scheduled job when the start date arrives
+      } else {
+        // Campaign starts now or in the past, make it active
+        await updateCampaignStatus(input.campaignId, 'active')
+        await updateCampaignRunningStatus(input.campaignId, true)
+      }
 
       // Send approval email
       try {
@@ -68,6 +77,7 @@ export const approveCampaignAction = adminAction
           email: athlete.email!,
           subject: `Campania ta "${campaign.title}" a fost aprobată!`,
           body: CampaignApprovedEmail({
+            athleteId: athlete.id,
             athleteName: athlete.fullName || athlete.email || 'Atlet',
             campaignTitle: campaign.title,
             campaignId: campaign.campaignId
@@ -138,11 +148,11 @@ export const forceSyncCampaignStatusAction = adminAction
         newStatus = 'expired'
         statusChanged = true
       }
-      // Check if campaign should be completed  
+      // Check if campaign should be completed
       else if (campaign.status === 'active') {
         const targetAmountEur = campaign.targetAmountCents / 100
         const progress = await getCampaignProgressUseCase(campaign.campaignId, targetAmountEur)
-        
+
         if (progress && progress.progressPercentage >= 100) {
           newStatus = 'completed'
           statusChanged = true
@@ -152,7 +162,7 @@ export const forceSyncCampaignStatusAction = adminAction
       if (statusChanged) {
         await database
           .update(campaigns)
-          .set({ 
+          .set({
             status: newStatus,
             isRunning: newStatus === 'active',
             updatedAt: now
@@ -163,20 +173,19 @@ export const forceSyncCampaignStatusAction = adminAction
         revalidatePath(`/dashboard/${env.ADMIN_SECRET_PATH}/campaigns`)
         revalidatePath('/dashboard/athlete/campaigns')
 
-        return { 
-          success: true, 
+        return {
+          success: true,
           statusChanged: true,
-          oldStatus: campaign.status, 
-          newStatus 
+          oldStatus: campaign.status,
+          newStatus
         }
       }
 
-      return { 
-        success: true, 
+      return {
+        success: true,
         statusChanged: false,
-        message: 'Status already correct' 
+        message: 'Status already correct'
       }
-      
     } catch (error) {
       console.error('Error syncing campaign status:', error)
       throw new Error('Failed to sync campaign status')

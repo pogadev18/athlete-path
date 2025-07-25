@@ -283,6 +283,31 @@ export function CampaignsList({ initialCampaigns }: CampaignsListProps) {
                         îndată ce finalizează procesul.
                       </p>
                     )}
+                    {campaign.status === 'approved' && !campaign.isRunning && (
+                      <div className="bg-blue-50 text-sm mt-5 p-2 rounded-md flex items-start gap-2">
+                        <Clock className="h-5 w-5 text-blue-600" />
+                        <div>
+                          <p className="font-medium text-blue-900">Campania va deveni activă în curând!</p>
+                          <p className="text-blue-700 mt-1">
+                            {(() => {
+                              const now = new Date()
+                              const startDate = new Date(campaign.startDate)
+                              const diffTime = Math.abs(startDate.getTime() - now.getTime())
+                              const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24))
+                              const diffHours = Math.ceil(diffTime / (1000 * 60 * 60))
+                              
+                              if (diffDays > 1) {
+                                return `Campania va începe în ${diffDays} zile (${format(startDate, 'dd MMMM yyyy', { locale: ro })})`
+                              } else if (diffHours > 1) {
+                                return `Campania va începe în ${diffHours} ore`
+                              } else {
+                                return `Campania va începe în curând`
+                              }
+                            })()}
+                          </p>
+                        </div>
+                      </div>
+                    )}
                   </div>
                   <div className="flex flex-col 2s:flex-row gap-2 2s:flex-wrap">
                     {(campaign.status === 'rejected' ||

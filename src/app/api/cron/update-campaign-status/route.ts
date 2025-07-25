@@ -1,5 +1,5 @@
 import { NextRequest } from 'next/server'
-import { updateExpiredCampaigns, updateCompletedCampaigns } from '@/use-cases/campaigns'
+import { updateExpiredCampaigns, updateCompletedCampaigns, activatePendingCampaigns } from '@/use-cases/campaigns'
 
 export async function POST(request: NextRequest) {
   // Step 1: Verify the request is from GitHub Actions
@@ -14,23 +14,30 @@ export async function POST(request: NextRequest) {
   console.log('[CRON] Starting campaign status update job...')
   
   try {
-    // Step 2: Update expired campaigns
+    // Step 2: Activate campaigns that have reached their start date
+    console.log('[CRON] Checking for campaigns to activate...')
+    const activatedResult = await activatePendingCampaigns()
+    console.log(`[CRON] Activated ${activatedResult.length} campaigns`)
+    
+    // Step 3: Update expired campaigns
     console.log('[CRON] Checking for expired campaigns...')
     const expiredResult = await updateExpiredCampaigns()
     console.log(`[CRON] Updated ${expiredResult.length} expired campaigns`)
     
-    // Step 3: Update completed campaigns
+    // Step 4: Update completed campaigns
     console.log('[CRON] Checking for completed campaigns...')
     const completedResult = await updateCompletedCampaigns()
     console.log(`[CRON] Updated ${completedResult.length} completed campaigns`)
     
-    // Step 4: Return success response
+    // Step 5: Return success response
     const response = {
       success: true,
       timestamp: new Date().toISOString(),
       results: {
+        activated: activatedResult.length,
         expired: expiredResult.length,
         completed: completedResult.length,
+        activatedCampaigns: activatedResult.map(c => c.campaignId),
         expiredCampaigns: expiredResult.map(c => c.campaignId),
         completedCampaigns: completedResult.map(c => c.campaignId)
       }

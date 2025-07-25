@@ -90,6 +90,21 @@ export function CampaignApprovalList({ initialCampaigns }: CampaignApprovalListP
                 <div className="space-y-2">
                   <p className="flex items-center gap-2">
                     <Badge variant="outline">În aprobare</Badge>
+                    {(() => {
+                      const now = new Date()
+                      const startDate = new Date(campaign.startDate)
+                      if (startDate > now) {
+                        const diffTime = Math.abs(startDate.getTime() - now.getTime())
+                        const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24))
+                        return (
+                          <Badge variant="secondary" className="bg-blue-100 text-blue-800">
+                            <Clock className="h-3 w-3 mr-1" />
+                            Începe în {diffDays} {diffDays === 1 ? 'zi' : 'zile'}
+                          </Badge>
+                        )
+                      }
+                      return null
+                    })()}
                   </p>
                   <div className="space-y-1">
                     <div className="flex items-center gap-4">
@@ -179,6 +194,34 @@ export function CampaignApprovalList({ initialCampaigns }: CampaignApprovalListP
               {/* Approval Actions */}
               <div className="space-y-4">
                 <h4 className="font-medium">Acțiuni de aprobare</h4>
+                
+                {/* Future start date notice */}
+                {(() => {
+                  const now = new Date()
+                  const startDate = new Date(campaign.startDate)
+                  if (startDate > now) {
+                    const diffTime = Math.abs(startDate.getTime() - now.getTime())
+                    const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24))
+                    const diffHours = Math.ceil(diffTime / (1000 * 60 * 60))
+                    
+                    return (
+                      <div className="bg-blue-50 border border-blue-200 p-4 rounded-lg">
+                        <div className="flex items-start gap-2">
+                          <Clock className="h-5 w-5 text-blue-600 mt-0.5" />
+                          <div className="space-y-1">
+                            <p className="font-medium text-blue-900">Notă: Campania va începe în viitor</p>
+                            <p className="text-sm text-blue-700">
+                              Această campanie este programată să înceapă pe {format(startDate, 'dd MMMM yyyy', { locale: ro })}, 
+                              {diffDays > 1 ? ` în ${diffDays} zile` : diffHours > 1 ? ` în ${diffHours} ore` : ' în curând'}.
+                              După aprobare, campania va deveni activă automat la data specificată.
+                            </p>
+                          </div>
+                        </div>
+                      </div>
+                    )
+                  }
+                  return null
+                })()}
 
                 {/* Rejection Reason */}
                 <div className="space-y-2">
