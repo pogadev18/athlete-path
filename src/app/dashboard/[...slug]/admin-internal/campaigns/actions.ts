@@ -99,6 +99,7 @@ export const approveCampaignAction = adminAction
           subject: 'Campania ta necesită ajustări',
           body: CampaignRejectedEmail({
             athleteName: athlete.fullName || athlete.email || 'Atlet',
+            campaignId: campaign.campaignId,
             campaignTitle: campaign.title,
             rejectionReason: input.rejectionReason || 'No reason provided'
           })

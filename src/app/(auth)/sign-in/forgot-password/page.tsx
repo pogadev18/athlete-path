@@ -45,13 +45,13 @@ export default function ForgotPasswordPage() {
 
   return (
     <div className="container py-10 m:max-w-[1000px] m-auto">
-      <h1 className="text-center">Forgot Password</h1>
+      <h1 className="text-center">Resetează parola</h1>
 
       {isSuccess && (
         <Alert variant="success">
           <Terminal className="h-4 w-4" />
-          <AlertTitle>Reset link sent</AlertTitle>
-          <AlertDescription>We have sent you an email with a link to reset your password.</AlertDescription>
+          <AlertTitle>Email trimis</AlertTitle>
+          <AlertDescription>Ți-am trimis un email cu un link pentru resetarea parolei.</AlertDescription>
         </Alert>
       )}
 
@@ -73,7 +73,7 @@ export default function ForgotPasswordPage() {
             />
 
             <LoaderButton isLoading={isPending} className="w-full" type="submit">
-              Send Reset Email
+              Trimite email
             </LoaderButton>
           </form>
         </Form>
