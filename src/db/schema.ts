@@ -154,6 +154,8 @@ export const users = pgTable('ap_user', {
   dateOfBirth: timestamp('date_of_birth', { mode: 'date' }),
   phone: text('phone'),
   fullName: text('full_name'),
+  firstName: text('first_name'),
+  lastName: text('last_name'),
   sport: text('sport'),
   country: text('country').default('Romania'),
   city: text('city'),

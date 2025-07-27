@@ -6,7 +6,8 @@ import { revalidatePath } from 'next/cache'
 import { z } from 'zod'
 
 const updatePersonalInfoSchema = z.object({
-  fullName: z.string().min(5),
+  firstName: z.string().min(2),
+  lastName: z.string().min(2),
   dateOfBirth: z.string(), // ISO date string
   phone: z.string(),
   sport: z.string(),
@@ -22,7 +23,8 @@ export const updatePersonalInfoAction = authenticatedAction
   .input(updatePersonalInfoSchema)
   .handler(async ({ input, ctx }) => {
     await updatePersonalInfoUseCase(ctx.user, {
-      fullName: input.fullName,
+      firstName: input.firstName,
+      lastName: input.lastName,
       dateOfBirth: new Date(input.dateOfBirth),
       phone: input.phone,
       sport: input.sport,

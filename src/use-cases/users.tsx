@@ -163,7 +163,8 @@ export async function resendVerificationEmailUseCase(user: { id: number; email: 
 export async function updatePersonalInfoUseCase(
   user: { id: number; email: string | null; role: string | null },
   data: {
-    fullName: string
+    firstName: string
+    lastName: string
     dateOfBirth: Date
     phone: string
     sport: string
@@ -181,7 +182,9 @@ export async function updatePersonalInfoUseCase(
 
   // Update user data
   await updateUser(user.id, {
-    fullName: data.fullName,
+    firstName: data.firstName,
+    lastName: data.lastName,
+    fullName: `${data.firstName} ${data.lastName}`, // Keep fullName for backward compatibility
     dateOfBirth: data.dateOfBirth,
     phone: data.phone,
     sport: data.sport,
@@ -192,52 +195,7 @@ export async function updatePersonalInfoUseCase(
     parentPhone: data.parentPhone
   })
 
-  // Check if this completes the personal info and send consent email if needed
-  const age = differenceInYears(new Date(), data.dateOfBirth)
-  
-  if (!user.email) {
-    console.error('User email is null, cannot send consent documents')
-    return { success: true }
-  }
-  
-  try {
-    // Send consent documents email after personal info completion
-    const emailParameters = {
-      email: user.email,
-      subject: `Documente de consimțământ - ${applicationName}`,
-      body: <VerifyEmail token="" athleteName={data.fullName} />,
-      attachments: [
-        {
-          path: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/docs/formulare/formular_consimtamant_majori.docx`,
-          filename: 'formular_consimtamant_majori.docx'
-        },
-        {
-          path: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/docs/formulare/formular_consimtamant_minori.docx`,
-          filename: 'formular_consimtamant_minori.docx'
-        }
-      ]
-    }
-
-    await sendEmail(emailParameters)
-
-    // If minor, also send email to parent
-    if (age < 18 && data.parentEmail) {
-      const parentEmailParameters = {
-        email: data.parentEmail,
-        subject: `${data.fullName} - Documente de consimțământ - ${applicationName}`,
-        body: <VerifyEmail token="" athleteName={data.fullName} isParentEmail={true} />,
-        attachments: [
-          {
-            path: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/docs/formulare/formular_consimtamant_minori.docx`,
-            filename: 'formular_consimtamant_minori.docx'
-          }
-        ]
-      }
-      await sendEmail(parentEmailParameters)
-    }
-  } catch (error) {
-    console.error('Consent documents email could not be sent:', error)
-  }
+  // Email sending functionality removed - athletes can now download consent documents directly from the form
 
   return { success: true }
 }

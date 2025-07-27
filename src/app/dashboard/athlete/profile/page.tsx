@@ -228,14 +228,6 @@ export default async function ProfilePage() {
           </div>
         </CardContent>
       </Card>
-
-      {/* Info Note */}
-      <div className="mt-8 p-4 bg-blue-50 border border-blue-200 rounded-lg">
-        <p className="text-sm">
-          <strong>Notă:</strong> Informațiile afișate aici provin din procesul de înregistrare. În curând vei putea
-          actualiza unele dintre aceste informații.
-        </p>
-      </div>
     </div>
   )
 }

@@ -59,10 +59,7 @@ export default async function AthleteDashboardPage() {
   }
 
   const getPersonalInfoStatus = () => {
-    // Check if user has filled basic personal info
-    const hasBasicInfo = user.fullName && user.dateOfBirth && user.phone && user.sport && user.city
-
-    if (hasBasicInfo) return { type: 'complete' as const }
+    if (completionData.personalInfo.completed) return { type: 'complete' as const }
     return { type: 'incomplete' as const }
   }
 

@@ -9,11 +9,12 @@ import { Button } from '@/components/ui/button'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { Calendar } from '@/components/ui/calendar'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
-import { CalendarIcon, Save } from 'lucide-react'
+import { CalendarIcon, Save, Download, Info } from 'lucide-react'
 import { format, subYears, differenceInYears } from 'date-fns'
 import { ro } from 'date-fns/locale'
 import { cn } from '@/lib/utils'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
+import { Alert, AlertDescription } from '@/components/ui/alert'
 import { updatePersonalInfoAction } from '../actions'
 import { useServerAction } from 'zsa-react'
 import { toast } from 'sonner'
@@ -86,73 +87,106 @@ const ROMANIAN_CITIES = [
   'Vaslui'
 ]
 
-const personalInfoSchema = z
-  .object({
-    fullName: z
-      .string()
-      .min(5, 'Numele complet trebuie să aibă cel puțin 5 caractere')
-      .regex(/^[a-zA-ZăâîșțĂÂÎȘȚ\s-]+$/, 'Numele poate conține doar litere, spații și cratimă'),
-    dateOfBirth: z.date({
-      required_error: 'Data nașterii este obligatorie'
-    }),
-    phone: z
-      .string()
-      .regex(/^(\+40|0)?[0-9]{9,10}$/, 'Numărul de telefon nu este valid')
-      .transform((val) => {
-        // Format to Romanian phone number
-        if (val.startsWith('+40')) return val
-        if (val.startsWith('0')) return '+4' + val
-        return '+40' + val
+const createPersonalInfoSchema = (userEmail: string | null) =>
+  z
+    .object({
+      firstName: z
+        .string()
+        .min(2, 'Prenumele trebuie să aibă cel puțin 2 caractere')
+        .regex(/^[a-zA-ZăâîșțĂÂÎȘȚ\s-]+$/, 'Prenumele poate conține doar litere, spații și cratimă'),
+      lastName: z
+        .string()
+        .min(2, 'Numele de familie trebuie să aibă cel puțin 2 caractere')
+        .regex(/^[a-zA-ZăâîșțĂÂÎȘȚ\s-]+$/, 'Numele de familie poate conține doar litere, spații și cratimă'),
+      dateOfBirth: z.date({
+        required_error: 'Data nașterii este obligatorie'
       }),
-    sport: z.string().min(1, 'Selectează un sport'),
-    customSport: z.string().optional(),
-    country: z.string().default('Romania'),
-    city: z.string().min(1, 'Selectează orașul'),
-    clubAffiliation: z.string().optional(),
-    parentEmail: z.string().email('Email-ul părintelui nu este valid').optional().or(z.literal('')),
-    parentPhone: z
-      .string()
-      .regex(/^(\+40|0)?[0-9]{9,10}$/, 'Numărul de telefon nu este valid')
-      .transform((val) => {
-        if (!val) return val
-        if (val.startsWith('+40')) return val
-        if (val.startsWith('0')) return '+4' + val
-        return '+40' + val
-      })
-      .optional()
-      .or(z.literal(''))
-  })
-  .refine(
-    (data) => {
-      const age = differenceInYears(new Date(), data.dateOfBirth)
-      if (age < 18 && !data.parentEmail) {
-        return false
+      phone: z
+        .string()
+        .regex(/^(\+40|0)?[0-9]{9,10}$/, 'Numărul de telefon nu este valid')
+        .transform((val) => {
+          // Format to Romanian phone number
+          if (val.startsWith('+40')) return val
+          if (val.startsWith('0')) return '+4' + val
+          return '+40' + val
+        }),
+      sport: z.string().min(1, 'Selectează un sport'),
+      customSport: z.string().optional(),
+      country: z.string().default('Romania'),
+      city: z.string().min(1, 'Selectează orașul'),
+      clubAffiliation: z.string().optional(),
+      parentEmail: z.string().email('Email-ul părintelui nu este valid').optional().or(z.literal('')),
+      parentPhone: z
+        .string()
+        .regex(/^(\+40|0)?[0-9]{9,10}$/, 'Numărul de telefon nu este valid')
+        .transform((val) => {
+          if (!val) return val
+          if (val.startsWith('+40')) return val
+          if (val.startsWith('0')) return '+4' + val
+          return '+40' + val
+        })
+        .optional()
+        .or(z.literal(''))
+    })
+    .refine(
+      (data) => {
+        const age = differenceInYears(new Date(), data.dateOfBirth)
+        if (age < 18 && !data.parentEmail) {
+          return false
+        }
+        return true
+      },
+      {
+        message: 'Email-ul părintelui este obligatoriu pentru minorii sub 18 ani',
+        path: ['parentEmail']
       }
-      return true
-    },
-    {
-      message: 'Email-ul părintelui este obligatoriu pentru minorii sub 18 ani',
-      path: ['parentEmail']
-    }
-  )
-  .refine(
-    (data) => {
-      if (data.sport === 'Altul' && !data.customSport) {
-        return false
+    )
+    .refine(
+      (data) => {
+        if (data.sport === 'Altul' && !data.customSport) {
+          return false
+        }
+        return true
+      },
+      {
+        message: 'Specificați sportul practicat',
+        path: ['customSport']
       }
-      return true
-    },
-    {
-      message: 'Specificați sportul practicat',
-      path: ['customSport']
-    }
-  )
+    )
+    .refine(
+      (data) => {
+        const age = differenceInYears(new Date(), data.dateOfBirth)
+        if (age < 18 && !data.parentPhone) {
+          return false
+        }
+        return true
+      },
+      {
+        message: 'Numărul de telefon al părintelui este obligatoriu pentru minorii sub 18 ani',
+        path: ['parentPhone']
+      }
+    )
+    .refine(
+      (data) => {
+        const age = differenceInYears(new Date(), data.dateOfBirth)
+        if (age < 18 && data.parentEmail && data.parentEmail === userEmail) {
+          return false
+        }
+        return true
+      },
+      {
+        message: 'Email-ul părintelui trebuie să fie diferit de email-ul sportivului',
+        path: ['parentEmail']
+      }
+    )
 
 interface PersonalInfoFormProps {
   user: {
     id: number
     email: string | null
     fullName?: string | null
+    firstName?: string | null
+    lastName?: string | null
     dateOfBirth?: Date | null
     phone?: string | null
     sport?: string | null
@@ -176,10 +210,32 @@ export function PersonalInfoForm({ user }: PersonalInfoFormProps) {
     }
   })
 
+  const personalInfoSchema = createPersonalInfoSchema(user.email)
+
+  // Split fullName into firstName and lastName if available
+  const getFirstName = () => {
+    if (user.firstName) return user.firstName
+    if (user.fullName) {
+      const parts = user.fullName.split(' ')
+      return parts[0] || ''
+    }
+    return ''
+  }
+
+  const getLastName = () => {
+    if (user.lastName) return user.lastName
+    if (user.fullName) {
+      const parts = user.fullName.split(' ')
+      return parts.slice(1).join(' ') || ''
+    }
+    return ''
+  }
+
   const form = useForm<z.infer<typeof personalInfoSchema>>({
     resolver: zodResolver(personalInfoSchema),
     defaultValues: {
-      fullName: user.fullName || '',
+      firstName: getFirstName(),
+      lastName: getLastName(),
       dateOfBirth: user.dateOfBirth ? new Date(user.dateOfBirth) : undefined,
       phone: user.phone || '',
       sport: user.sport || '',
@@ -206,7 +262,8 @@ export function PersonalInfoForm({ user }: PersonalInfoFormProps) {
 
   function onSubmit(values: z.infer<typeof personalInfoSchema>) {
     execute({
-      fullName: values.fullName,
+      firstName: values.firstName,
+      lastName: values.lastName,
       dateOfBirth: values.dateOfBirth.toISOString(),
       phone: values.phone,
       sport: values.sport === 'Altul' ? values.customSport! : values.sport,
@@ -221,24 +278,106 @@ export function PersonalInfoForm({ user }: PersonalInfoFormProps) {
   return (
     <Form {...form}>
       <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
+        <Card className="consent-docs">
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">Documente de consimțământ</CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            <Alert>
+              <Info className="h-4 w-4" />
+              <AlertDescription>
+                <strong>Important:</strong> Documentele de consimțământ sunt obligatorii și trebuie să fie semnate și
+                trimise la <strong>contact@athletepath.pro</strong> cu subiectul:
+                <strong>
+                  {' '}
+                  "Formular consimțământ -{' '}
+                  {`${form.watch('firstName')} ${form.watch('lastName')}`.trim() || 'NUME_ATLET'}"
+                </strong>
+              </AlertDescription>
+            </Alert>
+
+            <div className="grid m:grid-cols-2 gap-4">
+              <Button
+                type="button"
+                variant="outline"
+                className="w-full"
+                onClick={() => {
+                  window.open(
+                    `${process.env.NEXT_PUBLIC_R2_ASSETS_BASE_URL || ''}/docs/formulare/formular_consimtamant_majori.docx`,
+                    '_blank'
+                  )
+                }}
+              >
+                <Download className="mr-2 h-4 w-4" />
+                Descarcă formular adulți
+              </Button>
+
+              <Button
+                type="button"
+                variant="outline"
+                className="w-full"
+                onClick={() => {
+                  window.open(
+                    `${process.env.NEXT_PUBLIC_R2_ASSETS_BASE_URL || ''}/docs/formulare/formular_consimtamant_minori.docx`,
+                    '_blank'
+                  )
+                }}
+              >
+                <Download className="mr-2 h-4 w-4" />
+                Descarcă formular minori
+              </Button>
+            </div>
+
+            <div>
+              <p>• Pentru sportivii majori (18+ ani): descărcați și completați formularul pentru adulți</p>
+              <p>• Pentru sportivii minori (sub 18 ani): descărcați și completați formularul pentru minori</p>
+              <p>• Trimiteți formularul semnat la adresa de email menționată mai sus</p>
+            </div>
+          </CardContent>
+        </Card>
         <Card>
           <CardHeader>
             <CardTitle>Informații Personale</CardTitle>
           </CardHeader>
           <CardContent className="space-y-4">
-            <FormField
-              control={form.control}
-              name="fullName"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>Nume complet *</FormLabel>
-                  <FormControl>
-                    <Input {...field} placeholder="Ion Popescu" />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
+            {/* Email field - disabled */}
+            <FormItem>
+              <FormLabel>Email</FormLabel>
+              <FormControl>
+                <Input value={user.email || ''} disabled className="bg-gray-50" />
+              </FormControl>
+            </FormItem>
+
+            {/* First and Last Name fields */}
+            <div className="grid md:grid-cols-2 gap-4">
+              <FormField
+                control={form.control}
+                name="firstName"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Prenume *</FormLabel>
+                    <FormControl>
+                      <Input {...field} placeholder="Ion" />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+
+              <FormField
+                control={form.control}
+                name="lastName"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Nume de familie *</FormLabel>
+                    <FormControl>
+                      <Input {...field} placeholder="Popescu" />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+            </div>
 
             <div className="grid md:grid-cols-2 gap-4">
               <FormField
@@ -415,7 +554,7 @@ export function PersonalInfoForm({ user }: PersonalInfoFormProps) {
                 name="parentPhone"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Telefon părinte/tutore (opțional)</FormLabel>
+                    <FormLabel>Telefon părinte/tutore *</FormLabel>
                     <FormControl>
                       <Input {...field} placeholder="0722123456" />
                     </FormControl>
@@ -440,9 +579,7 @@ export function PersonalInfoForm({ user }: PersonalInfoFormProps) {
           </Button>
         </div>
 
-        <div className="text-xs text-gray-500">
-          * Câmpuri obligatorii
-        </div>
+        <div className="text-xs text-gray-500">* Câmpuri obligatorii</div>
       </form>
     </Form>
   )
