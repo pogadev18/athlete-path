@@ -4,9 +4,20 @@ import { getProfileCompletionUseCase } from '@/use-cases/profile-completion'
 import { ProfileCompletionBar } from '@/components/dashboard/profile-completion-bar'
 import { DashboardSectionCard } from '@/components/dashboard/dashboard-section-card'
 import { Alert, AlertDescription } from '@/components/ui/alert'
-import { User, Image as ImageIcon, FileText, Trophy, Target, Users, CheckCircle, AlertCircle } from 'lucide-react'
+import {
+  User,
+  Image as ImageIcon,
+  FileText,
+  Trophy,
+  Target,
+  Users,
+  CheckCircle,
+  AlertCircle,
+  UserCheck
+} from 'lucide-react'
 import { SendForApprovalButton } from './send-for-approval-button'
 import { getActiveCampaignsUseCase } from '@/use-cases/campaigns'
+import { EmailVerificationBanner } from './components/email-verification-banner'
 
 export default async function AthleteDashboardPage() {
   const user = await getCurrentUser()
@@ -47,27 +58,39 @@ export default async function AthleteDashboardPage() {
     }
   }
 
+  const getPersonalInfoStatus = () => {
+    // Check if user has filled basic personal info
+    const hasBasicInfo = user.fullName && user.dateOfBirth && user.phone && user.sport && user.city
+
+    if (hasBasicInfo) return { type: 'complete' as const }
+    return { type: 'incomplete' as const }
+  }
+
   const isPendingApproval = completionData.profileStatus === 'pending_approval'
   const isApproved = completionData.profileStatus === 'approved'
   const isRejected = completionData.profileStatus === 'rejected'
   const isIncomplete = completionData.profileStatus === 'incomplete'
+  const isEmailUnverified = completionData.profileStatus === 'email_unverified' || !user.emailVerified
 
   const showApprovalButton = isIncomplete || (isRejected && completionData.overallPercentage > 0)
 
   const numberOfActiveCampaigns = await getActiveCampaignsUseCase()
 
-  console.log('number of acrtive campaigns', numberOfActiveCampaigns)
+  const emailOrName = user.email ?? user.fullName
 
   return (
     <div className="container py-10 m:max-w-[1000px] m-auto">
       {/* Header Section */}
       <div className="mb-8">
         <h1 className="mb-3">Dashboard sportiv</h1>
-        <h3>Bine ai venit, {user.fullName}! Gestionează-ți profilul și campaniile.</h3>
+        <h3>Bine ai venit, {emailOrName}! Gestionează-ți profilul și campaniile.</h3>
       </div>
 
+      {/* Email Verification Alert */}
+      {isEmailUnverified && <EmailVerificationBanner />}
+
       {/* Profile Status Alert */}
-      {isPendingApproval && (
+      {!isEmailUnverified && isPendingApproval && (
         <Alert className="mb-6 border-primaryOrange bg-orange-50">
           <AlertCircle className="h-4 w-4 text-yellow-600" />
           <AlertDescription>
@@ -77,7 +100,7 @@ export default async function AthleteDashboardPage() {
         </Alert>
       )}
 
-      {isRejected && (
+      {!isEmailUnverified && isRejected && (
         <Alert className="mb-6 border-primaryOrange bg-orange-50">
           <AlertCircle className="h-4 w-4 text-yellow-600" />
           <AlertDescription>
@@ -87,7 +110,7 @@ export default async function AthleteDashboardPage() {
         </Alert>
       )}
 
-      {isApproved && (
+      {!isEmailUnverified && isApproved && (
         <Alert className="mb-6 border-green-200 bg-green-50">
           <CheckCircle className="h-4 w-4 text-green-600" />
           <AlertDescription className="text-green-800">
@@ -98,7 +121,7 @@ export default async function AthleteDashboardPage() {
       )}
 
       {/* Profile Completion Section */}
-      {!isApproved && (
+      {!isEmailUnverified && !isApproved && (
         <div className="bg-white rounded-md shadow-sm border p-6 mb-8">
           <div className="flex flex-col m:flex-row m:items-center m:justify-between gap-4">
             <div className="flex-1">
@@ -115,7 +138,7 @@ export default async function AthleteDashboardPage() {
       )}
 
       {/* Welcome Message for New Athletes */}
-      {completionData.overallPercentage === 0 && (
+      {!isEmailUnverified && completionData.overallPercentage === 0 && (
         <div className="bg-orange-50 border border-primaryOrange rounded-lg p-6 mb-8">
           <h2 className="mb-2">Bine ai venit!</h2>
           <h3>Contul tău a fost creat cu succes. Pentru a-ți activa profilul complet, te rugăm să:</h3>
@@ -131,7 +154,7 @@ export default async function AthleteDashboardPage() {
       )}
 
       {/* Information Note */}
-      {!isApproved && (
+      {!isEmailUnverified && !isApproved && (
         <div className="my-8 p-4 bg-blue-50 border border-blue-200 rounded-lg">
           <p>
             <strong>Notă:</strong> Profilul tău va fi vizibil public doar după ce va fi aprobat de echipa noastră. Acest
@@ -141,60 +164,71 @@ export default async function AthleteDashboardPage() {
       )}
 
       {/* Dashboard Sections Grid */}
-      <div className="grid m:grid-cols-2 l:grid-cols-3 gap-6">
-        <DashboardSectionCard
-          title="Profilul meu"
-          description="Administrează informațiile personale și fotografia de profil"
-          href="/dashboard/athlete/profile"
-          icon={User}
-          status={getProfileStatus()}
-          mandatory={true}
-        />
+      {!isEmailUnverified && (
+        <div className="grid m:grid-cols-2 l:grid-cols-3 gap-6">
+          <DashboardSectionCard
+            title="Informații Personale"
+            description="Completează informațiile personale, sportive și de contact"
+            href="/dashboard/athlete/personal-info"
+            icon={UserCheck}
+            status={getPersonalInfoStatus()}
+            mandatory={true}
+          />
 
-        <DashboardSectionCard
-          title="Media"
-          description="Încarcă fotografii și video pentru a-ți prezenta parcursul"
-          href="/dashboard/athlete/media"
-          icon={ImageIcon}
-          status={getMediaStatus()}
-          mandatory={true}
-        />
+          <DashboardSectionCard
+            title="Profilul meu"
+            description="Administrează informațiile personale și fotografia de profil"
+            href="/dashboard/athlete/profile"
+            icon={User}
+            status={getProfileStatus()}
+            mandatory={true}
+          />
 
-        <DashboardSectionCard
-          title="Povestea mea"
-          description="Spune-ți povestea sportivă și conectează-te cu susținătorii"
-          href="/dashboard/athlete/story"
-          icon={FileText}
-          status={getStoryStatus()}
-          mandatory={true}
-        />
+          <DashboardSectionCard
+            title="Media"
+            description="Încarcă fotografii și video pentru a-ți prezenta parcursul"
+            href="/dashboard/athlete/media"
+            icon={ImageIcon}
+            status={getMediaStatus()}
+            mandatory={true}
+          />
 
-        <DashboardSectionCard
-          title="Realizările mele"
-          description="Afișează-ți performanțele și realizările sportive"
-          href="/dashboard/athlete/achievements"
-          icon={Trophy}
-          status={getAchievementsStatus()}
-          mandatory={true}
-        />
+          <DashboardSectionCard
+            title="Povestea mea"
+            description="Spune-ți povestea sportivă și conectează-te cu susținătorii"
+            href="/dashboard/athlete/story"
+            icon={FileText}
+            status={getStoryStatus()}
+            mandatory={true}
+          />
 
-        <DashboardSectionCard
-          title="Campaniile mele"
-          description="Creează și gestionează campanii de strângere de fonduri"
-          href="/dashboard/athlete/campaigns"
-          icon={Target}
-          status={{ type: 'count', value: `${numberOfActiveCampaigns.length === 0 ? '0 active' : '1 activă'}` }}
-          disabled={!isApproved}
-        />
+          <DashboardSectionCard
+            title="Realizările mele"
+            description="Afișează-ți performanțele și realizările sportive"
+            href="/dashboard/athlete/achievements"
+            icon={Trophy}
+            status={getAchievementsStatus()}
+            mandatory={true}
+          />
 
-        <DashboardSectionCard
-          title="Susținătorii mei"
-          description="Vezi cine te susține și evoluția comunității"
-          href="/dashboard/athlete/supporters"
-          icon={Users}
-          status={{ type: 'empty' }}
-        />
-      </div>
+          <DashboardSectionCard
+            title="Campaniile mele"
+            description="Creează și gestionează campanii de strângere de fonduri"
+            href="/dashboard/athlete/campaigns"
+            icon={Target}
+            status={{ type: 'count', value: `${numberOfActiveCampaigns.length === 0 ? '0 active' : '1 activă'}` }}
+            disabled={!isApproved}
+          />
+
+          <DashboardSectionCard
+            title="Susținătorii mei"
+            description="Vezi cine te susține și evoluția comunității"
+            href="/dashboard/athlete/supporters"
+            icon={Users}
+            status={{ type: 'empty' }}
+          />
+        </div>
+      )}
     </div>
   )
 }

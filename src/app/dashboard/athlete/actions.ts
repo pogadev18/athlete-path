@@ -5,6 +5,7 @@ import { revalidatePath } from 'next/cache'
 import { authenticatedAction } from '@/lib/safe-action'
 import { z } from 'zod'
 import { rateLimitByKey } from '@/lib/limiter'
+import { resendVerificationEmailUseCase } from '@/use-cases/users'
 
 export const sendProfileForApprovalAction = authenticatedAction
   .createServerAction()
@@ -19,4 +20,19 @@ export const sendProfileForApprovalAction = authenticatedAction
     
     await sendProfileForApprovalUseCase()
     revalidatePath('/dashboard/athlete')
+  })
+
+export const resendVerificationEmailAction = authenticatedAction
+  .createServerAction()
+  .input(z.object({}))
+  .handler(async ({ ctx }) => {
+    await rateLimitByKey({
+      key: `resend-verification-${ctx.user.id}`,
+      limit: 1,
+      window: 300000 // 5 minutes
+    })
+
+    await resendVerificationEmailUseCase(ctx.user)
+
+    return { success: true }
   })

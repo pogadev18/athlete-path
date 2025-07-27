@@ -4,7 +4,7 @@ import { boolean, index, integer, pgEnum, pgTable, serial, text, timestamp, uniq
 export const roleEnum = pgEnum('role', ['member', 'admin'])
 export const accountTypeEnum = pgEnum('type', ['email', 'google', 'github'])
 export const userRoleEnum = pgEnum('user_role', ['athlete', 'fan'])
-export const profileStatusEnum = pgEnum('profile_status', ['incomplete', 'pending_approval', 'approved', 'rejected'])
+export const profileStatusEnum = pgEnum('profile_status', ['email_unverified', 'incomplete', 'pending_approval', 'approved', 'rejected'])
 export const mediaTypeEnum = pgEnum('media_type', ['photo', 'video'])
 export const uploadStatusEnum = pgEnum('upload_status', ['uploading', 'processing', 'completed', 'failed'])
 export const campaignStatusEnum = pgEnum('campaign_status', ['draft', 'pending_approval', 'approved', 'rejected', 'active', 'completed', 'expired'])

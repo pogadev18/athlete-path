@@ -14,7 +14,7 @@ export default async function VerifySuccess() {
       <h3>{textVerificatSuccess}</h3>
 
       <Button asChild className="inline-block mt-10">
-        <Link href={`/dashboard/${userRole}`}>Profilul meu</Link>
+        <Link href={`/sign-in`}>Profilul meu</Link>
       </Button>
     </div>
   )

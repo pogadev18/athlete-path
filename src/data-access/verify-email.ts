@@ -38,3 +38,7 @@ export async function getVerifyEmailToken(token: string) {
 export async function deleteVerifyEmailToken(token: string) {
   await database.delete(verifyEmailTokens).where(eq(verifyEmailTokens.token, token))
 }
+
+export async function deleteVerifyEmailTokenByUserId(userId: UserId) {
+  await database.delete(verifyEmailTokens).where(eq(verifyEmailTokens.userId, userId))
+}

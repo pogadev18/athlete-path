@@ -66,26 +66,6 @@ export function VerifyEmail({
               </>
             )}
 
-            <Text className="text-black text-[14px] leading-[24px]">
-              {isParentEmail
-                ? 'Atașat vei găsi formularul de consimțământ care trebuie completat și semnat de către părinte/tutore, dacă atletul este minor.'
-                : 'Atașat vei găsi formularul de consimțământ care trebuie completat și semnat de către atlet, dacă este major sau de către părinte/tutore, dacă atletul este minor.'}
-            </Text>
-            <Text className="text-black text-[14px] leading-[24px]">
-              Vă rugăm să completați formularul corespunzător situației și să îl trimiteți la{' '}
-              <Link href="mailto:contact@athletepath.com" className="text-primaryOrange underline">
-                contact@athletepath.com
-              </Link>
-              , având ca subiect: "Consimțământ Atlet – NUME_ATLET".
-            </Text>
-            <Text className="text-black text-[14px] leading-[24px]">
-              Vă mulțumim! Revenim cu un răspuns imediat ce contul a fost aprobat.
-            </Text>
-            <Text className="text-black text-[14px] leading-[24px]">
-              Cu drag,
-              <br />
-              Echipa AthletePath
-            </Text>
             <Text className="text-gray-500 text-[12px] leading-[20px] mt-[32px]">
               Dacă ai întrebări sau ai nevoie de ajutor, nu ezita să ne contactezi la{' '}
               <Link href="mailto:contact@athletepath.com" className="text-primaryOrange underline">

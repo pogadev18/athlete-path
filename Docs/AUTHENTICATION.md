@@ -27,10 +27,64 @@
 
 ### Role Selection (`/sign-up`)
 - Card-based UI for choosing between Athlete and Fan roles
-- Athletes get 3-step registration process
+- Athletes use new split registration process
 - Fans use simplified single-step flow
 
-### Multi-Step Athlete Registration (`/sign-up/athlete`)
+### New Athlete Registration Flow (Split Process)
+
+The athlete registration has been redesigned to improve user experience by splitting the process into multiple stages with early account creation.
+
+#### **Phase 1: Account Creation (`/athlete/create-account`)**
+- **Simple Registration Form**:
+  - Email address (with real-time uniqueness validation)
+  - Password (min 8 characters, no spaces allowed)
+  - Password confirmation
+- **Email Validation**:
+  - Real-time check on email field blur
+  - Immediate error if email already exists with "Sign in instead" link
+  - Prevents form submission with duplicate emails
+- **Account Creation Process**:
+  - Creates user with `role: 'athlete'` and `profileStatus: 'email_unverified'`
+  - Generates email verification token
+  - Sends simple verification email (no consent documents yet)
+  - Shows success page with link to sign-in
+- **Rate Limiting**: 3 attempts per 30 seconds per IP
+
+#### **Phase 2: Email Verification Flow**
+- **Post-Login Dashboard State**:
+  - Users with unverified emails see limited dashboard
+  - Email verification banner prominently displayed
+  - No access to other dashboard features until verified
+- **Email Verification Banner**:
+  - Clear instructions to check email and verify
+  - "Resend verification email" button with rate limiting (1 per 5 minutes)
+  - Real-time feedback on resend actions
+- **Verification Process**:
+  - User clicks verification link from email
+  - Updates `emailVerified` timestamp
+  - Changes `profileStatus` from `email_unverified` to `incomplete`
+  - Redirects to dashboard with full access
+
+#### **Phase 3: Profile Completion in Dashboard**
+- **Personal Information Card** (First mandatory card):
+  - Reuses fields from original registration form
+  - Full name, date of birth, phone number
+  - Sport selection (18 sports + "Other" with custom text field)
+  - City selection (42 Romanian cities)
+  - Optional club affiliation
+  - Age-based conditional logic: parent/guardian fields for minors (<18)
+  - Parent email validation (must differ from athlete email)
+- **Consent Documents Flow**:
+  - Triggered after personal info completion
+  - Sends consent documents via email with attachments
+  - Parent notification email for minor athletes
+- **Existing Dashboard Cards**:
+  - Profile completion continues with existing cards
+  - Media upload, story builder, achievements
+  - All cards unlock progressively after email verification
+
+### Legacy Athlete Registration (`/sign-up/athlete`) - DEPRECATED
+The original 3-step registration process is now deprecated in favor of the new split flow:
 
 **Step 1: Personal Information (33% progress)**
 - Full name, email, password (min 8 characters)
@@ -58,14 +112,19 @@
 - Email and password only
 - Automatic random display name generation
 
-### Post-Registration Flow for Athletes
-- Automatic login after successful registration
-- Email verification with 7-day token expiry
-- Consent form attachments:
-  - `formular_consimtamant_majori.docx` for adults
-  - `formular_consimtamant_minori.docx` for minors
-- Parent notification email for minor athletes
-- Redirect to appropriate dashboard (athlete/fan)
+### Profile Status Flow for Athletes
+1. **`email_unverified`**: Initial state after account creation
+   - Dashboard shows email verification banner only
+   - No access to other features
+2. **`incomplete`**: After email verification
+   - Full dashboard access with mandatory cards
+   - Profile completion cards visible
+3. **`pending_approval`**: After profile completion submitted for review
+   - Waiting for admin approval
+4. **`approved`**: Profile approved by admin
+   - Can create campaigns and full platform access
+5. **`rejected`**: Profile rejected by admin
+   - Must fix issues and resubmit
 
 ### Technical Implementation
 - Form data persistence using sessionStorage

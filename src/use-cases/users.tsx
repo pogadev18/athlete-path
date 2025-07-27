@@ -1,5 +1,5 @@
 import { MAX_UPLOAD_IMAGE_SIZE, MAX_UPLOAD_IMAGE_SIZE_IN_MB, applicationName } from '@/app-config'
-import { createUser, deleteUser, getUserByEmail, updateUser, verifyPassword } from '@/data-access/users'
+import { createUser, deleteUser, getUser, getUserByEmail, updateUser, verifyPassword } from '@/data-access/users'
 import { UserId, UserSession } from '@/use-cases/types'
 import { createUUID } from '@/util/uuid'
 import { getFileUrl, uploadFileToBucket } from '@/lib/files'
@@ -11,7 +11,7 @@ import { GoogleUser } from '@/app/api/login/google/callback/route'
 import { sendEmail } from '@/lib/send-email'
 import { createPasswordResetToken, deletePasswordResetToken, getPasswordResetToken } from '@/data-access/reset-tokens'
 import { ResetPasswordEmail } from '@/emails/reset-password'
-import { createVerifyEmailToken, deleteVerifyEmailToken, getVerifyEmailToken } from '@/data-access/verify-email'
+import { createVerifyEmailToken, deleteVerifyEmailToken, deleteVerifyEmailTokenByUserId, getVerifyEmailToken } from '@/data-access/verify-email'
 import { VerifyEmail } from '@/emails/verify-email'
 import { getNotificationsForUser, getTop3UnreadNotificationsForUser } from '@/data-access/notifications'
 import { createTransaction } from '@/data-access/utils'
@@ -80,6 +80,166 @@ export async function registerUserUseCase(email: string, password: string) {
   }
 
   return { id: user.id }
+}
+
+export async function createAthleteAccountUseCase(data: {
+  email: string
+  password: string
+}) {
+  const existingUser = await getUserByEmail(data.email)
+
+  if (existingUser) {
+    throw new PublicError('Acest email este deja înregistrat.')
+  }
+
+  const user = await createUser(data.email, { role: 'athlete' })
+  await createAccount(user.id, data.password)
+
+  // Set profile status to email_unverified
+  await updateUser(user.id, {
+    profileStatus: 'email_unverified'
+  })
+
+  const displayName = uniqueNamesGenerator({
+    dictionaries: [colors, animals],
+    separator: ' ',
+    style: 'capital'
+  })
+
+  await createProfile(user.id, displayName)
+
+  // Send simple verification email (without consent documents)
+  try {
+    const token = await createVerifyEmailToken(user.id)
+    const emailParameters = {
+      email: data.email,
+      subject: `Verificare email pentru ${applicationName}`,
+      body: <VerifyEmail token={token} />
+    }
+
+    await sendEmail(emailParameters)
+  } catch (error) {
+    console.error('Verification email could not be sent:', error)
+  }
+
+  return { id: user.id }
+}
+
+export async function resendVerificationEmailUseCase(user: { id: number; email: string | null; emailVerified: Date | null }) {
+  // Only allow resending if email is not verified
+  if (user.emailVerified) {
+    throw new PublicError('Email-ul este deja verificat.')
+  }
+
+  // Delete existing token and create a new one
+  try {
+    await deleteVerifyEmailTokenByUserId(user.id)
+  } catch {
+    // Ignore error if token doesn't exist
+  }
+
+  const token = await createVerifyEmailToken(user.id)
+  
+  if (!user.email) {
+    throw new PublicError('Adresa de email nu este disponibilă.')
+  }
+
+  try {
+    const emailParameters = {
+      email: user.email,
+      subject: `Verificare email pentru ${applicationName}`,
+      body: <VerifyEmail token={token} />
+    }
+
+    await sendEmail(emailParameters)
+  } catch (error) {
+    console.error('Verification email could not be sent:', error)
+    throw new PublicError('Nu am putut trimite email-ul de verificare. Încearcă din nou.')
+  }
+
+  return { success: true }
+}
+
+export async function updatePersonalInfoUseCase(
+  user: { id: number; email: string | null; role: string | null },
+  data: {
+    fullName: string
+    dateOfBirth: Date
+    phone: string
+    sport: string
+    city: string
+    country: string
+    clubAffiliation?: string
+    parentEmail?: string
+    parentPhone?: string
+  }
+) {
+  // Only athletes can update personal info
+  if (user.role !== 'athlete') {
+    throw new PublicError('Doar sportivii pot actualiza informațiile personale.')
+  }
+
+  // Update user data
+  await updateUser(user.id, {
+    fullName: data.fullName,
+    dateOfBirth: data.dateOfBirth,
+    phone: data.phone,
+    sport: data.sport,
+    city: data.city,
+    country: data.country,
+    clubAffiliation: data.clubAffiliation,
+    parentEmail: data.parentEmail,
+    parentPhone: data.parentPhone
+  })
+
+  // Check if this completes the personal info and send consent email if needed
+  const age = differenceInYears(new Date(), data.dateOfBirth)
+  
+  if (!user.email) {
+    console.error('User email is null, cannot send consent documents')
+    return { success: true }
+  }
+  
+  try {
+    // Send consent documents email after personal info completion
+    const emailParameters = {
+      email: user.email,
+      subject: `Documente de consimțământ - ${applicationName}`,
+      body: <VerifyEmail token="" athleteName={data.fullName} />,
+      attachments: [
+        {
+          path: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/docs/formulare/formular_consimtamant_majori.docx`,
+          filename: 'formular_consimtamant_majori.docx'
+        },
+        {
+          path: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/docs/formulare/formular_consimtamant_minori.docx`,
+          filename: 'formular_consimtamant_minori.docx'
+        }
+      ]
+    }
+
+    await sendEmail(emailParameters)
+
+    // If minor, also send email to parent
+    if (age < 18 && data.parentEmail) {
+      const parentEmailParameters = {
+        email: data.parentEmail,
+        subject: `${data.fullName} - Documente de consimțământ - ${applicationName}`,
+        body: <VerifyEmail token="" athleteName={data.fullName} isParentEmail={true} />,
+        attachments: [
+          {
+            path: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/docs/formulare/formular_consimtamant_minori.docx`,
+            filename: 'formular_consimtamant_minori.docx'
+          }
+        ]
+      }
+      await sendEmail(parentEmailParameters)
+    }
+  } catch (error) {
+    console.error('Consent documents email could not be sent:', error)
+  }
+
+  return { success: true }
 }
 
 export async function registerAthleteUseCase(data: {
@@ -301,7 +461,18 @@ export async function verifyEmailUseCase(token: string) {
 
   const userId = tokenEntry.userId
 
-  await updateUser(userId, { emailVerified: new Date() })
+  // Get current user to check profile status
+  const user = await getUser(userId)
+  
+  // Update email verification and potentially profile status
+  const updateData: any = { emailVerified: new Date() }
+  
+  // If user had email_unverified status, set it to incomplete after verification
+  if (user?.profileStatus === 'email_unverified') {
+    updateData.profileStatus = 'incomplete'
+  }
+
+  await updateUser(userId, updateData)
   await deleteVerifyEmailToken(token)
   return userId
 }

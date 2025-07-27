@@ -1,7 +1,7 @@
 import { getCurrentUser } from '@/lib/session'
 import { redirect } from 'next/navigation'
 import Link from 'next/link'
-import { User, Calendar, Phone, Mail, MapPin, Trophy, Shield, AlertTriangle } from 'lucide-react'
+import { Calendar, Phone, Mail, MapPin, Trophy, Shield, AlertTriangle } from 'lucide-react'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { getProfile } from '@/data-access/profiles'
 import { ProfileImageForm } from '@/app/dashboard/settings/profile/profile-image-form'
