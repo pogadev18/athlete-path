@@ -139,13 +139,17 @@ export default async function AthleteDashboardPage() {
         <div className="bg-orange-50 border border-primaryOrange rounded-lg p-6 mb-8">
           <h2 className="mb-2">Bine ai venit!</h2>
           <h3>Contul tău a fost creat cu succes. Pentru a-ți activa profilul complet, te rugăm să:</h3>
-          <ol className="list-decimal list-inside mt-3 space-y-2">
-            <li>Verifici email-ul și confirmi adresa de email</li>
-            <li>Descarci și completezi formularele de consimțământ din email</li>
+          <ol className="list-disc list-inside mt-3 space-y-2">
             <li>
-              Trimiți formularele semnate la <span className="font-bold">contact@athletepath.pro</span>
+              Îți completezi profilul cu informații suplimentare. Toate secțiunile olbigatorii sunt marcate cu
+              "Obligatoriu". De asemenea, am creat și un scurt video pentru a te ajuta să-ți completezi profilul.
             </li>
-            <li>Îți completezi profilul cu informații suplimentare</li>
+            <li>
+              Urmărește videoclipul&nbsp;
+              <a className="underline strong" href="https://google.com" target="_blank" rel="noopener noreferrer">
+                <strong>aici</strong>
+              </a>
+            </li>
           </ol>
         </div>
       )}

@@ -66,7 +66,7 @@ export default function CreateAccountPage() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email })
       })
-      
+
       if (response.status === 409) {
         setEmailError('Acest email este deja înregistrat. Încearcă să te autentifici.')
       } else {
@@ -80,147 +80,122 @@ export default function CreateAccountPage() {
 
   function onSubmit(values: z.infer<typeof createAccountSchema>) {
     if (emailError) return
-    
+
     execute({
       email: values.email,
       password: values.password
     })
   }
 
-  if (isSuccess) {
+  if (!isSuccess) {
     return (
-      <div className="container mx-auto max-w-md py-8">
-        <Card>
-          <CardHeader className="text-center">
-            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-green-100">
-              <CheckCircle2 className="h-6 w-6 text-green-600" />
-            </div>
-            <CardTitle className="text-green-900">Cont creat cu succes!</CardTitle>
-            <CardDescription>
-              Contul tău a fost creat. Am trimis un email de verificare la adresa specificată.
-            </CardDescription>
-          </CardHeader>
-          <CardContent className="space-y-4">
-            <Alert>
-              <AlertCircle className="h-4 w-4" />
-              <AlertDescription>
-                Verifică-ți email-ul și urmează instrucțiunile pentru a verifica contul înainte de a te autentifica.
-              </AlertDescription>
-            </Alert>
-            <div className="text-center">
-              <Link href="/sign-in/email">
-                <Button className="w-full">
-                  Mergi la autentificare
-                </Button>
-              </Link>
-            </div>
-          </CardContent>
-        </Card>
+      <div className="container py-10 m:max-w-[1000px] m-auto">
+        <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-green-100">
+          <CheckCircle2 className="h-6 w-6 text-green-600" />
+        </div>
+        <h1 className="text-green-900 text-center mb-3">Cont creat cu succes!</h1>
+        <h3 className="text-center">
+          Contul tău a fost creat. Am trimis un email de verificare la adresa specificată.
+        </h3>
+        <div className="m:w-[400px] mt-10 mx-auto">
+          <p className="text-center mb-3">
+            Verifică-ți email-ul și urmează instrucțiunile pentru a verifica contul înainte de a te autentifica.
+          </p>
+          <div className="text-center">
+            <Link href="/sign-in/email">
+              <Button className="w-full">Mergi la autentificare</Button>
+            </Link>
+          </div>
+        </div>
       </div>
     )
   }
 
   return (
-    <div className="container mx-auto max-w-md py-8">
-      <Card>
-        <CardHeader>
-          <CardTitle>Creează cont sportiv</CardTitle>
-          <CardDescription>
-            Completează informațiile de mai jos pentru a-ți crea contul de sportiv.
-          </CardDescription>
-        </CardHeader>
-        <CardContent>
-          <Form {...form}>
-            <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
-              <FormField
-                control={form.control}
-                name="email"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>Email *</FormLabel>
-                    <FormControl>
-                      <Input 
-                        {...field} 
-                        type="email" 
-                        placeholder="exemplu@gmail.com"
-                        onBlur={(e) => {
-                          field.onBlur()
-                          checkEmailAvailability(e.target.value)
-                        }}
-                      />
-                    </FormControl>
-                    {emailError && (
-                      <div className="text-sm text-red-600">
-                        {emailError}{' '}
-                        <Link href="/sign-in/email" className="underline">
-                          Autentifică-te aici
-                        </Link>
-                      </div>
-                    )}
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-
-              <FormField
-                control={form.control}
-                name="password"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>Parolă *</FormLabel>
-                    <FormControl>
-                      <Input {...field} type="password" placeholder="********" />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-
-              <FormField
-                control={form.control}
-                name="passwordConfirmation"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>Confirmă parola *</FormLabel>
-                    <FormControl>
-                      <Input {...field} type="password" placeholder="********" />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-
-              {error && (
-                <Alert variant="destructive">
-                  <AlertCircle className="h-4 w-4" />
-                  <AlertDescription>
-                    {error.message}
-                  </AlertDescription>
-                </Alert>
+    <div className="container py-10 m:max-w-[1000px] m-auto">
+      <h1 className="mb-3 text-center">Creează cont de sportiv</h1>
+      <h3 className="text-center">Completează informațiile de mai jos pentru a-ți crea contul de sportiv.</h3>
+      <div className="m:w-[400px] mt-10 mx-auto">
+        <Form {...form}>
+          <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+            <FormField
+              control={form.control}
+              name="email"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Email *</FormLabel>
+                  <FormControl>
+                    <Input
+                      {...field}
+                      type="email"
+                      placeholder="exemplu@gmail.com"
+                      onBlur={(e) => {
+                        field.onBlur()
+                        checkEmailAvailability(e.target.value)
+                      }}
+                    />
+                  </FormControl>
+                  {emailError && (
+                    <div className="text-sm text-red-600">
+                      {emailError}{' '}
+                      <Link href="/sign-in/email" className="underline">
+                        Autentifică-te aici
+                      </Link>
+                    </div>
+                  )}
+                  <FormMessage />
+                </FormItem>
               )}
+            />
 
-              <Button 
-                type="submit" 
-                className="w-full" 
-                disabled={isPending || !!emailError}
-              >
-                {isPending ? 'Se creează contul...' : 'Creează cont'}
-              </Button>
-            </form>
-          </Form>
+            <FormField
+              control={form.control}
+              name="password"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Parolă *</FormLabel>
+                  <FormControl>
+                    <Input {...field} type="password" placeholder="********" />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
 
-          <div className="mt-4 text-center text-sm text-gray-600">
-            Ai deja cont?{' '}
-            <Link href="/sign-in/email" className="text-primary underline">
-              Autentifică-te aici
-            </Link>
-          </div>
+            <FormField
+              control={form.control}
+              name="passwordConfirmation"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Confirmă parola *</FormLabel>
+                  <FormControl>
+                    <Input {...field} type="password" placeholder="********" />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
 
-          <div className="mt-4 text-xs text-gray-500">
-            * Câmpuri obligatorii
-          </div>
-        </CardContent>
-      </Card>
+            {error && (
+              <Alert variant="destructive">
+                <AlertCircle className="h-4 w-4" />
+                <AlertDescription>{error.message}</AlertDescription>
+              </Alert>
+            )}
+
+            <Button type="submit" className="w-full" disabled={isPending || !!emailError}>
+              {isPending ? 'Se creează contul...' : 'Creează cont'}
+            </Button>
+          </form>
+        </Form>
+
+        <div className="mt-4 text-center text-sm text-gray-600">
+          Ai deja cont?{' '}
+          <Link href="/sign-in/email" className="text-primary underline">
+            Autentifică-te aici
+          </Link>
+        </div>
+      </div>
     </div>
   )
 }

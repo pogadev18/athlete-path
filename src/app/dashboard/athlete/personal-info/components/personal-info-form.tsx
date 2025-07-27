@@ -9,7 +9,7 @@ import { Button } from '@/components/ui/button'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { Calendar } from '@/components/ui/calendar'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
-import { CalendarIcon, Save, Download, Info } from 'lucide-react'
+import { CalendarIcon, Download, Info } from 'lucide-react'
 import { format, subYears, differenceInYears } from 'date-fns'
 import { ro } from 'date-fns/locale'
 import { cn } from '@/lib/utils'
@@ -17,7 +17,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Alert, AlertDescription } from '@/components/ui/alert'
 import { updatePersonalInfoAction } from '../actions'
 import { useServerAction } from 'zsa-react'
-import { toast } from 'sonner'
+import { useToast } from '@/components/ui/use-toast'
 import { useState } from 'react'
 
 const SPORTS = [
@@ -213,13 +213,14 @@ interface PersonalInfoFormProps {
 
 export function PersonalInfoForm({ user }: PersonalInfoFormProps) {
   const [showCustomSport, setShowCustomSport] = useState(false)
+  const { toast } = useToast()
 
   const { execute, isPending } = useServerAction(updatePersonalInfoAction, {
     onSuccess: () => {
-      toast.success('Informațiile personale au fost actualizate cu succes!')
+      toast({ description: 'Informațiile personale au fost actualizate cu succes!' })
     },
     onError: ({ err }) => {
-      toast.error(err.message || 'Eroare la actualizarea informațiilor')
+      toast({ description: err.message || 'Eroare la actualizarea informațiilor', variant: 'destructive' })
     }
   })
 
@@ -298,7 +299,7 @@ export function PersonalInfoForm({ user }: PersonalInfoFormProps) {
           <CardContent className="space-y-4">
             <Alert>
               <Info className="h-4 w-4" />
-              <AlertDescription>
+              <p>
                 <strong>Important:</strong> Documentele de consimțământ sunt obligatorii și trebuie să fie semnate și
                 trimise la <strong>contact@athletepath.pro</strong> cu subiectul:
                 <strong>
@@ -306,7 +307,7 @@ export function PersonalInfoForm({ user }: PersonalInfoFormProps) {
                   "Formular consimțământ -{' '}
                   {`${form.watch('firstName')} ${form.watch('lastName')}`.trim() || 'NUME_ATLET'}"
                 </strong>
-              </AlertDescription>
+              </p>
             </Alert>
 
             <div className="grid m:grid-cols-2 gap-4">
@@ -581,18 +582,9 @@ export function PersonalInfoForm({ user }: PersonalInfoFormProps) {
 
         <div className="flex justify-end">
           <Button type="submit" disabled={isPending} size="lg">
-            {isPending ? (
-              'Se salvează...'
-            ) : (
-              <>
-                <Save className="mr-2 h-4 w-4" />
-                Salvează informațiile
-              </>
-            )}
+            {isPending ? 'Se salvează...' : <>Salvează informațiile</>}
           </Button>
         </div>
-
-        <div className="text-xs text-gray-500">* Câmpuri obligatorii</div>
       </form>
     </Form>
   )
