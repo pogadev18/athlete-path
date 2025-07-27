@@ -28,8 +28,8 @@ export async function GET(
       return NextResponse.json({ error: 'Campania nu a fost găsită' }, { status: 404 })
     }
 
-    // Only campaign owner or admin can view supporter data
-    if (!user.isAdmin && user.id !== campaign[0].userId) {
+    // Only campaign owner can view supporter data
+    if (user.id !== campaign[0].userId) {
       return NextResponse.json({ error: 'Acces interzis' }, { status: 403 })
     }
 

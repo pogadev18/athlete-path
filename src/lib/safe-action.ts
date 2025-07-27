@@ -54,6 +54,9 @@ export const unauthenticatedAction = createServerActionProcedure()
     })
   })
 
+// alias for backwards compatibility
+export const publicAction = unauthenticatedAction
+
 // this can be used for actions that require admin authentication
 export const adminAction = createServerActionProcedure()
   .experimental_shapeError(shapeErrors)

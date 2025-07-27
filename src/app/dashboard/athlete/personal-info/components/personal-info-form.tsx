@@ -87,7 +87,7 @@ const ROMANIAN_CITIES = [
   'Vaslui'
 ]
 
-const createPersonalInfoSchema = (userEmail: string | null) =>
+const createPersonalInfoSchema = (userEmail: string | null, userPhone: string | null | undefined) =>
   z
     .object({
       firstName: z
@@ -179,6 +179,19 @@ const createPersonalInfoSchema = (userEmail: string | null) =>
         path: ['parentEmail']
       }
     )
+    .refine(
+      (data) => {
+        const age = differenceInYears(new Date(), data.dateOfBirth)
+        if (age < 18 && data.phone && data.parentPhone === userPhone) {
+          return false
+        }
+        return true
+      },
+      {
+        message: 'Telefonul părintelui trebuie să fie diferit de telefonul sportivului',
+        path: ['parentPhone']
+      }
+    )
 
 interface PersonalInfoFormProps {
   user: {
@@ -210,7 +223,7 @@ export function PersonalInfoForm({ user }: PersonalInfoFormProps) {
     }
   })
 
-  const personalInfoSchema = createPersonalInfoSchema(user.email)
+  const personalInfoSchema = createPersonalInfoSchema(user.email, user.phone)
 
   // Split fullName into firstName and lastName if available
   const getFirstName = () => {

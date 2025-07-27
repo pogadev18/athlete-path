@@ -1,23 +1,27 @@
 import { notFound } from 'next/navigation'
 import { env } from '@/env'
-import { assertAdmin } from '@/lib/admin'
+import { getAdminSession } from '@/lib/admin-session'
 import AdminLayout from './admin-internal/layout'
 import AdminOverview from './admin-internal/overview'
 import ProfilesList from './admin-internal/profiles/profiles-list'
 import ProfileReview from './admin-internal/profiles/profile-review'
 import CampaignsList from './admin-internal/campaigns/campaigns-list'
 import SupportersOverview from './admin-internal/supporters/supporters-overview'
+import AdminLogin from './admin-internal/login'
 
 export default async function DynamicAdminPage({ params }: { params: { slug: string[] } }) {
-  console.log('params', params.slug[0])
   // Check if this is the admin path
   if (params.slug[0] !== env.ADMIN_SECRET_PATH) {
-    console.log('env.admin secret', env.ADMIN_SECRET_PATH)
     notFound()
   }
 
-  // Verify admin access
-  await assertAdmin()
+  // Check for admin session
+  const adminSession = await getAdminSession()
+  
+  // If no admin session, show login form
+  if (!adminSession) {
+    return <AdminLogin />
+  }
 
   // Route to appropriate admin page
   const adminPath = params.slug.slice(1).join('/')

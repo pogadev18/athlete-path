@@ -73,7 +73,7 @@ export default async function AthleteDashboardPage() {
 
   const numberOfActiveCampaigns = await getActiveCampaignsUseCase()
 
-  const emailOrName = user.email ?? user.fullName
+  const emailOrName = user.firstName ?? user.email
 
   return (
     <div className="container py-10 m:max-w-[1000px] m-auto">

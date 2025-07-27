@@ -21,11 +21,9 @@ export async function GET(request: NextRequest) {
       includeTrends: searchParams.get('includeTrends')
     })
 
-    // Admin can view any athlete's data
+    // Users can only view their own data
     let targetUserId = user.id
-    if (query.userId && user.isAdmin) {
-      targetUserId = parseInt(query.userId)
-    } else if (query.userId && user.id !== parseInt(query.userId)) {
+    if (query.userId && user.id !== parseInt(query.userId)) {
       return NextResponse.json({ error: 'Acces interzis' }, { status: 403 })
     }
 

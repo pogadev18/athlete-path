@@ -162,8 +162,7 @@ export const users = pgTable('ap_user', {
   clubAffiliation: text('club_affiliation'),
   parentEmail: text('parent_email'),
   parentPhone: text('parent_phone'),
-  profileStatus: profileStatusEnum('profile_status').default('incomplete'),
-  isAdmin: boolean('is_admin').default(false)
+  profileStatus: profileStatusEnum('profile_status').default('incomplete')
 })
 
 /**
@@ -234,6 +233,25 @@ export const accounts = pgTable(
   },
   (table) => ({
     userIdAccountTypeIdx: index('user_id_account_type_idx').on(table.userId, table.accountType)
+  })
+)
+
+export const candyRockets = pgTable(
+  'ap_candy_rockets',
+  {
+    id: serial('id').primaryKey(),
+    username: text('username').notNull().unique(),
+    passwordHash: text('password_hash').notNull(),
+    salt: text('salt').notNull(),
+    pinHash: text('pin_hash').notNull(),
+    pinSalt: text('pin_salt').notNull(),
+    createdAt: timestamp('created_at').notNull().defaultNow(),
+    lastLogin: timestamp('last_login'),
+    isActive: boolean('is_active').default(true).notNull()
+  },
+  (table) => ({
+    usernameIdx: index('candy_rockets_username_idx').on(table.username),
+    isActiveIdx: index('candy_rockets_is_active_idx').on(table.isActive)
   })
 )
 
@@ -462,3 +480,5 @@ export const profileReviewActions = pgTable(
 
 export type ProfileReviewAction = typeof profileReviewActions.$inferSelect
 export type NewProfileReviewAction = typeof profileReviewActions.$inferInsert
+export type CandyRocket = typeof candyRockets.$inferSelect
+export type NewCandyRocket = typeof candyRockets.$inferInsert
