@@ -22,10 +22,10 @@ export const approveProfileAction = adminAction
 
     // Update profile status
     await updateUserProfileStatus(input.userId, 'approved')
-    
+
     // Log the review action
     await logProfileReviewAction(input.userId, 'approved', ctx.user.id)
-    
+
     // Send approval email
     try {
       await sendEmail({
@@ -36,32 +36,35 @@ export const approveProfileAction = adminAction
     } catch (error) {
       console.error('Failed to send approval email:', error)
     }
-    
+
     // Revalidate the admin paths
     revalidatePath('/dashboard')
-    
+
     return { success: true }
   })
 
 export const rejectProfileAction = adminAction
   .createServerAction()
-  .input(z.object({ 
-    userId: z.number(),
-    reason: z.string().min(10, 'Reason must be at least 10 characters')
-  }))
+  .input(
+    z.object({
+      userId: z.number(),
+      reason: z.string().min(10, 'Reason must be at least 10 characters')
+    })
+  )
   .handler(async ({ input, ctx }) => {
     // Get the user details
     const user = await getUser(input.userId)
+
     if (!user) {
       throw new Error('User not found')
     }
 
     // Update profile status
     await updateUserProfileStatus(input.userId, 'rejected')
-    
+
     // Log the review action with reason
     await logProfileReviewAction(input.userId, 'rejected', ctx.user.id, input.reason)
-    
+
     // Send rejection email
     try {
       await sendEmail({
@@ -72,10 +75,10 @@ export const rejectProfileAction = adminAction
     } catch (error) {
       console.error('Failed to send rejection email:', error)
     }
-    
+
     // Revalidate the admin paths
     revalidatePath('/dashboard')
-    
+
     return { success: true }
   })
 
@@ -91,37 +94,39 @@ export const approvePendingChangesAction = adminAction
 
     // Approve pending changes
     await approvePendingChanges(input.userId)
-    
+
     // Log the review action
     await logProfileReviewAction(input.userId, 'approved_changes', ctx.user.id)
-    
+
     // Send approval email for changes
     try {
       await sendEmail({
         email: user.email!,
         subject: 'Modificările tale au fost aprobate pe AthletePath!',
-        body: ProfileApproved({ 
+        body: ProfileApproved({
           athleteName: user.fullName || 'Sportiv',
-          isPendingChanges: true 
+          isPendingChanges: true
         })
       })
     } catch (error) {
       console.error('Failed to send changes approval email:', error)
     }
-    
+
     // Revalidate the admin paths
     revalidatePath('/dashboard')
     revalidatePath(`/dashboard/${process.env.ADMIN_SECRET_PATH}/profiles/${input.userId}`)
-    
+
     return { success: true }
   })
 
 export const rejectPendingChangesAction = adminAction
   .createServerAction()
-  .input(z.object({ 
-    userId: z.number(),
-    reason: z.string().min(10, 'Reason must be at least 10 characters')
-  }))
+  .input(
+    z.object({
+      userId: z.number(),
+      reason: z.string().min(10, 'Reason must be at least 10 characters')
+    })
+  )
   .handler(async ({ input, ctx }) => {
     // Get the user details
     const user = await getUser(input.userId)
@@ -131,28 +136,28 @@ export const rejectPendingChangesAction = adminAction
 
     // Reject pending changes
     await rejectPendingChanges(input.userId)
-    
+
     // Log the review action with reason
     await logProfileReviewAction(input.userId, 'rejected_changes', ctx.user.id, input.reason)
-    
+
     // Send rejection email for changes
     try {
       await sendEmail({
         email: user.email!,
         subject: 'Modificările tale necesită ajustări pe AthletePath',
-        body: ProfileRejected({ 
-          athleteName: user.fullName || 'Sportiv', 
+        body: ProfileRejected({
+          athleteName: user.fullName || 'Sportiv',
           reason: input.reason,
-          isPendingChanges: true 
+          isPendingChanges: true
         })
       })
     } catch (error) {
       console.error('Failed to send changes rejection email:', error)
     }
-    
+
     // Revalidate the admin paths
     revalidatePath('/dashboard')
     revalidatePath(`/dashboard/${process.env.ADMIN_SECRET_PATH}/profiles/${input.userId}`)
-    
+
     return { success: true }
   })

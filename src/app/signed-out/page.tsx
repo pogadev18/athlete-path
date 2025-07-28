@@ -1,7 +1,6 @@
 'use client'
 
 import { Button } from '@/components/ui/button'
-import { pageTitleStyles } from '@/styles/common'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { useEffect } from 'react'
@@ -13,13 +12,17 @@ export default function SignedOutPage() {
   }, [])
 
   return (
-    <div className="py-24 mx-auto max-w-[400px] space-y-6">
-      <h1 className={pageTitleStyles}>Successfully Signed Out</h1>
-      <p className="text-xl">You have been successfully signed out. You can now sign in to your account.</p>
+    <div className="container py-10 m:max-w-[1000px] m-auto">
+      <h1 className="text-center mb-3">Deconectare reușită</h1>
+      <h3 className="text-center">
+        Ai fost deconectat cu succes. Te poți conecta din nou în contul tău oricând dorești.
+      </h3>
 
-      <Button asChild>
-        <Link href="/sign-in">Sign In</Link>
-      </Button>
+      <div className="mx-auto text-center mt-5">
+        <Button asChild className="w-[250px]">
+          <Link href="/sign-in">Conectează-te</Link>
+        </Button>
+      </div>
     </div>
   )
 }

@@ -508,7 +508,7 @@ export const profileReviewActions = pgTable(
     reason: text('reason'), // rejection reason, null for approvals
     reviewedBy: serial('reviewed_by')
       .notNull()
-      .references(() => users.id),
+      .references(() => candyRockets.id),
     createdAt: timestamp('created_at').notNull().defaultNow()
   },
   (table) => ({

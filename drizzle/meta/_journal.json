@@ -127,6 +127,13 @@
       "when": 1753694025114,
       "tag": "0017_overjoyed_yellow_claw",
       "breakpoints": true
+    },
+    {
+      "idx": 18,
+      "version": "6",
+      "when": 1753716416128,
+      "tag": "0018_amused_talon",
+      "breakpoints": true
     }
   ]
 }
