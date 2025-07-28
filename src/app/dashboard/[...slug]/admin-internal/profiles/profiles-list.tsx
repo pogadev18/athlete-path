@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { env } from '@/env'
 import { format } from 'date-fns'
 import { ro } from 'date-fns/locale'
+import { AdminBreadcrumb } from '@/components/admin-breadcrumb'
 
 interface ProfilesListProps {
   status: string
@@ -48,6 +49,8 @@ export default async function ProfilesList({ status }: ProfilesListProps) {
 
   return (
     <div className="s:px-4 2s:px-6 l:px-8">
+      <AdminBreadcrumb currentPath={status === 'all' ? 'profiles/all' : 'profiles'} />
+      
       {/* Header Section */}
       <div>
         <div className="s:flex-auto">

@@ -1,12 +1,14 @@
 import { getAdminStats } from '@/data-access/admin'
 import Link from 'next/link'
 import { env } from '@/env'
+import { AdminBreadcrumb } from '@/components/admin-breadcrumb'
 
 export default async function AdminOverview() {
   const stats = await getAdminStats()
 
   return (
     <div>
+      <AdminBreadcrumb />
       <h1 className="mb-6">Dashboard Overview</h1>
 
       {/* Profiles Overview */}

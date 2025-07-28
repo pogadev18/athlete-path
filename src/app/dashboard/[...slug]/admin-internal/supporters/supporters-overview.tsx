@@ -8,14 +8,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { Alert, AlertDescription } from '@/components/ui/alert'
 import { Button } from '@/components/ui/button'
 import { FileDownIcon, Info } from 'lucide-react'
-import {
-  Breadcrumb,
-  BreadcrumbItem,
-  BreadcrumbLink,
-  BreadcrumbList,
-  BreadcrumbPage,
-  BreadcrumbSeparator
-} from '@/components/ui/breadcrumb'
+import { AdminBreadcrumb } from '@/components/admin-breadcrumb'
 
 // Import data functions
 import {
@@ -96,27 +89,15 @@ export default async function AdminSupportersOverview({ athleteId }: AthleteIdPa
   return (
     <div>
       {/* Breadcrumb Navigation */}
-      <Breadcrumb className="mb-6">
-        <BreadcrumbList>
-          <BreadcrumbItem>
-            <BreadcrumbLink asChild>
-              <Link href={`/dashboard/${env.ADMIN_SECRET_PATH}`}>Admin Dashboard</Link>
-            </BreadcrumbLink>
-          </BreadcrumbItem>
-          <BreadcrumbSeparator />
-          <BreadcrumbItem>
-            <BreadcrumbLink asChild>
-              <Link href={`/dashboard/${env.ADMIN_SECRET_PATH}/profiles/all`}>Profile</Link>
-            </BreadcrumbLink>
-          </BreadcrumbItem>
-          <BreadcrumbSeparator />
-          <BreadcrumbItem>
-            <BreadcrumbPage>
-              Susținători - {athlete[0].firstName} {athlete[0].lastName}
-            </BreadcrumbPage>
-          </BreadcrumbItem>
-        </BreadcrumbList>
-      </Breadcrumb>
+      <AdminBreadcrumb 
+        currentPath={`supporters/${athleteId}`}
+        customBreadcrumbs={[
+          {
+            label: `Susținători - ${athlete[0].firstName} ${athlete[0].lastName}`,
+            isCurrentPage: true
+          }
+        ]}
+      />
 
       {/* Page Header */}
       <div className="mb-8 flex justify-between items-start">

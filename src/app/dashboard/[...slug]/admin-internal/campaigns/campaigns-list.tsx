@@ -1,15 +1,6 @@
-import Link from 'next/link'
-import {
-  Breadcrumb,
-  BreadcrumbItem,
-  BreadcrumbLink,
-  BreadcrumbList,
-  BreadcrumbPage,
-  BreadcrumbSeparator
-} from '@/components/ui/breadcrumb'
 import { getCampaignsPendingApproval } from '@/data-access/campaigns'
 import { CampaignApprovalList } from './campaign-approval-list'
-import { env } from '@/env'
+import { AdminBreadcrumb } from '@/components/admin-breadcrumb'
 
 export default async function CampaignsList() {
   // Get campaigns pending approval - direct data access like profiles
@@ -17,20 +8,15 @@ export default async function CampaignsList() {
 
   return (
     <div>
-      {/* Breadcrumb Navigation */}
-      <Breadcrumb className="mb-6">
-        <BreadcrumbList>
-          <BreadcrumbItem>
-            <BreadcrumbLink asChild>
-              <Link href={`/dashboard/${env.ADMIN_SECRET_PATH}`}>Admin Dashboard</Link>
-            </BreadcrumbLink>
-          </BreadcrumbItem>
-          <BreadcrumbSeparator />
-          <BreadcrumbItem>
-            <BreadcrumbPage>Aprobare Campanii</BreadcrumbPage>
-          </BreadcrumbItem>
-        </BreadcrumbList>
-      </Breadcrumb>
+      <AdminBreadcrumb 
+        currentPath="campaigns"
+        customBreadcrumbs={[
+          {
+            label: 'Aprobare Campanii',
+            isCurrentPage: true
+          }
+        ]}
+      />
 
       {/* Page Header */}
       <div className="mb-8">

@@ -5,6 +5,7 @@ import { ro } from 'date-fns/locale'
 import Link from 'next/link'
 import { env } from '@/env'
 import Image from 'next/image'
+import { AdminBreadcrumb } from '@/components/admin-breadcrumb'
 
 import ProfileApprovalActions from './profile-approval-actions'
 import { getPendingChanges } from '@/data-access/pending-changes'
@@ -79,6 +80,8 @@ export default async function ProfileReview({ userId }: ProfileReviewProps) {
 
   return (
     <div className="s:px-4 2s:px-6 l:px-8">
+      <AdminBreadcrumb currentPath={`profiles/review/${userId}`} />
+      
       {/* Header Section */}
       <div className="2s:flex 2s:items-start 2s:justify-between">
         <div className="min-w-0 flex-1">
