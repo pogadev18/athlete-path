@@ -172,7 +172,7 @@ const createPersonalInfoSchema = (
     .refine(
       (data) => {
         const age = differenceInYears(new Date(), data.dateOfBirth)
-        if (age < 18 && data.phone && data.parentPhone === userPhone) {
+        if (age < 18 && data.phone && data.parentPhone === data.phone) {
           return false
         }
         return true
