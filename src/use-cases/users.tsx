@@ -1,5 +1,6 @@
 import { MAX_UPLOAD_IMAGE_SIZE, MAX_UPLOAD_IMAGE_SIZE_IN_MB, applicationName } from '@/app-config'
 import { createUser, deleteUser, getUser, getUserByEmail, updateUser, verifyPassword } from '@/data-access/users'
+import { User } from '@/db/schema'
 import { UserId, UserSession } from '@/use-cases/types'
 import { createUUID } from '@/util/uuid'
 import { getFileUrl, uploadFileToBucket } from '@/lib/files'
@@ -19,6 +20,8 @@ import { LoginError, PublicError } from './errors'
 import { deleteSessionForUser } from '@/data-access/sessions'
 import { createAthleteAchievements } from '@/data-access/achievements'
 import { differenceInYears } from 'date-fns'
+import { ensureSportExists } from '@/data-access/sports'
+import { savePendingChanges, getPendingChanges, PendingChanges } from '@/data-access/pending-changes'
 
 export async function deleteUserUseCase(authenticatedUser: UserSession, userToDeleteId: UserId): Promise<void> {
   if (authenticatedUser.id !== userToDeleteId) {
@@ -160,27 +163,136 @@ export async function resendVerificationEmailUseCase(user: { id: number; email: 
   return { success: true }
 }
 
-export async function updatePersonalInfoUseCase(
-  user: { id: number; email: string | null; role: string | null },
-  data: {
-    firstName: string
-    lastName: string
-    dateOfBirth: Date
-    phone: string
-    sport: string
-    city: string
-    country: string
-    clubAffiliation?: string
-    parentEmail?: string
-    parentPhone?: string
+// Type for the data that can be updated
+export interface PersonalInfoData {
+  firstName: string
+  lastName: string
+  dateOfBirth: Date
+  phone: string
+  sport: string
+  city: string
+  country: string
+  clubAffiliation?: string
+  parentEmail?: string
+  parentPhone?: string
+}
+
+// Helper function to compare current values with new values and return only changes
+function getChangedFields(
+  currentUser: Partial<User>,
+  newData: PersonalInfoData
+): PendingChanges | null {
+  const changes: PendingChanges = {}
+  let hasChanges = false
+
+  // Compare each field and only include if changed
+  if (currentUser.firstName !== newData.firstName) {
+    changes.firstName = newData.firstName
+    hasChanges = true
   }
+  
+  if (currentUser.lastName !== newData.lastName) {
+    changes.lastName = newData.lastName
+    hasChanges = true
+  }
+  
+  // For fullName, we need to compare the combined value
+  const newFullName = `${newData.firstName} ${newData.lastName}`
+  if (currentUser.fullName !== newFullName) {
+    changes.fullName = newFullName
+    hasChanges = true
+  }
+  
+  // Compare dates (need to handle potential null/undefined and different date formats)
+  const currentDate = currentUser.dateOfBirth ? new Date(currentUser.dateOfBirth).toISOString() : null
+  const newDate = newData.dateOfBirth ? new Date(newData.dateOfBirth).toISOString() : null
+  if (currentDate !== newDate) {
+    changes.dateOfBirth = newData.dateOfBirth
+    hasChanges = true
+  }
+  
+  if (currentUser.phone !== newData.phone) {
+    changes.phone = newData.phone
+    hasChanges = true
+  }
+  
+  if (currentUser.sport !== newData.sport) {
+    changes.sport = newData.sport
+    hasChanges = true
+  }
+  
+  if (currentUser.city !== newData.city) {
+    changes.city = newData.city
+    hasChanges = true
+  }
+  
+  if (currentUser.country !== newData.country) {
+    changes.country = newData.country
+    hasChanges = true
+  }
+  
+  // Handle optional fields
+  if (currentUser.clubAffiliation !== newData.clubAffiliation) {
+    changes.clubAffiliation = newData.clubAffiliation
+    hasChanges = true
+  }
+  
+  if (currentUser.parentEmail !== newData.parentEmail) {
+    changes.parentEmail = newData.parentEmail
+    hasChanges = true
+  }
+  
+  if (currentUser.parentPhone !== newData.parentPhone) {
+    changes.parentPhone = newData.parentPhone
+    hasChanges = true
+  }
+
+  return hasChanges ? changes : null
+}
+
+export async function updatePersonalInfoUseCase(
+  user: { id: number; email: string | null; role: string | null; profileStatus: string | null },
+  data: PersonalInfoData
 ) {
   // Only athletes can update personal info
   if (user.role !== 'athlete') {
     throw new PublicError('Doar sportivii pot actualiza informațiile personale.')
   }
 
-  // Update user data
+  // Ensure sport exists in the database (creates it if it doesn't exist)
+  await ensureSportExists(data.sport)
+
+  // Check if the profile is approved - if so, save as pending changes
+  if (user.profileStatus === 'approved') {
+    // Get current user data to compare
+    const currentUser = await getUser(user.id)
+    if (!currentUser) {
+      throw new PublicError('Utilizatorul nu a fost găsit.')
+    }
+
+    // Get existing pending changes if any
+    const existingPendingChanges = await getPendingChanges(user.id)
+    
+    // Get only the fields that have actually changed from the current profile
+    const changedFields = getChangedFields(currentUser, data)
+    
+    // If no changes, return early
+    if (!changedFields) {
+      return { success: true, pendingApproval: false, message: 'Nu s-au detectat modificări.' }
+    }
+
+    // Merge new changes with existing pending changes
+    const mergedChanges = existingPendingChanges 
+      ? { ...existingPendingChanges, ...changedFields }
+      : changedFields
+
+    // Save the merged changes as pending for admin approval
+    await savePendingChanges(user.id, mergedChanges)
+    
+    return { success: true, pendingApproval: true }
+  }
+
+  // For non-approved profiles, update directly
   await updateUser(user.id, {
     firstName: data.firstName,
     lastName: data.lastName,
@@ -197,7 +309,7 @@ export async function updatePersonalInfoUseCase(
 
   // Email sending functionality removed - athletes can now download consent documents directly from the form
 
-  return { success: true }
+  return { success: true, pendingApproval: false }
 }
 
 export async function registerAthleteUseCase(data: {
@@ -212,6 +324,7 @@ export async function registerAthleteUseCase(data: {
   clubAffiliation?: string
   parentEmail?: string
   parentPhone?: string
+  termsAccepted: boolean
   achievements: Array<{
     competitionName: string
     year: number
@@ -232,6 +345,9 @@ export async function registerAthleteUseCase(data: {
     throw new PublicError('Email-ul părintelui este obligatoriu pentru sportivii minori.')
   }
 
+  // Ensure sport exists in the database (creates it if it doesn't exist)
+  await ensureSportExists(data.sport)
+
   // Create user with athlete role and additional fields
   const user = await createUser(data.email)
 
@@ -247,7 +363,10 @@ export async function registerAthleteUseCase(data: {
     clubAffiliation: data.clubAffiliation,
     parentEmail: data.parentEmail,
     parentPhone: data.parentPhone,
-    profileStatus: 'incomplete'
+    profileStatus: 'incomplete',
+    termsAccepted: data.termsAccepted,
+    termsAcceptedAt: data.termsAccepted ? new Date() : undefined,
+    termsVersion: data.termsAccepted ? 'v1.0' : undefined
   })
 
   // Create account with password
@@ -443,4 +562,20 @@ export async function getNotificationsForUserUseCase(userId: UserId) {
   const notifications = await getNotificationsForUser(userId)
   notifications.sort((a, b) => b.createdOn.getTime() - a.createdOn.getTime())
   return notifications
+}
+
+export async function getUserWithPendingChangesUseCase(userId: UserId) {
+  const user = await getUser(userId)
+  
+  if (!user) {
+    throw new PublicError('Utilizatorul nu a fost găsit.')
+  }
+
+  // Get pending changes if any
+  const pendingChanges = user.hasPendingChanges ? await getPendingChanges(userId) : null
+
+  return {
+    ...user,
+    pendingChanges
+  }
 }

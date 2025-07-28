@@ -11,6 +11,7 @@ const updatePersonalInfoSchema = z.object({
   dateOfBirth: z.string(), // ISO date string
   phone: z.string(),
   sport: z.string(),
+  customSport: z.string().optional(), // For handling custom sports
   city: z.string(),
   country: z.string().default('Romania'),
   clubAffiliation: z.string().optional(),
@@ -22,12 +23,12 @@ export const updatePersonalInfoAction = authenticatedAction
   .createServerAction()
   .input(updatePersonalInfoSchema)
   .handler(async ({ input, ctx }) => {
-    await updatePersonalInfoUseCase(ctx.user, {
+    const result = await updatePersonalInfoUseCase(ctx.user, {
       firstName: input.firstName,
       lastName: input.lastName,
       dateOfBirth: new Date(input.dateOfBirth),
       phone: input.phone,
-      sport: input.sport,
+      sport: input.sport === 'Altul' ? (input.customSport || input.sport) : input.sport,
       city: input.city,
       country: input.country,
       clubAffiliation: input.clubAffiliation,
@@ -38,5 +39,5 @@ export const updatePersonalInfoAction = authenticatedAction
     revalidatePath('/dashboard/athlete')
     revalidatePath('/dashboard/athlete/personal-info')
 
-    return { success: true }
+    return { success: true, pendingApproval: result.pendingApproval }
   })

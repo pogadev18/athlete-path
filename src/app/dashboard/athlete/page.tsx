@@ -117,6 +117,28 @@ export default async function AthleteDashboardPage() {
         </Alert>
       )}
 
+      {/* Pending Changes Alert */}
+      {!isEmailUnverified && user.hasPendingChanges && (
+        <Alert className="mb-6 border-yellow-200 bg-yellow-50">
+          <AlertCircle className="h-4 w-4 text-yellow-600" />
+          <AlertDescription className="text-yellow-800">
+            <strong>Modificări în așteptare:</strong> Ai modificări care sunt în așteptarea aprobării administratorului.
+            {user.lastChangeDate && (
+              <span className="block text-sm mt-1">
+                Ultima modificare:{' '}
+                {new Date(user.lastChangeDate).toLocaleDateString('ro-RO', {
+                  day: 'numeric',
+                  month: 'long',
+                  year: 'numeric',
+                  hour: '2-digit',
+                  minute: '2-digit'
+                })}
+              </span>
+            )}
+          </AlertDescription>
+        </Alert>
+      )}
+
       {/* Profile Completion Section */}
       {!isEmailUnverified && !isApproved && (
         <div className="bg-white rounded-md shadow-sm border p-6 mb-8">
@@ -141,7 +163,7 @@ export default async function AthleteDashboardPage() {
           <h3>Contul tău a fost creat cu succes. Pentru a-ți activa profilul complet, te rugăm să:</h3>
           <ol className="list-disc list-inside mt-3 space-y-2">
             <li>
-              Îți completezi profilul cu informații suplimentare. Toate secțiunile olbigatorii sunt marcate cu
+              Îți completezi profilul cu informații suplimentare. Toate secțiunile obligatorii sunt marcate cu
               "Obligatoriu". De asemenea, am creat și un scurt video pentru a te ajuta să-ți completezi profilul.
             </li>
             <li>
@@ -174,6 +196,7 @@ export default async function AthleteDashboardPage() {
             icon={UserCheck}
             status={getPersonalInfoStatus()}
             mandatory={true}
+            hasPendingChanges={user.hasPendingChanges}
           />
 
           <DashboardSectionCard

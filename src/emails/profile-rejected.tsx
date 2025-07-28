@@ -6,15 +6,17 @@ export const BASE_URL = env.HOST_NAME
 
 export function ProfileRejected({
   athleteName,
-  reason
+  reason,
+  isPendingChanges = false
 }: {
   athleteName: string
   reason: string
+  isPendingChanges?: boolean
 }) {
   return (
     <Html>
       <Head />
-      <Preview>Profilul tău necesită ajustări</Preview>
+      <Preview>{isPendingChanges ? 'Modificările tale necesită ajustări' : 'Profilul tău necesită ajustări'}</Preview>
       <Tailwind>
         <Body className="bg-white my-auto mx-auto font-sans px-2">
           <Container className="border border-solid border-[#eaeaea] rounded my-[40px] mx-auto p-[20px] max-w-[465px]">
@@ -30,10 +32,10 @@ export function ProfileRejected({
 
             <Text className="text-black text-[14px] leading-[24px]">Salut {athleteName},</Text>
             <Text className="text-black text-[14px] leading-[24px]">
-              Îți mulțumim pentru că ai trimis profilul tău pentru aprobare.
+              Îți mulțumim pentru că ai trimis {isPendingChanges ? 'modificările tale' : 'profilul tău'} pentru aprobare.
             </Text>
             <Text className="text-black text-[14px] leading-[24px]">
-              După analiză, profilul tău necesită unele ajustări înainte de a putea fi publicat.
+              După analiză, {isPendingChanges ? 'modificările tale necesită' : 'profilul tău necesită'} unele ajustări înainte de a putea fi {isPendingChanges ? 'aplicate' : 'publicat'}.
             </Text>
             <Text className="text-black text-[14px] leading-[24px]">
               <strong>Motivul:</strong>
@@ -44,7 +46,7 @@ export function ProfileRejected({
               </Text>
             </Section>
             <Text className="text-black text-[14px] leading-[24px]">
-              Te rugăm să faci modificările necesare și să trimiți din nou profilul pentru aprobare.
+              Te rugăm să faci modificările necesare și să trimiți din nou {isPendingChanges ? 'modificările' : 'profilul'} pentru aprobare.
             </Text>
             <Section className="text-center mt-[32px] mb-[32px]">
               <Link

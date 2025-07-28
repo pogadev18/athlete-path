@@ -1,15 +1,16 @@
 'use client'
 
 import { useState } from 'react'
-import { approveProfileAction, rejectProfileAction } from './actions'
+import { approveProfileAction, rejectProfileAction, approvePendingChangesAction, rejectPendingChangesAction } from './actions'
 import { useRouter } from 'next/navigation'
 
 interface ProfileApprovalActionsProps {
   userId: number
   currentStatus: string | null
+  hasPendingChanges?: boolean | null
 }
 
-export default function ProfileApprovalActions({ userId, currentStatus }: ProfileApprovalActionsProps) {
+export default function ProfileApprovalActions({ userId, currentStatus, hasPendingChanges }: ProfileApprovalActionsProps) {
   const [isApproving, setIsApproving] = useState(false)
   const [isRejecting, setIsRejecting] = useState(false)
   const [showRejectModal, setShowRejectModal] = useState(false)
@@ -45,22 +46,97 @@ export default function ProfileApprovalActions({ userId, currentStatus }: Profil
       setIsRejecting(false)
     }
   }
+  
+  const handleApprovePendingChanges = async () => {
+    if (isApproving) return
+    
+    setIsApproving(true)
+    try {
+      await approvePendingChangesAction({ userId })
+      router.refresh()
+    } catch (error) {
+      console.error('Error approving pending changes:', error)
+    } finally {
+      setIsApproving(false)
+    }
+  }
+  
+  const handleRejectPendingChanges = async () => {
+    if (isRejecting || rejectReason.trim().length < 10) return
+    
+    setIsRejecting(true)
+    try {
+      await rejectPendingChangesAction({ userId, reason: rejectReason })
+      setShowRejectModal(false)
+      setRejectReason('')
+      router.refresh()
+    } catch (error) {
+      console.error('Error rejecting pending changes:', error)
+    } finally {
+      setIsRejecting(false)
+    }
+  }
 
   if (currentStatus === 'approved') {
     return (
-      <div className="rounded-md bg-green-50 p-4">
-        <div className="flex">
-          <div className="flex-shrink-0">
-            <svg className="h-5 w-5 text-green-400" viewBox="0 0 20 20" fill="currentColor">
-              <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
-            </svg>
-          </div>
-          <div className="ml-3">
-            <p className="text-sm font-medium text-green-800">
-              Acest profil a fost aprobat.
-            </p>
+      <div className="space-y-4">
+        <div className="rounded-md bg-green-50 p-4">
+          <div className="flex">
+            <div className="flex-shrink-0">
+              <svg className="h-5 w-5 text-green-400" viewBox="0 0 20 20" fill="currentColor">
+                <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
+              </svg>
+            </div>
+            <div className="ml-3">
+              <p className="text-sm font-medium text-green-800">
+                Acest profil a fost aprobat.
+              </p>
+            </div>
           </div>
         </div>
+        
+        {hasPendingChanges && (
+          <div className="mt-4">
+            <div className="rounded-md bg-yellow-50 p-4 mb-4">
+              <div className="flex">
+                <div className="flex-shrink-0">
+                  <svg className="h-5 w-5 text-yellow-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  </svg>
+                </div>
+                <div className="ml-3">
+                  <p className="text-sm font-medium text-yellow-800">
+                    Acest profil are modificări în așteptare care necesită aprobare.
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div className="flex space-x-3">
+              <button
+                type="button"
+                onClick={handleApprovePendingChanges}
+                disabled={isApproving}
+                className="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-green-600 hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-500 disabled:opacity-50"
+              >
+                <svg className="mr-2 -ml-1 h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                </svg>
+                {isApproving ? 'Se aprobă...' : 'Aprobă modificările'}
+              </button>
+              
+              <button
+                type="button"
+                onClick={() => setShowRejectModal(true)}
+                className="inline-flex items-center px-4 py-2 border border-gray-300 text-sm font-medium rounded-md shadow-sm text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-500"
+              >
+                <svg className="mr-2 -ml-1 h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+                </svg>
+                Respinge modificările
+              </button>
+            </div>
+          </div>
+        )}
       </div>
     )
   }
@@ -116,11 +192,13 @@ export default function ProfileApprovalActions({ userId, currentStatus }: Profil
                 </svg>
               </div>
               <h3 className="text-lg leading-6 font-medium text-gray-900 mt-2">
-                Respingere profil
+                {hasPendingChanges && currentStatus === 'approved' ? 'Respingere modificări' : 'Respingere profil'}
               </h3>
               <div className="mt-4 px-7 py-3">
                 <p className="text-sm text-gray-500 mb-4">
-                  Specifică motivul pentru care respingi acest profil. Sportivul va primi un email cu explicația.
+                  {hasPendingChanges && currentStatus === 'approved' 
+                    ? 'Specifică motivul pentru care respingi aceste modificări. Sportivul va primi un email cu explicația.'
+                    : 'Specifică motivul pentru care respingi acest profil. Sportivul va primi un email cu explicația.'}
                 </p>
                 <textarea
                   value={rejectReason}
@@ -144,7 +222,7 @@ export default function ProfileApprovalActions({ userId, currentStatus }: Profil
                   Anulează
                 </button>
                 <button
-                  onClick={handleReject}
+                  onClick={hasPendingChanges && currentStatus === 'approved' ? handleRejectPendingChanges : handleReject}
                   disabled={isRejecting || rejectReason.trim().length < 10}
                   className="flex-1 px-4 py-2 bg-red-600 text-white text-sm font-medium rounded-md hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-red-500 disabled:opacity-50"
                 >

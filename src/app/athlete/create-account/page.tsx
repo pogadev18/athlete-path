@@ -2,12 +2,13 @@
 
 import { z } from 'zod'
 import { useForm } from 'react-hook-form'
+import { useState } from 'react'
+import { Eye, EyeOff } from 'lucide-react'
+
 import { zodResolver } from '@hookform/resolvers/zod'
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form'
 import { Input } from '@/components/ui/input'
 import { Button } from '@/components/ui/button'
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
-import { useState } from 'react'
 import { createAthleteAccountAction } from './actions'
 import { useServerAction } from 'zsa-react'
 import Link from 'next/link'
@@ -33,6 +34,8 @@ const createAccountSchema = z
 export default function CreateAccountPage() {
   const [emailError, setEmailError] = useState<string | null>(null)
   const [isSuccess, setIsSuccess] = useState(false)
+  const [showPassword, setShowPassword] = useState(false)
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false)
 
   const { execute, isPending, error } = useServerAction(createAthleteAccountAction, {
     onSuccess: () => {
@@ -87,7 +90,7 @@ export default function CreateAccountPage() {
     })
   }
 
-  if (!isSuccess) {
+  if (isSuccess) {
     return (
       <div className="container py-10 m:max-w-[1000px] m-auto">
         <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-green-100">
@@ -155,7 +158,18 @@ export default function CreateAccountPage() {
                 <FormItem>
                   <FormLabel>Parolă *</FormLabel>
                   <FormControl>
-                    <Input {...field} type="password" placeholder="********" />
+                    <div className="relative">
+                      <Input {...field} type={showPassword ? 'text' : 'password'} placeholder="********" />
+                      <Button
+                        type="button"
+                        variant="ghost"
+                        size="sm"
+                        className="absolute right-2 top-1/2 -translate-y-1/2 h-7 w-7 p-0"
+                        onClick={() => setShowPassword(!showPassword)}
+                      >
+                        {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                      </Button>
+                    </div>
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -169,7 +183,18 @@ export default function CreateAccountPage() {
                 <FormItem>
                   <FormLabel>Confirmă parola *</FormLabel>
                   <FormControl>
-                    <Input {...field} type="password" placeholder="********" />
+                    <div className="relative">
+                      <Input {...field} type={showConfirmPassword ? 'text' : 'password'} placeholder="********" />
+                      <Button
+                        type="button"
+                        variant="ghost"
+                        size="sm"
+                        className="absolute right-2 top-1/2 -translate-y-1/2 h-7 w-7 p-0"
+                        onClick={() => setShowConfirmPassword(!showConfirmPassword)}
+                      >
+                        {showConfirmPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                      </Button>
+                    </div>
                   </FormControl>
                   <FormMessage />
                 </FormItem>

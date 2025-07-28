@@ -120,6 +120,13 @@
       "when": 1753621214207,
       "tag": "0016_fair_colleen_wing",
       "breakpoints": true
+    },
+    {
+      "idx": 17,
+      "version": "6",
+      "when": 1753694025114,
+      "tag": "0017_overjoyed_yellow_claw",
+      "breakpoints": true
     }
   ]
 }

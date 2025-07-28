@@ -11,6 +11,8 @@ import {
   BreadcrumbPage,
   BreadcrumbSeparator
 } from '@/components/ui/breadcrumb'
+import { getAllActiveSports } from '@/data-access/sports'
+import { getUserWithPendingChangesUseCase } from '@/use-cases/users'
 
 export default async function PersonalInfoPage() {
   const user = await getCurrentUser()
@@ -22,6 +24,12 @@ export default async function PersonalInfoPage() {
   if (user.role !== 'athlete') {
     redirect('/dashboard')
   }
+
+  // Fetch user with pending changes
+  const userWithPendingChanges = await getUserWithPendingChangesUseCase(user.id)
+  
+  // Fetch all active sports from database
+  const sports = await getAllActiveSports()
 
   return (
     <div className="container py-10 m:max-w-[1000px] m-auto">
@@ -47,7 +55,7 @@ export default async function PersonalInfoPage() {
         </h3>
       </div>
 
-      <PersonalInfoForm user={user} />
+      <PersonalInfoForm user={userWithPendingChanges} sports={sports} pendingChanges={userWithPendingChanges.pendingChanges} />
     </div>
   )
 }
