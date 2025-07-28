@@ -99,7 +99,7 @@ export async function updateUserProfileStatus(userId: number, status: 'approved'
 
 export async function logProfileReviewAction(
   userId: number,
-  action: 'approved' | 'rejected',
+  action: 'approved' | 'rejected' | 'approved_changes' | 'rejected_changes',
   reviewedBy: number,
   reason?: string
 ) {

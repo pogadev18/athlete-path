@@ -1,18 +1,16 @@
 import 'server-only'
-import { getCurrentUser } from '@/lib/session'
-import { getUser } from '@/data-access/users'
+import { getAdminSession } from '@/lib/admin-session'
 import { notFound } from 'next/navigation'
 
 export async function assertAdmin() {
-  const currentUser = await getCurrentUser()
-  if (!currentUser) {
+  const adminSession = await getAdminSession()
+  
+  if (!adminSession) {
     notFound()
   }
 
-  const user = await getUser(currentUser.id)
-  if (!user?.isAdmin) {
-    notFound()
+  return {
+    id: adminSession.adminId,
+    username: adminSession.username
   }
-
-  return user
 }

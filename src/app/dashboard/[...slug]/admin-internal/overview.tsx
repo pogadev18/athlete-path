@@ -5,8 +5,6 @@ import { env } from '@/env'
 export default async function AdminOverview() {
   const stats = await getAdminStats()
 
-  console.log('stats!!', stats)
-
   return (
     <div>
       <h1 className="mb-6">Dashboard Overview</h1>

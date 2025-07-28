@@ -101,7 +101,17 @@ export default async function ProfilesList({ status }: ProfilesListProps) {
                       <h3 className="truncate">{profile.fullName || 'Nume nespecificat'}</h3>
                       <p className="mt-1 truncate">{profile.email}</p>
                     </div>
-                    <div className="flex-shrink-0 ml-2">{getStatusBadge(profile.profileStatus)}</div>
+                    <div className="flex-shrink-0 ml-2 space-y-2">
+                      <div>{getStatusBadge(profile.profileStatus)}</div>
+                      {profile.hasPendingChanges && (
+                        <div className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-yellow-100 text-yellow-800">
+                          <svg className="mr-1 -ml-0.5 h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                          </svg>
+                          Modificări noi
+                        </div>
+                      )}
+                    </div>
                   </div>
 
                   {/* Profile Details */}

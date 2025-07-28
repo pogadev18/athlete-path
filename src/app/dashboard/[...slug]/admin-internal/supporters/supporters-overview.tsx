@@ -1,6 +1,5 @@
-import { getCurrentUser } from '@/lib/session'
-import { redirect } from 'next/navigation'
 import Link from 'next/link'
+import { redirect } from 'next/navigation'
 import { env } from '@/env'
 import { database } from '@/db'
 import { users, profiles } from '@/db/schema'
@@ -40,11 +39,7 @@ interface AthleteIdPageProps {
 }
 
 export default async function AdminSupportersOverview({ athleteId }: AthleteIdPageProps) {
-  const currentUser = await getCurrentUser()
-
-  if (!currentUser || !currentUser.isAdmin) {
-    redirect('/sign-in')
-  }
+  // Admin access is already verified by the parent page
 
   const athleteIdNum = parseInt(athleteId)
 
@@ -53,7 +48,8 @@ export default async function AdminSupportersOverview({ athleteId }: AthleteIdPa
     .select({
       id: users.id,
       email: users.email,
-      displayName: profiles.displayName,
+      firstName: users.firstName,
+      lastName: users.lastName,
       sport: users.sport
     })
     .from(users)
@@ -97,11 +93,6 @@ export default async function AdminSupportersOverview({ athleteId }: AthleteIdPa
 
   const hasSupporters = metrics.totalUniqueSupporters > 0
 
-  // TODO: Implement export functionality
-  const handleExportData = () => {
-    console.log('Export data for athlete:', athleteIdNum)
-  }
-
   return (
     <div>
       {/* Breadcrumb Navigation */}
@@ -120,7 +111,9 @@ export default async function AdminSupportersOverview({ athleteId }: AthleteIdPa
           </BreadcrumbItem>
           <BreadcrumbSeparator />
           <BreadcrumbItem>
-            <BreadcrumbPage>Susținători - {athlete[0].displayName}</BreadcrumbPage>
+            <BreadcrumbPage>
+              Susținători - {athlete[0].firstName} {athlete[0].lastName}
+            </BreadcrumbPage>
           </BreadcrumbItem>
         </BreadcrumbList>
       </Breadcrumb>
@@ -128,7 +121,9 @@ export default async function AdminSupportersOverview({ athleteId }: AthleteIdPa
       {/* Page Header */}
       <div className="mb-8 flex justify-between items-start">
         <div>
-          <h1 className="mb-2">Susținători - {athlete[0].displayName}</h1>
+          <h1 className="mb-2">
+            Susținători - {athlete[0].firstName} {athlete[0].lastName}
+          </h1>
           <p className="text-muted-foreground">
             {athlete[0].sport} • {athlete[0].email}
           </p>

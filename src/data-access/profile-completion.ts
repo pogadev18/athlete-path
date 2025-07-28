@@ -1,5 +1,5 @@
 import { database } from '@/db'
-import { profiles, athleteAchievements, athleteMedia } from '@/db/schema'
+import { profiles, athleteAchievements, athleteMedia, users } from '@/db/schema'
 import { eq, and } from 'drizzle-orm'
 import { getStoryCompletionStats } from './story'
 
@@ -7,6 +7,11 @@ export async function getProfileCompletionData(userId: number) {
   // Get profile data
   const profile = await database.query.profiles.findFirst({
     where: eq(profiles.userId, userId)
+  })
+
+  // Get user data for personal info completion
+  const user = await database.query.users.findFirst({
+    where: eq(users.id, userId)
   })
 
   // Get achievements count
@@ -23,6 +28,7 @@ export async function getProfileCompletionData(userId: number) {
   const storyStats = await getStoryCompletionStats(userId)
 
   // Calculate completion for each section
+  const personalInfoCompleted = !!((user?.fullName || (user?.firstName && user?.lastName)) && user?.dateOfBirth && user?.phone && user?.sport && user?.city)
   const profilePhotoCompleted = !!profile?.imageId
   const achievementsCount = achievements.length
   const achievementsCompleted = achievementsCount >= 2
@@ -33,6 +39,7 @@ export async function getProfileCompletionData(userId: number) {
 
   // Calculate overall completion
   const sections = [
+    { name: 'personalInfo', completed: personalInfoCompleted, required: true },
     { name: 'profile', completed: profilePhotoCompleted, required: true },
     { name: 'media', completed: mediaCompleted, required: true },
     { name: 'story', completed: storyCompleted, required: true },
@@ -45,6 +52,9 @@ export async function getProfileCompletionData(userId: number) {
 
   return {
     overallPercentage,
+    personalInfo: {
+      completed: personalInfoCompleted
+    },
     profilePhoto: {
       completed: profilePhotoCompleted,
       hasPhoto: profilePhotoCompleted

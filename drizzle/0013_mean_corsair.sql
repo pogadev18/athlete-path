@@ -1,0 +1,1 @@
+ALTER TYPE "profile_status" ADD VALUE 'email_unverified';

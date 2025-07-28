@@ -1,13 +1,33 @@
 import { relations, sql } from 'drizzle-orm'
-import { boolean, index, integer, pgEnum, pgTable, serial, text, timestamp, uniqueIndex } from 'drizzle-orm/pg-core'
+import { boolean, index, integer, jsonb, pgEnum, pgTable, serial, text, timestamp, uniqueIndex } from 'drizzle-orm/pg-core'
 
 export const roleEnum = pgEnum('role', ['member', 'admin'])
 export const accountTypeEnum = pgEnum('type', ['email', 'google', 'github'])
 export const userRoleEnum = pgEnum('user_role', ['athlete', 'fan'])
-export const profileStatusEnum = pgEnum('profile_status', ['incomplete', 'pending_approval', 'approved', 'rejected'])
+export const profileStatusEnum = pgEnum('profile_status', ['email_unverified', 'incomplete', 'pending_approval', 'approved', 'rejected'])
 export const mediaTypeEnum = pgEnum('media_type', ['photo', 'video'])
 export const uploadStatusEnum = pgEnum('upload_status', ['uploading', 'processing', 'completed', 'failed'])
 export const campaignStatusEnum = pgEnum('campaign_status', ['draft', 'pending_approval', 'approved', 'rejected', 'active', 'completed', 'expired'])
+
+/**
+ * Table for storing sports categories
+ * Used for athlete registration and profile management
+ */
+export const sports = pgTable(
+  'ap_sports',
+  {
+    id: serial('id').primaryKey(),
+    name: text('name').notNull().unique(),
+    isActive: boolean('is_active').notNull().default(true),
+    createdAt: timestamp('created_at').notNull().defaultNow()
+  },
+  (table) => ({
+    // Unique constraint on name is already handled by .unique() on the column
+    // Performance indexes
+    nameIdx: uniqueIndex('sports_name_idx').on(table.name),
+    isActiveIdx: index('sports_is_active_idx').on(table.isActive)
+  })
+)
 
 /**
  * Table for storing VTS psychological assessment waiting list signups
@@ -144,25 +164,45 @@ export const campaignPayments = pgTable(
   }
 )
 
-export const users = pgTable('ap_user', {
-  id: serial('id').primaryKey(),
-  email: text('email').unique(),
-  emailVerified: timestamp('emailVerified', { mode: 'date' }),
+export const users = pgTable(
+  'ap_user',
+  {
+    id: serial('id').primaryKey(),
+    email: text('email').unique(),
+    emailVerified: timestamp('emailVerified', { mode: 'date' }),
 
-  // New fields for athlete registration
-  role: userRoleEnum('role').default('fan'),
-  dateOfBirth: timestamp('date_of_birth', { mode: 'date' }),
-  phone: text('phone'),
-  fullName: text('full_name'),
-  sport: text('sport'),
-  country: text('country').default('Romania'),
-  city: text('city'),
-  clubAffiliation: text('club_affiliation'),
-  parentEmail: text('parent_email'),
-  parentPhone: text('parent_phone'),
-  profileStatus: profileStatusEnum('profile_status').default('incomplete'),
-  isAdmin: boolean('is_admin').default(false)
-})
+    // New fields for athlete registration
+    role: userRoleEnum('role').default('fan'),
+    dateOfBirth: timestamp('date_of_birth', { mode: 'date' }),
+    phone: text('phone'),
+    fullName: text('full_name'),
+    firstName: text('first_name'),
+    lastName: text('last_name'),
+    sport: text('sport'),
+    country: text('country').default('Romania'),
+    city: text('city'),
+    clubAffiliation: text('club_affiliation'),
+    parentEmail: text('parent_email'),
+    parentPhone: text('parent_phone'),
+    profileStatus: profileStatusEnum('profile_status').default('incomplete'),
+    
+    // Terms acceptance fields
+    termsAccepted: boolean('terms_accepted').default(false),
+    termsAcceptedAt: timestamp('terms_accepted_at', { mode: 'date' }),
+    termsVersion: text('terms_version'),
+    
+    // Pending changes tracking fields
+    pendingChanges: jsonb('pending_changes').$type<Record<string, any>>(),
+    hasPendingChanges: boolean('has_pending_changes').default(false),
+    lastChangeDate: timestamp('last_change_date', { mode: 'date' })
+  },
+  (table) => ({
+    // Indexes for performance
+    hasPendingChangesIdx: index('idx_ap_user_has_pending_changes').on(table.hasPendingChanges),
+    profileStatusPendingIdx: index('idx_ap_user_profile_status_pending').on(table.profileStatus, table.hasPendingChanges),
+    termsAcceptedIdx: index('idx_ap_user_terms_accepted').on(table.termsAccepted)
+  })
+)
 
 /**
  * Table for storing athlete achievements from registration
@@ -232,6 +272,25 @@ export const accounts = pgTable(
   },
   (table) => ({
     userIdAccountTypeIdx: index('user_id_account_type_idx').on(table.userId, table.accountType)
+  })
+)
+
+export const candyRockets = pgTable(
+  'ap_candy_rockets',
+  {
+    id: serial('id').primaryKey(),
+    username: text('username').notNull().unique(),
+    passwordHash: text('password_hash').notNull(),
+    salt: text('salt').notNull(),
+    pinHash: text('pin_hash').notNull(),
+    pinSalt: text('pin_salt').notNull(),
+    createdAt: timestamp('created_at').notNull().defaultNow(),
+    lastLogin: timestamp('last_login'),
+    isActive: boolean('is_active').default(true).notNull()
+  },
+  (table) => ({
+    usernameIdx: index('candy_rockets_username_idx').on(table.username),
+    isActiveIdx: index('candy_rockets_is_active_idx').on(table.isActive)
   })
 )
 
@@ -449,7 +508,7 @@ export const profileReviewActions = pgTable(
     reason: text('reason'), // rejection reason, null for approvals
     reviewedBy: serial('reviewed_by')
       .notNull()
-      .references(() => users.id),
+      .references(() => candyRockets.id),
     createdAt: timestamp('created_at').notNull().defaultNow()
   },
   (table) => ({
@@ -460,3 +519,8 @@ export const profileReviewActions = pgTable(
 
 export type ProfileReviewAction = typeof profileReviewActions.$inferSelect
 export type NewProfileReviewAction = typeof profileReviewActions.$inferInsert
+export type CandyRocket = typeof candyRockets.$inferSelect
+export type NewCandyRocket = typeof candyRockets.$inferInsert
+
+export type Sport = typeof sports.$inferSelect
+export type NewSport = typeof sports.$inferInsert

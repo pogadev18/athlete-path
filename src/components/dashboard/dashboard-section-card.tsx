@@ -2,7 +2,7 @@ import Link from 'next/link'
 import { Card, CardContent } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
 import { cn } from '@/lib/utils'
-import { LucideIcon } from 'lucide-react'
+import { LucideIcon, AlertCircle } from 'lucide-react'
 
 interface DashboardSectionCardProps {
   title: string
@@ -15,6 +15,7 @@ interface DashboardSectionCardProps {
   }
   disabled?: boolean
   mandatory?: boolean
+  hasPendingChanges?: boolean | null
 }
 
 export function DashboardSectionCard({
@@ -24,7 +25,8 @@ export function DashboardSectionCard({
   icon: Icon,
   status,
   disabled = false,
-  mandatory = false
+  mandatory = false,
+  hasPendingChanges = false
 }: DashboardSectionCardProps) {
   const getStatusBadge = () => {
     switch (status.type) {
@@ -74,6 +76,12 @@ export function DashboardSectionCard({
               {mandatory && (
                 <Badge variant="outline" className="text-xs bg-orange-50  border-primaryOrange mb-2">
                   Obligatoriu
+                </Badge>
+              )}
+              {hasPendingChanges && (
+                <Badge variant="secondary" className="text-xs bg-yellow-50 text-yellow-800 border-yellow-300 mb-1">
+                  <AlertCircle className="h-3 w-3 mr-1" />
+                  Modificări în așteptare
                 </Badge>
               )}
               {getStatusBadge()}
