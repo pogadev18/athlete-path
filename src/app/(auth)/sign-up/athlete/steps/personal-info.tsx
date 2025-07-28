@@ -14,7 +14,6 @@ import { format, subYears, differenceInYears } from 'date-fns'
 import { ro } from 'date-fns/locale'
 import { cn } from '@/lib/utils'
 import { AthleteRegistrationData } from '../page'
-import { useEffect } from 'react'
 
 const SPORTS = [
   'Atletism',
