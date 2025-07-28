@@ -175,6 +175,7 @@ export interface PersonalInfoData {
   clubAffiliation?: string
   parentEmail?: string
   parentPhone?: string
+  termsAccepted?: boolean
 }
 
 // Helper function to compare current values with new values and return only changes
@@ -246,6 +247,12 @@ function getChangedFields(
     changes.parentPhone = newData.parentPhone
     hasChanges = true
   }
+  
+  // Handle termsAccepted if provided
+  if (newData.termsAccepted !== undefined && currentUser.termsAccepted !== newData.termsAccepted) {
+    changes.termsAccepted = newData.termsAccepted
+    hasChanges = true
+  }
 
   return hasChanges ? changes : null
 }
@@ -304,7 +311,12 @@ export async function updatePersonalInfoUseCase(
     country: data.country,
     clubAffiliation: data.clubAffiliation,
     parentEmail: data.parentEmail,
-    parentPhone: data.parentPhone
+    parentPhone: data.parentPhone,
+    ...(data.termsAccepted !== undefined && {
+      termsAccepted: data.termsAccepted,
+      termsAcceptedAt: data.termsAccepted ? new Date() : undefined,
+      termsVersion: data.termsAccepted ? 'v1.0' : undefined
+    })
   })
 
   // Email sending functionality removed - athletes can now download consent documents directly from the form

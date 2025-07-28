@@ -15,6 +15,7 @@ export interface PendingChanges {
   clubAffiliation?: string
   parentEmail?: string
   parentPhone?: string
+  termsAccepted?: boolean
 }
 
 /**
@@ -94,6 +95,11 @@ export async function approvePendingChanges(userId: UserId) {
   if (changes.clubAffiliation !== undefined) updateData.clubAffiliation = changes.clubAffiliation
   if (changes.parentEmail !== undefined) updateData.parentEmail = changes.parentEmail
   if (changes.parentPhone !== undefined) updateData.parentPhone = changes.parentPhone
+  if (changes.termsAccepted !== undefined) {
+    updateData.termsAccepted = changes.termsAccepted
+    updateData.termsAcceptedAt = changes.termsAccepted ? new Date() : null
+    updateData.termsVersion = changes.termsAccepted ? 'v1.0' : null
+  }
 
   // Merge pending changes with the main profile
   await database

@@ -190,7 +190,7 @@ export default async function AthleteDashboardPage() {
       {!isEmailUnverified && (
         <div className="grid m:grid-cols-2 l:grid-cols-3 gap-6">
           <DashboardSectionCard
-            title="Informații Personale"
+            title="Informații personale"
             description="Completează informațiile personale, sportive și de contact"
             href="/dashboard/athlete/personal-info"
             icon={UserCheck}
@@ -201,7 +201,7 @@ export default async function AthleteDashboardPage() {
 
           <DashboardSectionCard
             title="Profilul meu"
-            description="Administrează informațiile personale și fotografia de profil"
+            description="Administrează fotografia de profil și setări de securitate"
             href="/dashboard/athlete/profile"
             icon={User}
             status={getProfileStatus()}

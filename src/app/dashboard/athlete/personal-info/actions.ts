@@ -16,7 +16,8 @@ const updatePersonalInfoSchema = z.object({
   country: z.string().default('Romania'),
   clubAffiliation: z.string().optional(),
   parentEmail: z.string().email().optional(),
-  parentPhone: z.string().optional()
+  parentPhone: z.string().optional(),
+  termsAccepted: z.boolean().optional()
 })
 
 export const updatePersonalInfoAction = authenticatedAction
@@ -33,7 +34,8 @@ export const updatePersonalInfoAction = authenticatedAction
       country: input.country,
       clubAffiliation: input.clubAffiliation,
       parentEmail: input.parentEmail,
-      parentPhone: input.parentPhone
+      parentPhone: input.parentPhone,
+      termsAccepted: input.termsAccepted
     })
 
     revalidatePath('/dashboard/athlete')

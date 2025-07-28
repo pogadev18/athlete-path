@@ -21,11 +21,9 @@ export default async function ProfileReview({ userId }: ProfileReviewProps) {
   }
 
   const { user, achievements, media, storyAnswers } = profileData
-  
+
   // Get pending changes if any
   const pendingChanges = await getPendingChanges(userId)
-
-  console.log('story answers', storyAnswers)
 
   const getStatusBadge = (profileStatus: string | null) => {
     switch (profileStatus) {
@@ -119,7 +117,11 @@ export default async function ProfileReview({ userId }: ProfileReviewProps) {
       <div className="mt-8 bg-white rounded-lg shadow-sm border border-gray-200">
         <div className="p-6">
           <h3 className="text-lg font-medium text-gray-900 mb-4">Acțiuni</h3>
-          <ProfileApprovalActions userId={user.id} currentStatus={user.profileStatus} hasPendingChanges={user.hasPendingChanges} />
+          <ProfileApprovalActions
+            userId={user.id}
+            currentStatus={user.profileStatus}
+            hasPendingChanges={user.hasPendingChanges}
+          />
         </div>
       </div>
 
@@ -129,7 +131,12 @@ export default async function ProfileReview({ userId }: ProfileReviewProps) {
           <div className="p-6">
             <h3 className="text-lg font-medium text-gray-900 mb-4 flex items-center gap-2">
               <svg className="h-5 w-5 text-yellow-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"
+                />
               </svg>
               Modificări în așteptare
             </h3>
@@ -145,28 +152,42 @@ export default async function ProfileReview({ userId }: ProfileReviewProps) {
                   <div className="border border-gray-200 rounded-lg p-4 bg-yellow-50">
                     <h4 className="font-medium text-gray-900 mb-3 flex items-center gap-2">
                       <svg className="h-4 w-4 text-yellow-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        <path
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          strokeWidth={2}
+                          d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+                        />
                       </svg>
                       Nume
                     </h4>
                     <div className="space-y-3">
                       <div className="bg-white rounded p-2 border border-gray-200">
                         <p className="text-xs text-gray-500 mb-1">Valoare curentă:</p>
-                        <p className="text-sm text-gray-900">{user.firstName} {user.lastName}</p>
+                        <p className="text-sm text-gray-900">
+                          {user.firstName} {user.lastName}
+                        </p>
                       </div>
                       <div className="bg-green-50 rounded p-2 border border-green-200">
                         <p className="text-xs text-gray-500 mb-1">Valoare nouă:</p>
-                        <p className="text-sm text-green-700 font-medium">{pendingChanges.firstName} {pendingChanges.lastName}</p>
+                        <p className="text-sm text-green-700 font-medium">
+                          {pendingChanges.firstName} {pendingChanges.lastName}
+                        </p>
                       </div>
                     </div>
                   </div>
                 )}
-                
+
                 {pendingChanges.phone !== user.phone && (
                   <div className="border border-gray-200 rounded-lg p-4 bg-yellow-50">
                     <h4 className="font-medium text-gray-900 mb-3 flex items-center gap-2">
                       <svg className="h-4 w-4 text-yellow-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        <path
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          strokeWidth={2}
+                          d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+                        />
                       </svg>
                       Telefon
                     </h4>
@@ -182,12 +203,17 @@ export default async function ProfileReview({ userId }: ProfileReviewProps) {
                     </div>
                   </div>
                 )}
-                
+
                 {pendingChanges.sport !== user.sport && (
                   <div className="border border-gray-200 rounded-lg p-4 bg-yellow-50">
                     <h4 className="font-medium text-gray-900 mb-3 flex items-center gap-2">
                       <svg className="h-4 w-4 text-yellow-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        <path
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          strokeWidth={2}
+                          d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+                        />
                       </svg>
                       Sport
                     </h4>
@@ -203,12 +229,17 @@ export default async function ProfileReview({ userId }: ProfileReviewProps) {
                     </div>
                   </div>
                 )}
-                
+
                 {pendingChanges.city !== user.city && (
                   <div className="border border-gray-200 rounded-lg p-4 bg-yellow-50">
                     <h4 className="font-medium text-gray-900 mb-3 flex items-center gap-2">
                       <svg className="h-4 w-4 text-yellow-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        <path
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          strokeWidth={2}
+                          d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+                        />
                       </svg>
                       Oraș
                     </h4>
@@ -224,12 +255,17 @@ export default async function ProfileReview({ userId }: ProfileReviewProps) {
                     </div>
                   </div>
                 )}
-                
+
                 {pendingChanges.clubAffiliation !== user.clubAffiliation && (
                   <div className="border border-gray-200 rounded-lg p-4 bg-yellow-50">
                     <h4 className="font-medium text-gray-900 mb-3 flex items-center gap-2">
                       <svg className="h-4 w-4 text-yellow-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        <path
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          strokeWidth={2}
+                          d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+                        />
                       </svg>
                       Club
                     </h4>
@@ -240,17 +276,24 @@ export default async function ProfileReview({ userId }: ProfileReviewProps) {
                       </div>
                       <div className="bg-green-50 rounded p-2 border border-green-200">
                         <p className="text-xs text-gray-500 mb-1">Valoare nouă:</p>
-                        <p className="text-sm text-green-700 font-medium">{pendingChanges.clubAffiliation || 'Nespecificat'}</p>
+                        <p className="text-sm text-green-700 font-medium">
+                          {pendingChanges.clubAffiliation || 'Nespecificat'}
+                        </p>
                       </div>
                     </div>
                   </div>
                 )}
-                
+
                 {pendingChanges.dateOfBirth && pendingChanges.dateOfBirth !== user.dateOfBirth && (
                   <div className="border border-gray-200 rounded-lg p-4 bg-yellow-50">
                     <h4 className="font-medium text-gray-900 mb-3 flex items-center gap-2">
                       <svg className="h-4 w-4 text-yellow-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        <path
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          strokeWidth={2}
+                          d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+                        />
                       </svg>
                       Data nașterii
                     </h4>
@@ -274,12 +317,17 @@ export default async function ProfileReview({ userId }: ProfileReviewProps) {
                     </div>
                   </div>
                 )}
-                
+
                 {pendingChanges.parentEmail !== user.parentEmail && (
                   <div className="border border-gray-200 rounded-lg p-4 bg-yellow-50">
                     <h4 className="font-medium text-gray-900 mb-3 flex items-center gap-2">
                       <svg className="h-4 w-4 text-yellow-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        <path
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          strokeWidth={2}
+                          d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+                        />
                       </svg>
                       Email părinte
                     </h4>
@@ -290,17 +338,24 @@ export default async function ProfileReview({ userId }: ProfileReviewProps) {
                       </div>
                       <div className="bg-green-50 rounded p-2 border border-green-200">
                         <p className="text-xs text-gray-500 mb-1">Valoare nouă:</p>
-                        <p className="text-sm text-green-700 font-medium">{pendingChanges.parentEmail || 'Nespecificat'}</p>
+                        <p className="text-sm text-green-700 font-medium">
+                          {pendingChanges.parentEmail || 'Nespecificat'}
+                        </p>
                       </div>
                     </div>
                   </div>
                 )}
-                
+
                 {pendingChanges.parentPhone !== user.parentPhone && (
                   <div className="border border-gray-200 rounded-lg p-4 bg-yellow-50">
                     <h4 className="font-medium text-gray-900 mb-3 flex items-center gap-2">
                       <svg className="h-4 w-4 text-yellow-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        <path
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          strokeWidth={2}
+                          d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+                        />
                       </svg>
                       Telefon părinte
                     </h4>
@@ -311,7 +366,9 @@ export default async function ProfileReview({ userId }: ProfileReviewProps) {
                       </div>
                       <div className="bg-green-50 rounded p-2 border border-green-200">
                         <p className="text-xs text-gray-500 mb-1">Valoare nouă:</p>
-                        <p className="text-sm text-green-700 font-medium">{pendingChanges.parentPhone || 'Nespecificat'}</p>
+                        <p className="text-sm text-green-700 font-medium">
+                          {pendingChanges.parentPhone || 'Nespecificat'}
+                        </p>
                       </div>
                     </div>
                   </div>
@@ -361,6 +418,13 @@ export default async function ProfileReview({ userId }: ProfileReviewProps) {
                 <span className=" font-medium text-gray-500">Club</span>
                 <span className=" text-gray-900 2s:text-right">{user.clubAffiliation || 'Nespecificat'}</span>
               </div>
+              <div className="flex flex-col 2s:flex-row 2s:justify-between">
+                <span className=" font-medium text-gray-500">Termeni și Condtiții acceptate</span>
+              <span className=" text-gray-900 2s:text-right">{user.termsAccepted ? 'Da' : 'Nu'}</span>
+              </div>
+              {user.termsAcceptedAt && (
+                <p>Acceptat pe: {format(new Date(user.termsAcceptedAt), 'd MMMM yyyy, HH:mm', { locale: ro })}</p>
+              )}
             </div>
           </div>
         </div>

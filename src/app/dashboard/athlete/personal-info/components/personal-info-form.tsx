@@ -23,8 +23,6 @@ import { useToast } from '@/components/ui/use-toast'
 import { useState } from 'react'
 import { PendingChanges } from '@/data-access/pending-changes'
 
-// Sports will be passed as prop from parent component
-
 const ROMANIAN_CITIES = [
   'București',
   'Cluj-Napoca',
@@ -311,7 +309,8 @@ export function PersonalInfoForm({ user, sports, pendingChanges }: PersonalInfoF
       country: values.country,
       clubAffiliation: values.clubAffiliation || undefined,
       parentEmail: values.parentEmail || undefined,
-      parentPhone: values.parentPhone || undefined
+      parentPhone: values.parentPhone || undefined,
+      termsAccepted: values.termsAccepted
     })
   }
 
@@ -389,32 +388,6 @@ export function PersonalInfoForm({ user, sports, pendingChanges }: PersonalInfoF
             </div>
           </CardContent>
         </Card>
-
-        {/* Terms Acceptance Status - Only show if already accepted */}
-        {user.termsAccepted && (
-          <Card>
-            <CardHeader>
-              <CardTitle className="flex items-center gap-2">
-                Status Termeni și Condiții
-                <CheckCircle className="h-5 w-5 text-green-600" />
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
-              <div className="space-y-2">
-                <p className="flex items-center gap-2 text-green-600">
-                  <CheckCircle className="h-4 w-4" />
-                  Termenii și Condițiile au fost acceptate
-                </p>
-                {user.termsAcceptedAt && (
-                  <p className="text-sm text-gray-600">
-                    Acceptat pe: {format(new Date(user.termsAcceptedAt), 'd MMMM yyyy, HH:mm', { locale: ro })}
-                  </p>
-                )}
-                {user.termsVersion && <p className="text-sm text-gray-600">Versiune: {user.termsVersion}</p>}
-              </div>
-            </CardContent>
-          </Card>
-        )}
 
         <Card>
           <CardHeader>
@@ -817,6 +790,69 @@ export function PersonalInfoForm({ user, sports, pendingChanges }: PersonalInfoF
                   </FormItem>
                 )}
               />
+            </CardContent>
+          </Card>
+        )}
+
+        {/* Terms Acceptance Status - Only show if already accepted */}
+        {user.termsAccepted ? (
+          <Card>
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                Status Termeni și Condiții
+                <CheckCircle className="h-5 w-5 text-green-600" />
+              </CardTitle>
+            </CardHeader>
+            <CardContent>
+              <div className="space-y-2">
+                <p className="flex items-center gap-2 text-green-600">
+                  <CheckCircle className="h-4 w-4" />
+                  Termenii și Condițiile au fost acceptate
+                </p>
+                {user.termsAcceptedAt && (
+                  <p>Acceptat pe: {format(new Date(user.termsAcceptedAt), 'd MMMM yyyy, HH:mm', { locale: ro })}</p>
+                )}
+                {/* {user.termsVersion && <p className="text-sm text-gray-600">Versiune: {user.termsVersion}</p>} */}
+              </div>
+            </CardContent>
+          </Card>
+        ) : (
+          <Card>
+            <CardHeader>
+              <CardTitle>Termeni și Condiții</CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              {!user.termsAccepted && (
+                <FormField
+                  control={form.control}
+                  name="termsAccepted"
+                  render={({ field }) => (
+                    <FormItem className="flex flex-row items-start space-x-3 space-y-0">
+                      <FormControl>
+                        <Checkbox checked={field.value} onCheckedChange={field.onChange} />
+                      </FormControl>
+                      <div className="space-y-1 leading-none">
+                        <FormLabel>
+                          Bifând această căsuță, confirm că am citit, înțeles și accept&nbsp;
+                          <Link
+                            href="/terms-of-service"
+                            className="underline text-primaryOrange font-bold"
+                            target="_blank"
+                          >
+                            Termenii și Condițiile
+                          </Link>{' '}
+                          și{' '}
+                          <Link href="/privacy" className="underline text-primaryOrange font-bold" target="_blank">
+                            Politica de Confidențialitate
+                          </Link>{' '}
+                          .
+                        </FormLabel>
+                        <FormMessage />
+                      </div>
+                    </FormItem>
+                  )}
+                />
+              )}
             </CardContent>
           </Card>
         )}
