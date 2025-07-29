@@ -382,19 +382,17 @@ export async function updateCampaignUseCase(
   // Extract needs from updates if present
   const { needs, ...campaignUpdates } = validatedUpdates
 
+  // Update campaign basic info
+  const updatedCampaign = await updateCampaign(campaignId, campaignUpdates)
+
   // If editing an approved campaign that hasn't started, revert to pending approval
-  let finalCampaignUpdates = campaignUpdates
   if (campaign.status === 'approved' && !campaign.isRunning) {
-    finalCampaignUpdates = {
-      ...campaignUpdates,
+    await updateCampaign(campaignId, {
       status: 'pending_approval',
       approvedBy: null,
       approvedAt: null
-    }
+    })
   }
-
-  // Update campaign basic info
-  const updatedCampaign = await updateCampaign(campaignId, finalCampaignUpdates)
 
   // Update needs if provided
   if (needs && needs.length > 0) {
@@ -402,12 +400,7 @@ export async function updateCampaignUseCase(
     const targetAmountCents = needs.reduce((sum, need) => sum + need.amountCents, 0)
 
     // Update campaign with new target amount
-    const needsUpdate =
-      campaign.status === 'approved' && !campaign.isRunning
-        ? { targetAmountCents, status: 'pending_approval', approvedBy: null, approvedAt: null }
-        : { targetAmountCents }
-
-    await updateCampaign(campaignId, needsUpdate)
+    await updateCampaign(campaignId, { targetAmountCents })
 
     // Update the needs
     await updateCampaignNeeds(campaign.id, needs)
