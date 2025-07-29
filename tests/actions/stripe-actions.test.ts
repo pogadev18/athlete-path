@@ -110,7 +110,7 @@ describe('generateStripeActionForCampaign', () => {
     expect(Array.isArray(result)).toBe(true)
     expect(result[0]).toBeNull()
     expect(result[1]).toHaveProperty('code', 'ERROR')
-    expect(result[1]?.message).toContain('Something went wrong')
+    expect(result[1]?.message).toContain('You need to provide either priceId or customAmount')
   })
 
   it('handles different custom amount scenarios', async () => {
