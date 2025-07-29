@@ -629,8 +629,8 @@ export async function saveCampaignDraftUseCase(draftData: z.infer<typeof saveDra
       throw new AuthenticationError()
     }
 
-    if (existingCampaign.status !== 'draft' && existingCampaign.status !== 'rejected') {
-      throw new PublicError('Only draft campaigns can be auto-saved')
+    if (existingCampaign.status !== 'draft' && existingCampaign.status !== 'rejected' && !(existingCampaign.status === 'approved' && !existingCampaign.isRunning)) {
+      throw new PublicError('Only draft, rejected, or approved campaigns that have not started can be auto-saved')
     }
 
     // Extract needs from updates if present

@@ -28,6 +28,7 @@ interface CampaignEditFormProps {
     startDate: Date | string
     endDate: Date | string
     status?: string | null
+    isRunning?: boolean
     needs: Array<{
       id: number
       title: string
@@ -83,7 +84,7 @@ export function CampaignEditForm({ campaign }: CampaignEditFormProps) {
   useEffect(() => {
     const saveTimer = setTimeout(() => {
       // Only auto-save if we have meaningful data changes
-      if (campaign.status === 'draft' || campaign.status === 'rejected') {
+      if (campaign.status === 'draft' || campaign.status === 'rejected' || (campaign.status === 'approved' && !campaign.isRunning)) {
         saveDraft({
           campaignId: campaign.campaignId,
           title,
@@ -135,8 +136,8 @@ export function CampaignEditForm({ campaign }: CampaignEditFormProps) {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()
 
-    // For draft campaigns, allow saving with minimal data
-    if (campaign.status === 'draft' || campaign.status === 'rejected') {
+    // For draft campaigns and approved campaigns that haven't started, allow saving with minimal data
+    if (campaign.status === 'draft' || campaign.status === 'rejected' || (campaign.status === 'approved' && !campaign.isRunning)) {
       // Only validate that we have at least a title
       if (!title || title.trim().length === 0) {
         toast.error('Te rugăm să adaugi cel puțin un titlu')
