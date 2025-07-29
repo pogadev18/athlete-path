@@ -16,6 +16,7 @@ import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover
 import { Calendar } from '@/components/ui/calendar'
 import { cn } from '@/lib/utils'
 import { ro } from 'date-fns/locale'
+import Link from 'next/link'
 
 interface CampaignEditFormProps {
   campaign: {
@@ -449,16 +450,8 @@ export function CampaignEditForm({ campaign }: CampaignEditFormProps) {
 
       {/* Actions */}
       <div className="flex gap-4">
-        <Button
-          type="button"
-          variant="outline"
-          onClick={() => router.push('/dashboard/athlete/campaigns')}
-          disabled={isPending}
-        >
-          Anulează
-        </Button>
-        <Button type="submit" disabled={isPending}>
-          {isPending ? 'Se salvează...' : 'Salvează modificările'}
+        <Button type="submit">
+          <Link href="/dashboard/athlete/campaigns">Salvează modificările</Link>
         </Button>
       </div>
     </form>
