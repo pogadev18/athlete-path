@@ -28,9 +28,11 @@ import { SupporterMetricsOverview } from './components/supporter-metrics-overvie
 // import { CampaignSupportersList } from './components/campaign-supporters-list'
 import { RecentDonations } from './components/recent-donations'
 import { TopSupporters } from './components/top-supporters'
+import { CampaignInfoComponent } from './components/campaign-info'
 // import { SupporterGrowthChart } from './components/supporter-growth-chart'
+import { getCampaignWithDetails } from '@/data-access/campaigns'
 
-export default async function SupportersPage() {
+export default async function SupportersPage({ searchParams }: { searchParams: { campaignId?: string } }) {
   const user = await getCurrentUser()
 
   if (!user) {
@@ -39,6 +41,14 @@ export default async function SupportersPage() {
 
   if (user.role !== 'athlete') {
     redirect('/dashboard')
+  }
+
+  // Fetch campaign details if campaignId is provided
+  const campaignDetails = searchParams.campaignId ? await getCampaignWithDetails(searchParams.campaignId) : null
+
+  // Check if the campaign belongs to the current user
+  if (campaignDetails && campaignDetails.userId !== user.id) {
+    redirect('/dashboard/athlete/supporters')
   }
 
   // Fetch all supporter data
@@ -50,13 +60,11 @@ export default async function SupportersPage() {
     // getSupporterNewsletterStats(user.id)
   ])
 
-  console.log('topSupporters', topSupporters)
-
   // Get growth data for last 30 days
-  const endDate = new Date()
+  // const endDate = new Date()
   const startDate = new Date()
   startDate.setDate(startDate.getDate() - 30)
-  const growthData = await getSupporterGrowthData(user.id, { startDate, endDate })
+  // const growthData = await getSupporterGrowthData(user.id, { startDate, endDate })
 
   // Get comparison data for trends
   const currentPeriodEnd = new Date()
@@ -114,10 +122,10 @@ export default async function SupportersPage() {
       )} */}
 
       {/* Main Content Tabs */}
-      <Tabs defaultValue="overview" className="mt-8">
-        <TabsList className="grid w-full grid-cols-2">
+      <Tabs defaultValue={campaignDetails ? 'campaign-info' : 'overview'} className="mt-8">
+        <TabsList className={`grid w-full ${campaignDetails ? 'grid-cols-3' : 'grid-cols-2'}`}>
           <TabsTrigger value="overview">Informații generale</TabsTrigger>
-          {/* <TabsTrigger value="campaigns">Campanii</TabsTrigger> */}
+          {campaignDetails && <TabsTrigger value="campaign-info">Informații campanii</TabsTrigger>}
           <TabsTrigger value="supporters">Top susținători</TabsTrigger>
         </TabsList>
 
@@ -127,6 +135,12 @@ export default async function SupportersPage() {
             <RecentDonations donations={recentDonations} />
           </div>
         </TabsContent>
+
+        {campaignDetails && (
+          <TabsContent value="campaign-info" className="space-y-6">
+            <CampaignInfoComponent campaign={campaignDetails} />
+          </TabsContent>
+        )}
 
         {/* <TabsContent value="campaigns" className="space-y-6">
           <CampaignSupportersList campaigns={campaigns} />
