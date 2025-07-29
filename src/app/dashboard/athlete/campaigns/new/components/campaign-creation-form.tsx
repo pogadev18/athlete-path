@@ -26,7 +26,7 @@ export interface CampaignFormData {
 
 const STEPS = [
   { id: 1, title: 'Obiectiv', description: 'Definește obiectivul campaniei' },
-  { id: 2, title: 'Buget', description: 'Adaugă elementele de buget' },  
+  { id: 2, title: 'Buget', description: 'Adaugă elementele de buget' },
   { id: 3, title: 'Revizuire', description: 'Verifică și trimite campania' }
 ]
 
@@ -61,7 +61,7 @@ export function CampaignCreationForm({ initialDraft }: CampaignCreationFormProps
         needs: initialDraft.needs || []
       }
     }
-    
+
     return {
       title: '',
       objective: '',
@@ -76,9 +76,9 @@ export function CampaignCreationForm({ initialDraft }: CampaignCreationFormProps
     onSuccess: ({ data }) => {
       // Update campaignId if this is a new draft
       if (data.isNew && data.campaignId && !formData.campaignId) {
-        setFormData(prev => ({ ...prev, campaignId: data.campaignId }))
+        setFormData((prev) => ({ ...prev, campaignId: data.campaignId }))
       }
-      
+
       // Show auto-save notice briefly
       setShowAutoSaveNotice(true)
       const hideTimer = setTimeout(() => setShowAutoSaveNotice(false), 2000)
@@ -148,38 +148,6 @@ export function CampaignCreationForm({ initialDraft }: CampaignCreationFormProps
           </div>
         </div>
       )}
-
-      {/* Info message about auto-save */}
-      <div className="bg-blue-50 p-4 rounded-lg">
-        <div className="flex items-start justify-between">
-          <p className="text-sm  flex-1">
-            <strong>💡 Notă:</strong> Informațiile tale sunt salvate automat. Poți închide această pagină și reveni mai
-            târziu pentru a continua de unde ai rămas.
-          </p>
-          {(formData.title || formData.objective || formData.needs.length > 0) && (
-            <button
-              onClick={() => {
-                if (
-                  window.confirm('Ești sigur că vrei să ștergi toate informațiile salvate și să începi de la zero?')
-                ) {
-                  setFormData({
-                    title: '',
-                    objective: '',
-                    startDate: new Date(),
-                    endDate: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000),
-                    needs: []
-                  })
-                  setCurrentStep(1)
-                  toast.info('Formular resetat')
-                }
-              }}
-              className="ml-4 text-xs text-primaryOrange underline whitespace-nowrap"
-            >
-              Șterge datele salvate
-            </button>
-          )}
-        </div>
-      </div>
 
       {/* Progress Bar */}
       <Card>

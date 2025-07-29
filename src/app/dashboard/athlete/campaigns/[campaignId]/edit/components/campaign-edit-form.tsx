@@ -11,7 +11,7 @@ import { updateCampaignAction } from '../../../actions'
 import { useServerAction } from 'zsa-react'
 import { toast } from 'sonner'
 import { format } from 'date-fns'
-import { CalendarIcon, Plus, Trash2 } from 'lucide-react'
+import { CalendarIcon, Plus, Trash2, ChevronDownIcon, ChevronUpIcon } from 'lucide-react'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
 import { Calendar } from '@/components/ui/calendar'
 import { cn } from '@/lib/utils'
@@ -46,6 +46,7 @@ export function CampaignEditForm({ campaign }: CampaignEditFormProps) {
   const [objectiveError, setObjectiveError] = useState('')
   const [startDate, setStartDate] = useState<Date>(new Date(campaign.startDate))
   const [endDate, setEndDate] = useState<Date>(new Date(campaign.endDate))
+  const [showExample, setShowExample] = useState(false)
   const [needs, setNeeds] = useState(
     campaign.needs.map((need) => ({
       title: need.title,
@@ -85,8 +86,8 @@ export function CampaignEditForm({ campaign }: CampaignEditFormProps) {
       setObjectiveError('Descrierea este obligatorie')
       return false
     }
-    if (value.length < 150) {
-      setObjectiveError('Descrierea trebuie să aibă cel puțin 150 de caractere')
+    if (value.length < 50) {
+      setObjectiveError('Descrierea trebuie să aibă cel puțin 50 de caractere')
       return false
     }
     if (value.length > 650) {
@@ -156,6 +157,9 @@ export function CampaignEditForm({ campaign }: CampaignEditFormProps) {
   }
 
   const totalAmount = needs.reduce((sum, need) => sum + need.amountCents, 0)
+  const totalAmountEUR = totalAmount / 100
+  const platformFeeEUR = totalAmountEUR * 0.2
+  const totalForSupportersEUR = totalAmountEUR + platformFeeEUR
 
   return (
     <form onSubmit={handleSubmit} className="space-y-6">
@@ -182,7 +186,9 @@ export function CampaignEditForm({ campaign }: CampaignEditFormProps) {
             </div>
           </div>
           <div>
-            <Label htmlFor="objective">Obiectiv</Label>
+            <Label htmlFor="objective">
+              Descriere detaliată <span className="text-red-500">*</span>
+            </Label>
             <Textarea
               id="objective"
               value={objective}
@@ -200,6 +206,41 @@ export function CampaignEditForm({ campaign }: CampaignEditFormProps) {
               <span>{objectiveError ? <span className="text-red-500">{objectiveError}</span> : ''}</span>
               <span>{objective.length}/650</span>
             </div>
+            <p className="text-sm text-muted-foreground">
+              <strong>Notă:</strong> Descrie cine ești, ce sport practici sau ce obiective ai. O descriere detaliată
+              crește șansele de a primi susținere.
+            </p>
+
+            {/* Toggle example */}
+            <button
+              type="button"
+              onClick={() => setShowExample((prev) => !prev)}
+              className="text-primaryOrange hover:underline flex items-center text-sm mt-2"
+            >
+              {showExample ? (
+                <>
+                  Ascunde exemplul <ChevronUpIcon className="ml-1 h-4 w-4" />
+                </>
+              ) : (
+                <>
+                  Vezi exemplu <ChevronDownIcon className="ml-1 h-4 w-4" />
+                </>
+              )}
+            </button>
+
+            {showExample && (
+              <div className="mt-2 p-3 border rounded-md text-sm bg-gray-50">
+                <p>
+                  <strong>Exemplu:</strong> Sunt Andrei Ionescu, înotător de 14 ani din Cluj-Napoca și practic acest sport
+                  de la vârsta de 6 ani. Mă antrenez zilnic cu pasiune și am obținut deja mai multe medalii la nivel
+                  național. În această vară, am fost selecționat să reprezint România la Cupa Balcanică din Turcia, o
+                  competiție extrem de importantă pentru parcursul meu sportiv. Pentru a putea participa, am nevoie de
+                  sprijin financiar pentru acoperirea cheltuielilor de transport, cazare și taxă de înscriere. Cu ajutorul
+                  tău, pot transforma acest vis în realitate și pot face un pas important spre performanță internațională.
+                  Îți mulțumesc pentru susținere!
+                </p>
+              </div>
+            )}
           </div>
 
           <div className="grid grid-cols-2 gap-4">
@@ -304,16 +345,33 @@ export function CampaignEditForm({ campaign }: CampaignEditFormProps) {
             Adaugă costuri
           </Button>
 
-          {/* Total */}
-          <div className="border-t pt-4">
-            <div className="flex justify-between items-center text-lg font-semibold">
-              <span>Total:</span>
-              <span>{(totalAmount / 100).toFixed(2)} EUR</span>
-            </div>
-            {(totalAmount < 30000 || totalAmount > 1000000) && (
-              <p className="text-sm text-red-600 mt-2">Suma totală trebuie să fie între 300 și 10.000 EUR</p>
-            )}
-          </div>
+          {/* Platform Fee Calculator */}
+          {needs.length > 0 && (
+            <Card className="bg-gray-50">
+              <CardHeader>
+                <CardTitle className="text-lg">Calculator de taxe</CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-2">
+                <div className="flex justify-between">
+                  <span>Obiectivul tău:</span>
+                  <span className="font-medium">{totalAmountEUR.toFixed(2)} EUR</span>
+                </div>
+                <div className="flex justify-between">
+                  <span>Taxa platformei (20%):</span>
+                  <span className="font-medium">{platformFeeEUR.toFixed(2)} EUR</span>
+                </div>
+                <div className="border-t pt-2">
+                  <div className="flex justify-between font-bold">
+                    <span>Total pentru susținători:</span>
+                    <span>{totalForSupportersEUR.toFixed(2)} EUR</span>
+                  </div>
+                </div>
+                {(totalAmount < 30000 || totalAmount > 1000000) && (
+                  <p className="text-sm text-red-600 mt-2">Suma totală trebuie să fie între 300 și 10.000 EUR</p>
+                )}
+              </CardContent>
+            </Card>
+          )}
         </CardContent>
       </Card>
 

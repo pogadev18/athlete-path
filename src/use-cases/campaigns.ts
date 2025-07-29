@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { AuthenticationError } from '@/use-cases/errors'
+import { AuthenticationError, PublicError } from '@/use-cases/errors'
 import {
   createCampaign,
   createCampaignNeeds,
@@ -130,7 +130,7 @@ export async function createCampaignUseCase(campaignData: z.infer<typeof createC
   }
 
   if (user.profileStatus !== 'approved') {
-    throw new Error('Your profile must be approved before creating campaigns')
+    throw new PublicError('Your profile must be approved before creating campaigns')
   }
 
   const validatedData = createCampaignSchema.parse(campaignData)
@@ -139,7 +139,7 @@ export async function createCampaignUseCase(campaignData: z.infer<typeof createC
   const hasActive = await hasActiveCampaign(user.id)
 
   if (hasActive) {
-    throw new Error('You already have an active or pending campaign')
+    throw new PublicError('You already have an active or pending campaign')
   }
 
   // Generate unique campaign ID with normalized slug (no diacritics)
@@ -181,9 +181,9 @@ export async function submitCampaignForApprovalUseCase(campaignId: string) {
     throw new AuthenticationError()
   }
 
-  const campaign = await getCampaignByCampaignId(campaignId)
+  const campaign = await getCampaignWithDetails(campaignId)
   if (!campaign) {
-    throw new Error('Campaign not found')
+    throw new PublicError('Campaign not found')
   }
 
   if (campaign.userId !== user.id) {
@@ -191,7 +191,52 @@ export async function submitCampaignForApprovalUseCase(campaignId: string) {
   }
 
   if (campaign.status !== 'draft' && campaign.status !== 'rejected') {
-    throw new Error('Only draft campaigns can be submitted for approval')
+    throw new PublicError('Only draft campaigns can be submitted for approval')
+  }
+
+  // Validate that the campaign is complete before submission
+  const validationErrors = []
+
+  if (!campaign.title || campaign.title.trim().length < 5) {
+    validationErrors.push('Titlul campaniei trebuie să aibă cel puțin 5 caractere')
+  }
+
+  if (!campaign.objective || campaign.objective.trim().length < 50) {
+    validationErrors.push('Descrierea trebuie să aibă cel puțin 50 de caractere')
+  }
+
+  if (!campaign.needs || campaign.needs.length === 0) {
+    validationErrors.push('Campania trebuie să aibă cel puțin un element de buget')
+  } else {
+    // Check if all needs have valid data
+    const invalidNeeds = campaign.needs.filter(need => !need.title || !need.amountCents || need.amountCents <= 0)
+    if (invalidNeeds.length > 0) {
+      validationErrors.push('Toate elementele de buget trebuie să aibă un titlu și o sumă validă')
+    }
+
+    // Check total amount is within limits
+    const totalAmountCents = campaign.needs.reduce((sum, need) => sum + (need.amountCents || 0), 0)
+    if (totalAmountCents < 30000) {
+      validationErrors.push('Suma totală trebuie să fie cel puțin 300 EUR')
+    }
+    if (totalAmountCents > 1000000) {
+      validationErrors.push('Suma totală nu poate depăși 10,000 EUR')
+    }
+  }
+
+  // Check campaign duration
+  if (campaign.startDate && campaign.endDate) {
+    const diffDays = Math.ceil((campaign.endDate.getTime() - campaign.startDate.getTime()) / (1000 * 60 * 60 * 24))
+    if (diffDays < 21) {
+      validationErrors.push('Campania trebuie să dureze cel puțin 21 de zile')
+    }
+    if (diffDays > 180) {
+      validationErrors.push('Campania nu poate dura mai mult de 180 de zile')
+    }
+  }
+
+  if (validationErrors.length > 0) {
+    throw new PublicError(`Campania nu poate fi trimisă pentru aprobare:\n\n${validationErrors.join('\n')}`)
   }
 
   await updateCampaignStatus(campaignId, 'pending_approval')
@@ -237,7 +282,7 @@ export async function updateCampaignUseCase(campaignId: string, updates: z.infer
 
   const campaign = await getCampaignByCampaignId(campaignId)
   if (!campaign) {
-    throw new Error('Campaign not found')
+    throw new PublicError('Campaign not found')
   }
 
   if (campaign.userId !== user.id) {
@@ -245,7 +290,7 @@ export async function updateCampaignUseCase(campaignId: string, updates: z.infer
   }
 
   if (campaign.status !== 'draft' && campaign.status !== 'rejected') {
-    throw new Error('Only draft campaigns can be updated')
+    throw new PublicError('Only draft campaigns can be updated')
   }
 
   const validatedUpdates = updateCampaignSchema.parse(updates)
@@ -283,7 +328,7 @@ export async function deleteCampaignUseCase(campaignId: string) {
 
   const campaign = await getCampaignByCampaignId(campaignId)
   if (!campaign) {
-    throw new Error('Campaign not found')
+    throw new PublicError('Campaign not found')
   }
 
   if (campaign.userId !== user.id) {
@@ -291,7 +336,7 @@ export async function deleteCampaignUseCase(campaignId: string) {
   }
 
   if (campaign.status !== 'draft') {
-    throw new Error('Only draft campaigns can be deleted')
+    throw new PublicError('Only draft campaigns can be deleted')
   }
 
   await deleteCampaign(campaignId)
@@ -501,7 +546,7 @@ export async function saveCampaignDraftUseCase(draftData: z.infer<typeof saveDra
   }
 
   if (user.profileStatus !== 'approved') {
-    throw new Error('Your profile must be approved before creating campaigns')
+    throw new PublicError('Your profile must be approved before creating campaigns')
   }
 
   const validatedData = saveDraftSchema.parse(draftData)
@@ -511,7 +556,7 @@ export async function saveCampaignDraftUseCase(draftData: z.infer<typeof saveDra
     const existingCampaign = await getCampaignByCampaignId(validatedData.campaignId)
     
     if (!existingCampaign) {
-      throw new Error('Campaign not found')
+      throw new PublicError('Campaign not found')
     }
 
     if (existingCampaign.userId !== user.id) {
@@ -519,7 +564,7 @@ export async function saveCampaignDraftUseCase(draftData: z.infer<typeof saveDra
     }
 
     if (existingCampaign.status !== 'draft' && existingCampaign.status !== 'rejected') {
-      throw new Error('Only draft campaigns can be auto-saved')
+      throw new PublicError('Only draft campaigns can be auto-saved')
     }
 
     // Extract needs from updates if present
@@ -578,7 +623,7 @@ export async function saveCampaignDraftUseCase(draftData: z.infer<typeof saveDra
 
   // Create new draft campaign - only if we have some meaningful data
   if (!validatedData.title && !validatedData.objective) {
-    throw new Error('At least title or objective is required to create a draft')
+    throw new PublicError('At least title or objective is required to create a draft')
   }
 
   // Generate unique campaign ID with normalized slug
