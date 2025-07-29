@@ -59,7 +59,17 @@ export function CampaignEditForm({ campaign }: CampaignEditFormProps) {
 
   const { execute: updateCampaign, isPending } = useServerAction(updateCampaignAction, {
     onSuccess: () => {
-      toast.success('Campania a fost actualizată cu succes!')
+      // Show different messages based on original campaign status
+      if (campaign.status === 'approved' && !campaign.isRunning) {
+        toast.success(
+          'Campania a fost actualizată! Modificările vor fi revizuite din nou de echipa noastră înainte ca campania să înceapă.',
+          {
+            duration: 6000
+          }
+        )
+      } else {
+        toast.success('Campania a fost actualizată cu succes!')
+      }
       router.push('/dashboard/athlete/campaigns')
     },
     onError: ({ err }) => {
@@ -239,6 +249,30 @@ export function CampaignEditForm({ campaign }: CampaignEditFormProps) {
 
   return (
     <form onSubmit={handleSubmit} className="space-y-6 relative">
+      {/* Re-approval Warning for Approved Campaigns */}
+      {campaign.status === 'approved' && !campaign.isRunning && (
+        <div className="bg-orange-50 border border-orange-200 rounded-lg p-4">
+          <div className="flex items-start gap-3">
+            <div className="flex-shrink-0">
+              <svg className="h-5 w-5 text-orange-600 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
+                <path
+                  fillRule="evenodd"
+                  d="M8.485 3.495c.673-1.167 2.357-1.167 3.03 0l6.28 10.875c.673 1.167-.17 2.625-1.516 2.625H3.72c-1.347 0-2.189-1.458-1.515-2.625L8.485 3.495zM10 6a.75.75 0 01.75.75v3.5a.75.75 0 01-1.5 0v-3.5A.75.75 0 0110 6zm0 9a1 1 0 100-2 1 1 0 000 2z"
+                  clipRule="evenodd"
+                />
+              </svg>
+            </div>
+            <div>
+              <h3 className="text-sm font-medium text-orange-800">Atenție: Campanie aprobată</h3>
+              <p className="text-sm text-orange-700 mt-1">
+                Această campanie a fost deja aprobată, însă nu a fost încă lansată. Orice modificare adusă va necesita o
+                nouă aprobare din partea echipei noastre, înainte ca lansarea să poată avea loc.
+              </p>
+            </div>
+          </div>
+        </div>
+      )}
+
       {/* Objective Section */}
       <Card>
         <CardContent className="space-y-4 py-4">
@@ -489,9 +523,12 @@ export function CampaignEditForm({ campaign }: CampaignEditFormProps) {
       {/* Info Section */}
       <div className="bg-orange-50 p-4 rounded-lg">
         <p className="text-sm">
-          <strong>Info:</strong> Campania va fi salvată dar nu și trimisă spre aprobare. După ce salvezi această
-          campanie, o mai poți modifica dacă dorești. Când ești pregătit/pregătită, o poți trimite spre aprobare.
-          Aceasta va fi revizuită de echipa noastră. Vei primi un email cu statusul campaniei în maxim 48 de ore.
+          <strong>Info:</strong>{' '}
+          {campaign.status === 'approved' && !campaign.isRunning
+            ? 'Prin salvarea modificărilor, campania va fi trimisă din nou spre aprobare. Echipa noastră va revizui modificările înainte ca campania să poată începe. Vei primi un email cu statusul campaniei în maxim 48 de ore.'
+            : campaign.status === 'draft'
+              ? 'Campania va fi salvată dar nu și trimisă spre aprobare. După ce salvezi această campanie, o mai poți modifica dacă dorești. Când ești pregătit/pregătită, o poți trimite spre aprobare.'
+              : 'Campania va fi salvată cu modificările tale. Dacă statusul se schimbă la "În aprobare", echipa noastră va revizui modificările. Vei primi un email cu statusul campaniei în maxim 48 de ore.'}
         </p>
       </div>
 

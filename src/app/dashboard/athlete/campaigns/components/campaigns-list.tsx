@@ -348,7 +348,9 @@ export function CampaignsList({ initialCampaigns }: CampaignsListProps) {
                     )}
                   </div>
                   <div className="flex flex-col 2s:flex-row gap-2 2s:flex-wrap">
-                    {(campaign.status === 'rejected' || campaign.status === 'draft' || (campaign.status === 'approved' && !campaign.isRunning)) && (
+                    {(campaign.status === 'rejected' ||
+                      campaign.status === 'draft' ||
+                      (campaign.status === 'approved' && !campaign.isRunning)) && (
                       <>
                         {(campaign.status === 'rejected' || campaign.status === 'draft') && (
                           <Button
@@ -372,17 +374,18 @@ export function CampaignsList({ initialCampaigns }: CampaignsListProps) {
                             <span className="text-sm">Editează</span>
                           </Link>
                         </Button>
-                        {campaign.status === 'draft' && (
-                          <Button
-                            variant="outline"
-                            size="sm"
-                            className="w-full 2s:w-auto justify-center 2s:justify-start"
-                            onClick={() => handleDeleteCampaign(campaign)}
-                          >
-                            <Trash2 className="h-4 w-4 mr-2" />
-                            <span className="text-sm">Șterge</span>
-                          </Button>
-                        )}
+                        {campaign.status === 'draft' ||
+                          (campaign.status === 'rejected' && (
+                            <Button
+                              variant="outline"
+                              size="sm"
+                              className="w-full 2s:w-auto justify-center 2s:justify-start"
+                              onClick={() => handleDeleteCampaign(campaign)}
+                            >
+                              <Trash2 className="h-4 w-4 mr-2" />
+                              <span className="text-sm">Șterge</span>
+                            </Button>
+                          ))}
                       </>
                     )}
 
