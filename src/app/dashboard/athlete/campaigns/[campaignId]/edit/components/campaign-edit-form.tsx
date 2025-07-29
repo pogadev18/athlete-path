@@ -1,13 +1,13 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { useRouter } from 'next/navigation'
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Textarea } from '@/components/ui/textarea'
-import { updateCampaignAction } from '../../../actions'
+import { updateCampaignAction, saveCampaignDraftAction } from '../../../actions'
 import { useServerAction } from 'zsa-react'
 import { toast } from 'sonner'
 import { format } from 'date-fns'
@@ -26,6 +26,7 @@ interface CampaignEditFormProps {
     targetAmountCents: number
     startDate: Date | string
     endDate: Date | string
+    status?: string | null
     needs: Array<{
       id: number
       title: string
@@ -36,8 +37,7 @@ interface CampaignEditFormProps {
 
 export function CampaignEditForm({ campaign }: CampaignEditFormProps) {
   const router = useRouter()
-
-  console.log('campaing', campaign)
+  const [showAutoSaveNotice, setShowAutoSaveNotice] = useState(false)
 
   // Initialize state with campaign data
   const [title, setTitle] = useState(campaign.title)
@@ -63,6 +63,39 @@ export function CampaignEditForm({ campaign }: CampaignEditFormProps) {
       toast.error(err.message || 'A apărut o eroare')
     }
   })
+
+  // Setup draft auto-saving action
+  const { execute: saveDraft, isPending: isSaving } = useServerAction(saveCampaignDraftAction, {
+    onSuccess: () => {
+      // Show auto-save notice briefly
+      setShowAutoSaveNotice(true)
+      const hideTimer = setTimeout(() => setShowAutoSaveNotice(false), 2000)
+      return () => clearTimeout(hideTimer)
+    },
+    onError: ({ err }) => {
+      console.error('Auto-save failed:', err.message)
+      // Don't show error toast for auto-save failures to avoid spam
+    }
+  })
+
+  // Auto-save to database whenever form data changes (with debounce)
+  useEffect(() => {
+    const saveTimer = setTimeout(() => {
+      // Only auto-save if we have meaningful data changes
+      if (campaign.status === 'draft' || campaign.status === 'rejected') {
+        saveDraft({
+          campaignId: campaign.campaignId,
+          title,
+          objective,
+          startDate,
+          endDate,
+          needs
+        })
+      }
+    }, 2000) // Debounce for 2s
+
+    return () => clearTimeout(saveTimer)
+  }, [title, objective, startDate, endDate, needs, campaign.campaignId, campaign.status, saveDraft])
 
   const validateTitle = (value: string) => {
     if (!value.trim()) {
@@ -101,7 +134,29 @@ export function CampaignEditForm({ campaign }: CampaignEditFormProps) {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()
 
-    // Validate data
+    // For draft campaigns, allow saving with minimal data
+    if (campaign.status === 'draft' || campaign.status === 'rejected') {
+      // Only validate that we have at least a title
+      if (!title || title.trim().length === 0) {
+        toast.error('Te rugăm să adaugi cel puțin un titlu')
+        return
+      }
+
+      // Save whatever data we have
+      updateCampaign({
+        campaignId: campaign.campaignId,
+        updates: {
+          title,
+          objective,
+          startDate,
+          endDate,
+          needs
+        }
+      })
+      return
+    }
+
+    // For non-draft campaigns, keep strict validation
     const isTitleValid = validateTitle(title)
     const isObjectiveValid = validateObjective(objective)
 
@@ -162,7 +217,15 @@ export function CampaignEditForm({ campaign }: CampaignEditFormProps) {
   const totalForSupportersEUR = totalAmountEUR + platformFeeEUR
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-6">
+    <form onSubmit={handleSubmit} className="space-y-6 relative">
+      {/* Auto-save notice */}
+      {showAutoSaveNotice && (
+        <div className="fixed top-20 right-4 z-50 animate-in fade-in slide-in-from-top-2 duration-300">
+          <div className="bg-green-50 border border-green-200 text-green-800 px-4 py-2 rounded-lg shadow-md text-sm">
+            ✓ Salvat automat
+          </div>
+        </div>
+      )}
       {/* Objective Section */}
       <Card>
         <CardContent className="space-y-4 py-4">
@@ -231,13 +294,13 @@ export function CampaignEditForm({ campaign }: CampaignEditFormProps) {
             {showExample && (
               <div className="mt-2 p-3 border rounded-md text-sm bg-gray-50">
                 <p>
-                  <strong>Exemplu:</strong> Sunt Andrei Ionescu, înotător de 14 ani din Cluj-Napoca și practic acest sport
-                  de la vârsta de 6 ani. Mă antrenez zilnic cu pasiune și am obținut deja mai multe medalii la nivel
-                  național. În această vară, am fost selecționat să reprezint România la Cupa Balcanică din Turcia, o
-                  competiție extrem de importantă pentru parcursul meu sportiv. Pentru a putea participa, am nevoie de
-                  sprijin financiar pentru acoperirea cheltuielilor de transport, cazare și taxă de înscriere. Cu ajutorul
-                  tău, pot transforma acest vis în realitate și pot face un pas important spre performanță internațională.
-                  Îți mulțumesc pentru susținere!
+                  <strong>Exemplu:</strong> Sunt Andrei Ionescu, înotător de 14 ani din Cluj-Napoca și practic acest
+                  sport de la vârsta de 6 ani. Mă antrenez zilnic cu pasiune și am obținut deja mai multe medalii la
+                  nivel național. În această vară, am fost selecționat să reprezint România la Cupa Balcanică din
+                  Turcia, o competiție extrem de importantă pentru parcursul meu sportiv. Pentru a putea participa, am
+                  nevoie de sprijin financiar pentru acoperirea cheltuielilor de transport, cazare și taxă de înscriere.
+                  Cu ajutorul tău, pot transforma acest vis în realitate și pot face un pas important spre performanță
+                  internațională. Îți mulțumesc pentru susținere!
                 </p>
               </div>
             )}
@@ -394,10 +457,7 @@ export function CampaignEditForm({ campaign }: CampaignEditFormProps) {
         >
           Anulează
         </Button>
-        <Button
-          type="submit"
-          disabled={isPending || needs.length === 0 || totalAmount < 30000 || totalAmount > 1000000}
-        >
+        <Button type="submit" disabled={isPending}>
           {isPending ? 'Se salvează...' : 'Salvează modificările'}
         </Button>
       </div>

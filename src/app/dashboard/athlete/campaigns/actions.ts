@@ -16,6 +16,7 @@ import {
   saveCampaignDraftUseCase,
   createCampaignSchema,
   updateCampaignSchema,
+  updateDraftCampaignSchema,
   saveDraftSchema
 } from '@/use-cases/campaigns'
 import { getCampaignWithDetails } from '@/data-access/campaigns'

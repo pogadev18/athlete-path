@@ -31,6 +31,7 @@ const campaignNeedSchema = z.object({
 
 const createCampaignSchema = z
   .object({
+    campaignId: z.string().optional(), // Optional for existing drafts
     title: z.string().min(5, 'Title must be at least 5 characters').max(60, 'Title too long'),
     objective: z.string().min(50, 'Objective must be at least 50 characters').max(650, 'Objective too long'),
     startDate: z.date(),
@@ -103,6 +104,31 @@ const updateCampaignSchema = z
     }
   )
 
+// Schema for updating draft campaigns (more lenient validation)
+const updateDraftCampaignSchema = z
+  .object({
+    title: z.string().max(60, 'Title too long').optional(),
+    objective: z.string().max(650, 'Objective too long').optional(),
+    startDate: z.date().optional(),
+    endDate: z.date().optional(),
+    needs: z
+      .array(campaignNeedSchema)
+      .max(10, 'Maximum 10 budget items allowed')
+      .optional()
+  })
+  .refine(
+    (data) => {
+      if (data.startDate && data.endDate) {
+        return data.endDate > data.startDate
+      }
+      return true
+    },
+    {
+      message: 'End date must be after start date',
+      path: ['endDate']
+    }
+  )
+
 // Schema for saving draft campaigns with minimal validation
 const saveDraftSchema = z.object({
   campaignId: z.string().optional(), // Optional for new drafts
@@ -142,6 +168,40 @@ export async function createCampaignUseCase(campaignData: z.infer<typeof createC
 
   if (hasActive) {
     throw new PublicError('You already have an active or pending campaign')
+  }
+
+  // If campaignId is provided, this means we're finalizing an existing draft
+  if (validatedData.campaignId) {
+    const existingCampaign = await getCampaignByCampaignId(validatedData.campaignId)
+    
+    if (!existingCampaign) {
+      throw new PublicError('Campaign not found')
+    }
+
+    if (existingCampaign.userId !== user.id) {
+      throw new AuthenticationError()
+    }
+
+    if (existingCampaign.status !== 'draft') {
+      throw new PublicError('Only draft campaigns can be finalized')
+    }
+
+    // Update the existing draft with final data
+    const updatedCampaign = await updateCampaign(validatedData.campaignId, {
+      title: validatedData.title,
+      objective: validatedData.objective,
+      startDate: validatedData.startDate,
+      endDate: validatedData.endDate
+    })
+
+    // Calculate target amount from needs
+    const targetAmountCents = validatedData.needs.reduce((sum, need) => sum + need.amountCents, 0)
+    await updateCampaign(validatedData.campaignId, { targetAmountCents })
+
+    // Update campaign needs
+    await updateCampaignNeeds(existingCampaign.id, validatedData.needs)
+
+    return { ...updatedCampaign, needs: validatedData.needs }
   }
 
   // Generate unique campaign ID with normalized slug (no diacritics)
@@ -287,7 +347,7 @@ export async function getCampaignDetailsUseCase(campaignId: string) {
 /**
  * Update campaign (only drafts)
  */
-export async function updateCampaignUseCase(campaignId: string, updates: z.infer<typeof updateCampaignSchema>) {
+export async function updateCampaignUseCase(campaignId: string, updates: z.infer<typeof updateCampaignSchema> | z.infer<typeof updateDraftCampaignSchema>) {
   const user = await assertAuthenticated()
 
   if (user.role !== 'athlete') {
@@ -307,7 +367,10 @@ export async function updateCampaignUseCase(campaignId: string, updates: z.infer
     throw new PublicError('Only draft campaigns can be updated')
   }
 
-  const validatedUpdates = updateCampaignSchema.parse(updates)
+  // Use appropriate schema based on campaign status
+  const validatedUpdates = campaign.status === 'draft' || campaign.status === 'rejected'
+    ? updateDraftCampaignSchema.parse(updates)
+    : updateCampaignSchema.parse(updates)
 
   // Extract needs from updates if present
   const { needs, ...campaignUpdates } = validatedUpdates
@@ -639,4 +702,4 @@ export async function saveCampaignDraftUseCase(draftData: z.infer<typeof saveDra
   return { ...campaign, isNew: true }
 }
 
-export { createCampaignSchema, updateCampaignSchema, campaignNeedSchema, saveDraftSchema }
+export { createCampaignSchema, updateCampaignSchema, updateDraftCampaignSchema, campaignNeedSchema, saveDraftSchema }

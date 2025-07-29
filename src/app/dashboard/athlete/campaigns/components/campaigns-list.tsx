@@ -155,8 +155,6 @@ export function CampaignsList({ initialCampaigns }: CampaignsListProps) {
     )
   }
 
-  console.log('campaigns', campaigns)
-
   return (
     <div className="space-y-4 2s:space-y-6">
       <div className="flex justify-center m:justify-end items-center">
