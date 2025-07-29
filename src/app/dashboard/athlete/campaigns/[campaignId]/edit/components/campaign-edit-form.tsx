@@ -48,6 +48,7 @@ export function CampaignEditForm({ campaign }: CampaignEditFormProps) {
   const [startDate, setStartDate] = useState<Date>(new Date(campaign.startDate))
   const [endDate, setEndDate] = useState<Date>(new Date(campaign.endDate))
   const [dateError, setDateError] = useState('')
+  const [budgetError, setBudgetError] = useState('')
   const [showExample, setShowExample] = useState(false)
   const [needs, setNeeds] = useState(
     campaign.needs.map((need) => ({
@@ -65,7 +66,6 @@ export function CampaignEditForm({ campaign }: CampaignEditFormProps) {
       toast.error(err.message || 'A apărut o eroare')
     }
   })
-
 
   const validateTitle = (value: string) => {
     if (!value.trim()) {
@@ -132,28 +132,57 @@ export function CampaignEditForm({ campaign }: CampaignEditFormProps) {
     return true
   }
 
+  const validateBudget = () => {
+    if (needs.length === 0) {
+      setBudgetError('Te rugăm să adaugi cel puțin un cost pentru campanie.')
+      return false
+    }
+
+    // Check if all needs have valid data
+    const invalidNeeds = needs.filter(
+      (need) =>
+        !need.title ||
+        need.title.trim().length === 0 ||
+        !need.amountCents ||
+        need.amountCents <= 0 ||
+        isNaN(need.amountCents)
+    )
+    if (invalidNeeds.length > 0) {
+      setBudgetError('Toate costurile trebuie să aibă un titlu și o sumă validă (minim 0.01 EUR)')
+      return false
+    }
+
+    const totalAmount = needs.reduce((sum, need) => sum + need.amountCents, 0)
+    if (totalAmount < 30000) {
+      setBudgetError('Suma totală trebuie să fie cel puțin 300 EUR')
+      return false
+    }
+
+    if (totalAmount > 1000000) {
+      setBudgetError('Suma totală nu poate depăși 10.000 EUR')
+      return false
+    }
+
+    setBudgetError('')
+    return true
+  }
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()
 
     // For all editable campaigns (draft, rejected, approved not running), use consistent validation
-    if (campaign.status === 'draft' || campaign.status === 'rejected' || (campaign.status === 'approved' && !campaign.isRunning)) {
+    if (
+      campaign.status === 'draft' ||
+      campaign.status === 'rejected' ||
+      (campaign.status === 'approved' && !campaign.isRunning)
+    ) {
       // Full validation for all fields
       const isTitleValid = validateTitle(title)
       const isObjectiveValid = validateObjective(objective)
       const areDatesValid = validateDates()
+      const isBudgetValid = validateBudget()
 
-      if (!isTitleValid || !isObjectiveValid || !areDatesValid) {
-        return
-      }
-
-      if (needs.length === 0) {
-        toast.error('Te rugăm să adaugi cel puțin un element de buget')
-        return
-      }
-
-      const totalAmount = needs.reduce((sum, need) => sum + need.amountCents, 0)
-      if (totalAmount < 30000 || totalAmount > 1000000) {
-        toast.error('Suma totală trebuie să fie între 300 și 10.000 EUR')
+      if (!isTitleValid || !isObjectiveValid || !areDatesValid || !isBudgetValid) {
         return
       }
 
@@ -181,6 +210,10 @@ export function CampaignEditForm({ campaign }: CampaignEditFormProps) {
       return
     }
     setNeeds([...needs, { title: '', amountCents: 0 }])
+    // Clear budget error when adding items
+    if (budgetError) {
+      setBudgetError('')
+    }
   }
 
   const removeNeed = (index: number) => {
@@ -192,7 +225,8 @@ export function CampaignEditForm({ campaign }: CampaignEditFormProps) {
     if (field === 'title') {
       updatedNeeds[index].title = value as string
     } else {
-      const cents = Math.round((parseFloat(value as string) || 0) * 100)
+      const numValue = parseFloat(value as string)
+      const cents = isNaN(numValue) ? 0 : Math.round(numValue * 100)
       updatedNeeds[index].amountCents = cents
     }
     setNeeds(updatedNeeds)
@@ -313,6 +347,7 @@ export function CampaignEditForm({ campaign }: CampaignEditFormProps) {
                         setTimeout(() => validateDates(), 100)
                       }
                     }}
+                    disabled={(date) => date < new Date()}
                     initialFocus
                     locale={ro}
                   />
@@ -371,6 +406,13 @@ export function CampaignEditForm({ campaign }: CampaignEditFormProps) {
           <p>Detaliază cum vei folosi fondurile strânse (nu poți modifica bugetul după trimiterea pentru aprobare)</p>
         </CardHeader>
         <CardContent className="space-y-4">
+          {needs.length === 0 && (
+            <div className="text-center py-6 text-gray-500 bg-gray-50 rounded-lg border-2 border-dashed border-gray-200">
+              <p className="text-sm">Încă nu ai adăugat elemente de buget</p>
+              <p className="text-xs mt-1">Folosește butonul de mai jos pentru a adăuga costurile campaniei</p>
+            </div>
+          )}
+
           {needs.map((need, index) => (
             <div key={index} className="flex gap-4 items-end">
               <div className="flex-1">
@@ -391,7 +433,7 @@ export function CampaignEditForm({ campaign }: CampaignEditFormProps) {
                   onChange={(e) => updateNeed(index, 'amountCents', e.target.value)}
                   placeholder="0"
                   className="mt-1"
-                  min="0"
+                  min="0.01"
                   step="0.01"
                   required
                 />
@@ -406,6 +448,13 @@ export function CampaignEditForm({ campaign }: CampaignEditFormProps) {
             <Plus className="h-4 w-4 mr-2" />
             Adaugă costuri
           </Button>
+
+          {/* Budget Error Display */}
+          {budgetError && (
+            <div className="text-sm text-red-500 mt-2 p-2 bg-red-50 border border-red-200 rounded-md">
+              {budgetError}
+            </div>
+          )}
 
           {/* Platform Fee Calculator */}
           {needs.length > 0 && (
