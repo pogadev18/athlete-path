@@ -13,8 +13,10 @@ import {
   updateCampaignUseCase,
   deleteCampaignUseCase,
   canCreateCampaignUseCase,
+  saveCampaignDraftUseCase,
   createCampaignSchema,
-  updateCampaignSchema
+  updateCampaignSchema,
+  saveDraftSchema
 } from '@/use-cases/campaigns'
 import { getCampaignWithDetails } from '@/data-access/campaigns'
 
@@ -173,6 +175,25 @@ export const canCreateCampaignAction = authenticatedAction.createServerAction().
   const result = await canCreateCampaignUseCase()
   return result
 })
+
+/**
+ * Save campaign draft with partial data
+ */
+export const saveCampaignDraftAction = authenticatedAction
+  .createServerAction()
+  .input(saveDraftSchema)
+  .handler(async ({ input }) => {
+    await rateLimitByKey({
+      key: `save-campaign-draft-${input.campaignId || 'new'}`,
+      limit: 30, // Allow frequent auto-saves
+      window: 60 * 1000 // 1 minute
+    })
+
+    const result = await saveCampaignDraftUseCase(input)
+
+    revalidatePath('/dashboard/athlete/campaigns')
+    return result
+  })
 
 /**
  * Navigate to create campaign page

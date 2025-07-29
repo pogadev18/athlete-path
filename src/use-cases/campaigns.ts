@@ -103,6 +103,22 @@ const updateCampaignSchema = z
     }
   )
 
+// Schema for saving draft campaigns with minimal validation
+const saveDraftSchema = z.object({
+  campaignId: z.string().optional(), // Optional for new drafts
+  title: z.string().max(60, 'Title too long').optional(),
+  objective: z.string().max(650, 'Objective too long').optional(),
+  startDate: z.date().optional(),
+  endDate: z.date().optional(),
+  needs: z
+    .array(z.object({
+      title: z.string().max(255, 'Title too long').optional(),
+      amountCents: z.number().optional()
+    }))
+    .max(10, 'Maximum 10 budget items allowed')
+    .optional()
+})
+
 /**
  * Create a new campaign for an athlete
  */
@@ -474,4 +490,131 @@ export async function updateCompletedCampaigns() {
   }
 }
 
-export { createCampaignSchema, updateCampaignSchema, campaignNeedSchema }
+/**
+ * Save campaign draft with partial data (for auto-save)
+ */
+export async function saveCampaignDraftUseCase(draftData: z.infer<typeof saveDraftSchema>) {
+  const user = await assertAuthenticated()
+
+  if (user.role !== 'athlete') {
+    throw new AuthenticationError()
+  }
+
+  if (user.profileStatus !== 'approved') {
+    throw new Error('Your profile must be approved before creating campaigns')
+  }
+
+  const validatedData = saveDraftSchema.parse(draftData)
+
+  // If campaignId is provided, update existing draft
+  if (validatedData.campaignId) {
+    const existingCampaign = await getCampaignByCampaignId(validatedData.campaignId)
+    
+    if (!existingCampaign) {
+      throw new Error('Campaign not found')
+    }
+
+    if (existingCampaign.userId !== user.id) {
+      throw new AuthenticationError()
+    }
+
+    if (existingCampaign.status !== 'draft' && existingCampaign.status !== 'rejected') {
+      throw new Error('Only draft campaigns can be auto-saved')
+    }
+
+    // Extract needs from updates if present
+    const { needs, campaignId, ...campaignUpdates } = validatedData
+
+    // Update campaign basic info
+    const updatedCampaign = await updateCampaign(validatedData.campaignId, campaignUpdates)
+
+    // Update needs if provided
+    if (needs && needs.length > 0) {
+      // Filter out empty needs and ensure they have required properties
+      const validNeeds = needs.filter((need): need is { title: string; amountCents: number } => 
+        !!need.title && !!need.amountCents
+      )
+      
+      if (validNeeds.length > 0) {
+        // Calculate new target amount from valid needs
+        const targetAmountCents = validNeeds.reduce((sum, need) => sum + need.amountCents, 0)
+        
+        // Update campaign with new target amount
+        await updateCampaign(validatedData.campaignId, { targetAmountCents })
+        
+        // Update the needs
+        await updateCampaignNeeds(existingCampaign.id, validNeeds)
+      }
+    }
+
+    return { ...updatedCampaign, isNew: false }
+  }
+
+  // Check if athlete already has a draft campaign
+  const existingDrafts = await getCampaignsByUserId(user.id, 'draft')
+  
+  if (existingDrafts.length > 0) {
+    // Update the existing draft instead of creating a new one
+    const existingDraft = existingDrafts[0]
+    const { campaignId, needs, ...campaignUpdates } = validatedData
+    
+    const updatedCampaign = await updateCampaign(existingDraft.campaignId, campaignUpdates)
+    
+    // Update needs if provided
+    if (needs && needs.length > 0) {
+      const validNeeds = needs.filter((need): need is { title: string; amountCents: number } => 
+        !!need.title && !!need.amountCents
+      )
+      
+      if (validNeeds.length > 0) {
+        const targetAmountCents = validNeeds.reduce((sum, need) => sum + need.amountCents, 0)
+        await updateCampaign(existingDraft.campaignId, { targetAmountCents })
+        await updateCampaignNeeds(existingDraft.id, validNeeds)
+      }
+    }
+    
+    return { ...updatedCampaign, isNew: false }
+  }
+
+  // Create new draft campaign - only if we have some meaningful data
+  if (!validatedData.title && !validatedData.objective) {
+    throw new Error('At least title or objective is required to create a draft')
+  }
+
+  // Generate unique campaign ID with normalized slug
+  const athleteSlug = user.fullName ? normalizeToSlug(user.fullName) : `athlete-${user.id}`
+  const campaignId = await generateCampaignId(athleteSlug)
+
+  // Create campaign with default values for missing fields
+  const campaign = await createCampaign({
+    campaignId,
+    userId: user.id,
+    title: validatedData.title || '',
+    objective: validatedData.objective || '',
+    targetAmountCents: 0, // Will be updated when needs are added
+    startDate: validatedData.startDate || new Date(),
+    endDate: validatedData.endDate || new Date(Date.now() + 30 * 24 * 60 * 60 * 1000), // 30 days from now
+    status: 'draft',
+    isRunning: false,
+    approvedBy: null,
+    approvedAt: null,
+    rejectionReason: null
+  })
+
+  // Create campaign needs if provided
+  if (validatedData.needs && validatedData.needs.length > 0) {
+    const validNeeds = validatedData.needs.filter((need): need is { title: string; amountCents: number } => 
+      !!need.title && !!need.amountCents
+    )
+    
+    if (validNeeds.length > 0) {
+      const targetAmountCents = validNeeds.reduce((sum, need) => sum + need.amountCents, 0)
+      await updateCampaign(campaign.campaignId, { targetAmountCents })
+      await createCampaignNeeds(campaign.id, validNeeds)
+    }
+  }
+
+  return { ...campaign, isNew: true }
+}
+
+export { createCampaignSchema, updateCampaignSchema, campaignNeedSchema, saveDraftSchema }
