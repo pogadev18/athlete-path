@@ -375,6 +375,15 @@ export function CampaignEditForm({ campaign }: CampaignEditFormProps) {
         </CardContent>
       </Card>
 
+      {/* Info Section */}
+      <div className="bg-orange-50 p-4 rounded-lg">
+        <p className="text-sm">
+          <strong>Info:</strong> Campania va fi salvată dar nu și trimisă spre aprobare. După ce salvezi această
+          campanie, o mai poți modifica dacă dorești. Când ești pregătit/pregătită, o poți trimite spre aprobare.
+          Aceasta va fi revizuită de echipa noastră. Vei primi un email cu statusul campaniei în maxim 48 de ore.
+        </p>
+      </div>
+
       {/* Actions */}
       <div className="flex gap-4">
         <Button
