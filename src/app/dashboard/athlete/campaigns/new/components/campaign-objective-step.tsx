@@ -175,6 +175,7 @@ export function CampaignObjectiveStep({ data, updateData, onNext }: CampaignObje
                 onSelect={(date) => date && updateData({ startDate: date })}
                 disabled={(date) => date < new Date()}
                 initialFocus
+                locale={ro}
               />
             </PopoverContent>
           </Popover>
@@ -207,6 +208,7 @@ export function CampaignObjectiveStep({ data, updateData, onNext }: CampaignObje
                 onSelect={(date) => date && updateData({ endDate: date })}
                 disabled={(date) => date <= data.startDate}
                 initialFocus
+                locale={ro}
               />
             </PopoverContent>
           </Popover>

@@ -118,12 +118,14 @@ export async function POST(req: Request) {
                 console.log(`[WEBHOOK] Campaign ${campaignId} reached 100% funding`)
 
                 // Update campaign status immediately
+                const completedAt = new Date()
                 await database
                   .update(campaigns)
                   .set({
                     status: 'completed',
                     isRunning: false,
-                    updatedAt: new Date()
+                    completedAt: completedAt,
+                    updatedAt: completedAt
                   })
                   .where(eq(campaigns.campaignId, campaignId))
 

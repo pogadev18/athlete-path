@@ -4,7 +4,7 @@ import { useState, useEffect } from 'react'
 import { useRouter } from 'next/navigation'
 import { Card, CardContent, CardHeader } from '@/components/ui/card'
 import { Progress } from '@/components/ui/progress'
-import { createCampaignAction } from '../../actions'
+import { createCampaignAction, saveCampaignDraftAction } from '../../actions'
 import { useServerAction } from 'zsa-react'
 import { CampaignObjectiveStep } from './campaign-objective-step'
 import { CampaignBudgetStep } from './campaign-budget-step'
@@ -13,6 +13,7 @@ import { toast } from 'sonner'
 import { cn } from '@/lib/utils'
 
 export interface CampaignFormData {
+  campaignId?: string
   title: string
   objective: string
   startDate: Date
@@ -29,29 +30,35 @@ const STEPS = [
   { id: 3, title: 'Revizuire', description: 'Verifică și trimite campania' }
 ]
 
-const STORAGE_KEY = 'campaignCreationForm'
+interface CampaignCreationFormProps {
+  initialDraft?: {
+    campaignId: string
+    title: string
+    objective: string
+    startDate: Date
+    endDate: Date
+    needs: Array<{
+      title: string
+      amountCents: number
+    }>
+  }
+}
 
-export function CampaignCreationForm() {
+export function CampaignCreationForm({ initialDraft }: CampaignCreationFormProps) {
   const router = useRouter()
   const [currentStep, setCurrentStep] = useState(1)
   const [showAutoSaveNotice, setShowAutoSaveNotice] = useState(false)
 
-  // Initialize form data from localStorage
+  // Initialize form data with defaults or draft data
   const [formData, setFormData] = useState<CampaignFormData>(() => {
-    if (typeof window !== 'undefined') {
-      const saved = localStorage.getItem(STORAGE_KEY)
-      if (saved) {
-        try {
-          const parsedData = JSON.parse(saved)
-          // Convert date strings back to Date objects
-          return {
-            ...parsedData,
-            startDate: new Date(parsedData.startDate),
-            endDate: new Date(parsedData.endDate)
-          }
-        } catch (error) {
-          console.error('Error parsing saved form data:', error)
-        }
+    if (initialDraft) {
+      return {
+        campaignId: initialDraft.campaignId,
+        title: initialDraft.title || '',
+        objective: initialDraft.objective || '',
+        startDate: initialDraft.startDate,
+        endDate: initialDraft.endDate,
+        needs: initialDraft.needs || []
       }
     }
 
@@ -64,29 +71,39 @@ export function CampaignCreationForm() {
     }
   })
 
-  // Save to localStorage whenever formData changes (with debounce)
+  // Setup draft saving action
+  const { execute: saveDraft, isPending: isSaving } = useServerAction(saveCampaignDraftAction, {
+    onSuccess: ({ data }) => {
+      // Update campaignId if this is a new draft
+      if (data.isNew && data.campaignId && !formData.campaignId) {
+        setFormData((prev) => ({ ...prev, campaignId: data.campaignId }))
+      }
+
+      // Show auto-save notice briefly
+      setShowAutoSaveNotice(true)
+      const hideTimer = setTimeout(() => setShowAutoSaveNotice(false), 2000)
+      return () => clearTimeout(hideTimer)
+    },
+    onError: ({ err }) => {
+      console.error('Auto-save failed:', err.message)
+      // Don't show error toast for auto-save failures to avoid spam
+    }
+  })
+
+  // Auto-save to database whenever formData changes (with debounce)
   useEffect(() => {
     const saveTimer = setTimeout(() => {
-      if (typeof window !== 'undefined') {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(formData))
-
-        // Show auto-save notice briefly
-        setShowAutoSaveNotice(true)
-        const hideTimer = setTimeout(() => setShowAutoSaveNotice(false), 2000)
-
-        return () => clearTimeout(hideTimer)
+      // Only auto-save if we have meaningful data
+      if (formData.title || formData.objective || formData.needs.length > 0) {
+        saveDraft(formData)
       }
-    }, 1000) // Debounce for 1s
+    }, 2000) // Debounce for 2s
 
     return () => clearTimeout(saveTimer)
-  }, [formData])
+  }, [formData, saveDraft])
 
   const { execute: createCampaign, isPending: isCreating } = useServerAction(createCampaignAction, {
     onSuccess: ({ data }) => {
-      // Clear localStorage after successful creation
-      if (typeof window !== 'undefined') {
-        localStorage.removeItem(STORAGE_KEY)
-      }
       toast.success('Campania a fost creată cu succes!')
       router.push('/dashboard/athlete/campaigns')
     },
@@ -131,39 +148,6 @@ export function CampaignCreationForm() {
           </div>
         </div>
       )}
-
-      {/* Info message about auto-save */}
-      <div className="bg-blue-50 p-4 rounded-lg">
-        <div className="flex items-start justify-between">
-          <p className="text-sm  flex-1">
-            <strong>💡 Notă:</strong> Informațiile tale sunt salvate automat. Poți închide această pagină și reveni mai
-            târziu pentru a continua de unde ai rămas.
-          </p>
-          {(formData.title || formData.objective || formData.needs.length > 0) && (
-            <button
-              onClick={() => {
-                if (
-                  window.confirm('Ești sigur că vrei să ștergi toate informațiile salvate și să începi de la zero?')
-                ) {
-                  localStorage.removeItem(STORAGE_KEY)
-                  setFormData({
-                    title: '',
-                    objective: '',
-                    startDate: new Date(),
-                    endDate: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000),
-                    needs: []
-                  })
-                  setCurrentStep(1)
-                  toast.info('Formular resetat')
-                }
-              }}
-              className="ml-4 text-xs text-primaryOrange underline whitespace-nowrap"
-            >
-              Șterge datele salvate
-            </button>
-          )}
-        </div>
-      </div>
 
       {/* Progress Bar */}
       <Card>

@@ -134,10 +134,20 @@ export async function getAdminStats() {
     .select({ count: count() })
     .from(campaigns)
     .where(eq(campaigns.status, 'pending_approval'))
+  
+  // Count all campaigns that are approved, active, completed, or expired (basically all except draft, pending_approval, and rejected)
   const campaignsApprovedCount = await database
     .select({ count: count() })
     .from(campaigns)
-    .where(eq(campaigns.status, 'approved'))
+    .where(
+      or(
+        eq(campaigns.status, 'approved'),
+        eq(campaigns.status, 'active'),
+        eq(campaigns.status, 'completed'),
+        eq(campaigns.status, 'expired')
+      )
+    )
+  
   const totalCampaignsCount = await database.select({ count: count() }).from(campaigns)
 
   return {

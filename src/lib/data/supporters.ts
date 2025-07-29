@@ -65,12 +65,14 @@ export async function getAthleteSupporterMetrics(userId: number): Promise<Suppor
     .innerJoin(campaigns, eq(campaignPayments.campaignId, campaigns.campaignId))
     .where(eq(campaigns.userId, userId))
 
-  return result[0] || {
-    totalUniqueSupporters: 0,
-    totalDonations: 0,
-    totalRaisedCents: 0,
-    averageDonationCents: 0
-  }
+  return (
+    result[0] || {
+      totalUniqueSupporters: 0,
+      totalDonations: 0,
+      totalRaisedCents: 0,
+      averageDonationCents: 0
+    }
+  )
 }
 
 /**
@@ -204,7 +206,6 @@ export async function getTopSupporters(userId: number, limit: number = 10): Prom
     )
     .orderBy(desc(sql`SUM(${campaignPayments.amountCents})`))
     .limit(limit)
-
   return result
 }
 
@@ -235,10 +236,7 @@ export async function getRecentDonations(userId: number, limit: number = 10) {
 /**
  * Get supporter growth data over time
  */
-export async function getSupporterGrowthData(
-  userId: number,
-  dateRange: DateRange
-): Promise<SupporterGrowthData[]> {
+export async function getSupporterGrowthData(userId: number, dateRange: DateRange): Promise<SupporterGrowthData[]> {
   const result = await database
     .select({
       date: sql<string>`DATE(${campaignPayments.paidAt})`,
@@ -264,11 +262,7 @@ export async function getSupporterGrowthData(
 /**
  * Get supporter statistics by time period (for comparison)
  */
-export async function getSupporterStatsByPeriod(
-  userId: number,
-  currentPeriod: DateRange,
-  previousPeriod: DateRange
-) {
+export async function getSupporterStatsByPeriod(userId: number, currentPeriod: DateRange, previousPeriod: DateRange) {
   const [currentStats, previousStats] = await Promise.all([
     database
       .select({
@@ -330,9 +324,8 @@ export async function getSupporterNewsletterStats(userId: number) {
     .where(eq(campaigns.userId, userId))
 
   const { totalSupportersWithEmail, newsletterSubscribers } = result[0]
-  const subscriptionRate = totalSupportersWithEmail > 0 
-    ? Math.round((newsletterSubscribers / totalSupportersWithEmail) * 100)
-    : 0
+  const subscriptionRate =
+    totalSupportersWithEmail > 0 ? Math.round((newsletterSubscribers / totalSupportersWithEmail) * 100) : 0
 
   return {
     totalSupportersWithEmail,

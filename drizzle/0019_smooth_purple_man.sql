@@ -1,0 +1,1 @@
+ALTER TABLE "ap_campaigns" ADD COLUMN "completed_at" timestamp;

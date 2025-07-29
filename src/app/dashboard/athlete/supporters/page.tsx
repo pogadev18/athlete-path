@@ -20,8 +20,7 @@ import {
   getTopSupporters,
   getRecentDonations,
   getSupporterGrowthData,
-  getSupporterStatsByPeriod,
-  getSupporterNewsletterStats
+  getSupporterStatsByPeriod
 } from '@/lib/data/supporters'
 
 // Import components
@@ -50,6 +49,8 @@ export default async function SupportersPage() {
     getRecentDonations(user.id, 10)
     // getSupporterNewsletterStats(user.id)
   ])
+
+  console.log('topSupporters', topSupporters)
 
   // Get growth data for last 30 days
   const endDate = new Date()
