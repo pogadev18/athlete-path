@@ -47,7 +47,7 @@ async function ProfileAvatar({ userId }: { userId: number }) {
 
   return (
     <Avatar>
-      <AvatarImage src={getProfileImageFullUrl(profile)} />
+      <AvatarImage src={`${process.env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/misc/avatar_placeholder.svg`} />
       <AvatarFallback>{profile.displayName?.substring(0, 2).toUpperCase() ?? 'AA'}</AvatarFallback>
     </Avatar>
   )

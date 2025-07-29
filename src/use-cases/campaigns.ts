@@ -409,7 +409,7 @@ export async function updateCampaignUseCase(campaignId: string, updates: z.infer
 }
 
 /**
- * Delete campaign (only drafts)
+ * Delete campaign (only drafts and rejected campaigns)
  */
 export async function deleteCampaignUseCase(campaignId: string) {
   const user = await assertAuthenticated()
@@ -427,8 +427,8 @@ export async function deleteCampaignUseCase(campaignId: string) {
     throw new AuthenticationError()
   }
 
-  if (campaign.status !== 'draft') {
-    throw new PublicError('Only draft campaigns can be deleted')
+  if (campaign.status !== 'draft' && campaign.status !== 'rejected') {
+    throw new PublicError('Only draft and rejected campaigns can be deleted')
   }
 
   await deleteCampaign(campaignId)

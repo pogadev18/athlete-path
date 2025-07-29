@@ -4,9 +4,6 @@ import Link from 'next/link'
 import { Shield, AlertTriangle } from 'lucide-react'
 import { Card, CardContent, CardHeader } from '@/components/ui/card'
 import { getProfile } from '@/data-access/profiles'
-import { ProfileImageForm } from '@/app/dashboard/settings/profile/profile-image-form'
-import { getProfileImageFullUrl } from '@/app/dashboard/settings/profile/profile-image'
-import Image from 'next/image'
 import { PasswordChangeForm } from './password-change-form'
 import { DeleteAccountDialog } from './delete-account-dialog'
 import {
@@ -51,34 +48,9 @@ export default async function ProfilePage() {
       {/* Page Header */}
       <div className="mb-8">
         <h1 className="mb-3">Profilul meu</h1>
-        <h3>Gestionează informațiile și fotografia ta de profil</h3>
+        <h3>Gestionează informațiile și setările tale de profil</h3>
       </div>
 
-      {/* Profile Photo Section */}
-      <Card className="mb-6">
-        <CardHeader>
-          <h3>Fotografie de profil</h3>
-        </CardHeader>
-        <CardContent>
-          <div className="flex flex-col sm:flex-row sm:items-center gap-6">
-            <div className="relative">
-              <Image
-                src={profile ? getProfileImageFullUrl(profile) : '/profile.png'}
-                width={150}
-                height={150}
-                className="rounded-full object-cover border-4 border-gray-100"
-                alt="Profile image"
-              />
-            </div>
-            <div className="flex-1">
-              <p className="mb-2">
-                Încarcă o fotografie de profil pentru a-ți completa profilul. Formatul acceptat: JPG, PNG (max. 5MB)
-              </p>
-              <ProfileImageForm />
-            </div>
-          </div>
-        </CardContent>
-      </Card>
 
       {/* Security Settings Section */}
       <Card className="mb-6">

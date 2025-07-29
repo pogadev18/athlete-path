@@ -36,10 +36,10 @@ export function CampaignsList({ initialCampaigns }: CampaignsListProps) {
     },
     onError: ({ err }) => {
       // Handle specific error messages with user-friendly text
-      if (err.message.includes('Only draft campaigns can be deleted')) {
+      if (err.message.includes('Only draft and rejected campaigns can be deleted')) {
         toast({
           description:
-            'Doar campaniile draft pot fi șterse. Campaniile respinse nu pot fi șterse - poți să le editezi și să le retrimți pentru aprobare.',
+            'Doar campaniile draft și respinse pot fi șterse. Campaniile aprobate, active sau finalizate nu pot fi șterse.',
           variant: 'destructive'
         })
       } else {
@@ -374,18 +374,17 @@ export function CampaignsList({ initialCampaigns }: CampaignsListProps) {
                             <span className="text-sm">Editează</span>
                           </Link>
                         </Button>
-                        {campaign.status === 'draft' ||
-                          (campaign.status === 'rejected' && (
-                            <Button
-                              variant="outline"
-                              size="sm"
-                              className="w-full 2s:w-auto justify-center 2s:justify-start"
-                              onClick={() => handleDeleteCampaign(campaign)}
-                            >
-                              <Trash2 className="h-4 w-4 mr-2" />
-                              <span className="text-sm">Șterge</span>
-                            </Button>
-                          ))}
+                        {(campaign.status === 'draft' || campaign.status === 'rejected') && (
+                          <Button
+                            variant="outline"
+                            size="sm"
+                            className="w-full 2s:w-auto justify-center 2s:justify-start"
+                            onClick={() => handleDeleteCampaign(campaign)}
+                          >
+                            <Trash2 className="h-4 w-4 mr-2" />
+                            <span className="text-sm">Șterge</span>
+                          </Button>
+                        )}
                       </>
                     )}
 
