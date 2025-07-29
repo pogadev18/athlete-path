@@ -7,7 +7,7 @@ import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Textarea } from '@/components/ui/textarea'
-import { updateCampaignAction, saveCampaignDraftAction } from '../../../actions'
+import { updateCampaignAction } from '../../../actions'
 import { useServerAction } from 'zsa-react'
 import { toast } from 'sonner'
 import { format } from 'date-fns'
@@ -39,7 +39,6 @@ interface CampaignEditFormProps {
 
 export function CampaignEditForm({ campaign }: CampaignEditFormProps) {
   const router = useRouter()
-  const [showAutoSaveNotice, setShowAutoSaveNotice] = useState(false)
 
   // Initialize state with campaign data
   const [title, setTitle] = useState(campaign.title)
@@ -48,6 +47,7 @@ export function CampaignEditForm({ campaign }: CampaignEditFormProps) {
   const [objectiveError, setObjectiveError] = useState('')
   const [startDate, setStartDate] = useState<Date>(new Date(campaign.startDate))
   const [endDate, setEndDate] = useState<Date>(new Date(campaign.endDate))
+  const [dateError, setDateError] = useState('')
   const [showExample, setShowExample] = useState(false)
   const [needs, setNeeds] = useState(
     campaign.needs.map((need) => ({
@@ -66,38 +66,6 @@ export function CampaignEditForm({ campaign }: CampaignEditFormProps) {
     }
   })
 
-  // Setup draft auto-saving action
-  const { execute: saveDraft, isPending: isSaving } = useServerAction(saveCampaignDraftAction, {
-    onSuccess: () => {
-      // Show auto-save notice briefly
-      setShowAutoSaveNotice(true)
-      const hideTimer = setTimeout(() => setShowAutoSaveNotice(false), 2000)
-      return () => clearTimeout(hideTimer)
-    },
-    onError: ({ err }) => {
-      console.error('Auto-save failed:', err.message)
-      // Don't show error toast for auto-save failures to avoid spam
-    }
-  })
-
-  // Auto-save to database whenever form data changes (with debounce)
-  useEffect(() => {
-    const saveTimer = setTimeout(() => {
-      // Only auto-save if we have meaningful data changes
-      if (campaign.status === 'draft' || campaign.status === 'rejected' || (campaign.status === 'approved' && !campaign.isRunning)) {
-        saveDraft({
-          campaignId: campaign.campaignId,
-          title,
-          objective,
-          startDate,
-          endDate,
-          needs
-        })
-      }
-    }, 2000) // Debounce for 2s
-
-    return () => clearTimeout(saveTimer)
-  }, [title, objective, startDate, endDate, needs, campaign.campaignId, campaign.status, saveDraft])
 
   const validateTitle = (value: string) => {
     if (!value.trim()) {
@@ -133,18 +101,63 @@ export function CampaignEditForm({ campaign }: CampaignEditFormProps) {
     return true
   }
 
+  const validateDates = () => {
+    if (!startDate) {
+      setDateError('Data de început este obligatorie')
+      return false
+    }
+
+    if (!endDate) {
+      setDateError('Data de sfârșit este obligatorie')
+      return false
+    }
+
+    if (endDate <= startDate) {
+      setDateError('Data de sfârșit trebuie să fie după data de început')
+      return false
+    }
+
+    const diffDays = Math.ceil((endDate.getTime() - startDate.getTime()) / (1000 * 60 * 60 * 24))
+    if (diffDays < 21) {
+      setDateError('Campania trebuie să dureze cel puțin 21 de zile')
+      return false
+    }
+
+    if (diffDays > 180) {
+      setDateError('Campania nu poate dura mai mult de 180 de zile')
+      return false
+    }
+
+    setDateError('')
+    return true
+  }
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()
 
-    // For draft campaigns and approved campaigns that haven't started, allow saving with minimal data
+    // For all editable campaigns (draft, rejected, approved not running), use consistent validation
     if (campaign.status === 'draft' || campaign.status === 'rejected' || (campaign.status === 'approved' && !campaign.isRunning)) {
-      // Only validate that we have at least a title
-      if (!title || title.trim().length === 0) {
-        toast.error('Te rugăm să adaugi cel puțin un titlu')
+      // Full validation for all fields
+      const isTitleValid = validateTitle(title)
+      const isObjectiveValid = validateObjective(objective)
+      const areDatesValid = validateDates()
+
+      if (!isTitleValid || !isObjectiveValid || !areDatesValid) {
         return
       }
 
-      // Save whatever data we have
+      if (needs.length === 0) {
+        toast.error('Te rugăm să adaugi cel puțin un element de buget')
+        return
+      }
+
+      const totalAmount = needs.reduce((sum, need) => sum + need.amountCents, 0)
+      if (totalAmount < 30000 || totalAmount > 1000000) {
+        toast.error('Suma totală trebuie să fie între 300 și 10.000 EUR')
+        return
+      }
+
+      // Save with full validation
       updateCampaign({
         campaignId: campaign.campaignId,
         updates: {
@@ -158,36 +171,8 @@ export function CampaignEditForm({ campaign }: CampaignEditFormProps) {
       return
     }
 
-    // For non-draft campaigns, keep strict validation
-    const isTitleValid = validateTitle(title)
-    const isObjectiveValid = validateObjective(objective)
-
-    if (!isTitleValid || !isObjectiveValid) {
-      return
-    }
-
-    if (needs.length === 0) {
-      toast.error('Te rugăm să adaugi cel puțin un element de buget')
-      return
-    }
-
-    const totalAmount = needs.reduce((sum, need) => sum + need.amountCents, 0)
-    if (totalAmount < 30000 || totalAmount > 1000000) {
-      toast.error('Suma totală trebuie să fie între 300 și 10.000 EUR')
-      return
-    }
-
-    // Submit update
-    updateCampaign({
-      campaignId: campaign.campaignId,
-      updates: {
-        title,
-        objective,
-        startDate,
-        endDate,
-        needs
-      }
-    })
+    // For other campaign statuses (should not reach here since edit is restricted)
+    toast.error('Această campanie nu poate fi editată')
   }
 
   const addNeed = () => {
@@ -220,14 +205,6 @@ export function CampaignEditForm({ campaign }: CampaignEditFormProps) {
 
   return (
     <form onSubmit={handleSubmit} className="space-y-6 relative">
-      {/* Auto-save notice */}
-      {showAutoSaveNotice && (
-        <div className="fixed top-20 right-4 z-50 animate-in fade-in slide-in-from-top-2 duration-300">
-          <div className="bg-green-50 border border-green-200 text-green-800 px-4 py-2 rounded-lg shadow-md text-sm">
-            ✓ Salvat automat
-          </div>
-        </div>
-      )}
       {/* Objective Section */}
       <Card>
         <CardContent className="space-y-4 py-4">
@@ -317,7 +294,8 @@ export function CampaignEditForm({ campaign }: CampaignEditFormProps) {
                     variant="outline"
                     className={cn(
                       'w-full justify-start text-left font-normal mt-1',
-                      !startDate && 'text-muted-foreground'
+                      !startDate && 'text-muted-foreground',
+                      dateError && 'border-red-500'
                     )}
                   >
                     <CalendarIcon className="mr-2 h-4 w-4" />
@@ -328,7 +306,13 @@ export function CampaignEditForm({ campaign }: CampaignEditFormProps) {
                   <Calendar
                     mode="single"
                     selected={startDate}
-                    onSelect={(date) => date && setStartDate(date)}
+                    onSelect={(date) => {
+                      if (date) {
+                        setStartDate(date)
+                        // Validate dates when start date changes
+                        setTimeout(() => validateDates(), 100)
+                      }
+                    }}
                     initialFocus
                     locale={ro}
                   />
@@ -344,7 +328,8 @@ export function CampaignEditForm({ campaign }: CampaignEditFormProps) {
                     variant="outline"
                     className={cn(
                       'w-full justify-start text-left font-normal mt-1',
-                      !endDate && 'text-muted-foreground'
+                      !endDate && 'text-muted-foreground',
+                      dateError && 'border-red-500'
                     )}
                   >
                     <CalendarIcon className="mr-2 h-4 w-4" />
@@ -355,13 +340,25 @@ export function CampaignEditForm({ campaign }: CampaignEditFormProps) {
                   <Calendar
                     mode="single"
                     selected={endDate}
-                    onSelect={(date) => date && setEndDate(date)}
+                    onSelect={(date) => {
+                      if (date) {
+                        setEndDate(date)
+                        // Validate dates when end date changes
+                        setTimeout(() => validateDates(), 100)
+                      }
+                    }}
                     initialFocus
                     locale={ro}
                     disabled={(date) => date < startDate}
                   />
                 </PopoverContent>
               </Popover>
+              {dateError && <p className="text-sm text-red-500 mt-1">{dateError}</p>}
+              {startDate && endDate && endDate > startDate && (
+                <p className="text-sm text-gray-600 mt-1">
+                  Durata campaniei: {Math.ceil((endDate.getTime() - startDate.getTime()) / (1000 * 60 * 60 * 24))} zile
+                </p>
+              )}
             </div>
           </div>
         </CardContent>
@@ -451,8 +448,11 @@ export function CampaignEditForm({ campaign }: CampaignEditFormProps) {
 
       {/* Actions */}
       <div className="flex gap-4">
-        <Button type="submit">
-          <Link href="/dashboard/athlete/campaigns">Salvează modificările</Link>
+        <Button type="submit" disabled={isPending}>
+          {isPending ? 'Se salvează...' : 'Salvează modificările'}
+        </Button>
+        <Button type="button" variant="outline" asChild>
+          <Link href="/dashboard/athlete/campaigns">Anulează</Link>
         </Button>
       </div>
     </form>
