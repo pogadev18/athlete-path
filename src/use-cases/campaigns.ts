@@ -111,10 +111,7 @@ const updateDraftCampaignSchema = z
     objective: z.string().max(650, 'Objective too long').optional(),
     startDate: z.date().optional(),
     endDate: z.date().optional(),
-    needs: z
-      .array(campaignNeedSchema)
-      .max(10, 'Maximum 10 budget items allowed')
-      .optional()
+    needs: z.array(campaignNeedSchema).max(10, 'Maximum 10 budget items allowed').optional()
   })
   .refine(
     (data) => {
@@ -173,7 +170,7 @@ export async function createCampaignUseCase(campaignData: z.infer<typeof createC
   // If campaignId is provided, this means we're finalizing an existing draft
   if (validatedData.campaignId) {
     const existingCampaign = await getCampaignByCampaignId(validatedData.campaignId)
-    
+
     if (!existingCampaign) {
       throw new PublicError('Campaign not found')
     }
@@ -347,7 +344,10 @@ export async function getCampaignDetailsUseCase(campaignId: string) {
 /**
  * Update campaign (only drafts)
  */
-export async function updateCampaignUseCase(campaignId: string, updates: z.infer<typeof updateCampaignSchema> | z.infer<typeof updateDraftCampaignSchema>) {
+export async function updateCampaignUseCase(
+  campaignId: string,
+  updates: z.infer<typeof updateCampaignSchema> | z.infer<typeof updateDraftCampaignSchema>
+) {
   const user = await assertAuthenticated()
 
   if (user.role !== 'athlete') {
@@ -363,14 +363,21 @@ export async function updateCampaignUseCase(campaignId: string, updates: z.infer
     throw new AuthenticationError()
   }
 
-  if (campaign.status !== 'draft' && campaign.status !== 'rejected' && !(campaign.status === 'approved' && !campaign.isRunning)) {
+  if (
+    campaign.status !== 'draft' &&
+    campaign.status !== 'rejected' &&
+    !(campaign.status === 'approved' && !campaign.isRunning)
+  ) {
     throw new PublicError('Only draft, rejected, or approved campaigns that have not started can be updated')
   }
 
   // Use appropriate schema based on campaign status
-  const validatedUpdates = campaign.status === 'draft' || campaign.status === 'rejected' || (campaign.status === 'approved' && !campaign.isRunning)
-    ? updateDraftCampaignSchema.parse(updates)
-    : updateCampaignSchema.parse(updates)
+  const validatedUpdates =
+    campaign.status === 'draft' ||
+    campaign.status === 'rejected' ||
+    (campaign.status === 'approved' && !campaign.isRunning)
+      ? updateDraftCampaignSchema.parse(updates)
+      : updateCampaignSchema.parse(updates)
 
   // Extract needs from updates if present
   const { needs, ...campaignUpdates } = validatedUpdates
@@ -395,10 +402,11 @@ export async function updateCampaignUseCase(campaignId: string, updates: z.infer
     const targetAmountCents = needs.reduce((sum, need) => sum + need.amountCents, 0)
 
     // Update campaign with new target amount
-    const needsUpdate = campaign.status === 'approved' && !campaign.isRunning 
-      ? { targetAmountCents, status: 'pending_approval', approvedBy: null, approvedAt: null }
-      : { targetAmountCents }
-    
+    const needsUpdate =
+      campaign.status === 'approved' && !campaign.isRunning
+        ? { targetAmountCents, status: 'pending_approval', approvedBy: null, approvedAt: null }
+        : { targetAmountCents }
+
     await updateCampaign(campaignId, needsUpdate)
 
     // Update the needs
@@ -644,7 +652,11 @@ export async function saveCampaignDraftUseCase(draftData: z.infer<typeof saveDra
       throw new AuthenticationError()
     }
 
-    if (existingCampaign.status !== 'draft' && existingCampaign.status !== 'rejected' && !(existingCampaign.status === 'approved' && !existingCampaign.isRunning)) {
+    if (
+      existingCampaign.status !== 'draft' &&
+      existingCampaign.status !== 'rejected' &&
+      !(existingCampaign.status === 'approved' && !existingCampaign.isRunning)
+    ) {
       throw new PublicError('Only draft, rejected, or approved campaigns that have not started can be auto-saved')
     }
 

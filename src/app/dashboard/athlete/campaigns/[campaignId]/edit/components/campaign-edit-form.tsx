@@ -28,7 +28,7 @@ interface CampaignEditFormProps {
     startDate: Date | string
     endDate: Date | string
     status?: string | null
-    isRunning?: boolean
+    isRunning?: boolean | undefined | null
     needs: Array<{
       id: number
       title: string

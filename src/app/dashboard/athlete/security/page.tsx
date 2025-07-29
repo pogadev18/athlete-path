@@ -40,17 +40,16 @@ export default async function ProfilePage() {
           </BreadcrumbItem>
           <BreadcrumbSeparator />
           <BreadcrumbItem>
-            <BreadcrumbPage>Profilul Meu</BreadcrumbPage>
+            <BreadcrumbPage>Securitate</BreadcrumbPage>
           </BreadcrumbItem>
         </BreadcrumbList>
       </Breadcrumb>
 
       {/* Page Header */}
       <div className="mb-8">
-        <h1 className="mb-3">Profilul meu</h1>
-        <h3>Gestionează informațiile și setările tale de profil</h3>
+        <h1 className="mb-3">Securitate</h1>
+        <h3>Gestionează setările tale de securitate</h3>
       </div>
-
 
       {/* Security Settings Section */}
       <Card className="mb-6">
