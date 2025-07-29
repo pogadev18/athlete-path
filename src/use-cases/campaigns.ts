@@ -363,12 +363,12 @@ export async function updateCampaignUseCase(campaignId: string, updates: z.infer
     throw new AuthenticationError()
   }
 
-  if (campaign.status !== 'draft' && campaign.status !== 'rejected') {
-    throw new PublicError('Only draft campaigns can be updated')
+  if (campaign.status !== 'draft' && campaign.status !== 'rejected' && !(campaign.status === 'approved' && !campaign.isRunning)) {
+    throw new PublicError('Only draft, rejected, or approved campaigns that have not started can be updated')
   }
 
   // Use appropriate schema based on campaign status
-  const validatedUpdates = campaign.status === 'draft' || campaign.status === 'rejected'
+  const validatedUpdates = campaign.status === 'draft' || campaign.status === 'rejected' || (campaign.status === 'approved' && !campaign.isRunning)
     ? updateDraftCampaignSchema.parse(updates)
     : updateCampaignSchema.parse(updates)
 
