@@ -21,6 +21,7 @@ import { and, eq, lte } from 'drizzle-orm'
 import { database } from '@/db'
 import { campaigns } from '@/db/schema'
 import { getCampaignProgressUseCase } from '@/use-cases/campaign-payments'
+import { normalizeToSlug } from '@/lib/string-utils'
 
 // Campaign validation schemas
 const campaignNeedSchema = z.object({
@@ -125,8 +126,8 @@ export async function createCampaignUseCase(campaignData: z.infer<typeof createC
     throw new Error('You already have an active or pending campaign')
   }
 
-  // Generate unique campaign ID
-  const athleteSlug = user.fullName?.toLowerCase().replace(/\s+/g, '-') || `athlete-${user.id}`
+  // Generate unique campaign ID with normalized slug (no diacritics)
+  const athleteSlug = user.fullName ? normalizeToSlug(user.fullName) : `athlete-${user.id}`
   const campaignId = await generateCampaignId(athleteSlug)
 
   // Calculate target amount from needs

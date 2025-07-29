@@ -92,9 +92,9 @@ export default async function AthletePage(props: { params: { id: string } }) {
       <div className="my-5">
         <div className="flex flex-col 2s:flex-row items-start 2s:items-center gap-4">
           {activeCampaigns.length > 0 && (
-            <Button variant="outline" className={clsx('text-black p-2 m-0 bg-green-200 hover:bg-green-100', {})}>
+            <Button variant="default" className={clsx('', {})}>
               <Link href={`/athletes/${props.params.id}/campaigns/${activeCampaigns[0].campaignId}`}>
-                {activeCampaigns.length} {activeCampaigns.length === 1 ? 'campanie activă' : 'campanii active'}
+                Susține-i campania activă
               </Link>
               <ChevronRight className="inline h-4 w-4" />
             </Button>

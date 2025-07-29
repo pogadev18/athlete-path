@@ -53,8 +53,9 @@ export const approveCampaignAction = adminAction
 
     if (input.approved) {
       // Approve campaign
+      // Note: We don't set approvedBy since admin IDs are from a different table (candyRockets)
+      // and the foreign key constraint expects a user ID from ap_user table
       await updateCampaignStatus(input.campaignId, 'approved', {
-        approvedBy: ctx.user.id,
         approvedAt: new Date()
       })
 

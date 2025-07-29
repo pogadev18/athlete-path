@@ -4,8 +4,9 @@ import Image from 'next/image'
 import { Button } from './ui/button'
 import { cn } from '@/lib/utils'
 import Link from 'next/link'
-import { Star } from 'lucide-react'
+import { Star, Heart } from 'lucide-react'
 import { getAthleteById } from '@/data-access/athletes'
+import { getPublicCampaignsByAthleteId } from '@/data-access/campaigns'
 
 type AthleteCardProps = {
   className?: string
@@ -29,16 +30,17 @@ export const MiniAthleteCard: FC<AthleteCardProps> = async ({
     return null
   }
 
+  // Get active campaigns for this athlete
+  const activeCampaigns = await getPublicCampaignsByAthleteId(athleteId)
+
   const isBrandAmbassador = type === 'brand-ambassador'
   const hasUrgentCampaign = campaigns?.some((campaign) => campaign.isUrgent && campaign.isRunning)
-  
+
   // Get first photo for display if available
   const profilePhoto = athlete.media.find((m) => m.type === 'photo')
-  
+
   // Calculate age from dateOfBirth
-  const age = athlete.dateOfBirth ? 
-    new Date().getFullYear() - new Date(athlete.dateOfBirth).getFullYear() : 
-    null
+  const age = athlete.dateOfBirth ? new Date().getFullYear() - new Date(athlete.dateOfBirth).getFullYear() : null
 
   return (
     <div
@@ -59,9 +61,7 @@ export const MiniAthleteCard: FC<AthleteCardProps> = async ({
           />
         ) : (
           <div className="w-full h-full bg-gray-200 flex items-center justify-center">
-            <span className="text-gray-400 text-4xl font-bold">
-              {athlete.fullName?.charAt(0).toUpperCase() || 'A'}
-            </span>
+            <span className="text-gray-400 text-4xl font-bold">{athlete.fullName?.charAt(0).toUpperCase() || 'A'}</span>
           </div>
         )}
         {hasUrgentCampaign && (
@@ -93,13 +93,20 @@ export const MiniAthleteCard: FC<AthleteCardProps> = async ({
           </p>
         </div>
 
-        {/* Button */}
-        <Button
-          asChild
-          className="w-full bg-primaryOrange text-white rounded-md hover:bg-orange-700 transition-colors mt-auto"
-        >
-          <Link href={`/athletes/${athlete.id}`}>{buttonText}</Link>
-        </Button>
+        {/* Buttons */}
+        <div className="flex flex-col gap-2 mt-auto">
+          {activeCampaigns.length > 0 && (
+            <Button asChild variant="default" className="w-full rounded-md transition-colors">
+              <Link href={`/athletes/${athlete.id}/campaigns/${activeCampaigns[0].campaignId}`}>
+                <Heart className="w-4 h-4 mr-2" />
+                Susține-i campania
+              </Link>
+            </Button>
+          )}
+          <Button asChild variant="outline" className="w-full rounded-md transition-colors">
+            <Link href={`/athletes/${athlete.id}`}>{buttonText}</Link>
+          </Button>
+        </div>
       </div>
     </div>
   )

@@ -155,7 +155,10 @@ export async function updateCampaignStatus(
 
   if (options?.approvedBy) {
     updateData.approvedBy = options.approvedBy
-    updateData.approvedAt = options.approvedAt || new Date()
+  }
+  
+  if (options?.approvedAt) {
+    updateData.approvedAt = options.approvedAt
   }
 
   const [updated] = await database

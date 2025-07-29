@@ -29,11 +29,7 @@ export default async function AthletesPage() {
         ) : (
           <div className="grid grid-cols-1 2s:grid-cols-2 m:grid-cols-3 gap-4">
             {athletes.map((athlete) => (
-              <MiniAthleteCard
-                key={athlete.id}
-                athleteId={athlete.id}
-                buttonText="Vezi detalii"
-              />
+              <MiniAthleteCard key={athlete.id} athleteId={athlete.id} buttonText="Vezi detalii" />
             ))}
           </div>
         )}
