@@ -55,8 +55,8 @@ const getCampaignData = async (campaignId: string) => {
         // Add campaign status information
         status: dbCampaign.status,
         completedAt:
-          dbCampaign.status === 'completed' || dbCampaign.status === 'expired'
-            ? dbCampaign.updatedAt?.toISOString().split('T')[0]
+          dbCampaign.completedAt
+            ? dbCampaign.completedAt.toISOString().split('T')[0]
             : undefined,
         updatedAt: dbCampaign.updatedAt?.toISOString().split('T')[0],
         // Add required fields for compatibility

@@ -33,9 +33,16 @@ interface Campaign {
   status: string | null
   isRunning: boolean | null
   createdAt: Date
+  completedAt: Date | null
   athleteName: string | null
   athleteEmail: string | null
   athleteId: number
+  stats: {
+    totalRaisedCents: number
+    platformFeeCents: number
+    athleteReceivesCents: number
+    supporterCount: number
+  }
 }
 
 interface AllCampaignsViewProps {
@@ -126,7 +133,7 @@ export function AllCampaignsView({ initialCampaigns }: AllCampaignsViewProps) {
                 <div className="space-y-4">
                   <p className="text-sm text-muted-foreground line-clamp-2">{campaign.objective}</p>
                   
-                  <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm">
+                  <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm mb-4">
                     <div>
                       <p className="text-muted-foreground">Obiectiv</p>
                       <p className="font-medium">{(campaign.targetAmountCents / 100).toFixed(0)} EUR</p>
@@ -142,8 +149,57 @@ export function AllCampaignsView({ initialCampaigns }: AllCampaignsViewProps) {
                       <p className="font-medium">{format(new Date(campaign.createdAt), 'd MMM yyyy', { locale: ro })}</p>
                     </div>
                     <div>
-                      <p className="text-muted-foreground">ID Campanie</p>
-                      <p className="font-medium font-mono text-xs">{campaign.campaignId}</p>
+                      <p className="text-muted-foreground">
+                        {campaign.completedAt ? 'Finalizată la' : 'ID Campanie'}
+                      </p>
+                      <p className="font-medium">
+                        {campaign.completedAt 
+                          ? format(new Date(campaign.completedAt), 'd MMM yyyy', { locale: ro })
+                          : <span className="font-mono text-xs">{campaign.campaignId}</span>
+                        }
+                      </p>
+                    </div>
+                  </div>
+
+                  {/* Fundraising Statistics */}
+                  <div className="bg-gray-50 rounded-lg p-4 mb-4">
+                    <h4 className="font-medium text-sm mb-3">Statistici Strângere Fonduri</h4>
+                    <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm">
+                      <div>
+                        <p className="text-muted-foreground">Total Strâns</p>
+                        <p className="font-medium text-green-600">
+                          {(campaign.stats.totalRaisedCents / 100).toFixed(2)} EUR
+                        </p>
+                      </div>
+                      <div>
+                        <p className="text-muted-foreground">Pentru Atlet</p>
+                        <p className="font-medium">
+                          {(campaign.stats.athleteReceivesCents / 100).toFixed(2)} EUR
+                        </p>
+                      </div>
+                      <div>
+                        <p className="text-muted-foreground">Taxa Platformă (20%)</p>
+                        <p className="font-medium text-orange-600">
+                          {(campaign.stats.platformFeeCents / 100).toFixed(2)} EUR
+                        </p>
+                      </div>
+                      <div>
+                        <p className="text-muted-foreground">Susținători</p>
+                        <p className="font-medium">{campaign.stats.supporterCount}</p>
+                      </div>
+                    </div>
+                    <div className="mt-3">
+                      <div className="w-full bg-gray-200 rounded-full h-2">
+                        <div 
+                          className="bg-green-500 h-2 rounded-full" 
+                          style={{ 
+                            width: `${Math.min((campaign.stats.totalRaisedCents / campaign.targetAmountCents) * 100, 100)}%` 
+                          }}
+                        ></div>
+                      </div>
+                      <p className="text-xs text-muted-foreground mt-1">
+                        {((campaign.stats.totalRaisedCents / campaign.targetAmountCents) * 100).toFixed(1)}% din obiectiv
+                      </p>
                     </div>
                   </div>
 

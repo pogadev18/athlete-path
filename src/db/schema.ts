@@ -92,6 +92,9 @@ export const campaigns = pgTable(
     approvedAt: timestamp('approved_at'),
     approvedBy: integer('approved_by').references(() => users.id),
     
+    // Campaign completion
+    completedAt: timestamp('completed_at'),
+    
     // Metadata
     createdAt: timestamp('created_at').notNull().defaultNow(),
     updatedAt: timestamp('updated_at').notNull().defaultNow()

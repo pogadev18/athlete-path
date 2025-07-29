@@ -242,7 +242,7 @@ export async function getCampaignsPendingApproval() {
 }
 
 /**
- * Get all campaigns for admin view (all statuses)
+ * Get all campaigns for admin view (all statuses) with payment statistics
  */
 export async function getAllCampaignsAdmin() {
   const allCampaigns = await database
@@ -257,6 +257,7 @@ export async function getAllCampaignsAdmin() {
       status: campaigns.status,
       isRunning: campaigns.isRunning,
       createdAt: campaigns.createdAt,
+      completedAt: campaigns.completedAt,
       athleteName: users.fullName,
       athleteEmail: users.email,
       athleteId: users.id
@@ -265,7 +266,56 @@ export async function getAllCampaignsAdmin() {
     .innerJoin(users, eq(campaigns.userId, users.id))
     .orderBy(desc(campaigns.createdAt))
 
-  return allCampaigns
+  // Get payment statistics for each campaign
+  const campaignIds = allCampaigns.map((c) => c.campaignId)
+  
+  if (campaignIds.length === 0) {
+    return []
+  }
+
+  // Fetch payment stats for all campaigns
+  const statsPromises = campaignIds.map(async (campaignId) => {
+    const stats = await database
+      .select({
+        campaignId: campaignPayments.campaignId,
+        totalAmountCents: sql`COALESCE(SUM(${campaignPayments.amountCents}), 0)`,
+        supporterCount: sql`COUNT(DISTINCT ${campaignPayments.customerEmail})`
+      })
+      .from(campaignPayments)
+      .where(eq(campaignPayments.campaignId, campaignId))
+      .groupBy(campaignPayments.campaignId)
+
+    return stats[0] || { campaignId, totalAmountCents: 0, supporterCount: 0 }
+  })
+
+  const allStats = await Promise.all(statsPromises)
+  const statsByCampaignId = allStats.reduce(
+    (acc, stat) => {
+      acc[stat.campaignId] = stat
+      return acc
+    },
+    {} as Record<string, (typeof allStats)[0]>
+  )
+
+  // Map stats to campaigns and calculate platform fees
+  const campaignsWithStats = allCampaigns.map((campaign) => {
+    const stats = statsByCampaignId[campaign.campaignId] || { totalAmountCents: 0, supporterCount: 0 }
+    const totalRaisedCents = Number(stats.totalAmountCents)
+    const platformFeeCents = Math.round(totalRaisedCents * 0.20) // 20% platform fee
+    const athleteReceivesCents = totalRaisedCents - platformFeeCents
+    
+    return {
+      ...campaign,
+      stats: {
+        totalRaisedCents,
+        platformFeeCents,
+        athleteReceivesCents,
+        supporterCount: Number(stats.supporterCount)
+      }
+    }
+  })
+
+  return campaignsWithStats
 }
 
 /**

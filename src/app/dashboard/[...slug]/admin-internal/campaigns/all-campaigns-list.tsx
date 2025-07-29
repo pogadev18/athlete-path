@@ -12,10 +12,6 @@ export default async function AllCampaignsList() {
         currentPath="campaigns/all"
         customBreadcrumbs={[
           {
-            label: 'Campanii',
-            href: 'campaigns'
-          },
-          {
             label: 'Toate Campaniile',
             isCurrentPage: true
           }

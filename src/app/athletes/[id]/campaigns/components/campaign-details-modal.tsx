@@ -11,6 +11,8 @@ type CampaignDetailsModalProps = {
     needs: Array<{ title: string; amount: number }>
     createdAt: string
     endDate: string
+    completedAt?: string
+    status?: string
   }
   totalNeeded: number
   campaignProgressData: CampaignProgressData | null
@@ -221,6 +223,12 @@ export const CampaignDetailsModal: React.FC<CampaignDetailsModalProps> = ({
                 <span>Se va finaliza în data de:</span>
                 <span className="font-medium">{formatDate(campaign.endDate)}</span>
               </div>
+              {campaign.completedAt && campaign.status === 'completed' && (
+                <div className="flex justify-between">
+                  <span>Finalizată în data de:</span>
+                  <span className="font-medium text-green-600">{formatDate(campaign.completedAt)}</span>
+                </div>
+              )}
               <div className="flex justify-between">
                 <span>Zile rămase:</span>
                 <Badge variant={daysRemaining > 7 ? 'default' : 'destructive'}>
