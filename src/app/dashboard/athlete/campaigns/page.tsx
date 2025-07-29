@@ -29,8 +29,6 @@ export default async function CampaignsPage() {
   const [campaigns] = isApproved ? await getAthleteCampaignsAction({}) : [[] as any[]]
   const campaignsList = campaigns || []
 
-  console.log(campaigns)
-
   return (
     <div className="container py-10 m:max-w-[1000px] m-auto">
       {/* Breadcrumb Navigation */}

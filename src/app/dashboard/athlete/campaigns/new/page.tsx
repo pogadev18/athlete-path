@@ -27,13 +27,6 @@ export default async function NewCampaignPage() {
   // Check if user can create a campaign
   const [canCreate] = await canCreateCampaignAction()
 
-  // Check for existing draft campaigns  
-  const [campaigns] = await getAthleteCampaignsAction({ status: 'draft' })
-  const draftCampaign = campaigns && campaigns.length > 0 ? campaigns[0] : null
-  
-  // Get complete draft data including needs if a draft exists
-  const existingDraft = draftCampaign ? await getCampaignWithDetails(draftCampaign.campaignId) : null
-
   if (!canCreate || !canCreate.canCreate) {
     return (
       <div className="container py-10">
@@ -98,24 +91,14 @@ export default async function NewCampaignPage() {
 
         {/* Page Header */}  
         <div className="mb-8">
-          <h2>{existingDraft ? 'Continuă campania' : 'Creează o campanie nouă'}</h2>
+          <h2>Creează o campanie nouă</h2>
           <h3 className="mt-2">
-            {existingDraft 
-              ? 'Continuă de unde ai rămas cu campania ta'
-              : 'Urmează pașii de mai jos pentru a crea o campanie de strângere de fonduri'
-            }
+            Urmează pașii de mai jos pentru a crea o campanie de strângere de fonduri
           </h3>
         </div>
 
         {/* Campaign Creation Form */}
-        <CampaignCreationForm initialDraft={existingDraft ? {
-          campaignId: existingDraft.campaignId,
-          title: existingDraft.title || '',
-          objective: existingDraft.objective || '',
-          startDate: new Date(existingDraft.startDate),
-          endDate: new Date(existingDraft.endDate),
-          needs: existingDraft.needs || []
-        } : undefined} />
+        <CampaignCreationForm />
       </div>
     </div>
   )

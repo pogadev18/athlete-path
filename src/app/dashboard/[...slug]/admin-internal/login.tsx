@@ -75,7 +75,7 @@ export default function AdminLogin() {
             </div>
             
             <div className="space-y-2">
-              <Label htmlFor="pin">Cod PIN (4 cifre)</Label>
+              <Label htmlFor="pin">Cod PIN</Label>
               <Input
                 id="pin"
                 name="pin"
@@ -84,7 +84,7 @@ export default function AdminLogin() {
                 maxLength={4}
                 required
                 disabled={isPending}
-                placeholder="0000"
+                placeholder="123456789"
                 autoComplete="off"
               />
             </div>

@@ -168,6 +168,17 @@ export function CampaignsList({ initialCampaigns }: CampaignsListProps) {
         </Button>
       </div>
 
+      {/* Show reminder if athlete has multiple draft campaigns */}
+      {campaignCounts.draft > 1 && (
+        <div className="bg-orange-50 border border-primaryOrange rounded-lg p-4">
+          <p className="text-sm">
+            <strong>Reminder</strong>: Ai <strong>{campaignCounts.draft}</strong> campanii salvate ca draft. Reține că
+            poți trimite spre aprobare o singură campanie odată, iar doar una poate fi activă în același timp. Îți
+            recomandăm să finalizezi și să trimiți spre aprobare campania pe care intenționezi să o lansezi prima.
+          </p>
+        </div>
+      )}
+
       <Tabs value={activeTab} onValueChange={setActiveTab}>
         <div className="mb-6">
           {/* Desktop: Horizontal scrolling tabs */}
