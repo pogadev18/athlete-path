@@ -193,3 +193,38 @@ export const forceSyncCampaignStatusAction = adminAction
       throw new Error('Failed to sync campaign status')
     }
   })
+
+const deleteCampaignSchema = z.object({
+  campaignId: z.string()
+})
+
+/**
+ * Delete a campaign (admin only)
+ */
+export const deleteCampaignAction = adminAction
+  .createServerAction()
+  .input(deleteCampaignSchema)
+  .handler(async ({ input }) => {
+    await rateLimitByKey({
+      key: `admin-delete-campaign-${input.campaignId}`,
+      limit: 20,
+      window: 60 * 60 * 1000 // 1 hour
+    })
+
+    // Get campaign details to log the deletion
+    const campaign = await getCampaignByCampaignId(input.campaignId)
+    if (!campaign) {
+      throw new Error('Campaign not found')
+    }
+
+    // Delete the campaign
+    await database
+      .delete(campaigns)
+      .where(eq(campaigns.campaignId, input.campaignId))
+
+    // Revalidate paths
+    revalidatePath(`/dashboard/${env.ADMIN_SECRET_PATH}/campaigns`)
+    revalidatePath(`/dashboard/${env.ADMIN_SECRET_PATH}/campaigns/all`)
+
+    return { success: true }
+  })

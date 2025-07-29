@@ -21,7 +21,7 @@ function Calendar({ className, classNames, showOutsideDays = true, ...props }: C
         months: 'flex flex-col sm:flex-row space-y-4 sm:space-x-4 sm:space-y-0',
         month: 'space-y-4',
         caption: 'flex justify-center pt-1 relative items-center mb-6',
-        caption_label: 'hidden', // Hide the "Month:" and "Year:" labels
+        caption_label: 'text-base font-medium', // Show the month and year labels
         caption_dropdowns: 'flex items-center justify-center gap-2',
         dropdown_month: 'relative after:content-["▼"] after:ml-1 after:text-xs after:text-muted-foreground',
         dropdown_year: 'relative after:content-["▼"] after:ml-1 after:text-xs after:text-muted-foreground',

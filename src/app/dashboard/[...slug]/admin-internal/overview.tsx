@@ -187,6 +187,12 @@ export default async function AdminOverview() {
                 </span>
               )}
             </Link>
+            <Link
+              href={`/dashboard/${env.ADMIN_SECRET_PATH}/campaigns/all`}
+              className="inline-flex items-center px-4 py-2 border border-gray-300 text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 ml-3"
+            >
+              View All Campaigns
+            </Link>
           </div>
         </div>
       </div>

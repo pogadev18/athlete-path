@@ -6,6 +6,7 @@ import AdminOverview from './admin-internal/overview'
 import ProfilesList from './admin-internal/profiles/profiles-list'
 import ProfileReview from './admin-internal/profiles/profile-review'
 import CampaignsList from './admin-internal/campaigns/campaigns-list'
+import AllCampaignsList from './admin-internal/campaigns/all-campaigns-list'
 import SupportersOverview from './admin-internal/supporters/supporters-overview'
 import AdminLogin from './admin-internal/login'
 
@@ -67,6 +68,14 @@ export default async function DynamicAdminPage({ params }: { params: { slug: str
     return (
       <AdminLayout>
         <CampaignsList />
+      </AdminLayout>
+    )
+  }
+
+  if (adminPath === 'campaigns/all') {
+    return (
+      <AdminLayout>
+        <AllCampaignsList />
       </AdminLayout>
     )
   }

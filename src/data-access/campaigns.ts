@@ -242,6 +242,33 @@ export async function getCampaignsPendingApproval() {
 }
 
 /**
+ * Get all campaigns for admin view (all statuses)
+ */
+export async function getAllCampaignsAdmin() {
+  const allCampaigns = await database
+    .select({
+      id: campaigns.id,
+      campaignId: campaigns.campaignId,
+      title: campaigns.title,
+      objective: campaigns.objective,
+      targetAmountCents: campaigns.targetAmountCents,
+      startDate: campaigns.startDate,
+      endDate: campaigns.endDate,
+      status: campaigns.status,
+      isRunning: campaigns.isRunning,
+      createdAt: campaigns.createdAt,
+      athleteName: users.fullName,
+      athleteEmail: users.email,
+      athleteId: users.id
+    })
+    .from(campaigns)
+    .innerJoin(users, eq(campaigns.userId, users.id))
+    .orderBy(desc(campaigns.createdAt))
+
+  return allCampaigns
+}
+
+/**
  * Get all active campaigns
  */
 export async function getActiveCampaigns() {
