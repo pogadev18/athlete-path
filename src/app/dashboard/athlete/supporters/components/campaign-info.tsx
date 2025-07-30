@@ -114,15 +114,15 @@ export function CampaignInfoComponent({ campaign }: CampaignInfoProps) {
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm">
               <div>
                 <p className="">Total strâns</p>
-                <p className="font-bold">{(totalAmountCents / 100).toFixed(2)} EUR</p>
+                <p className="font-bold">{(totalAmountCents / 100).toFixed(0)} EUR</p>
               </div>
               <div>
                 <p className="">Pentru sportiv</p>
-                <p className="font-bold">{(athleteReceivesCents / 100).toFixed(2)} EUR</p>
+                <p className="font-bold">{(athleteReceivesCents / 100).toFixed(0)} EUR</p>
               </div>
               <div>
                 <p className="">Taxa platformă (20%)</p>
-                <p className="font-bold">{(platformFeeCents / 100).toFixed(2)} EUR</p>
+                <p className="font-bold">{(platformFeeCents / 100).toFixed(0)} EUR</p>
               </div>
               <div>
                 <p className="">Susținători unici</p>

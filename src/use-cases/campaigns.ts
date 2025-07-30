@@ -22,6 +22,9 @@ import { database } from '@/db'
 import { campaigns } from '@/db/schema'
 import { getCampaignProgressUseCase } from '@/use-cases/campaign-payments'
 import { normalizeToSlug } from '@/lib/string-utils'
+import { getUser } from '@/data-access/users'
+import { sendEmail } from '@/lib/send-email'
+import CampaignExpiredEmail from '@/emails/campaign-expired'
 
 // Campaign validation schemas
 const campaignNeedSchema = z.object({
@@ -545,12 +548,54 @@ export async function updateExpiredCampaigns() {
         objective: campaigns.objective
       })
 
-    // Log each expired campaign
+    // Log each expired campaign and send email notifications
     for (const campaign of expiredCampaigns) {
       console.log(`[CRON] Expired campaign: ${campaign.campaignId} (${campaign.objective})`)
 
-      // TODO: Send email notification when email system is ready
-      // await sendCampaignExpiredEmail(campaign.userId, campaign.id)
+      try {
+        // Get athlete details
+        const athlete = await getUser(campaign.userId)
+        if (!athlete || !athlete.email) {
+          console.error(
+            `[CRON] Cannot send email for expired campaign ${campaign.campaignId}: athlete not found or no email`
+          )
+          continue
+        }
+
+        // Get campaign details and progress
+        const campaignDetails = await getCampaignByCampaignId(campaign.campaignId)
+        if (!campaignDetails) {
+          console.error(`[CRON] Cannot get campaign details for ${campaign.campaignId}`)
+          continue
+        }
+
+        const targetAmountEur = campaignDetails.targetAmountCents / 100
+        const progress = await getCampaignProgressUseCase(campaign.campaignId, targetAmountEur)
+
+        const totalRaisedAmount = progress?.amountRaised || 0
+        const supportersCount = progress?.supporterCount || 0
+        const progressPercentage = progress?.progressPercentage || 0
+
+        // Send expired campaign email
+        await sendEmail({
+          email: athlete.email,
+          subject: `Campania ta "${campaignDetails.title}" s-a încheiat`,
+          body: CampaignExpiredEmail({
+            athleteId: athlete.id,
+            athleteName: athlete.fullName || athlete.email || 'Atlet',
+            campaignTitle: campaignDetails.title,
+            campaignId: campaign.campaignId,
+            totalRaisedAmount,
+            targetAmount: targetAmountEur,
+            supportersCount,
+            progressPercentage
+          })
+        })
+
+        console.log(`[CRON] Sent expired campaign email to ${athlete.email} for campaign ${campaign.campaignId}`)
+      } catch (error) {
+        console.error(`[CRON] Failed to send expired campaign email for ${campaign.campaignId}:`, error)
+      }
     }
 
     return expiredCampaigns
@@ -601,8 +646,8 @@ export async function updateCompletedCampaigns() {
           completedCampaigns.push(campaign)
           console.log(`[CRON] Completed campaign: ${campaign.campaignId} (${campaign.objective})`)
 
-          // TODO: Send email notification when email system is ready
-          // await sendCampaignCompletedEmail(campaign.userId, campaign.id)
+          // Note: Completion emails are sent immediately via Stripe webhook
+          // when campaigns reach 100% funding to provide instant notification
         }
       } catch (error) {
         console.error(`[CRON] Error checking progress for campaign ${campaign.campaignId}:`, error)
