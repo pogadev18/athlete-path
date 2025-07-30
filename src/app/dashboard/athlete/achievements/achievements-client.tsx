@@ -2,17 +2,10 @@
 
 import { useState } from 'react'
 import Link from 'next/link'
-import { Trophy, Plus, Edit2 } from 'lucide-react'
+import { Trophy, Plus, Edit2, ChevronLeft } from 'lucide-react'
 import { Button } from '@/components/ui/button'
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogHeader,
-  DialogTitle,
-  DialogTrigger
-} from '@/components/ui/dialog'
+import { Card, CardContent, CardHeader } from '@/components/ui/card'
+import { Dialog, DialogContent, DialogHeader, DialogTrigger } from '@/components/ui/dialog'
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -188,6 +181,14 @@ export default function AchievementsClientPage({ achievements }: AchievementsCli
           </p>
         </div>
       )}
+      <div className="flex justify-end">
+        <Button variant="outline" className="mt-5" asChild>
+          <Link href="/dashboard/athlete" className="inline-flex items-center gap-1">
+            <ChevronLeft className="w-[16px]" />
+            Înapoi
+          </Link>
+        </Button>
+      </div>
     </div>
   )
 }

@@ -1,6 +1,7 @@
 'use client'
 
 import { Alert } from '@/components/ui/alert'
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { Info } from 'lucide-react'
 import { useRouter } from 'next/navigation'
 import { CampaignInfoComponent } from './campaign-info'
@@ -74,18 +75,19 @@ export function CampaignSelection({ relevantCampaigns, selectedCampaignId, campa
       {relevantCampaigns.length > 1 && (
         <div className="mb-4">
           <label className="text-sm font-medium">Selectează campania:</label>
-          <select
-            className="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2"
-            value={selectedCampaignId || ''}
-            onChange={(e) => handleCampaignChange(e.target.value)}
-          >
-            {relevantCampaigns.map((campaign) => (
-              <option key={campaign.campaignId} value={campaign.campaignId}>
-                {campaign.title || campaign.objective} -{' '}
-                {campaign.status === 'active' ? 'Activă' : campaign.status === 'completed' ? 'Finalizată' : 'Expirată'}
-              </option>
-            ))}
-          </select>
+          <Select value={selectedCampaignId || ''} onValueChange={handleCampaignChange}>
+            <SelectTrigger className="mt-1 w-full">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              {relevantCampaigns.map((campaign) => (
+                <SelectItem key={campaign.campaignId} value={campaign.campaignId}>
+                  {campaign.title || campaign.objective} -{' '}
+                  {campaign.status === 'active' ? 'Activă' : campaign.status === 'completed' ? 'Finalizată' : 'Expirată'}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
         </div>
       )}
       {campaignDetails && <CampaignInfoComponent campaign={campaignDetails} />}

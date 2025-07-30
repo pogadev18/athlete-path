@@ -1,9 +1,10 @@
 import { getCurrentUser } from '@/lib/session'
 import { redirect } from 'next/navigation'
 import Link from 'next/link'
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { Alert } from '@/components/ui/alert'
-import { Info } from 'lucide-react'
+import { Button } from '@/components/ui/button'
+import { ChevronLeft, Info } from 'lucide-react'
+
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -25,10 +26,8 @@ import {
 
 // Import components
 import { SupporterMetricsOverview } from './components/supporter-metrics-overview'
+import { SupportersTabs } from './components/supporters-tabs'
 // import { CampaignSupportersList } from './components/campaign-supporters-list'
-import { RecentDonations } from './components/recent-donations'
-import { TopSupporters } from './components/top-supporters'
-import { CampaignSelection } from './components/campaign-selection'
 // import { SupporterGrowthChart } from './components/supporter-growth-chart'
 import { getCampaignWithDetails, getCampaignsByUserId } from '@/data-access/campaigns'
 
@@ -131,36 +130,13 @@ export default async function SupportersPage({ searchParams }: { searchParams: {
       )} */}
 
       {/* Main Content Tabs */}
-      <Tabs defaultValue={relevantCampaigns.length > 0 ? 'campaign-info' : 'overview'} className="mt-8">
-        <TabsList className="grid w-full grid-cols-3">
-          <TabsTrigger value="overview">Informații generale</TabsTrigger>
-          <TabsTrigger value="campaign-info">Informații campanii</TabsTrigger>
-          <TabsTrigger value="supporters">Top susținători</TabsTrigger>
-        </TabsList>
-
-        <TabsContent value="overview" className="space-y-6">
-          <div className="grid gap-6 lg:grid-cols-2">
-            {/* <SupporterGrowthChart data={growthData} /> */}
-            <RecentDonations donations={recentDonations} />
-          </div>
-        </TabsContent>
-
-        <TabsContent value="campaign-info" className="space-y-6">
-          <CampaignSelection 
-            relevantCampaigns={relevantCampaigns} 
-            selectedCampaignId={selectedCampaignId} 
-            campaignDetails={campaignDetails} 
-          />
-        </TabsContent>
-
-        {/* <TabsContent value="campaigns" className="space-y-6">
-          <CampaignSupportersList campaigns={campaigns} />
-        </TabsContent> */}
-
-        <TabsContent value="supporters" className="space-y-6">
-          <TopSupporters supporters={topSupporters} />
-        </TabsContent>
-      </Tabs>
+      <SupportersTabs
+        relevantCampaigns={relevantCampaigns}
+        selectedCampaignId={selectedCampaignId}
+        campaignDetails={campaignDetails}
+        recentDonations={recentDonations}
+        topSupporters={topSupporters}
+      />
 
       {/* Future Features Info */}
       <Alert className="mt-8">
@@ -174,6 +150,14 @@ export default async function SupportersPage({ searchParams }: { searchParams: {
           </ul>
         </div>
       </Alert>
+      <div className="flex justify-end">
+        <Button variant="outline" className="mt-5" asChild>
+          <Link href="/dashboard/athlete" className="inline-flex items-center gap-1">
+            <ChevronLeft className="w-[16px]" />
+            Înapoi
+          </Link>
+        </Button>
+      </div>
     </div>
   )
 }

@@ -1,6 +1,9 @@
 import { getCurrentUser } from '@/lib/session'
 import { redirect } from 'next/navigation'
 import Link from 'next/link'
+import { Button } from '@/components/ui/button'
+import { ChevronLeft } from 'lucide-react'
+
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -66,6 +69,14 @@ export default async function CampaignsPage() {
       ) : (
         <CampaignsList initialCampaigns={campaignsList} />
       )}
+      <div className="flex justify-end">
+        <Button variant="outline" className="mt-5" asChild>
+          <Link href="/dashboard/athlete" className="inline-flex items-center gap-1">
+            <ChevronLeft className="w-[16px]" />
+            Înapoi
+          </Link>
+        </Button>
+      </div>
     </div>
   )
 }

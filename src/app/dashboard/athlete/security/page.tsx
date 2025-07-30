@@ -1,7 +1,8 @@
 import { getCurrentUser } from '@/lib/session'
 import { redirect } from 'next/navigation'
 import Link from 'next/link'
-import { Shield, AlertTriangle } from 'lucide-react'
+import { Button } from '@/components/ui/button'
+import { Shield, AlertTriangle, ChevronLeft } from 'lucide-react'
 import { Card, CardContent, CardHeader } from '@/components/ui/card'
 import { getProfile } from '@/data-access/profiles'
 import { PasswordChangeForm } from './password-change-form'
@@ -80,6 +81,14 @@ export default async function ProfilePage() {
           </div>
         </CardContent>
       </Card>
+      <div className="flex justify-end">
+        <Button variant="outline" className="mt-5" asChild>
+          <Link href="/dashboard/athlete" className="inline-flex items-center gap-1">
+            <ChevronLeft className="w-[16px]" />
+            Înapoi
+          </Link>
+        </Button>
+      </div>
     </div>
   )
 }
