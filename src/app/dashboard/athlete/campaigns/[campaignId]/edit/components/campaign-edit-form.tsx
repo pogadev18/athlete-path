@@ -467,8 +467,8 @@ export function CampaignEditForm({ campaign }: CampaignEditFormProps) {
                   onChange={(e) => updateNeed(index, 'amountCents', e.target.value)}
                   placeholder="0"
                   className="mt-1"
-                  min="0.01"
-                  step="0.01"
+                  min="0"
+                  max="10000"
                   required
                 />
               </div>
