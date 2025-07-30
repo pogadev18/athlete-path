@@ -41,14 +41,14 @@ export default async function CampaignsPage() {
           </BreadcrumbItem>
           <BreadcrumbSeparator />
           <BreadcrumbItem>
-            <BreadcrumbPage>Campaniile Mele</BreadcrumbPage>
+            <BreadcrumbPage>Campaniile mele</BreadcrumbPage>
           </BreadcrumbItem>
         </BreadcrumbList>
       </Breadcrumb>
 
       {/* Page Header */}
       <div className="mb-8">
-        <h1 className="mb-3">Campaniile Mele</h1>
+        <h1 className="mb-3">Campaniile mele</h1>
         <h3>Creează și gestionează campanii de strângere de fonduri</h3>
       </div>
 

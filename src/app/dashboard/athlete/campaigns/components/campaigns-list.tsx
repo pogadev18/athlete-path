@@ -399,21 +399,9 @@ export function CampaignsList({ initialCampaigns }: CampaignsListProps) {
                       </Button>
                     )}
 
-                    {campaign.status === 'active' && (
-                      <Button
-                        variant="outline"
-                        size="sm"
-                        className="w-full 2s:w-auto justify-center 2s:justify-start"
-                        asChild
-                      >
-                        <Link href={`/athletes/${campaign.userId}/campaigns/${campaign.campaignId}`}>
-                          <Eye className="h-4 w-4 mr-2" />
-                          <span className=" 2s:text-sm">Vezi campania</span>
-                        </Link>
-                      </Button>
-                    )}
-
-                    {(campaign.status === 'completed' || campaign.status === 'expired') && (
+                    {(campaign.status === 'completed' ||
+                      campaign.status === 'expired' ||
+                      campaign.status === 'active') && (
                       <>
                         <Button
                           variant="outline"
@@ -434,7 +422,7 @@ export function CampaignsList({ initialCampaigns }: CampaignsListProps) {
                         >
                           <Link href={`/athletes/${campaign.userId}/campaigns/${campaign.campaignId}`}>
                             <Eye className="h-4 w-4 mr-2" />
-                            <span className=" 2s:text-sm">Vezi campanie publică</span>
+                            <span className=" 2s:text-sm">Vezi campania publică</span>
                           </Link>
                         </Button>
                       </>

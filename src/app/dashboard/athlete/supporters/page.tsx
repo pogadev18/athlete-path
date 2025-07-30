@@ -28,9 +28,9 @@ import { SupporterMetricsOverview } from './components/supporter-metrics-overvie
 // import { CampaignSupportersList } from './components/campaign-supporters-list'
 import { RecentDonations } from './components/recent-donations'
 import { TopSupporters } from './components/top-supporters'
-import { CampaignInfoComponent } from './components/campaign-info'
+import { CampaignSelection } from './components/campaign-selection'
 // import { SupporterGrowthChart } from './components/supporter-growth-chart'
-import { getCampaignWithDetails } from '@/data-access/campaigns'
+import { getCampaignWithDetails, getCampaignsByUserId } from '@/data-access/campaigns'
 
 export default async function SupportersPage({ searchParams }: { searchParams: { campaignId?: string } }) {
   const user = await getCurrentUser()
@@ -43,10 +43,19 @@ export default async function SupportersPage({ searchParams }: { searchParams: {
     redirect('/dashboard')
   }
 
-  // Fetch campaign details if campaignId is provided
-  const campaignDetails = searchParams.campaignId ? await getCampaignWithDetails(searchParams.campaignId) : null
+  // Fetch all athlete campaigns (active, expired, or completed)
+  const athleteCampaigns = await getCampaignsByUserId(user.id)
 
-  // Check if the campaign belongs to the current user
+  // Filter to show only relevant campaigns (active, expired, or completed)
+  const relevantCampaigns = athleteCampaigns.filter((campaign) =>
+    ['active', 'expired', 'completed'].includes(campaign.status || '')
+  )
+
+  // If campaignId is provided, get detailed info for that specific campaign
+  const selectedCampaignId = searchParams.campaignId || relevantCampaigns[0]?.campaignId
+  const campaignDetails = selectedCampaignId ? await getCampaignWithDetails(selectedCampaignId) : null
+
+  // Check if the selected campaign belongs to the current user
   if (campaignDetails && campaignDetails.userId !== user.id) {
     redirect('/dashboard/athlete/supporters')
   }
@@ -122,10 +131,10 @@ export default async function SupportersPage({ searchParams }: { searchParams: {
       )} */}
 
       {/* Main Content Tabs */}
-      <Tabs defaultValue={campaignDetails ? 'campaign-info' : 'overview'} className="mt-8">
-        <TabsList className={`grid w-full ${campaignDetails ? 'grid-cols-3' : 'grid-cols-2'}`}>
+      <Tabs defaultValue={relevantCampaigns.length > 0 ? 'campaign-info' : 'overview'} className="mt-8">
+        <TabsList className="grid w-full grid-cols-3">
           <TabsTrigger value="overview">Informații generale</TabsTrigger>
-          {campaignDetails && <TabsTrigger value="campaign-info">Informații campanii</TabsTrigger>}
+          <TabsTrigger value="campaign-info">Informații campanii</TabsTrigger>
           <TabsTrigger value="supporters">Top susținători</TabsTrigger>
         </TabsList>
 
@@ -136,11 +145,13 @@ export default async function SupportersPage({ searchParams }: { searchParams: {
           </div>
         </TabsContent>
 
-        {campaignDetails && (
-          <TabsContent value="campaign-info" className="space-y-6">
-            <CampaignInfoComponent campaign={campaignDetails} />
-          </TabsContent>
-        )}
+        <TabsContent value="campaign-info" className="space-y-6">
+          <CampaignSelection 
+            relevantCampaigns={relevantCampaigns} 
+            selectedCampaignId={selectedCampaignId} 
+            campaignDetails={campaignDetails} 
+          />
+        </TabsContent>
 
         {/* <TabsContent value="campaigns" className="space-y-6">
           <CampaignSupportersList campaigns={campaigns} />
