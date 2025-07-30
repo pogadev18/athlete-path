@@ -99,6 +99,29 @@ export const CheckoutConfirmation: React.FC<CheckoutConfirmationProps> = ({
             </CardContent>
           </Card>
 
+          {/* Fee Transparency */}
+          <div className="px-2 py-3 2s:px-3 2s:py-4 bg-gray-50 rounded-lg border border-gray-200">
+            <div className="space-y-2 2s:space-y-2">
+              <p className="font-bold">Transparență completă:</p>
+
+              <div className="space-y-3 2s:space-y-2">
+                <div className="flex flex-col 2s:flex-row 2s:justify-between 2s:items-center">
+                  <span className="2s:text-base">Pentru sportiv ({campaign.athleteName}):</span>
+                  <span className="font-bold 2s:text-base">{(amount * 0.8).toLocaleString()} EUR (80%)</span>
+                </div>
+                <div className="flex flex-col 2s:flex-row 2s:justify-between 2s:items-center">
+                  <span className="2s:text-base">Pentru dezvoltarea platformei:</span>
+                  <span className="font-bold 2s:text-base">{(amount * 0.2).toLocaleString()} EUR (20%)</span>
+                </div>
+              </div>
+
+              <p className="text-sm mt-2 2s:mt-3 leading-relaxed ">
+                Taxa de 20% ne ajută să dezvoltăm platforma, să acoperim costurile operaționale și să promovăm proiectul
+                pentru a atrage mai mulți atleți și susținători.
+              </p>
+            </div>
+          </div>
+
           {/* Payment Info */}
           <Card>
             <CardHeader>

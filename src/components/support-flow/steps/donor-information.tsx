@@ -82,24 +82,7 @@ export const DonorInformation: React.FC<DonorInformationProps> = ({ campaign, am
             </CardContent>
           </Card>
 
-          {/* Fee Transparency */}
-          <div className="px-3 py-4 bg-gray-50 rounded-lg border border-gray-200">
-            <div className="space-y-2">
-              <p className="font-bold">Transparență completă:</p>
-              <div className="flex justify-between items-center">
-                <span>Pentru sportiv ({campaign.athleteName}):</span>
-                <span className="font-bold">{(amount * 0.8).toLocaleString()} EUR (80%)</span>
-              </div>
-              <div className="flex justify-between items-center">
-                <span>Pentru dezvoltarea platformei:</span>
-                <span className="font-bold">{(amount * 0.2).toLocaleString()} EUR (20%)</span>
-              </div>
-              <p className="text-sm mt-3 leading-relaxed">
-                Taxa de 20% ne ajută să dezvoltăm platforma, să acoperim costurile operaționale și să promovăm proiectul
-                pentru a atrage mai mulți atleți și susținători.
-              </p>
-            </div>
-          </div>
+   
 
           {/* Donor Information Form */}
           <div>
@@ -200,9 +183,6 @@ export const DonorInformation: React.FC<DonorInformationProps> = ({ campaign, am
         >
           Continuă la plată
         </Button>
-        {!isFormValid() && !isAnonymous && (
-          <p className="text-sm text-gray-600 text-center mt-2">Completează numele pentru a continua</p>
-        )}
       </div>
     </div>
   )
