@@ -5,7 +5,7 @@ import { ProfileCompletionBar } from '@/components/dashboard/profile-completion-
 import { DashboardSectionCard } from '@/components/dashboard/dashboard-section-card'
 import { Alert, AlertDescription } from '@/components/ui/alert'
 import {
-  User,
+  Shield,
   Image as ImageIcon,
   FileText,
   Trophy,
@@ -31,11 +31,6 @@ export default async function AthleteDashboardPage() {
   }
 
   const completionData = await getProfileCompletionUseCase()
-
-  const getProfileStatus = () => {
-    if (completionData.profilePhoto.completed) return { type: 'complete' as const }
-    return { type: 'incomplete' as const }
-  }
 
   const getMediaStatus = () => {
     if (completionData.media.completed) return { type: 'complete' as const }
@@ -200,15 +195,6 @@ export default async function AthleteDashboardPage() {
           />
 
           <DashboardSectionCard
-            title="Profilul meu"
-            description="Administrează fotografia de profil și setări de securitate"
-            href="/dashboard/athlete/profile"
-            icon={User}
-            status={getProfileStatus()}
-            mandatory={true}
-          />
-
-          <DashboardSectionCard
             title="Media"
             description="Încarcă fotografii și video pentru a-ți prezenta parcursul"
             href="/dashboard/athlete/media"
@@ -250,6 +236,15 @@ export default async function AthleteDashboardPage() {
             href="/dashboard/athlete/supporters"
             icon={Users}
             status={{ type: 'empty' }}
+          />
+
+          <DashboardSectionCard
+            title="Securitate"
+            description="Administrează setările tale de securitate"
+            href="/dashboard/athlete/security"
+            icon={Shield}
+            status={{ type: 'empty' }}
+            mandatory={false}
           />
         </div>
       )}

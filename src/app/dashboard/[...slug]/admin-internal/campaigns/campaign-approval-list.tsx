@@ -22,8 +22,6 @@ export function CampaignApprovalList({ initialCampaigns }: CampaignApprovalListP
   const [campaigns] = useState(initialCampaigns)
   const [rejectionReasons, setRejectionReasons] = useState<Record<string, string>>({})
 
-  console.log('campaigns', campaigns)
-
   const { execute: approveCampaign, isPending: isApproving } = useServerAction(approveCampaignAction, {
     onSuccess: () => {
       toast.success('Campania a fost procesată cu succes')
@@ -70,8 +68,6 @@ export function CampaignApprovalList({ initialCampaigns }: CampaignApprovalListP
       </div>
     )
   }
-
-  console.log('campaigns', campaigns)
 
   return (
     <div className="space-y-6">
@@ -194,7 +190,7 @@ export function CampaignApprovalList({ initialCampaigns }: CampaignApprovalListP
               {/* Approval Actions */}
               <div className="space-y-4">
                 <h4 className="font-medium">Acțiuni de aprobare</h4>
-                
+
                 {/* Future start date notice */}
                 {(() => {
                   const now = new Date()
@@ -203,7 +199,7 @@ export function CampaignApprovalList({ initialCampaigns }: CampaignApprovalListP
                     const diffTime = Math.abs(startDate.getTime() - now.getTime())
                     const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24))
                     const diffHours = Math.ceil(diffTime / (1000 * 60 * 60))
-                    
+
                     return (
                       <div className="bg-blue-50 border border-blue-200 p-4 rounded-lg">
                         <div className="flex items-start gap-2">
@@ -211,9 +207,14 @@ export function CampaignApprovalList({ initialCampaigns }: CampaignApprovalListP
                           <div className="space-y-1">
                             <p className="font-medium text-blue-900">Notă: Campania va începe în viitor</p>
                             <p className="text-sm text-blue-700">
-                              Această campanie este programată să înceapă pe {format(startDate, 'dd MMMM yyyy', { locale: ro })}, 
-                              {diffDays > 1 ? ` în ${diffDays} zile` : diffHours > 1 ? ` în ${diffHours} ore` : ' în curând'}.
-                              După aprobare, campania va deveni activă automat la data specificată.
+                              Această campanie este programată să înceapă pe{' '}
+                              {format(startDate, 'dd MMMM yyyy', { locale: ro })},
+                              {diffDays > 1
+                                ? ` în ${diffDays} zile`
+                                : diffHours > 1
+                                  ? ` în ${diffHours} ore`
+                                  : ' în curând'}
+                              . După aprobare, campania va deveni activă automat la data specificată.
                             </p>
                           </div>
                         </div>

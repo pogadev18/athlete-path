@@ -82,6 +82,8 @@ export const DonorInformation: React.FC<DonorInformationProps> = ({ campaign, am
             </CardContent>
           </Card>
 
+   
+
           {/* Donor Information Form */}
           <div>
             <div>
@@ -181,9 +183,6 @@ export const DonorInformation: React.FC<DonorInformationProps> = ({ campaign, am
         >
           Continuă la plată
         </Button>
-        {!isFormValid() && !isAnonymous && (
-          <p className="text-sm text-gray-600 text-center mt-2">Completează numele pentru a continua</p>
-        )}
       </div>
     </div>
   )

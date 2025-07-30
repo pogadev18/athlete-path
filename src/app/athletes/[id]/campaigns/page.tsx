@@ -49,8 +49,6 @@ export default async function CampaignsPage(props: { params: { id: string } }) {
   // Get all public campaigns from database (active, completed, expired)
   const campaigns = await getAllPublicAthleteCampaignsUseCase(athleteId)
 
-  console.log('campaigns', campaigns)
-
   return (
     <div className="container py-10 m:max-w-[1000px] m-auto">
       <Button

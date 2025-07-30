@@ -9,7 +9,7 @@ import { Button } from '@/components/ui/button'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { Calendar } from '@/components/ui/calendar'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
-import { CalendarIcon, Download, Info, CheckCircle } from 'lucide-react'
+import { CalendarIcon, Download, Info, CheckCircle, ChevronLeft } from 'lucide-react'
 import { Checkbox } from '@/components/ui/checkbox'
 import Link from 'next/link'
 import { format, subYears, differenceInYears } from 'date-fns'
@@ -857,7 +857,13 @@ export function PersonalInfoForm({ user, sports, pendingChanges }: PersonalInfoF
           </Card>
         )}
 
-        <div className="flex justify-end">
+        <div className="flex justify-end gap-2">
+          <Button variant="outline" asChild>
+            <Link href="/dashboard/athlete" className="inline-flex items-center gap-1">
+              <ChevronLeft className="w-[16px]" />
+              Înapoi
+            </Link>
+          </Button>
           <Button type="submit" disabled={isPending} size="lg">
             {isPending ? 'Se salvează...' : <>Salvează informațiile</>}
           </Button>

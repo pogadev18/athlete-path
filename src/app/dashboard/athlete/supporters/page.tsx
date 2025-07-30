@@ -1,9 +1,10 @@
 import { getCurrentUser } from '@/lib/session'
 import { redirect } from 'next/navigation'
 import Link from 'next/link'
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { Alert } from '@/components/ui/alert'
-import { Info } from 'lucide-react'
+import { Button } from '@/components/ui/button'
+import { ChevronLeft, Info } from 'lucide-react'
+
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -25,12 +26,12 @@ import {
 
 // Import components
 import { SupporterMetricsOverview } from './components/supporter-metrics-overview'
+import { SupportersTabs } from './components/supporters-tabs'
 // import { CampaignSupportersList } from './components/campaign-supporters-list'
-import { RecentDonations } from './components/recent-donations'
-import { TopSupporters } from './components/top-supporters'
 // import { SupporterGrowthChart } from './components/supporter-growth-chart'
+import { getCampaignWithDetails, getCampaignsByUserId } from '@/data-access/campaigns'
 
-export default async function SupportersPage() {
+export default async function SupportersPage({ searchParams }: { searchParams: { campaignId?: string } }) {
   const user = await getCurrentUser()
 
   if (!user) {
@@ -39,6 +40,23 @@ export default async function SupportersPage() {
 
   if (user.role !== 'athlete') {
     redirect('/dashboard')
+  }
+
+  // Fetch all athlete campaigns (active, expired, or completed)
+  const athleteCampaigns = await getCampaignsByUserId(user.id)
+
+  // Filter to show only relevant campaigns (active, expired, or completed)
+  const relevantCampaigns = athleteCampaigns.filter((campaign) =>
+    ['active', 'expired', 'completed'].includes(campaign.status || '')
+  )
+
+  // If campaignId is provided, get detailed info for that specific campaign
+  const selectedCampaignId = searchParams.campaignId || relevantCampaigns[0]?.campaignId
+  const campaignDetails = selectedCampaignId ? await getCampaignWithDetails(selectedCampaignId) : null
+
+  // Check if the selected campaign belongs to the current user
+  if (campaignDetails && campaignDetails.userId !== user.id) {
+    redirect('/dashboard/athlete/supporters')
   }
 
   // Fetch all supporter data
@@ -50,13 +68,11 @@ export default async function SupportersPage() {
     // getSupporterNewsletterStats(user.id)
   ])
 
-  console.log('topSupporters', topSupporters)
-
   // Get growth data for last 30 days
-  const endDate = new Date()
+  // const endDate = new Date()
   const startDate = new Date()
   startDate.setDate(startDate.getDate() - 30)
-  const growthData = await getSupporterGrowthData(user.id, { startDate, endDate })
+  // const growthData = await getSupporterGrowthData(user.id, { startDate, endDate })
 
   // Get comparison data for trends
   const currentPeriodEnd = new Date()
@@ -114,28 +130,13 @@ export default async function SupportersPage() {
       )} */}
 
       {/* Main Content Tabs */}
-      <Tabs defaultValue="overview" className="mt-8">
-        <TabsList className="grid w-full grid-cols-2">
-          <TabsTrigger value="overview">Informații generale</TabsTrigger>
-          {/* <TabsTrigger value="campaigns">Campanii</TabsTrigger> */}
-          <TabsTrigger value="supporters">Top susținători</TabsTrigger>
-        </TabsList>
-
-        <TabsContent value="overview" className="space-y-6">
-          <div className="grid gap-6 lg:grid-cols-2">
-            {/* <SupporterGrowthChart data={growthData} /> */}
-            <RecentDonations donations={recentDonations} />
-          </div>
-        </TabsContent>
-
-        {/* <TabsContent value="campaigns" className="space-y-6">
-          <CampaignSupportersList campaigns={campaigns} />
-        </TabsContent> */}
-
-        <TabsContent value="supporters" className="space-y-6">
-          <TopSupporters supporters={topSupporters} />
-        </TabsContent>
-      </Tabs>
+      <SupportersTabs
+        relevantCampaigns={relevantCampaigns}
+        selectedCampaignId={selectedCampaignId}
+        campaignDetails={campaignDetails}
+        recentDonations={recentDonations}
+        topSupporters={topSupporters}
+      />
 
       {/* Future Features Info */}
       <Alert className="mt-8">
@@ -149,6 +150,14 @@ export default async function SupportersPage() {
           </ul>
         </div>
       </Alert>
+      <div className="flex justify-end">
+        <Button variant="outline" className="mt-5" asChild>
+          <Link href="/dashboard/athlete" className="inline-flex items-center gap-1">
+            <ChevronLeft className="w-[16px]" />
+            Înapoi
+          </Link>
+        </Button>
+      </div>
     </div>
   )
 }

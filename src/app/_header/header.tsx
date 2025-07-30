@@ -9,7 +9,6 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
 import { Settings2Icon } from 'lucide-react'
 import { SignOutItem } from '@/app/_header/sign-out-item'
 import { getUnreadNotificationsForUserUseCase, getUserProfileUseCase } from '@/use-cases/users'
-import { getProfileImageFullUrl } from '@/app/dashboard/settings/profile/profile-image'
 import { Notifications } from './notifications'
 import { MenuButton } from './menu-button'
 import { MobileMvpNavigation } from './mobile-mvp-navigation'
@@ -47,7 +46,7 @@ async function ProfileAvatar({ userId }: { userId: number }) {
 
   return (
     <Avatar>
-      <AvatarImage src={getProfileImageFullUrl(profile)} />
+      <AvatarImage src={`${process.env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/misc/avatar_placeholder.svg`} />
       <AvatarFallback>{profile.displayName?.substring(0, 2).toUpperCase() ?? 'AA'}</AvatarFallback>
     </Avatar>
   )

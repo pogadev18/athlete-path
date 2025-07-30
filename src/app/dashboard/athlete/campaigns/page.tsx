@@ -1,6 +1,9 @@
 import { getCurrentUser } from '@/lib/session'
 import { redirect } from 'next/navigation'
 import Link from 'next/link'
+import { Button } from '@/components/ui/button'
+import { ChevronLeft } from 'lucide-react'
+
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -29,8 +32,6 @@ export default async function CampaignsPage() {
   const [campaigns] = isApproved ? await getAthleteCampaignsAction({}) : [[] as any[]]
   const campaignsList = campaigns || []
 
-  console.log(campaigns)
-
   return (
     <div className="container py-10 m:max-w-[1000px] m-auto">
       {/* Breadcrumb Navigation */}
@@ -43,14 +44,14 @@ export default async function CampaignsPage() {
           </BreadcrumbItem>
           <BreadcrumbSeparator />
           <BreadcrumbItem>
-            <BreadcrumbPage>Campaniile Mele</BreadcrumbPage>
+            <BreadcrumbPage>Campaniile mele</BreadcrumbPage>
           </BreadcrumbItem>
         </BreadcrumbList>
       </Breadcrumb>
 
       {/* Page Header */}
       <div className="mb-8">
-        <h1 className="mb-3">Campaniile Mele</h1>
+        <h1 className="mb-3">Campaniile mele</h1>
         <h3>Creează și gestionează campanii de strângere de fonduri</h3>
       </div>
 
@@ -68,6 +69,14 @@ export default async function CampaignsPage() {
       ) : (
         <CampaignsList initialCampaigns={campaignsList} />
       )}
+      <div className="flex justify-end">
+        <Button variant="outline" className="mt-5" asChild>
+          <Link href="/dashboard/athlete" className="inline-flex items-center gap-1">
+            <ChevronLeft className="w-[16px]" />
+            Înapoi
+          </Link>
+        </Button>
+      </div>
     </div>
   )
 }

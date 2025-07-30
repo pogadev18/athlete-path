@@ -9,6 +9,9 @@ import {
   checkPaymentExistsUseCase,
   getCampaignProgressUseCase
 } from '@/use-cases/campaign-payments'
+import { getUser } from '@/data-access/users'
+import { sendEmail } from '@/lib/send-email'
+import CampaignCompletedEmail from '@/emails/campaign-completed'
 import { revalidateTag } from 'next/cache'
 import { database } from '@/db'
 import { campaigns } from '@/db/schema'
@@ -131,8 +134,35 @@ export async function POST(req: Request) {
 
                 console.log(`[WEBHOOK] Updated campaign ${campaignId} status to completed`)
 
-                // TODO: Send completion email
-                // await sendCampaignCompletedEmail(campaign[0].userId, campaign[0].id)
+                // Send completion email notification
+                try {
+                  // Get athlete details
+                  const athlete = await getUser(campaign[0].userId)
+                  if (athlete && athlete.email) {
+                    const totalRaisedAmount = progress.amountRaised
+                    const supportersCount = progress.supporterCount
+
+                    // Send completed campaign email
+                    await sendEmail({
+                      email: athlete.email,
+                      subject: `Felicitări! Campania ta "${campaign[0].title}" a fost finalizată cu succes!`,
+                      body: CampaignCompletedEmail({
+                        athleteId: athlete.id,
+                        athleteName: athlete.fullName || athlete.email || 'Atlet',
+                        campaignTitle: campaign[0].title,
+                        campaignId: campaignId,
+                        totalRaisedAmount,
+                        supportersCount
+                      })
+                    })
+
+                    console.log(`[WEBHOOK] Sent completion email to ${athlete.email} for campaign ${campaignId}`)
+                  } else {
+                    console.error(`[WEBHOOK] Cannot send completion email for campaign ${campaignId}: athlete not found or no email`)
+                  }
+                } catch (emailError) {
+                  console.error(`[WEBHOOK] Failed to send completion email for campaign ${campaignId}:`, emailError)
+                }
               }
             }
           } catch (error) {

@@ -10,7 +10,7 @@ import {
   BreadcrumbSeparator
 } from '@/components/ui/breadcrumb'
 import { Button } from '@/components/ui/button'
-import { ArrowLeft } from 'lucide-react'
+import { ChevronLeft } from 'lucide-react'
 import Link from 'next/link'
 import { StoryBuilder } from './components/story-builder'
 
@@ -43,19 +43,27 @@ export default async function StoryPage() {
           </BreadcrumbItem>
           <BreadcrumbSeparator />
           <BreadcrumbItem>
-            <BreadcrumbPage>Povestea Mea</BreadcrumbPage>
+            <BreadcrumbPage>Povestea mea</BreadcrumbPage>
           </BreadcrumbItem>
         </BreadcrumbList>
       </Breadcrumb>
 
       {/* Page Header */}
       <div className="mb-8">
-        <h1 className="mb-3">Povestea ta</h1>
+        <h1 className="mb-3">Povestea mea</h1>
         <h3>Construiește-ți narațiunea sportivă și conectează-te cu susținătorii prin răspunsuri autentice</h3>
       </div>
 
       {/* Story Builder Component */}
       <StoryBuilder initialAnswers={existingAnswers} completionStats={completionStats} />
+      <div className="flex justify-end">
+        <Button variant="outline" className="mt-5" asChild>
+          <Link href="/dashboard/athlete" className="inline-flex items-center gap-1">
+            <ChevronLeft className="w-[16px]" />
+            Înapoi
+          </Link>
+        </Button>
+      </div>
     </div>
   )
 }

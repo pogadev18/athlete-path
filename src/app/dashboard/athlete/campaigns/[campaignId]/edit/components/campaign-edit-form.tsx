@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { useRouter } from 'next/navigation'
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
@@ -16,6 +16,7 @@ import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover
 import { Calendar } from '@/components/ui/calendar'
 import { cn } from '@/lib/utils'
 import { ro } from 'date-fns/locale'
+import Link from 'next/link'
 
 interface CampaignEditFormProps {
   campaign: {
@@ -26,6 +27,8 @@ interface CampaignEditFormProps {
     targetAmountCents: number
     startDate: Date | string
     endDate: Date | string
+    status?: string | null
+    isRunning?: boolean | undefined | null
     needs: Array<{
       id: number
       title: string
@@ -37,8 +40,6 @@ interface CampaignEditFormProps {
 export function CampaignEditForm({ campaign }: CampaignEditFormProps) {
   const router = useRouter()
 
-  console.log('campaing', campaign)
-
   // Initialize state with campaign data
   const [title, setTitle] = useState(campaign.title)
   const [objective, setObjective] = useState(campaign.objective)
@@ -46,6 +47,8 @@ export function CampaignEditForm({ campaign }: CampaignEditFormProps) {
   const [objectiveError, setObjectiveError] = useState('')
   const [startDate, setStartDate] = useState<Date>(new Date(campaign.startDate))
   const [endDate, setEndDate] = useState<Date>(new Date(campaign.endDate))
+  const [dateError, setDateError] = useState('')
+  const [budgetError, setBudgetError] = useState('')
   const [showExample, setShowExample] = useState(false)
   const [needs, setNeeds] = useState(
     campaign.needs.map((need) => ({
@@ -56,7 +59,17 @@ export function CampaignEditForm({ campaign }: CampaignEditFormProps) {
 
   const { execute: updateCampaign, isPending } = useServerAction(updateCampaignAction, {
     onSuccess: () => {
-      toast.success('Campania a fost actualizată cu succes!')
+      // Show different messages based on original campaign status
+      if (campaign.status === 'approved' && !campaign.isRunning) {
+        toast.success(
+          'Campania a fost actualizată! Modificările vor fi revizuite din nou de echipa noastră înainte ca campania să înceapă.',
+          {
+            duration: 6000
+          }
+        )
+      } else {
+        toast.success('Campania a fost actualizată cu succes!')
+      }
       router.push('/dashboard/athlete/campaigns')
     },
     onError: ({ err }) => {
@@ -98,39 +111,107 @@ export function CampaignEditForm({ campaign }: CampaignEditFormProps) {
     return true
   }
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault()
-
-    // Validate data
-    const isTitleValid = validateTitle(title)
-    const isObjectiveValid = validateObjective(objective)
-
-    if (!isTitleValid || !isObjectiveValid) {
-      return
+  const validateDates = () => {
+    if (!startDate) {
+      setDateError('Data de început este obligatorie')
+      return false
     }
 
+    if (!endDate) {
+      setDateError('Data de sfârșit este obligatorie')
+      return false
+    }
+
+    if (endDate <= startDate) {
+      setDateError('Data de sfârșit trebuie să fie după data de început')
+      return false
+    }
+
+    const diffDays = Math.ceil((endDate.getTime() - startDate.getTime()) / (1000 * 60 * 60 * 24))
+    if (diffDays < 21) {
+      setDateError('Campania trebuie să dureze cel puțin 21 de zile')
+      return false
+    }
+
+    if (diffDays > 180) {
+      setDateError('Campania nu poate dura mai mult de 180 de zile')
+      return false
+    }
+
+    setDateError('')
+    return true
+  }
+
+  const validateBudget = () => {
     if (needs.length === 0) {
-      toast.error('Te rugăm să adaugi cel puțin un element de buget')
-      return
+      setBudgetError('Te rugăm să adaugi cel puțin un cost pentru campanie.')
+      return false
+    }
+
+    // Check if all needs have valid data
+    const invalidNeeds = needs.filter(
+      (need) =>
+        !need.title ||
+        need.title.trim().length === 0 ||
+        !need.amountCents ||
+        need.amountCents <= 0 ||
+        isNaN(need.amountCents)
+    )
+    if (invalidNeeds.length > 0) {
+      setBudgetError('Toate costurile trebuie să aibă un titlu și o sumă validă (minim 0.01 EUR)')
+      return false
     }
 
     const totalAmount = needs.reduce((sum, need) => sum + need.amountCents, 0)
-    if (totalAmount < 30000 || totalAmount > 1000000) {
-      toast.error('Suma totală trebuie să fie între 300 și 10.000 EUR')
+    if (totalAmount < 30000) {
+      setBudgetError('Suma totală trebuie să fie cel puțin 300 EUR')
+      return false
+    }
+
+    if (totalAmount > 1000000) {
+      setBudgetError('Suma totală nu poate depăși 10.000 EUR')
+      return false
+    }
+
+    setBudgetError('')
+    return true
+  }
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault()
+
+    // For all editable campaigns (draft, rejected, approved not running), use consistent validation
+    if (
+      campaign.status === 'draft' ||
+      campaign.status === 'rejected' ||
+      (campaign.status === 'approved' && !campaign.isRunning)
+    ) {
+      // Full validation for all fields
+      const isTitleValid = validateTitle(title)
+      const isObjectiveValid = validateObjective(objective)
+      const areDatesValid = validateDates()
+      const isBudgetValid = validateBudget()
+
+      if (!isTitleValid || !isObjectiveValid || !areDatesValid || !isBudgetValid) {
+        return
+      }
+
+      // Save with full validation
+      updateCampaign({
+        campaignId: campaign.campaignId,
+        updates: {
+          title,
+          objective,
+          startDate,
+          endDate,
+          needs
+        }
+      })
       return
     }
 
-    // Submit update
-    updateCampaign({
-      campaignId: campaign.campaignId,
-      updates: {
-        title,
-        objective,
-        startDate,
-        endDate,
-        needs
-      }
-    })
+    // For other campaign statuses (should not reach here since edit is restricted)
+    toast.error('Această campanie nu poate fi editată')
   }
 
   const addNeed = () => {
@@ -139,6 +220,10 @@ export function CampaignEditForm({ campaign }: CampaignEditFormProps) {
       return
     }
     setNeeds([...needs, { title: '', amountCents: 0 }])
+    // Clear budget error when adding items
+    if (budgetError) {
+      setBudgetError('')
+    }
   }
 
   const removeNeed = (index: number) => {
@@ -150,7 +235,8 @@ export function CampaignEditForm({ campaign }: CampaignEditFormProps) {
     if (field === 'title') {
       updatedNeeds[index].title = value as string
     } else {
-      const cents = Math.round((parseFloat(value as string) || 0) * 100)
+      const numValue = parseFloat(value as string)
+      const cents = isNaN(numValue) ? 0 : Math.round(numValue * 100)
       updatedNeeds[index].amountCents = cents
     }
     setNeeds(updatedNeeds)
@@ -162,7 +248,31 @@ export function CampaignEditForm({ campaign }: CampaignEditFormProps) {
   const totalForSupportersEUR = totalAmountEUR + platformFeeEUR
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-6">
+    <form onSubmit={handleSubmit} className="space-y-6 relative">
+      {/* Re-approval Warning for Approved Campaigns */}
+      {campaign.status === 'approved' && !campaign.isRunning && (
+        <div className="bg-orange-50 border border-orange-200 rounded-lg p-4">
+          <div className="flex items-start gap-3">
+            <div className="flex-shrink-0">
+              <svg className="h-5 w-5 text-orange-600 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
+                <path
+                  fillRule="evenodd"
+                  d="M8.485 3.495c.673-1.167 2.357-1.167 3.03 0l6.28 10.875c.673 1.167-.17 2.625-1.516 2.625H3.72c-1.347 0-2.189-1.458-1.515-2.625L8.485 3.495zM10 6a.75.75 0 01.75.75v3.5a.75.75 0 01-1.5 0v-3.5A.75.75 0 0110 6zm0 9a1 1 0 100-2 1 1 0 000 2z"
+                  clipRule="evenodd"
+                />
+              </svg>
+            </div>
+            <div>
+              <h3 className="text-sm font-medium text-orange-800">Atenție: Campanie aprobată</h3>
+              <p className="text-sm text-orange-700 mt-1">
+                Această campanie a fost deja aprobată, însă nu a fost încă lansată. Orice modificare adusă va necesita o
+                nouă aprobare din partea echipei noastre, înainte ca lansarea să poată avea loc.
+              </p>
+            </div>
+          </div>
+        </div>
+      )}
+
       {/* Objective Section */}
       <Card>
         <CardContent className="space-y-4 py-4">
@@ -231,13 +341,13 @@ export function CampaignEditForm({ campaign }: CampaignEditFormProps) {
             {showExample && (
               <div className="mt-2 p-3 border rounded-md text-sm bg-gray-50">
                 <p>
-                  <strong>Exemplu:</strong> Sunt Andrei Ionescu, înotător de 14 ani din Cluj-Napoca și practic acest sport
-                  de la vârsta de 6 ani. Mă antrenez zilnic cu pasiune și am obținut deja mai multe medalii la nivel
-                  național. În această vară, am fost selecționat să reprezint România la Cupa Balcanică din Turcia, o
-                  competiție extrem de importantă pentru parcursul meu sportiv. Pentru a putea participa, am nevoie de
-                  sprijin financiar pentru acoperirea cheltuielilor de transport, cazare și taxă de înscriere. Cu ajutorul
-                  tău, pot transforma acest vis în realitate și pot face un pas important spre performanță internațională.
-                  Îți mulțumesc pentru susținere!
+                  <strong>Exemplu:</strong> Sunt Andrei Ionescu, înotător de 14 ani din Cluj-Napoca și practic acest
+                  sport de la vârsta de 6 ani. Mă antrenez zilnic cu pasiune și am obținut deja mai multe medalii la
+                  nivel național. În această vară, am fost selecționat să reprezint România la Cupa Balcanică din
+                  Turcia, o competiție extrem de importantă pentru parcursul meu sportiv. Pentru a putea participa, am
+                  nevoie de sprijin financiar pentru acoperirea cheltuielilor de transport, cazare și taxă de înscriere.
+                  Cu ajutorul tău, pot transforma acest vis în realitate și pot face un pas important spre performanță
+                  internațională. Îți mulțumesc pentru susținere!
                 </p>
               </div>
             )}
@@ -252,7 +362,8 @@ export function CampaignEditForm({ campaign }: CampaignEditFormProps) {
                     variant="outline"
                     className={cn(
                       'w-full justify-start text-left font-normal mt-1',
-                      !startDate && 'text-muted-foreground'
+                      !startDate && 'text-muted-foreground',
+                      dateError && 'border-red-500'
                     )}
                   >
                     <CalendarIcon className="mr-2 h-4 w-4" />
@@ -263,7 +374,14 @@ export function CampaignEditForm({ campaign }: CampaignEditFormProps) {
                   <Calendar
                     mode="single"
                     selected={startDate}
-                    onSelect={(date) => date && setStartDate(date)}
+                    onSelect={(date) => {
+                      if (date) {
+                        setStartDate(date)
+                        // Validate dates when start date changes
+                        setTimeout(() => validateDates(), 100)
+                      }
+                    }}
+                    disabled={(date) => date < new Date()}
                     initialFocus
                     locale={ro}
                   />
@@ -279,7 +397,8 @@ export function CampaignEditForm({ campaign }: CampaignEditFormProps) {
                     variant="outline"
                     className={cn(
                       'w-full justify-start text-left font-normal mt-1',
-                      !endDate && 'text-muted-foreground'
+                      !endDate && 'text-muted-foreground',
+                      dateError && 'border-red-500'
                     )}
                   >
                     <CalendarIcon className="mr-2 h-4 w-4" />
@@ -290,13 +409,25 @@ export function CampaignEditForm({ campaign }: CampaignEditFormProps) {
                   <Calendar
                     mode="single"
                     selected={endDate}
-                    onSelect={(date) => date && setEndDate(date)}
+                    onSelect={(date) => {
+                      if (date) {
+                        setEndDate(date)
+                        // Validate dates when end date changes
+                        setTimeout(() => validateDates(), 100)
+                      }
+                    }}
                     initialFocus
                     locale={ro}
                     disabled={(date) => date < startDate}
                   />
                 </PopoverContent>
               </Popover>
+              {dateError && <p className="text-sm text-red-500 mt-1">{dateError}</p>}
+              {startDate && endDate && endDate > startDate && (
+                <p className="text-sm text-gray-600 mt-1">
+                  Durata campaniei: {Math.ceil((endDate.getTime() - startDate.getTime()) / (1000 * 60 * 60 * 24))} zile
+                </p>
+              )}
             </div>
           </div>
         </CardContent>
@@ -309,6 +440,13 @@ export function CampaignEditForm({ campaign }: CampaignEditFormProps) {
           <p>Detaliază cum vei folosi fondurile strânse (nu poți modifica bugetul după trimiterea pentru aprobare)</p>
         </CardHeader>
         <CardContent className="space-y-4">
+          {needs.length === 0 && (
+            <div className="text-center py-6 text-gray-500 bg-gray-50 rounded-lg border-2 border-dashed border-gray-200">
+              <p className="text-sm">Încă nu ai adăugat elemente de buget</p>
+              <p className="text-xs mt-1">Folosește butonul de mai jos pentru a adăuga costurile campaniei</p>
+            </div>
+          )}
+
           {needs.map((need, index) => (
             <div key={index} className="flex gap-4 items-end">
               <div className="flex-1">
@@ -330,7 +468,7 @@ export function CampaignEditForm({ campaign }: CampaignEditFormProps) {
                   placeholder="0"
                   className="mt-1"
                   min="0"
-                  step="0.01"
+                  max="10000"
                   required
                 />
               </div>
@@ -344,6 +482,13 @@ export function CampaignEditForm({ campaign }: CampaignEditFormProps) {
             <Plus className="h-4 w-4 mr-2" />
             Adaugă costuri
           </Button>
+
+          {/* Budget Error Display */}
+          {budgetError && (
+            <div className="text-sm text-red-500 mt-2 p-2 bg-red-50 border border-red-200 rounded-md">
+              {budgetError}
+            </div>
+          )}
 
           {/* Platform Fee Calculator */}
           {needs.length > 0 && (
@@ -378,27 +523,22 @@ export function CampaignEditForm({ campaign }: CampaignEditFormProps) {
       {/* Info Section */}
       <div className="bg-orange-50 p-4 rounded-lg">
         <p className="text-sm">
-          <strong>Info:</strong> Campania va fi salvată dar nu și trimisă spre aprobare. După ce salvezi această
-          campanie, o mai poți modifica dacă dorești. Când ești pregătit/pregătită, o poți trimite spre aprobare.
-          Aceasta va fi revizuită de echipa noastră. Vei primi un email cu statusul campaniei în maxim 48 de ore.
+          <strong>Info:</strong>{' '}
+          {campaign.status === 'approved' && !campaign.isRunning
+            ? 'Prin salvarea modificărilor, campania va fi trimisă din nou spre aprobare. Echipa noastră va revizui modificările înainte ca campania să poată începe. Vei primi un email cu statusul campaniei în maxim 48 de ore.'
+            : campaign.status === 'draft'
+              ? 'Campania va fi salvată dar nu și trimisă spre aprobare. După ce salvezi această campanie, o mai poți modifica dacă dorești. Când ești pregătit/pregătită, o poți trimite spre aprobare.'
+              : 'Campania va fi salvată cu modificările tale. Dacă statusul se schimbă la "În aprobare", echipa noastră va revizui modificările. Vei primi un email cu statusul campaniei în maxim 48 de ore.'}
         </p>
       </div>
 
       {/* Actions */}
       <div className="flex gap-4">
-        <Button
-          type="button"
-          variant="outline"
-          onClick={() => router.push('/dashboard/athlete/campaigns')}
-          disabled={isPending}
-        >
-          Anulează
-        </Button>
-        <Button
-          type="submit"
-          disabled={isPending || needs.length === 0 || totalAmount < 30000 || totalAmount > 1000000}
-        >
+        <Button type="submit" disabled={isPending}>
           {isPending ? 'Se salvează...' : 'Salvează modificările'}
+        </Button>
+        <Button type="button" variant="outline" asChild>
+          <Link href="/dashboard/athlete/campaigns">Anulează</Link>
         </Button>
       </div>
     </form>

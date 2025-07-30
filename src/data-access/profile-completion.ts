@@ -37,10 +37,10 @@ export async function getProfileCompletionData(userId: number) {
   const storyPercentage = storyStats.completionPercentage
   const storyCompleted = storyPercentage >= 100
 
-  // Calculate overall completion
+  // Calculate overall completion (profile photo is no longer required)
   const sections = [
     { name: 'personalInfo', completed: personalInfoCompleted, required: true },
-    { name: 'profile', completed: profilePhotoCompleted, required: true },
+    { name: 'profile', completed: profilePhotoCompleted, required: false },
     { name: 'media', completed: mediaCompleted, required: true },
     { name: 'story', completed: storyCompleted, required: true },
     { name: 'achievements', completed: achievementsCompleted, required: true }

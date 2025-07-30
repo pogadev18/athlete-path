@@ -137,7 +137,7 @@ export function CampaignBudgetStep({ data, updateData, onNext, onBack }: Campaig
                   <Input
                     id={`amount-${index}`}
                     type="number"
-                    min="1"
+                    min="0"
                     max="10000"
                     value={need.amountCents > 0 ? (need.amountCents / 100).toString() : ''}
                     onChange={(e) =>

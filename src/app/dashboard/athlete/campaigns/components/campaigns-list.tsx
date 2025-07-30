@@ -36,10 +36,10 @@ export function CampaignsList({ initialCampaigns }: CampaignsListProps) {
     },
     onError: ({ err }) => {
       // Handle specific error messages with user-friendly text
-      if (err.message.includes('Only draft campaigns can be deleted')) {
+      if (err.message.includes('Only draft and rejected campaigns can be deleted')) {
         toast({
           description:
-            'Doar campaniile draft pot fi șterse. Campaniile respinse nu pot fi șterse - poți să le editezi și să le retrimți pentru aprobare.',
+            'Doar campaniile draft și respinse pot fi șterse. Campaniile aprobate, active sau finalizate nu pot fi șterse.',
           variant: 'destructive'
         })
       } else {
@@ -155,8 +155,6 @@ export function CampaignsList({ initialCampaigns }: CampaignsListProps) {
     )
   }
 
-  console.log('campaigns', campaigns)
-
   return (
     <div className="space-y-4 2s:space-y-6">
       <div className="flex justify-center m:justify-end items-center">
@@ -167,6 +165,17 @@ export function CampaignsList({ initialCampaigns }: CampaignsListProps) {
           </Link>
         </Button>
       </div>
+
+      {/* Show reminder if athlete has multiple draft campaigns */}
+      {campaignCounts.draft > 1 && (
+        <div className="bg-orange-50 border border-primaryOrange rounded-lg p-4">
+          <p className="text-sm">
+            <strong>Reminder</strong>: Ai <strong>{campaignCounts.draft}</strong> campanii salvate ca draft. Reține că
+            poți trimite spre aprobare o singură campanie odată, iar doar una poate fi activă în același timp. Îți
+            recomandăm să finalizezi și să trimiți spre aprobare campania pe care intenționezi să o lansezi prima.
+          </p>
+        </div>
+      )}
 
       <Tabs value={activeTab} onValueChange={setActiveTab}>
         <div className="mb-6">
@@ -339,17 +348,21 @@ export function CampaignsList({ initialCampaigns }: CampaignsListProps) {
                     )}
                   </div>
                   <div className="flex flex-col 2s:flex-row gap-2 2s:flex-wrap">
-                    {(campaign.status === 'rejected' || campaign.status === 'draft') && (
+                    {(campaign.status === 'rejected' ||
+                      campaign.status === 'draft' ||
+                      (campaign.status === 'approved' && !campaign.isRunning)) && (
                       <>
-                        <Button
-                          variant="outline"
-                          size="sm"
-                          className="w-full 2s:w-auto justify-center 2s:justify-start"
-                          onClick={() => submitForApproval({ campaignId: campaign.campaignId })}
-                        >
-                          <Send className="h-4 w-4 mr-2" />
-                          <span className=" 2s:text-sm">Trimite pentru aprobare</span>
-                        </Button>
+                        {(campaign.status === 'rejected' || campaign.status === 'draft') && (
+                          <Button
+                            variant="outline"
+                            size="sm"
+                            className="w-full 2s:w-auto justify-center 2s:justify-start"
+                            onClick={() => submitForApproval({ campaignId: campaign.campaignId })}
+                          >
+                            <Send className="h-4 w-4 mr-2" />
+                            <span className=" 2s:text-sm">Trimite pentru aprobare</span>
+                          </Button>
+                        )}
                         <Button
                           variant="outline"
                           size="sm"
@@ -361,15 +374,17 @@ export function CampaignsList({ initialCampaigns }: CampaignsListProps) {
                             <span className="text-sm">Editează</span>
                           </Link>
                         </Button>
-                        <Button
-                          variant="outline"
-                          size="sm"
-                          className="w-full 2s:w-auto justify-center 2s:justify-start"
-                          onClick={() => handleDeleteCampaign(campaign)}
-                        >
-                          <Trash2 className="h-4 w-4 mr-2" />
-                          <span className="text-sm">Șterge</span>
-                        </Button>
+                        {(campaign.status === 'draft' || campaign.status === 'rejected') && (
+                          <Button
+                            variant="outline"
+                            size="sm"
+                            className="w-full 2s:w-auto justify-center 2s:justify-start"
+                            onClick={() => handleDeleteCampaign(campaign)}
+                          >
+                            <Trash2 className="h-4 w-4 mr-2" />
+                            <span className="text-sm">Șterge</span>
+                          </Button>
+                        )}
                       </>
                     )}
 
@@ -384,22 +399,33 @@ export function CampaignsList({ initialCampaigns }: CampaignsListProps) {
                       </Button>
                     )}
 
-                    {(campaign.status === 'active' ||
-                      campaign.status === 'completed' ||
-                      campaign.status === 'expired') && (
-                      <Button
-                        variant="outline"
-                        size="sm"
-                        className="w-full 2s:w-auto justify-center 2s:justify-start"
-                        asChild
-                      >
-                        <Link href={`/athletes/${campaign.userId}/campaigns/${campaign.campaignId}`}>
-                          <Eye className="h-4 w-4 mr-2" />
-                          <span className=" 2s:text-sm">
-                            {campaign.status === 'active' ? 'Vezi campania' : 'Vezi detalii'}
-                          </span>
-                        </Link>
-                      </Button>
+                    {(campaign.status === 'completed' ||
+                      campaign.status === 'expired' ||
+                      campaign.status === 'active') && (
+                      <>
+                        <Button
+                          variant="outline"
+                          size="sm"
+                          className="w-full 2s:w-auto justify-center 2s:justify-start"
+                          asChild
+                        >
+                          <Link href={`/dashboard/athlete/supporters?campaignId=${campaign.campaignId}`}>
+                            <Eye className="h-4 w-4 mr-2" />
+                            <span className=" 2s:text-sm">Vezi detalii</span>
+                          </Link>
+                        </Button>
+                        <Button
+                          variant="outline"
+                          size="sm"
+                          className="w-full 2s:w-auto justify-center 2s:justify-start"
+                          asChild
+                        >
+                          <Link href={`/athletes/${campaign.userId}/campaigns/${campaign.campaignId}`}>
+                            <Eye className="h-4 w-4 mr-2" />
+                            <span className=" 2s:text-sm">Vezi campania publică</span>
+                          </Link>
+                        </Button>
+                      </>
                     )}
                   </div>
                 </div>

@@ -16,6 +16,7 @@ import {
   saveCampaignDraftUseCase,
   createCampaignSchema,
   updateCampaignSchema,
+  updateDraftCampaignSchema,
   saveDraftSchema
 } from '@/use-cases/campaigns'
 import { getCampaignWithDetails } from '@/data-access/campaigns'
@@ -145,8 +146,8 @@ export const getCampaignForEditAction = authenticatedAction
       throw new Error('Nu ai permisiunea să editezi această campanie')
     }
 
-    if (campaign.status !== 'draft' && campaign.status !== 'rejected') {
-      throw new Error('Doar campaniile draft sau respinse pot fi editate')
+    if (campaign.status !== 'draft' && campaign.status !== 'rejected' && !(campaign.status === 'approved' && !campaign.isRunning)) {
+      throw new Error('Doar campaniile draft, respinse sau aprobate care nu au început încă pot fi editate')
     }
 
     return campaign

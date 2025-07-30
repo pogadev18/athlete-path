@@ -22,6 +22,9 @@ import { database } from '@/db'
 import { campaigns } from '@/db/schema'
 import { getCampaignProgressUseCase } from '@/use-cases/campaign-payments'
 import { normalizeToSlug } from '@/lib/string-utils'
+import { getUser } from '@/data-access/users'
+import { sendEmail } from '@/lib/send-email'
+import CampaignExpiredEmail from '@/emails/campaign-expired'
 
 // Campaign validation schemas
 const campaignNeedSchema = z.object({
@@ -31,6 +34,7 @@ const campaignNeedSchema = z.object({
 
 const createCampaignSchema = z
   .object({
+    campaignId: z.string().optional(), // Optional for existing drafts
     title: z.string().min(5, 'Title must be at least 5 characters').max(60, 'Title too long'),
     objective: z.string().min(50, 'Objective must be at least 50 characters').max(650, 'Objective too long'),
     startDate: z.date(),
@@ -103,6 +107,28 @@ const updateCampaignSchema = z
     }
   )
 
+// Schema for updating draft campaigns (more lenient validation)
+const updateDraftCampaignSchema = z
+  .object({
+    title: z.string().max(60, 'Title too long').optional(),
+    objective: z.string().max(650, 'Objective too long').optional(),
+    startDate: z.date().optional(),
+    endDate: z.date().optional(),
+    needs: z.array(campaignNeedSchema).max(10, 'Maximum 10 budget items allowed').optional()
+  })
+  .refine(
+    (data) => {
+      if (data.startDate && data.endDate) {
+        return data.endDate > data.startDate
+      }
+      return true
+    },
+    {
+      message: 'End date must be after start date',
+      path: ['endDate']
+    }
+  )
+
 // Schema for saving draft campaigns with minimal validation
 const saveDraftSchema = z.object({
   campaignId: z.string().optional(), // Optional for new drafts
@@ -111,10 +137,12 @@ const saveDraftSchema = z.object({
   startDate: z.date().optional(),
   endDate: z.date().optional(),
   needs: z
-    .array(z.object({
-      title: z.string().max(255, 'Title too long').optional(),
-      amountCents: z.number().optional()
-    }))
+    .array(
+      z.object({
+        title: z.string().max(255, 'Title too long').optional(),
+        amountCents: z.number().optional()
+      })
+    )
     .max(10, 'Maximum 10 budget items allowed')
     .optional()
 })
@@ -140,6 +168,40 @@ export async function createCampaignUseCase(campaignData: z.infer<typeof createC
 
   if (hasActive) {
     throw new PublicError('You already have an active or pending campaign')
+  }
+
+  // If campaignId is provided, this means we're finalizing an existing draft
+  if (validatedData.campaignId) {
+    const existingCampaign = await getCampaignByCampaignId(validatedData.campaignId)
+
+    if (!existingCampaign) {
+      throw new PublicError('Campaign not found')
+    }
+
+    if (existingCampaign.userId !== user.id) {
+      throw new AuthenticationError()
+    }
+
+    if (existingCampaign.status !== 'draft') {
+      throw new PublicError('Only draft campaigns can be finalized')
+    }
+
+    // Update the existing draft with final data
+    const updatedCampaign = await updateCampaign(validatedData.campaignId, {
+      title: validatedData.title,
+      objective: validatedData.objective,
+      startDate: validatedData.startDate,
+      endDate: validatedData.endDate
+    })
+
+    // Calculate target amount from needs
+    const targetAmountCents = validatedData.needs.reduce((sum, need) => sum + need.amountCents, 0)
+    await updateCampaign(validatedData.campaignId, { targetAmountCents })
+
+    // Update campaign needs
+    await updateCampaignNeeds(existingCampaign.id, validatedData.needs)
+
+    return { ...updatedCampaign, needs: validatedData.needs }
   }
 
   // Generate unique campaign ID with normalized slug (no diacritics)
@@ -194,6 +256,18 @@ export async function submitCampaignForApprovalUseCase(campaignId: string) {
     throw new PublicError('Only draft campaigns can be submitted for approval')
   }
 
+  // Check if athlete already has a campaign in pending_approval or active status
+  const athleteCampaigns = await getCampaignsByUserId(user.id)
+  const hasPendingOrActive = athleteCampaigns.some(
+    (c) => c.campaignId !== campaignId && (c.status === 'pending_approval' || c.status === 'active')
+  )
+
+  if (hasPendingOrActive) {
+    throw new PublicError(
+      'Nu poți trimite această campanie spre aprobare, deoarece ai deja una activă sau aflată în proces de aprobare. Reține că poate exista doar o singură campanie activă sau în curs de aprobare la un moment dat.'
+    )
+  }
+
   // Validate that the campaign is complete before submission
   const validationErrors = []
 
@@ -209,7 +283,7 @@ export async function submitCampaignForApprovalUseCase(campaignId: string) {
     validationErrors.push('Campania trebuie să aibă cel puțin un element de buget')
   } else {
     // Check if all needs have valid data
-    const invalidNeeds = campaign.needs.filter(need => !need.title || !need.amountCents || need.amountCents <= 0)
+    const invalidNeeds = campaign.needs.filter((need) => !need.title || !need.amountCents || need.amountCents <= 0)
     if (invalidNeeds.length > 0) {
       validationErrors.push('Toate elementele de buget trebuie să aibă un titlu și o sumă validă')
     }
@@ -273,7 +347,10 @@ export async function getCampaignDetailsUseCase(campaignId: string) {
 /**
  * Update campaign (only drafts)
  */
-export async function updateCampaignUseCase(campaignId: string, updates: z.infer<typeof updateCampaignSchema>) {
+export async function updateCampaignUseCase(
+  campaignId: string,
+  updates: z.infer<typeof updateCampaignSchema> | z.infer<typeof updateDraftCampaignSchema>
+) {
   const user = await assertAuthenticated()
 
   if (user.role !== 'athlete') {
@@ -289,17 +366,36 @@ export async function updateCampaignUseCase(campaignId: string, updates: z.infer
     throw new AuthenticationError()
   }
 
-  if (campaign.status !== 'draft' && campaign.status !== 'rejected') {
-    throw new PublicError('Only draft campaigns can be updated')
+  if (
+    campaign.status !== 'draft' &&
+    campaign.status !== 'rejected' &&
+    !(campaign.status === 'approved' && !campaign.isRunning)
+  ) {
+    throw new PublicError('Only draft, rejected, or approved campaigns that have not started can be updated')
   }
 
-  const validatedUpdates = updateCampaignSchema.parse(updates)
+  // Use appropriate schema based on campaign status
+  const validatedUpdates =
+    campaign.status === 'draft' ||
+    campaign.status === 'rejected' ||
+    (campaign.status === 'approved' && !campaign.isRunning)
+      ? updateDraftCampaignSchema.parse(updates)
+      : updateCampaignSchema.parse(updates)
 
   // Extract needs from updates if present
   const { needs, ...campaignUpdates } = validatedUpdates
 
   // Update campaign basic info
   const updatedCampaign = await updateCampaign(campaignId, campaignUpdates)
+
+  // If editing an approved campaign that hasn't started, revert to pending approval
+  if (campaign.status === 'approved' && !campaign.isRunning) {
+    await updateCampaign(campaignId, {
+      status: 'pending_approval',
+      approvedBy: null,
+      approvedAt: null
+    })
+  }
 
   // Update needs if provided
   if (needs && needs.length > 0) {
@@ -317,7 +413,7 @@ export async function updateCampaignUseCase(campaignId: string, updates: z.infer
 }
 
 /**
- * Delete campaign (only drafts)
+ * Delete campaign (only drafts and rejected campaigns)
  */
 export async function deleteCampaignUseCase(campaignId: string) {
   const user = await assertAuthenticated()
@@ -335,8 +431,8 @@ export async function deleteCampaignUseCase(campaignId: string) {
     throw new AuthenticationError()
   }
 
-  if (campaign.status !== 'draft') {
-    throw new PublicError('Only draft campaigns can be deleted')
+  if (campaign.status !== 'draft' && campaign.status !== 'rejected') {
+    throw new PublicError('Only draft and rejected campaigns can be deleted')
   }
 
   await deleteCampaign(campaignId)
@@ -395,35 +491,29 @@ export async function getAllPublicAthleteCampaignsUseCase(athleteId: number) {
  */
 export async function activatePendingCampaigns() {
   const now = new Date()
-  
+
   try {
     // Find all approved campaigns that have reached their start date but are not yet active
     const campaignsToActivate = await database
       .update(campaigns)
-      .set({ 
+      .set({
         status: 'active',
         isRunning: true,
         updatedAt: now
       })
-      .where(
-        and(
-          eq(campaigns.status, 'approved'),
-          lte(campaigns.startDate, now),
-          eq(campaigns.isRunning, false)
-        )
-      )
-      .returning({ 
-        id: campaigns.id, 
+      .where(and(eq(campaigns.status, 'approved'), lte(campaigns.startDate, now), eq(campaigns.isRunning, false)))
+      .returning({
+        id: campaigns.id,
         userId: campaigns.userId,
         campaignId: campaigns.campaignId,
         title: campaigns.title,
-        objective: campaigns.objective 
+        objective: campaigns.objective
       })
 
     // Log each activated campaign
     for (const campaign of campaignsToActivate) {
       console.log(`[CRON] Activated campaign: ${campaign.campaignId} (${campaign.title})`)
-      
+
       // TODO: Send email notification when email system is ready
       // await sendCampaignActivatedEmail(campaign.userId, campaign.id)
     }
@@ -440,35 +530,72 @@ export async function activatePendingCampaigns() {
  */
 export async function updateExpiredCampaigns() {
   const now = new Date()
-  
+
   try {
     // Find all active campaigns that have passed their end date
     const expiredCampaigns = await database
       .update(campaigns)
-      .set({ 
+      .set({
         status: 'expired',
         isRunning: false,
         updatedAt: now
       })
-      .where(
-        and(
-          eq(campaigns.status, 'active'),
-          lte(campaigns.endDate, now)
-        )
-      )
-      .returning({ 
-        id: campaigns.id, 
+      .where(and(eq(campaigns.status, 'active'), lte(campaigns.endDate, now)))
+      .returning({
+        id: campaigns.id,
         userId: campaigns.userId,
         campaignId: campaigns.campaignId,
-        objective: campaigns.objective 
+        objective: campaigns.objective
       })
 
-    // Log each expired campaign
+    // Log each expired campaign and send email notifications
     for (const campaign of expiredCampaigns) {
       console.log(`[CRON] Expired campaign: ${campaign.campaignId} (${campaign.objective})`)
-      
-      // TODO: Send email notification when email system is ready
-      // await sendCampaignExpiredEmail(campaign.userId, campaign.id)
+
+      try {
+        // Get athlete details
+        const athlete = await getUser(campaign.userId)
+        if (!athlete || !athlete.email) {
+          console.error(
+            `[CRON] Cannot send email for expired campaign ${campaign.campaignId}: athlete not found or no email`
+          )
+          continue
+        }
+
+        // Get campaign details and progress
+        const campaignDetails = await getCampaignByCampaignId(campaign.campaignId)
+        if (!campaignDetails) {
+          console.error(`[CRON] Cannot get campaign details for ${campaign.campaignId}`)
+          continue
+        }
+
+        const targetAmountEur = campaignDetails.targetAmountCents / 100
+        const progress = await getCampaignProgressUseCase(campaign.campaignId, targetAmountEur)
+
+        const totalRaisedAmount = progress?.amountRaised || 0
+        const supportersCount = progress?.supporterCount || 0
+        const progressPercentage = progress?.progressPercentage || 0
+
+        // Send expired campaign email
+        await sendEmail({
+          email: athlete.email,
+          subject: `Campania ta "${campaignDetails.title}" s-a încheiat`,
+          body: CampaignExpiredEmail({
+            athleteId: athlete.id,
+            athleteName: athlete.fullName || athlete.email || 'Atlet',
+            campaignTitle: campaignDetails.title,
+            campaignId: campaign.campaignId,
+            totalRaisedAmount,
+            targetAmount: targetAmountEur,
+            supportersCount,
+            progressPercentage
+          })
+        })
+
+        console.log(`[CRON] Sent expired campaign email to ${athlete.email} for campaign ${campaign.campaignId}`)
+      } catch (error) {
+        console.error(`[CRON] Failed to send expired campaign email for ${campaign.campaignId}:`, error)
+      }
     }
 
     return expiredCampaigns
@@ -483,7 +610,7 @@ export async function updateExpiredCampaigns() {
  */
 export async function updateCompletedCampaigns() {
   const now = new Date()
-  
+
   try {
     // Get all active campaigns
     const activeCampaigns = await database
@@ -504,23 +631,23 @@ export async function updateCompletedCampaigns() {
       try {
         const targetAmountEur = campaign.targetAmountCents / 100
         const progress = await getCampaignProgressUseCase(campaign.campaignId, targetAmountEur)
-        
+
         if (progress && progress.progressPercentage >= 100) {
           // Update campaign status to completed
           await database
             .update(campaigns)
-            .set({ 
+            .set({
               status: 'completed',
               isRunning: false,
               updatedAt: now
             })
             .where(eq(campaigns.id, campaign.id))
-          
+
           completedCampaigns.push(campaign)
           console.log(`[CRON] Completed campaign: ${campaign.campaignId} (${campaign.objective})`)
-          
-          // TODO: Send email notification when email system is ready
-          // await sendCampaignCompletedEmail(campaign.userId, campaign.id)
+
+          // Note: Completion emails are sent immediately via Stripe webhook
+          // when campaigns reach 100% funding to provide instant notification
         }
       } catch (error) {
         console.error(`[CRON] Error checking progress for campaign ${campaign.campaignId}:`, error)
@@ -554,7 +681,7 @@ export async function saveCampaignDraftUseCase(draftData: z.infer<typeof saveDra
   // If campaignId is provided, update existing draft
   if (validatedData.campaignId) {
     const existingCampaign = await getCampaignByCampaignId(validatedData.campaignId)
-    
+
     if (!existingCampaign) {
       throw new PublicError('Campaign not found')
     }
@@ -563,8 +690,12 @@ export async function saveCampaignDraftUseCase(draftData: z.infer<typeof saveDra
       throw new AuthenticationError()
     }
 
-    if (existingCampaign.status !== 'draft' && existingCampaign.status !== 'rejected') {
-      throw new PublicError('Only draft campaigns can be auto-saved')
+    if (
+      existingCampaign.status !== 'draft' &&
+      existingCampaign.status !== 'rejected' &&
+      !(existingCampaign.status === 'approved' && !existingCampaign.isRunning)
+    ) {
+      throw new PublicError('Only draft, rejected, or approved campaigns that have not started can be auto-saved')
     }
 
     // Extract needs from updates if present
@@ -576,48 +707,22 @@ export async function saveCampaignDraftUseCase(draftData: z.infer<typeof saveDra
     // Update needs if provided
     if (needs && needs.length > 0) {
       // Filter out empty needs and ensure they have required properties
-      const validNeeds = needs.filter((need): need is { title: string; amountCents: number } => 
-        !!need.title && !!need.amountCents
+      const validNeeds = needs.filter(
+        (need): need is { title: string; amountCents: number } => !!need.title && !!need.amountCents
       )
-      
+
       if (validNeeds.length > 0) {
         // Calculate new target amount from valid needs
         const targetAmountCents = validNeeds.reduce((sum, need) => sum + need.amountCents, 0)
-        
+
         // Update campaign with new target amount
         await updateCampaign(validatedData.campaignId, { targetAmountCents })
-        
+
         // Update the needs
         await updateCampaignNeeds(existingCampaign.id, validNeeds)
       }
     }
 
-    return { ...updatedCampaign, isNew: false }
-  }
-
-  // Check if athlete already has a draft campaign
-  const existingDrafts = await getCampaignsByUserId(user.id, 'draft')
-  
-  if (existingDrafts.length > 0) {
-    // Update the existing draft instead of creating a new one
-    const existingDraft = existingDrafts[0]
-    const { campaignId, needs, ...campaignUpdates } = validatedData
-    
-    const updatedCampaign = await updateCampaign(existingDraft.campaignId, campaignUpdates)
-    
-    // Update needs if provided
-    if (needs && needs.length > 0) {
-      const validNeeds = needs.filter((need): need is { title: string; amountCents: number } => 
-        !!need.title && !!need.amountCents
-      )
-      
-      if (validNeeds.length > 0) {
-        const targetAmountCents = validNeeds.reduce((sum, need) => sum + need.amountCents, 0)
-        await updateCampaign(existingDraft.campaignId, { targetAmountCents })
-        await updateCampaignNeeds(existingDraft.id, validNeeds)
-      }
-    }
-    
     return { ...updatedCampaign, isNew: false }
   }
 
@@ -648,10 +753,10 @@ export async function saveCampaignDraftUseCase(draftData: z.infer<typeof saveDra
 
   // Create campaign needs if provided
   if (validatedData.needs && validatedData.needs.length > 0) {
-    const validNeeds = validatedData.needs.filter((need): need is { title: string; amountCents: number } => 
-      !!need.title && !!need.amountCents
+    const validNeeds = validatedData.needs.filter(
+      (need): need is { title: string; amountCents: number } => !!need.title && !!need.amountCents
     )
-    
+
     if (validNeeds.length > 0) {
       const targetAmountCents = validNeeds.reduce((sum, need) => sum + need.amountCents, 0)
       await updateCampaign(campaign.campaignId, { targetAmountCents })
@@ -662,4 +767,4 @@ export async function saveCampaignDraftUseCase(draftData: z.infer<typeof saveDra
   return { ...campaign, isNew: true }
 }
 
-export { createCampaignSchema, updateCampaignSchema, campaignNeedSchema, saveDraftSchema }
+export { createCampaignSchema, updateCampaignSchema, updateDraftCampaignSchema, campaignNeedSchema, saveDraftSchema }

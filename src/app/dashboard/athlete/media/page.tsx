@@ -2,6 +2,7 @@ import { getCurrentUser } from '@/lib/session'
 import { redirect } from 'next/navigation'
 import Link from 'next/link'
 import { MediaUploadContainer } from './media-upload-container'
+import { ChevronLeft } from 'lucide-react'
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -10,6 +11,7 @@ import {
   BreadcrumbPage,
   BreadcrumbSeparator
 } from '@/components/ui/breadcrumb'
+import { Button } from '@/components/ui/button'
 
 export default async function MediaPage() {
   const user = await getCurrentUser()
@@ -47,6 +49,14 @@ export default async function MediaPage() {
 
       {/* Media Upload and Management */}
       <MediaUploadContainer />
+      <div className="flex justify-end">
+        <Button variant="outline" className="mt-5" asChild>
+          <Link href="/dashboard/athlete" className="inline-flex items-center gap-1">
+            <ChevronLeft className="w-[16px]" />
+            Înapoi
+          </Link>
+        </Button>
+      </div>
     </div>
   )
 }
