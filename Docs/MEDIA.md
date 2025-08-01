@@ -45,7 +45,7 @@ Files are stored in Cloudflare R2 with the following path structure:
 ```
 users/{userId}/media/photos/{mediaId}.{extension}
 users/{userId}/media/videos/{mediaId}.{extension}
-users/{userId}/media/thumbnails/{mediaId}_thumb.jpg
+users/{userId}/media/photos/{thumbnailId}.jpg  // Video thumbnails stored as photos
 ```
 
 ### Media URLs

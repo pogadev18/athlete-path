@@ -127,8 +127,9 @@ export async function deleteMediaFiles(
   await deleteFileFromBucket(mediaPath)
   
   // Delete thumbnail if it exists (for videos)
+  // Thumbnails are stored as photos, not in a separate thumbnails folder
   if (thumbnailId) {
-    const thumbnailPath = getThumbnailPath(userId, thumbnailId)
+    const thumbnailPath = getMediaPath(userId, 'photo', thumbnailId, 'jpg')
     try {
       await deleteFileFromBucket(thumbnailPath)
     } catch (error) {
