@@ -114,7 +114,10 @@ const createPersonalInfoSchema = (
         .or(z.literal('')),
       instagramHandle: z
         .string()
-        .regex(/^[a-zA-Z0-9_\.]{1,30}$/, 'Handle-ul Instagram trebuie să conțină doar litere, cifre, underscore sau puncte')
+        .regex(
+          /^[a-zA-Z0-9_\.]{1,30}$/,
+          'Handle-ul Instagram trebuie să conțină doar litere, cifre, underscore sau puncte'
+        )
         .optional()
         .or(z.literal('')),
       termsAccepted: termsAlreadyAccepted
@@ -721,10 +724,8 @@ export function PersonalInfoForm({ user, sports, pendingChanges }: PersonalInfoF
             <CardTitle>Social Media</CardTitle>
           </CardHeader>
           <CardContent className="space-y-4">
-            <p className="text-sm text-gray-600">
-              Adaugă handle-ul tău de Instagram pentru a afișa postările tale în galeria de media.
-            </p>
-            
+            <p>Adaugă handle-ul tău de Instagram pentru a afișa postările tale în galeria de media.</p>
+
             <FormField
               control={form.control}
               name="instagramHandle"
@@ -751,7 +752,7 @@ export function PersonalInfoForm({ user, sports, pendingChanges }: PersonalInfoF
                           {...field}
                           placeholder="athletepath.pro"
                           className={cn(
-                            "pl-8",
+                            'pl-8',
                             pendingChanges?.instagramHandle && pendingChanges.instagramHandle !== user.instagramHandle
                               ? 'border-amber-400 bg-amber-50'
                               : ''
@@ -761,7 +762,7 @@ export function PersonalInfoForm({ user, sports, pendingChanges }: PersonalInfoF
                     </div>
                   </FormControl>
                   <FormMessage />
-                  <p className="text-xs text-gray-500">
+                  <p className="text-sm">
                     Postările tale de Instagram vor fi afișate în galeria de media de pe profilul public.
                   </p>
                 </FormItem>

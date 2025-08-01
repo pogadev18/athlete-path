@@ -36,7 +36,7 @@ export const updatePersonalInfoAction = authenticatedAction
       clubAffiliation: input.clubAffiliation,
       parentEmail: input.parentEmail,
       parentPhone: input.parentPhone,
-      instagramHandle: input.instagramHandle,
+      instagramHandle: input.instagramHandle && input.instagramHandle.trim() !== '' ? input.instagramHandle : undefined,
       termsAccepted: input.termsAccepted
     })
 

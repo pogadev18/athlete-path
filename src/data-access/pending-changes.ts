@@ -96,7 +96,10 @@ export async function approvePendingChanges(userId: UserId) {
   if (changes.clubAffiliation !== undefined) updateData.clubAffiliation = changes.clubAffiliation
   if (changes.parentEmail !== undefined) updateData.parentEmail = changes.parentEmail
   if (changes.parentPhone !== undefined) updateData.parentPhone = changes.parentPhone
-  if (changes.instagramHandle !== undefined) updateData.instagramHandle = changes.instagramHandle
+  if (changes.instagramHandle !== undefined) {
+    // Convert empty strings to null for proper deletion
+    updateData.instagramHandle = changes.instagramHandle && changes.instagramHandle.trim() !== '' ? changes.instagramHandle : null
+  }
   if (changes.termsAccepted !== undefined) {
     updateData.termsAccepted = changes.termsAccepted
     updateData.termsAcceptedAt = changes.termsAccepted ? new Date() : null
