@@ -43,6 +43,7 @@ const getCampaignData = async (campaignId: string) => {
           : 'Unknown',
         athleteImageSrc: `https://assets.athletepath.pro/users/${athlete.id}/media/photos/${profilePhoto?.mediaId}.${profilePhoto?.originalFilename?.split('.').pop()?.toLowerCase() || 'jpg'}`, // TODO: implement athlete images
         athleteImageAlt: athlete.fullName || 'Poza atlet',
+        athleteInstagramHandle: athlete.instagramHandle || null,
         dream: 'Placeholder dream', // TODO: implement athlete dreams
         // Convert needs format for compatibility
         needs: dbCampaign.needs.map((need) => ({

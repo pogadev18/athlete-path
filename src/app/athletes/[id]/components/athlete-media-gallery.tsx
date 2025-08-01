@@ -1,15 +1,17 @@
 'use client'
 
 import { MediaGallery, type MediaItem } from '@/components/campaign/media'
+import { InstagramFeed } from '@/components/instagram/instagram-feed'
 import type { AthleteMedia } from '@/db/schema'
 
 interface AthleteMediaGalleryProps {
   media: AthleteMedia[]
   athleteId: number
+  instagramHandle?: string | null
   className?: string
 }
 
-export function AthleteMediaGallery({ media, athleteId, className }: AthleteMediaGalleryProps) {
+export function AthleteMediaGallery({ media, athleteId, instagramHandle, className }: AthleteMediaGalleryProps) {
   // Helper function to get media URL using direct asset access
   const getMediaUrl = (item: AthleteMedia) => {
     const extension = item.originalFilename?.split('.').pop()?.toLowerCase() || 'jpg'
@@ -38,7 +40,7 @@ export function AthleteMediaGallery({ media, athleteId, className }: AthleteMedi
     }
   })
 
-  if (mediaItems.length === 0) {
+  if (mediaItems.length === 0 && !instagramHandle) {
     return (
       <div className="text-center py-8 text-gray-500">
         <p>Nu există fișiere media încărcate.</p>
@@ -48,19 +50,34 @@ export function AthleteMediaGallery({ media, athleteId, className }: AthleteMedi
 
   return (
     <div className={className}>
-      <div className="mb-4">
+      <div className="mb-6">
         <h3 className="text-lg font-semibold mb-2">Galerie media</h3>
         <p className="text-sm text-gray-600">
-          {mediaItems.length} fișier{mediaItems.length !== 1 ? 'e' : ''} disponibil{mediaItems.length !== 1 ? 'e' : ''}
+          {mediaItems.length > 0 && (
+            <>{mediaItems.length} fișier{mediaItems.length !== 1 ? 'e' : ''} încărcat{mediaItems.length !== 1 ? 'e' : ''}</>  
+          )}
+          {mediaItems.length > 0 && instagramHandle && ' • '}
+          {instagramHandle && 'Instagram: @' + instagramHandle}
         </p>
       </div>
 
-      <MediaGallery
-        items={mediaItems}
-        columns={{ sm: 1, md: 2, lg: 3 }}
-        gap="gap-4"
-        className="rounded-lg overflow-hidden"
-      />
+      <div className="space-y-6">
+        {mediaItems.length > 0 && (
+          <MediaGallery
+            items={mediaItems}
+            columns={{ sm: 1, md: 2, lg: 3 }}
+            gap="gap-4"
+            className="rounded-lg overflow-hidden"
+          />
+        )}
+        
+        {instagramHandle && (
+          <InstagramFeed 
+            instagramHandle={instagramHandle}
+            className="mt-6"
+          />
+        )}
+      </div>
     </div>
   )
 }

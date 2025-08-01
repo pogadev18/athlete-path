@@ -188,6 +188,7 @@ export const users = pgTable(
     parentEmail: text('parent_email'),
     parentPhone: text('parent_phone'),
     profileStatus: profileStatusEnum('profile_status').default('incomplete'),
+    instagramHandle: text('instagram_handle'),
     
     // Terms acceptance fields
     termsAccepted: boolean('terms_accepted').default(false),
