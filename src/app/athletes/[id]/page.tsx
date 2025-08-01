@@ -112,7 +112,7 @@ export default async function AthletePage(props: { params: { id: string } }) {
 
       {/* Instagram Feed */}
       {athlete.instagramHandle && (
-        <InstagramFeed 
+        <InstagramFeed
           instagramHandle={athlete.instagramHandle}
           className="mt-8 mb-6"
         />
