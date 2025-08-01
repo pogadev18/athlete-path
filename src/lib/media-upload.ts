@@ -1,4 +1,4 @@
-import { uploadFileToBucket, getFileUrl } from './files'
+import { uploadFileToBucket, getFileUrl, deleteFileFromBucket } from './files'
 import { UserId } from '@/use-cases/types'
 
 export interface MediaUploadOptions {
@@ -111,4 +111,29 @@ export function getMediaType(filename: string): 'photo' | 'video' | null {
   if (photoExts.includes(ext)) return 'photo'
   if (videoExts.includes(ext)) return 'video'
   return null
+}
+
+export async function deleteMediaFiles(
+  userId: UserId,
+  mediaType: 'photo' | 'video',
+  mediaId: string,
+  originalFilename: string,
+  thumbnailId?: string
+): Promise<void> {
+  const extension = getFileExtension(originalFilename)
+  
+  // Delete main media file
+  const mediaPath = getMediaPath(userId, mediaType, mediaId, extension)
+  await deleteFileFromBucket(mediaPath)
+  
+  // Delete thumbnail if it exists (for videos)
+  if (thumbnailId) {
+    const thumbnailPath = getThumbnailPath(userId, thumbnailId)
+    try {
+      await deleteFileFromBucket(thumbnailPath)
+    } catch (error) {
+      // Log but don't throw - thumbnail might not exist
+      console.warn('Failed to delete thumbnail:', error)
+    }
+  }
 }

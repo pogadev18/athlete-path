@@ -11,7 +11,7 @@ import {
   getAthleteMediaCount
 } from '@/data-access/media'
 import { assertAuthenticated } from '@/lib/session'
-import { UserId } from '@/use-cases/types'
+import { deleteMediaFiles } from '@/lib/media-upload'
 
 const uploadMediaSchema = z.object({
   type: z.enum(['photo', 'video']),
@@ -123,6 +123,21 @@ export async function deleteMediaUseCase(mediaId: string) {
 
   if (!media) {
     throw new Error('Media not found')
+  }
+
+  // Delete files from R2 before deleting database record
+  try {
+    await deleteMediaFiles(
+      user.id,
+      media.type,
+      media.mediaId,
+      media.originalFilename || '',
+      media.thumbnailId || undefined
+    )
+  } catch (error) {
+    console.error('Failed to delete media files from R2:', error)
+    // Continue with database deletion even if R2 deletion fails
+    // This prevents orphaned database records
   }
 
   const deletedMedia = await deleteAthleteMedia(mediaId, user.id)

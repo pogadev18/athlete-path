@@ -115,9 +115,12 @@ Current limits:
 
 ### Deletion
 
-- Soft delete from database only
-- Files remain in R2 (consider cleanup strategy)
-- Updates completion percentage
+- **Complete deletion process implemented** (as of January 2025)
+- Files are automatically removed from R2 storage when deleted from dashboard
+- Database records are deleted after file cleanup
+- Updates completion percentage for profile completion tracking
+- Graceful error handling: if R2 deletion fails, database deletion continues to prevent orphaned records
+- Deletion includes both main media files and video thumbnails
 
 ## Display and Retrieval
 
@@ -169,8 +172,8 @@ The `/api/media/[mediaId]/route.ts` endpoint:
 - `/src/use-cases/media.ts` - Business logic
 
 **Upload Utilities**:
-- `/src/lib/media-upload.ts` - Upload helpers
-- `/src/lib/files.ts` - R2 integration
+- `/src/lib/media-upload.ts` - Upload helpers and deletion functions
+- `/src/lib/files.ts` - R2 integration (upload and delete operations)
 
 **UI Components**:
 - `/src/app/dashboard/athlete/media/` - Upload interface
@@ -192,11 +195,10 @@ CLOUDFLARE_BUCKET_NAME=your_bucket_name
 
 ## Current Limitations
 
-1. **No File Cleanup**: Deleted media remains in R2
-2. **Limited Formats**: Only basic image and video formats
-3. **No Compression**: Files stored as uploaded
-4. **Manual Thumbnails**: Video thumbnails generated client-side
-5. **No Bulk Operations**: Individual file processing only
+1. **Limited Formats**: Only basic image and video formats
+2. **No Compression**: Files stored as uploaded
+3. **Manual Thumbnails**: Video thumbnails generated client-side
+4. **No Bulk Operations**: Individual file processing only
 
 ## Usage Examples
 
@@ -233,6 +235,19 @@ const response = await fetch(`/api/media/${mediaId}`)
 />
 ```
 
+### Deleting Media
+```typescript
+// The deleteMediaAction automatically handles R2 cleanup
+const result = await deleteMediaAction({ mediaId })
+
+// Process flow:
+// 1. Fetches media record from database
+// 2. Deletes main file from R2
+// 3. Deletes thumbnail from R2 (if video)
+// 4. Removes database record
+// 5. Returns success status
+```
+
 ## Future Considerations
 
 When planning improvements, consider:
@@ -255,7 +270,6 @@ When planning improvements, consider:
 
 4. **Management**:
    - Admin moderation tools
-   - Automated cleanup of orphaned files
    - Usage analytics and reporting
 
 5. **User Experience**:
