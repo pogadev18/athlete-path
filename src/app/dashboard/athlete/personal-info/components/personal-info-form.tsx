@@ -112,6 +112,14 @@ const createPersonalInfoSchema = (
         })
         .optional()
         .or(z.literal('')),
+      instagramHandle: z
+        .string()
+        .regex(
+          /^[a-zA-Z0-9_\.]{1,30}$/,
+          'Handle-ul Instagram trebuie să conțină doar litere, cifre, underscore sau puncte'
+        )
+        .optional()
+        .or(z.literal('')),
       termsAccepted: termsAlreadyAccepted
         ? z.boolean().optional()
         : z.literal(true, {
@@ -198,6 +206,7 @@ interface PersonalInfoFormProps {
     clubAffiliation?: string | null
     parentEmail?: string | null
     parentPhone?: string | null
+    instagramHandle?: string | null
     termsAccepted?: boolean | null
     termsAcceptedAt?: Date | null
     termsVersion?: string | null
@@ -281,6 +290,7 @@ export function PersonalInfoForm({ user, sports, pendingChanges }: PersonalInfoF
       clubAffiliation: pendingChanges?.clubAffiliation || user.clubAffiliation || '',
       parentEmail: pendingChanges?.parentEmail || user.parentEmail || '',
       parentPhone: pendingChanges?.parentPhone || user.parentPhone || '',
+      instagramHandle: pendingChanges?.instagramHandle || user.instagramHandle || '',
       termsAccepted: user.termsAccepted ? true : false
     }
   })
@@ -310,6 +320,7 @@ export function PersonalInfoForm({ user, sports, pendingChanges }: PersonalInfoF
       clubAffiliation: values.clubAffiliation || undefined,
       parentEmail: values.parentEmail || undefined,
       parentPhone: values.parentPhone || undefined,
+      instagramHandle: values.instagramHandle || undefined,
       termsAccepted: values.termsAccepted
     })
   }
@@ -702,6 +713,58 @@ export function PersonalInfoForm({ user, sports, pendingChanges }: PersonalInfoF
                     </div>
                   </FormControl>
                   <FormMessage />
+                </FormItem>
+              )}
+            />
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader>
+            <CardTitle>Social Media</CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            <p>Adaugă handle-ul tău de Instagram pentru a afișa postările tale în galeria de media.</p>
+
+            <FormField
+              control={form.control}
+              name="instagramHandle"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel className="flex items-center gap-2">
+                    Handle Instagram (opțional)
+                    {pendingChanges?.instagramHandle && pendingChanges.instagramHandle !== user.instagramHandle && (
+                      <span className="text-xs text-amber-600 font-normal">(Modificare în așteptare)</span>
+                    )}
+                  </FormLabel>
+                  <FormControl>
+                    <div className="space-y-2">
+                      {pendingChanges?.instagramHandle && pendingChanges.instagramHandle !== user.instagramHandle && (
+                        <div className="space-y-1">
+                          <p className="text-xs text-muted-foreground">Valoare curentă:</p>
+                          <Input value={user.instagramHandle || 'Necompletat'} disabled className="bg-gray-50" />
+                          <p className="text-xs text-amber-600 mt-1">Valoare nouă (în așteptare):</p>
+                        </div>
+                      )}
+                      <div className="relative">
+                        <span className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-500">@</span>
+                        <Input
+                          {...field}
+                          placeholder="athletepath.pro"
+                          className={cn(
+                            'pl-8',
+                            pendingChanges?.instagramHandle && pendingChanges.instagramHandle !== user.instagramHandle
+                              ? 'border-amber-400 bg-amber-50'
+                              : ''
+                          )}
+                        />
+                      </div>
+                    </div>
+                  </FormControl>
+                  <FormMessage />
+                  <p className="text-sm">
+                    Postările tale de Instagram vor fi afișate în galeria de media de pe profilul public.
+                  </p>
                 </FormItem>
               )}
             />

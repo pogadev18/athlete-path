@@ -175,6 +175,7 @@ export interface PersonalInfoData {
   clubAffiliation?: string
   parentEmail?: string
   parentPhone?: string
+  instagramHandle?: string
   termsAccepted?: boolean
 }
 
@@ -248,6 +249,14 @@ function getChangedFields(
     hasChanges = true
   }
   
+  // Normalize empty/null values for comparison
+  const currentInstagram = currentUser.instagramHandle || null
+  const newInstagram = newData.instagramHandle || null
+  if (currentInstagram !== newInstagram) {
+    changes.instagramHandle = newData.instagramHandle
+    hasChanges = true
+  }
+  
   // Handle termsAccepted if provided
   if (newData.termsAccepted !== undefined && currentUser.termsAccepted !== newData.termsAccepted) {
     changes.termsAccepted = newData.termsAccepted
@@ -312,6 +321,7 @@ export async function updatePersonalInfoUseCase(
     clubAffiliation: data.clubAffiliation,
     parentEmail: data.parentEmail,
     parentPhone: data.parentPhone,
+    instagramHandle: data.instagramHandle && data.instagramHandle.trim() !== '' ? data.instagramHandle : null,
     ...(data.termsAccepted !== undefined && {
       termsAccepted: data.termsAccepted,
       termsAcceptedAt: data.termsAccepted ? new Date() : undefined,

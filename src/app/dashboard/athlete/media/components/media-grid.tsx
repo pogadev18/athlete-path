@@ -203,11 +203,7 @@ function MediaItem({
           </div>
 
           {/* Drag Handle */}
-          <div
-            className="absolute top-2 left-2 opacity-100 transition-opacity"
-            {...dragAttributes}
-            {...dragListeners}
-          >
+          <div className="absolute top-2 left-2 opacity-100 transition-opacity" {...dragAttributes} {...dragListeners}>
             <GripVertical className="h-5 w-5 text-white drop-shadow-lg cursor-move" />
           </div>
 
@@ -279,7 +275,7 @@ export function MediaGrid({ media, onDelete, onReorder, isLoading, className }: 
     const extension = item.originalFilename?.split('.').pop()?.toLowerCase() || 'jpg'
     return `/api/media/${item.mediaId}.${extension}`
   }
-  
+
   const getThumbnailUrl = (item: AthleteMedia) => {
     // Use the thumbnail API route for videos
     if (item.type === 'video' && item.thumbnailId) {
@@ -322,10 +318,8 @@ export function MediaGrid({ media, onDelete, onReorder, isLoading, className }: 
       <div className={cn('text-center py-12', className)}>
         <div className="max-w-sm mx-auto">
           <ImageIcon className="mx-auto h-12 w-12 text-gray-400 mb-4" />
-          <h3 className="text-lg font-medium text-gray-900 mb-2">Niciun fișier încărcat</h3>
-          <p className="text-sm text-gray-500">
-            Încarcă fotografii și video-uri pentru a-ți prezenta parcursul sportiv
-          </p>
+          <p className="font-bold mb-2">Niciun fișier încărcat</p>
+          <p className="text-sm ">Încarcă fotografii și video-uri pentru a-ți prezenta parcursul sportiv</p>
         </div>
       </div>
     )

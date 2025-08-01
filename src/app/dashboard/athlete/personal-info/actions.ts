@@ -17,6 +17,7 @@ const updatePersonalInfoSchema = z.object({
   clubAffiliation: z.string().optional(),
   parentEmail: z.string().email().optional(),
   parentPhone: z.string().optional(),
+  instagramHandle: z.string().optional(),
   termsAccepted: z.boolean().optional()
 })
 
@@ -35,6 +36,7 @@ export const updatePersonalInfoAction = authenticatedAction
       clubAffiliation: input.clubAffiliation,
       parentEmail: input.parentEmail,
       parentPhone: input.parentPhone,
+      instagramHandle: input.instagramHandle && input.instagramHandle.trim() !== '' ? input.instagramHandle : undefined,
       termsAccepted: input.termsAccepted
     })
 

@@ -13,6 +13,7 @@ import { AchievementsTab, GeneralInfoTabs, MediaTab, StoryTab } from './componen
 import { AthleteStory } from './components/athlete-story'
 import { AthleteMediaGallery } from './components/athlete-media-gallery'
 import { AthleteAchievements } from './components/athlete-achievements'
+import { InstagramFeed } from '@/components/instagram/instagram-feed'
 import { getPublicAthleteCampaignsUseCase } from '@/use-cases/campaigns'
 import { CampaignMediaCarousel } from './campaigns/components/campaign-media-carousel'
 
@@ -108,6 +109,14 @@ export default async function AthletePage(props: { params: { id: string } }) {
 
       {/* Media Carousel */}
       <CampaignMediaCarousel media={athlete.media} athleteId={athlete.id} athleteName={athlete.fullName || ''} />
+
+      {/* Instagram Feed */}
+      {athlete.instagramHandle && (
+        <InstagramFeed
+          instagramHandle={athlete.instagramHandle}
+          className="mt-8 mb-6"
+        />
+      )}
 
       {/* Tabs Navigation */}
       <GeneralInfoTabs defaultTab="story">

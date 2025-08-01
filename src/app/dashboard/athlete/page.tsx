@@ -18,6 +18,7 @@ import {
 import { SendForApprovalButton } from './send-for-approval-button'
 import { getActiveCampaignsUseCase } from '@/use-cases/campaigns'
 import { EmailVerificationBanner } from './components/email-verification-banner'
+import Link from 'next/link'
 
 export default async function AthleteDashboardPage() {
   const user = await getCurrentUser()
@@ -105,9 +106,12 @@ export default async function AthleteDashboardPage() {
       {!isEmailUnverified && isApproved && (
         <Alert className="mb-6 border-green-200 bg-green-50">
           <CheckCircle className="h-4 w-4 text-green-600" />
-          <AlertDescription className="text-green-800">
+          <AlertDescription>
             <strong>Profil aprobat!</strong> Profilul tău este acum public și poți crea campanii de strângere de
-            fonduri.
+            fonduri. Vezi profilul public{' '}
+            <strong>
+              <Link href={`/athletes/${user.id}`}>aici</Link>.
+            </strong>
           </AlertDescription>
         </Alert>
       )}
