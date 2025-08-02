@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
@@ -8,6 +8,8 @@ import { Label } from '@/components/ui/label'
 import { Trash2, Plus } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { CampaignFormData } from './campaign-creation-form'
+import { SpecialistRecommendations } from '@/components/campaign/specialist-recommendations'
+import { PartnerRecommendation, getPartnerByCostTitle } from '@/lib/specialists'
 
 interface CampaignBudgetStepProps {
   data: CampaignFormData
@@ -18,6 +20,41 @@ interface CampaignBudgetStepProps {
 
 export function CampaignBudgetStep({ data, updateData, onNext, onBack }: CampaignBudgetStepProps) {
   const [errors, setErrors] = useState<Record<string, string>>({})
+  const [selectedPartners, setSelectedPartners] = useState<string[]>([])
+
+  // On component mount, check existing needs for partner titles
+  useEffect(() => {
+    const partnerIds = data.needs
+      .map((need) => {
+        const partner = getPartnerByCostTitle(need.title)
+        return partner?.id
+      })
+      .filter(Boolean) as string[]
+
+    setSelectedPartners(partnerIds)
+  }, [])
+
+  const handleTogglePartner = (partner: PartnerRecommendation, isSelected: boolean) => {
+    if (isSelected) {
+      // Add to needs
+      updateData({
+        needs: [
+          ...data.needs,
+          {
+            title: partner.costTitle,
+            amountCents: partner.amountCents
+          }
+        ]
+      })
+      setSelectedPartners([...selectedPartners, partner.id])
+    } else {
+      // Remove from needs
+      updateData({
+        needs: data.needs.filter((need) => need.title !== partner.costTitle)
+      })
+      setSelectedPartners(selectedPartners.filter((id) => id !== partner.id))
+    }
+  }
 
   const addBudgetItem = () => {
     updateData({
@@ -117,52 +154,66 @@ export function CampaignBudgetStep({ data, updateData, onNext, onBack }: Campaig
             </Card>
           )}
 
-          {data.needs.map((need, index) => (
-            <Card key={index} className="p-4">
-              <div className="flex gap-4 items-start">
-                <div className="flex-1 space-y-2">
-                  <Label htmlFor={`title-${index}`}>Titlu</Label>
-                  <Input
-                    id={`title-${index}`}
-                    placeholder="Exemplu: Echipament sportiv"
-                    value={need.title}
-                    onChange={(e) => updateBudgetItem(index, 'title', e.target.value)}
-                    className={cn(errors[`title-${index}`] && 'border-red-500')}
-                  />
-                  {errors[`title-${index}`] && <p className="text-sm text-red-500">{errors[`title-${index}`]}</p>}
-                </div>
+          {data.needs.map((need, index) => {
+            // Check if this is a partner recommendation
+            const isPartnerNeed = getPartnerByCostTitle(need.title) !== undefined
 
-                <div className="w-32 space-y-2">
-                  <Label htmlFor={`amount-${index}`}>Sumă (EUR)</Label>
-                  <Input
-                    id={`amount-${index}`}
-                    type="number"
-                    min="0"
-                    max="10000"
-                    value={need.amountCents > 0 ? (need.amountCents / 100).toString() : ''}
-                    onChange={(e) =>
-                      updateBudgetItem(index, 'amountCents', Math.round(parseFloat(e.target.value || '0') * 100))
-                    }
-                    className={cn(errors[`amount-${index}`] && 'border-red-500')}
-                  />
-                  {errors[`amount-${index}`] && <p className="text-sm text-red-500">{errors[`amount-${index}`]}</p>}
-                </div>
+            return (
+              <Card key={index} className="p-4">
+                <div className="flex gap-4 items-start">
+                  <div className="flex-1 space-y-2">
+                    <Label htmlFor={`title-${index}`}>Titlu</Label>
+                    <Input
+                      id={`title-${index}`}
+                      placeholder="Exemplu: Echipament sportiv"
+                      value={need.title}
+                      onChange={(e) => updateBudgetItem(index, 'title', e.target.value)}
+                      className={cn(errors[`title-${index}`] && 'border-red-500')}
+                      disabled={isPartnerNeed}
+                    />
+                    {errors[`title-${index}`] && <p className="text-sm text-red-500">{errors[`title-${index}`]}</p>}
+                  </div>
 
-                <Button
-                  type="button"
-                  variant="ghost"
-                  size="sm"
-                  onClick={() => removeBudgetItem(index)}
-                  className="text-red-500 hover:text-red-600 mt-6"
-                >
-                  <Trash2 className="h-4 w-4" />
-                </Button>
-              </div>
-            </Card>
-          ))}
+                  <div className="w-32 space-y-2">
+                    <Label htmlFor={`amount-${index}`}>Sumă (EUR)</Label>
+                    <Input
+                      id={`amount-${index}`}
+                      type="number"
+                      min="0"
+                      max="10000"
+                      value={need.amountCents > 0 ? (need.amountCents / 100).toString() : ''}
+                      onChange={(e) =>
+                        updateBudgetItem(index, 'amountCents', Math.round(parseFloat(e.target.value || '0') * 100))
+                      }
+                      className={cn(errors[`amount-${index}`] && 'border-red-500')}
+                      disabled={isPartnerNeed}
+                    />
+                    {errors[`amount-${index}`] && <p className="text-sm text-red-500">{errors[`amount-${index}`]}</p>}
+                  </div>
+
+                  <Button
+                    type="button"
+                    variant="ghost"
+                    size="sm"
+                    onClick={() => removeBudgetItem(index)}
+                    className="text-red-500 hover:text-red-600 mt-6"
+                  >
+                    <Trash2 className="h-4 w-4" />
+                  </Button>
+                </div>
+              </Card>
+            )
+          })}
 
           {errors.needs && <p className="text-sm text-red-500">{errors.needs}</p>}
         </div>
+
+        {/* Specialist Recommendations */}
+        <SpecialistRecommendations
+          selectedPartners={selectedPartners}
+          onTogglePartner={handleTogglePartner}
+          className="mt-6"
+        />
 
         {/* Total Summary */}
         {data.needs.length > 0 && (
