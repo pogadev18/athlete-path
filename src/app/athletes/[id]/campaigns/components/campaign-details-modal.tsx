@@ -5,6 +5,8 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
 import { Info, Target, Calculator, TrendingUp, Users, Calendar, Euro } from 'lucide-react'
 import type { CampaignProgressData } from '@/use-cases/campaign-payments'
+import { getPartnerByCostTitle } from '@/lib/specialists'
+import Image from 'next/image'
 
 type CampaignDetailsModalProps = {
   campaign: {
@@ -182,15 +184,49 @@ export const CampaignDetailsModal: React.FC<CampaignDetailsModalProps> = ({
               <p className="text-sm ">Pentru a atinge obiectivul propus, următoarele costuri sunt esențiale:</p>
             </CardHeader>
             <CardContent>
-              <div className="space-y-3">
-                {campaign.needs.map((need, index) => (
-                  <div key={index} className="flex justify-between items-center">
-                    <span>{need.title}</span>
-                    <Badge variant="outline" className="font-medium">
-                      {formatAmount(need.amount)}
-                    </Badge>
-                  </div>
-                ))}
+              <div className="space-y-4">
+                {campaign.needs.map((need, index) => {
+                  const partner = getPartnerByCostTitle(need.title)
+
+                  if (partner) {
+                    // Partner cost - show with partner info
+                    return (
+                      <div key={index} className="border border-primaryOrange/20 rounded-lg p-4 bg-orange-50/30">
+                        <div className="flex items-start gap-3">
+                          <div className="relative h-16 w-16 flex-shrink-0 overflow-hidden rounded-full">
+                            <Image src={partner.imageUrl} alt={partner.name} fill className="object-cover" />
+                          </div>
+                          <div className="flex-1">
+                            <div className="flex justify-between items-start">
+                              <div>
+                                <h4 className="font-semibold text-primaryOrange">{partner.displayName}</h4>
+                                <p className="text-sm text-gray-600 mt-1">{need.title}</p>
+                                <Badge variant="secondary" className="mt-2 text-xs">
+                                  Partener recomandat Athlete Path
+                                </Badge>
+                              </div>
+                              <Badge variant="outline" className="font-bold text-primaryOrange border-primaryOrange">
+                                {formatAmount(need.amount)}
+                              </Badge>
+                            </div>
+                            <p className="text-xs text-gray-600 mt-2 line-clamp-2">{partner.description}</p>
+                          </div>
+                        </div>
+                      </div>
+                    )
+                  } else {
+                    // Regular cost
+                    return (
+                      <div key={index} className="flex justify-between items-center py-2">
+                        <span>{need.title}</span>
+                        <Badge variant="outline" className="font-medium">
+                          {formatAmount(need.amount)}
+                        </Badge>
+                      </div>
+                    )
+                  }
+                })}
+
                 <div className="flex justify-between items-center pt-3 border-t font-semibold">
                   <span>Total costuri pentru sportiv:</span>
                   <Badge className="bg-primaryOrange">{formatAmount(totalNeeded)}</Badge>
@@ -199,9 +235,6 @@ export const CampaignDetailsModal: React.FC<CampaignDetailsModalProps> = ({
                   <span>Taxa platformei ({PLATFORM_FEE_PERCENTAGE}%):</span>
                   <span>{formatAmount(platformFee)}</span>
                 </div>
-              </div>
-              <div className="mt-4 p-3 bg-blue-50 rounded-lg border border-blue-200">
-                <p className="text-sm text-blue-800">Fiecare contribuție ajută să îndeplinim obiectivul.</p>
               </div>
             </CardContent>
           </Card>
