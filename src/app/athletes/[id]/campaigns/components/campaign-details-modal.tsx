@@ -191,25 +191,25 @@ export const CampaignDetailsModal: React.FC<CampaignDetailsModalProps> = ({
                   if (partner) {
                     // Partner cost - show with partner info
                     return (
-                      <div key={index} className="border border-primaryOrange/20 rounded-lg p-4 bg-orange-50/30">
-                        <div className="flex items-start gap-3">
-                          <div className="relative h-16 w-16 flex-shrink-0 overflow-hidden rounded-full">
+                      <div key={index} className="border border-primaryOrange/20 rounded-lg p-3 2s:p-4 bg-orange-50/30">
+                        <div className="flex flex-col 2s:flex-row items-start gap-3">
+                          <div className="relative h-12 w-12 2s:h-16 2s:w-16 flex-shrink-0 overflow-hidden rounded-full mx-auto 2s:mx-0">
                             <Image src={partner.imageUrl} alt={partner.name} fill className="object-cover" />
                           </div>
-                          <div className="flex-1">
-                            <div className="flex justify-between items-start">
-                              <div>
-                                <h4 className="font-semibold text-primaryOrange">{partner.displayName}</h4>
-                                <p className="text-sm text-gray-600 mt-1">{need.title}</p>
+                          <div className="flex-1 w-full">
+                            <div className="flex flex-col 2s:flex-row 2s:justify-between 2s:items-start gap-2 2s:gap-3">
+                              <div className="text-center 2s:text-left">
+                                <h4 className="font-semibold text-primaryOrange text-sm 2s:text-base">{partner.displayName}</h4>
+                                <p className="text-xs 2s:text-sm text-gray-600 mt-1">{need.title}</p>
                                 <Badge variant="secondary" className="mt-2 text-xs">
                                   Partener recomandat Athlete Path
                                 </Badge>
                               </div>
-                              <Badge variant="outline" className="font-bold text-primaryOrange border-primaryOrange">
+                              <Badge variant="outline" className="font-bold text-primaryOrange border-primaryOrange self-center 2s:self-start flex-shrink-0">
                                 {formatAmount(need.amount)}
                               </Badge>
                             </div>
-                            <p className="text-xs text-gray-600 mt-2 line-clamp-2">{partner.description}</p>
+                            <p className="text-xs text-gray-600 mt-2 line-clamp-2 text-center 2s:text-left">{partner.description}</p>
                           </div>
                         </div>
                       </div>
