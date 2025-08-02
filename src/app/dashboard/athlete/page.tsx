@@ -13,7 +13,8 @@ import {
   Users,
   CheckCircle,
   AlertCircle,
-  UserCheck
+  UserCheck,
+  NotebookText
 } from 'lucide-react'
 import { SendForApprovalButton } from './send-for-approval-button'
 import { getActiveCampaignsUseCase } from '@/use-cases/campaigns'
@@ -158,20 +159,15 @@ export default async function AthleteDashboardPage() {
       {/* Welcome Message for New Athletes */}
       {!isEmailUnverified && completionData.overallPercentage === 0 && (
         <div className="bg-orange-50 border border-primaryOrange rounded-lg p-6 mb-8">
-          <h2 className="mb-2">Bine ai venit!</h2>
-          <h3>Contul tău a fost creat cu succes. Pentru a-ți activa profilul complet, te rugăm să:</h3>
-          <ol className="list-disc list-inside mt-3 space-y-2">
-            <li>
-              Îți completezi profilul cu informații suplimentare. Toate secțiunile obligatorii sunt marcate cu
-              "Obligatoriu". De asemenea, am creat și un scurt video pentru a te ajuta să-ți completezi profilul.
-            </li>
-            <li>
-              Urmărește videoclipul&nbsp;
-              <a className="underline strong" href="https://google.com" target="_blank" rel="noopener noreferrer">
-                <strong>aici</strong>
-              </a>
-            </li>
-          </ol>
+          <h3 className="mb-2">Ne bucurăm că ești aici.</h3>
+          <p className="text-lg">
+            Contul tău a fost creat cu succes! Pentru a-ți activa complet profilul și pentru a începe cu dreptul, intră
+            în secțiunea{' '}
+            <Link href="/dashboard/athlete/guides" className="text-primaryOrange underline font-bold">
+              Ghiduri
+            </Link>{' '}
+            și urmărește videoclipul care te va îndruma pas cu pas.
+          </p>
         </div>
       )}
 
@@ -239,6 +235,14 @@ export default async function AthleteDashboardPage() {
             description="Vezi cine te susține și evoluția comunității"
             href="/dashboard/athlete/supporters"
             icon={Users}
+            status={{ type: 'empty' }}
+          />
+
+          <DashboardSectionCard
+            title="Ghiduri"
+            description="Tot ce trebuie să știi pentru un profil complet și o prezență cât mai puternică pe Athlete Path"
+            href="/dashboard/athlete/guides"
+            icon={NotebookText}
             status={{ type: 'empty' }}
           />
 
