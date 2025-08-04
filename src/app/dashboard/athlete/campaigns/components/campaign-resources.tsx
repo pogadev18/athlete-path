@@ -6,8 +6,12 @@ import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader } from '@/components/ui/card'
 import { VideoPopup } from '@/components/intro-video'
 
-export function CampaignResources() {
-  const [isOpen, setIsOpen] = useState(true)
+interface CampaignResourcesProps {
+  hasCampaigns: boolean
+}
+
+export function CampaignResources({ hasCampaigns }: CampaignResourcesProps) {
+  const [isOpen, setIsOpen] = useState(!hasCampaigns)
   const [isCampaignVideoOpen, setIsCampaignVideoOpen] = useState(false)
 
   return (

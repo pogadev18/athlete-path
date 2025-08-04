@@ -69,7 +69,7 @@ export default async function CampaignsPage() {
         </div>
       ) : (
         <>
-          <CampaignResources />
+          <CampaignResources hasCampaigns={campaignsList.length > 0} />
           <CampaignsList initialCampaigns={campaignsList} />
         </>
       )}

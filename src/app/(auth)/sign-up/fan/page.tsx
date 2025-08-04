@@ -5,6 +5,7 @@ import { z } from 'zod'
 import Link from 'next/link'
 import { Button } from '@/components/ui/button'
 import { ChevronRight } from 'lucide-react'
+import { FanBenefitsCollapsible } from './fan-benefits-collapsible'
 
 // import { Input } from '@/components/ui/input'
 import { zodResolver } from '@hookform/resolvers/zod'
@@ -69,32 +70,9 @@ export default function RegisterPage() {
             Pregătim un cont dedicat susținătorilor oficiali ai Athlete Path: o nouă formă prin care poți contribui
             activ la parcursul sportivilor.
           </h3>
-
-          <p className="font-bold mt-10 mb-3">Ce înseamnă acest lucru pentru tine?</p>
-          <p className="mb-3">În calitate de susținător, vei avea acces la o serie de beneficii și oportunități:</p>
-          <ul className="list-disc pl-5 flex flex-col gap-2">
-            <li>Abonare recurentă la sportivul ales, pentru a-l susține constant în parcursul său</li>
-            <li>Acces la un „Jurnal de susținător”, unde poți urmări impactul concret al contribuțiilor tale</li>
-            <li>Posibilitatea de a interacționa direct cu sportivul, prin mesaje și actualizări personalizate</li>
-            <li>Vei deveni, oficial, parte din echipa lui, primind periodic update-uri exclusive</li>
-            <li>Vizibilitate crescută pe platformă, în calitate de membru activ al comunității</li>
-            <li>Reduceri speciale oferite de partenerii noștri</li>
-            <li>
-              Oportunitatea de a colabora cu echipa Athlete Path, de a apărea în materiale video de promovare și în
-              viitoarele podcasturi
-            </li>
-            <li>Posibilitatea de a-ți promova brandul sau afacerea, dacă este cazul</li>
-          </ul>
-          <p className="my-3">
-            Te vom ține la curent cu evoluția acestei funcționalități, iar în curând vei putea să îți creezi contul de
-            susținător.
-          </p>
-          <p className="mb-3">
-            Dacă ai idei sau propuneri de beneficii pe care ți-ar plăcea să le includem, scrie-ne oricând — suntem
-            deschiși la sugestii!
-          </p>
           <hr className="my-3" />
-          <p>
+
+          <p className="text-center">
             Între timp, aruncă o privire la campaniile sportivilor și susține-i acolo unde simți. Fiecare contribuție
             ajută!
           </p>
@@ -106,6 +84,9 @@ export default function RegisterPage() {
               </Link>
             </Button>
           </div>
+
+          <FanBenefitsCollapsible />
+
           <figure className="max-w-screen-md mx-auto text-center my-6">
             <svg
               className="w-10 h-10 mx-auto mb-3 text-primaryOrange"
