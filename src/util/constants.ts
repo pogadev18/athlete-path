@@ -158,18 +158,21 @@ export const FAQS_MVP = {
     },
     {
       question: 'Ce beneficii primesc ca susținător?',
-      answer: `Ca susținător, vei primi:
-      • Update-uri exclusive de la sportivii susținuți.
-      • Certificat digital Athlete Path.
-      • Echipamente semntate de la sportivi (în viitor).
-      • Alte beneficii pe care urmează să le anunțăm.`
+      answer: `Ca suținător, vei beneficia de:
+      • Abonare recurentă la sportivul ales, pentru a-l susține constant în parcursul său.
+      • Acces la un „Jurnal de susținător”, unde poți urmări impactul concret al contribuțiilor tale.
+      • Posibilitatea de a interacționa direct cu sportivul, prin mesaje și actualizări personalizate.
+      • Vei deveni, oficial, parte din echipa lui, primind periodic update-uri exclusive
+      • Vizibilitate crescută pe platformă, în calitate de membru activ al comunității
+      • Reduceri speciale oferite de partenerii noștri
+      • Oportunitatea de a colabora cu echipa Athlete Path, de a apărea în materiale video de promovare și în viitoarele podcasturi
+      • Posibilitatea de a-ți promova brandul sau afacerea, dacă este cazul`
     }
   ],
   sportivi: [
     {
       question: 'Cum mă pot alătura ca sportiv?',
-      answer:
-        'Dacă ești interesat(ă), completează <a href="https://forms.gle/AQrafQpCb5KPoSzH7" target="_blank" class="text-primaryOrange underline hover:text-orange-700">acest formular</a> (durează mai puțin de 2 minute).',
+      answer: `Îți poți creea un cont <a href='https://www.athletepath.pro/athlete/create-account' class="text-primaryOrange underline hover:text-orange-700">aici</a>`,
       isHTML: true
     },
     {
