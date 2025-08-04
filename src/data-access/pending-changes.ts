@@ -17,6 +17,7 @@ export interface PendingChanges {
   parentPhone?: string
   instagramHandle?: string
   termsAccepted?: boolean
+  communityAccepted?: boolean
 }
 
 /**

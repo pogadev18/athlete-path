@@ -1,18 +1,10 @@
 'use client'
 
 import { useState } from 'react'
-import Link from 'next/link'
-import { ChevronLeft, PlayCircle, MessageCircle, Download, BookOpen } from 'lucide-react'
+import { PlayCircle } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader } from '@/components/ui/card'
-import {
-  Breadcrumb,
-  BreadcrumbItem,
-  BreadcrumbLink,
-  BreadcrumbList,
-  BreadcrumbPage,
-  BreadcrumbSeparator
-} from '@/components/ui/breadcrumb'
+
 import { VideoPopup } from '@/components/intro-video'
 
 export default function GuidesClientPage() {
@@ -21,46 +13,11 @@ export default function GuidesClientPage() {
   const [isCampaignVideoOpen, setIsCampaignVideoOpen] = useState(false)
 
   return (
-    <div className="container py-10 m:max-w-[1000px] m-auto">
-      {/* Breadcrumb Navigation */}
-      <Breadcrumb className="mb-6">
-        <BreadcrumbList>
-          <BreadcrumbItem>
-            <BreadcrumbLink asChild>
-              <Link href="/dashboard/athlete">Dashboard</Link>
-            </BreadcrumbLink>
-          </BreadcrumbItem>
-          <BreadcrumbSeparator />
-          <BreadcrumbItem>
-            <BreadcrumbPage>Ghiduri</BreadcrumbPage>
-          </BreadcrumbItem>
-        </BreadcrumbList>
-      </Breadcrumb>
-
-      {/* Page Header */}
-      <div className="mb-8">
-        <div>
-          <h1 className="mb-3">Ghiduri</h1>
-          <h3>Tot ce trebuie să știi pentru un profil complet și o prezență cât mai puternică pe Athlete Path</h3>
-        </div>
-      </div>
-
-      {/* Info Note */}
-      <div className="p-4 bg-orange-50 border border-primaryOrange rounded-md mb-6">
-        <p>
-          <strong>Sfat:</strong> Recomandăm să urmărești toate ghidurile video și să descarci ghidul PDF înainte de a
-          începe completarea profilului. Acest lucru te va ajuta să economisești timp și să creezi un profil
-          profesionist care să atragă susținători.
-        </p>
-      </div>
-
+    <div>
       {/* Welcome Video Section - Most Prominent */}
       <Card className="mb-8 bg-orange-50 border-primaryOrange">
         <CardHeader>
-          <h3 className="flex items-center gap-2">
-            <PlayCircle className="h-6 w-6 text-primaryOrange" />
-            Bine ai venit pe Athlete Path!
-          </h3>
+          <h3 className="flex items-center gap-2">Bine ai venit pe Athlete Path!</h3>
           <p>Urmărește acest video pentru a înțelege care sunt pașii următori.</p>
         </CardHeader>
         <CardContent>
@@ -84,35 +41,8 @@ export default function GuidesClientPage() {
         </CardContent>
       </Card>
 
-      {/* WhatsApp Community */}
-      <Card className="mb-6">
-        <CardHeader>
-          <h3 className="flex items-center gap-2">
-            <MessageCircle className="h-6 w-6 text-green-600" />
-            Alătură-te comunității noastre
-          </h3>
-          <p>
-            Conectează-te cu alți sportivi, discută cu echipa Athlete Path și fii la curent cu dezvoltarea proiectului.
-          </p>
-        </CardHeader>
-        <CardContent>
-          <Button asChild variant="outline" className="w-full sm:w-auto">
-            <a
-              href="https://chat.whatsapp.com/C7Z738vh2mM8IFxsvYCrAQ?mode=ac_t"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center justify-center gap-2"
-            >
-              <MessageCircle className="h-4 w-4" />
-              Intră în comunitatea WhatsApp
-            </a>
-          </Button>
-        </CardContent>
-      </Card>
-
       {/* Video Guides Grid */}
-      <div className="grid md:grid-cols-2 gap-6 mb-6">
-        {/* Profile Completion Guide */}
+      {/* <div className="grid md:grid-cols-2 gap-6 mb-6">
         <Card>
           <CardHeader>
             <h3 className="flex items-center gap-2">
@@ -142,7 +72,6 @@ export default function GuidesClientPage() {
           </CardContent>
         </Card>
 
-        {/* Campaign Creation Guide */}
         <Card>
           <CardHeader>
             <h3 className="flex items-center gap-2">
@@ -171,10 +100,9 @@ export default function GuidesClientPage() {
             </Button>
           </CardContent>
         </Card>
-      </div>
+      </div> */}
 
-      {/* PDF Guide Download */}
-      <Card className="mb-6 bg-orange-50 border-primaryOrange">
+      {/* <Card className="mb-6 bg-orange-50 border-primaryOrange">
         <CardHeader>
           <h3 className="flex items-center gap-2">
             <Download className="h-6 w-6" />
@@ -203,17 +131,7 @@ export default function GuidesClientPage() {
             </Button>
           </div>
         </CardContent>
-      </Card>
-
-      {/* Back Button */}
-      <div className="flex justify-end">
-        <Button variant="outline" asChild>
-          <Link href="/dashboard/athlete" className="inline-flex items-center gap-1">
-            <ChevronLeft className="w-[16px]" />
-            Înapoi
-          </Link>
-        </Button>
-      </div>
+      </Card> */}
 
       {/* Video Popups */}
       <VideoPopup isOpen={isWelcomeVideoOpen} onClose={() => setIsWelcomeVideoOpen(false)} videoId="dQw4w9WgXcQ" />

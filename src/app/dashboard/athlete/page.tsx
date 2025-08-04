@@ -4,6 +4,7 @@ import { getProfileCompletionUseCase } from '@/use-cases/profile-completion'
 import { ProfileCompletionBar } from '@/components/dashboard/profile-completion-bar'
 import { DashboardSectionCard } from '@/components/dashboard/dashboard-section-card'
 import { Alert, AlertDescription } from '@/components/ui/alert'
+
 import {
   Shield,
   Image as ImageIcon,
@@ -20,6 +21,7 @@ import { SendForApprovalButton } from './send-for-approval-button'
 import { getActiveCampaignsUseCase } from '@/use-cases/campaigns'
 import { EmailVerificationBanner } from './components/email-verification-banner'
 import Link from 'next/link'
+import GuidesClientPage from './guides/guides-client'
 
 export default async function AthleteDashboardPage() {
   const user = await getCurrentUser()
@@ -138,6 +140,8 @@ export default async function AthleteDashboardPage() {
           </AlertDescription>
         </Alert>
       )}
+
+      {!isEmailUnverified && !isApproved && <GuidesClientPage />}
 
       {/* Profile Completion Section */}
       {!isEmailUnverified && !isApproved && (

@@ -51,10 +51,7 @@ export default async function PersonalInfoPage() {
       </Breadcrumb>
       <div className="mb-8">
         <h1 className="mb-3">Informații personale</h1>
-        <h3>
-          Completează informațiile personale, sportive și de contact. Aceste informații vor fi folosite pentru profilul
-          tău public.
-        </h3>
+        <h3>Completează informațiile personale, sportive și de contact.</h3>
       </div>
 
       {/* Profile Avatar Section */}

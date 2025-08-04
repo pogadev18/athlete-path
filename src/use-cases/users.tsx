@@ -177,6 +177,7 @@ export interface PersonalInfoData {
   parentPhone?: string
   instagramHandle?: string
   termsAccepted?: boolean
+  communityAccepted?: boolean
 }
 
 // Helper function to compare current values with new values and return only changes
@@ -262,6 +263,12 @@ function getChangedFields(
     changes.termsAccepted = newData.termsAccepted
     hasChanges = true
   }
+  
+  // Handle communityAccepted if provided
+  if (newData.communityAccepted !== undefined && currentUser.communityAccepted !== newData.communityAccepted) {
+    changes.communityAccepted = newData.communityAccepted
+    hasChanges = true
+  }
 
   return hasChanges ? changes : null
 }
@@ -326,6 +333,10 @@ export async function updatePersonalInfoUseCase(
       termsAccepted: data.termsAccepted,
       termsAcceptedAt: data.termsAccepted ? new Date() : undefined,
       termsVersion: data.termsAccepted ? 'v1.0' : undefined
+    }),
+    ...(data.communityAccepted !== undefined && {
+      communityAccepted: data.communityAccepted,
+      communityAcceptedAt: data.communityAccepted ? new Date() : undefined
     })
   })
 

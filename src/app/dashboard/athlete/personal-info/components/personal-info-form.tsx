@@ -9,7 +9,7 @@ import { Button } from '@/components/ui/button'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { Calendar } from '@/components/ui/calendar'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
-import { CalendarIcon, Download, Info, CheckCircle, ChevronLeft } from 'lucide-react'
+import { CalendarIcon, Download, Info, CheckCircle, ChevronLeft, MessageCircle, ExternalLink } from 'lucide-react'
 import { Checkbox } from '@/components/ui/checkbox'
 import Link from 'next/link'
 import { format, subYears, differenceInYears } from 'date-fns'
@@ -71,7 +71,8 @@ const ROMANIAN_CITIES = [
 const createPersonalInfoSchema = (
   userEmail: string | null,
   userPhone: string | null | undefined,
-  termsAlreadyAccepted: boolean
+  termsAlreadyAccepted: boolean,
+  communityAlreadyAccepted: boolean
 ) =>
   z
     .object({
@@ -124,7 +125,8 @@ const createPersonalInfoSchema = (
         ? z.boolean().optional()
         : z.literal(true, {
             errorMap: () => ({ message: 'Trebuie să acceptați termenii și condițiile' })
-          })
+          }),
+      communityAccepted: z.boolean().optional()
     })
     .refine(
       (data) => {
@@ -210,6 +212,8 @@ interface PersonalInfoFormProps {
     termsAccepted?: boolean | null
     termsAcceptedAt?: Date | null
     termsVersion?: string | null
+    communityAccepted?: boolean | null
+    communityAcceptedAt?: Date | null
     profileStatus?: string | null
     hasPendingChanges?: boolean | null
     lastChangeDate?: Date | null
@@ -240,7 +244,12 @@ export function PersonalInfoForm({ user, sports, pendingChanges }: PersonalInfoF
     }
   })
 
-  const personalInfoSchema = createPersonalInfoSchema(user.email, user.phone, !!user.termsAccepted)
+  const personalInfoSchema = createPersonalInfoSchema(
+    user.email,
+    user.phone,
+    !!user.termsAccepted,
+    !!user.communityAccepted
+  )
 
   // Split fullName into firstName and lastName if available
   const getFirstName = () => {
@@ -291,7 +300,8 @@ export function PersonalInfoForm({ user, sports, pendingChanges }: PersonalInfoF
       parentEmail: pendingChanges?.parentEmail || user.parentEmail || '',
       parentPhone: pendingChanges?.parentPhone || user.parentPhone || '',
       instagramHandle: pendingChanges?.instagramHandle || user.instagramHandle || '',
-      termsAccepted: user.termsAccepted ? true : false
+      termsAccepted: user.termsAccepted ? true : false,
+      communityAccepted: user.communityAccepted ? true : false
     }
   })
 
@@ -321,7 +331,8 @@ export function PersonalInfoForm({ user, sports, pendingChanges }: PersonalInfoF
       parentEmail: values.parentEmail || undefined,
       parentPhone: values.parentPhone || undefined,
       instagramHandle: values.instagramHandle || undefined,
-      termsAccepted: values.termsAccepted
+      termsAccepted: values.termsAccepted,
+      communityAccepted: values.communityAccepted
     })
   }
 
@@ -868,6 +879,96 @@ export function PersonalInfoForm({ user, sports, pendingChanges }: PersonalInfoF
                   </FormItem>
                 )}
               />
+            </CardContent>
+          </Card>
+        )}
+
+        {/* Community Acceptance - Show above Terms */}
+        {user.communityAccepted ? (
+          <Card>
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                Comunitatea Athlete Path
+                <CheckCircle className="h-5 w-5 text-green-600" />
+              </CardTitle>
+            </CardHeader>
+            <CardContent>
+              <div className="space-y-3">
+                <p className="flex items-center gap-2 text-green-600">
+                  <CheckCircle className="h-4 w-4" />
+                  Acordul de intrare în comunitate a fost aprobat
+                </p>
+                {user.communityAcceptedAt && (
+                  <p className="text-sm text-gray-600">
+                    Data acceptării: {format(new Date(user.communityAcceptedAt), 'd MMMM yyyy, HH:mm', { locale: ro })}
+                  </p>
+                )}
+                <Button variant="outline" asChild className="w-full sm:w-auto">
+                  <a
+                    href="https://chat.whatsapp.com/C7Z738vh2mM8IFxsvYCrAQ"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center justify-center gap-2"
+                  >
+                    <MessageCircle className="h-4 w-4" />
+                    Intră în comunitatea WhatsApp
+                    <ExternalLink className="h-3 w-3" />
+                  </a>
+                </Button>
+              </div>
+            </CardContent>
+          </Card>
+        ) : (
+          <Card>
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                <MessageCircle className="h-5 w-5 text-green-600" />
+                Comunitatea Athlete Path
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              <Alert>
+                <Info className="h-4 w-4" />
+                <AlertDescription>
+                  Atât sportivii, cât și părinții sunt încurajați să se alăture comunității noastre de WhatsApp. Prin
+                  acest canal, veți fi la curent cu toate noutățile legate de evoluția proiectului, veți putea comunica
+                  direct cu echipa Athlete Path și cu partenerii noștri, și veți avea acces în premieră la informații și
+                  actualizări importante.
+                </AlertDescription>
+              </Alert>
+
+              <FormField
+                control={form.control}
+                name="communityAccepted"
+                render={({ field }) => (
+                  <FormItem className="flex flex-row items-start space-x-3 space-y-0">
+                    <FormControl>
+                      <Checkbox checked={field.value} onCheckedChange={field.onChange} />
+                    </FormControl>
+                    <div className="space-y-1 leading-none">
+                      <FormLabel>Sunt de acord să intru în comunitatea Athlete Path</FormLabel>
+                      <FormMessage />
+                    </div>
+                  </FormItem>
+                )}
+              />
+
+              {form.watch('communityAccepted') && (
+                <div className="pt-2">
+                  <Button variant="outline" asChild className="w-full sm:w-auto">
+                    <a
+                      href="https://chat.whatsapp.com/C7Z738vh2mM8IFxsvYCrAQ"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center justify-center gap-2"
+                    >
+                      <MessageCircle className="h-4 w-4" />
+                      Intră în comunitatea WhatsApp
+                      <ExternalLink className="h-3 w-3" />
+                    </a>
+                  </Button>
+                </div>
+              )}
             </CardContent>
           </Card>
         )}

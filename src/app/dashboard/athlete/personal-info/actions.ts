@@ -18,7 +18,8 @@ const updatePersonalInfoSchema = z.object({
   parentEmail: z.string().email().optional(),
   parentPhone: z.string().optional(),
   instagramHandle: z.string().optional(),
-  termsAccepted: z.boolean().optional()
+  termsAccepted: z.boolean().optional(),
+  communityAccepted: z.boolean().optional()
 })
 
 export const updatePersonalInfoAction = authenticatedAction
@@ -37,7 +38,8 @@ export const updatePersonalInfoAction = authenticatedAction
       parentEmail: input.parentEmail,
       parentPhone: input.parentPhone,
       instagramHandle: input.instagramHandle && input.instagramHandle.trim() !== '' ? input.instagramHandle : undefined,
-      termsAccepted: input.termsAccepted
+      termsAccepted: input.termsAccepted,
+      communityAccepted: input.communityAccepted
     })
 
     revalidatePath('/dashboard/athlete')

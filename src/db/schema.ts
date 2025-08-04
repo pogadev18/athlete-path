@@ -195,6 +195,10 @@ export const users = pgTable(
     termsAcceptedAt: timestamp('terms_accepted_at', { mode: 'date' }),
     termsVersion: text('terms_version'),
     
+    // Community acceptance fields
+    communityAccepted: boolean('community_accepted').default(false),
+    communityAcceptedAt: timestamp('community_accepted_at', { mode: 'date' }),
+    
     // Pending changes tracking fields
     pendingChanges: jsonb('pending_changes').$type<Record<string, any>>(),
     hasPendingChanges: boolean('has_pending_changes').default(false),
@@ -204,7 +208,8 @@ export const users = pgTable(
     // Indexes for performance
     hasPendingChangesIdx: index('idx_ap_user_has_pending_changes').on(table.hasPendingChanges),
     profileStatusPendingIdx: index('idx_ap_user_profile_status_pending').on(table.profileStatus, table.hasPendingChanges),
-    termsAcceptedIdx: index('idx_ap_user_terms_accepted').on(table.termsAccepted)
+    termsAcceptedIdx: index('idx_ap_user_terms_accepted').on(table.termsAccepted),
+    communityAcceptedIdx: index('idx_ap_user_community_accepted').on(table.communityAccepted)
   })
 )
 
