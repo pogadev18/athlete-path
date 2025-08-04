@@ -150,7 +150,7 @@ export function AthleteAchievements({ achievements }: AthleteAchievementsProps) 
 
       <div className="text-center text-sm text-gray-500 mt-6">
         <p>
-          Total: {achievements.length} realizare{achievements.length !== 1 ? 'i' : ''} sportive
+          Total: {achievements.length} {achievements.length !== 1 ? 'realizări' : 'realizare'} sportive
         </p>
       </div>
     </div>

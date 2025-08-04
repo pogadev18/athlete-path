@@ -74,23 +74,22 @@ export const RoadMap = () => {
       period: '2025 Q2 ',
       title: 'Lansarea platformei (Aprilie - Iunie)',
       icon: Rocket,
-      status: 'current',
+      status: 'done',
       features: [
-        'Platformă de finanțare care conectează sportivii cu susținătorii',
-        'Crearea unei comunități puternice pentru primii utilizatori'
+        'Platformă de finanțare care conectează sportivii cu susținătorii ✅',
+        'Crearea unei comunități puternice pentru primii utilizatori ✅'
       ]
     },
     {
       period: '2025 Q3',
       title: 'Evoluție și performanță (Iulie - Septembrie)',
       icon: Brain,
-      status: 'upcoming',
+      status: 'current',
       features: [
-        'Posibilitatea pentru susținători de a se abona la sportivi și de a primi actualizări și beneficii',
-        'Parteneriate cu nutriționiști pentru îndrumare personalizată',
-        'Coaching mental și suport psihologic sportiv'
-        // 'Program de educație financiară adaptat sportivilor',
-        // 'Bază de date cu oportunități educaționale și de dezvoltare'
+        'Posibilitatea ca sportivul sau familia să își creeze un cont și să își gestioneze profilul ✅',
+        'Posibilitatea ca susținătorii să se aboneze la sportivi și să primească actualizări și beneficii ⚙️',
+        'Coaching mental și suport psihologic sportiv ⚙️'
+        // 'Parteneriate cu nutriționiști pentru îndrumare personalizată',
       ]
     },
     {

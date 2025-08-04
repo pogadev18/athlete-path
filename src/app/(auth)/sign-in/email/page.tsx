@@ -39,8 +39,8 @@ export default function SignInPage() {
     },
     onSuccess() {
       toast({
-        title: "Let's Go!",
-        description: 'Enjoy your session'
+        title: 'Te-ai conectat cu succes!',
+        description: 'Echipa Athlete Path îți dorește baftă și este alături de tine.'
       })
     }
   })

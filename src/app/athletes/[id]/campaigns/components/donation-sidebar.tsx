@@ -253,7 +253,7 @@ export const DonationSidebar: React.FC<DonationSidebarProps> = ({
                   daysRemaining={daysRemaining}
                 >
                   <button className="text-xs text-primaryOrange hover:text-orange-700 font-medium mt-1 underline">
-                    Vezi detalii partener
+                    Vezi detalii
                   </button>
                 </CampaignDetailsModal>
               </div>
