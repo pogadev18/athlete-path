@@ -4,7 +4,7 @@ import { useState } from 'react'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
-import { Heart, User, Clock, Info } from 'lucide-react'
+import { Heart, User, Clock, Info, Handshake } from 'lucide-react'
 import { formatDistanceToNow } from 'date-fns'
 import { ro } from 'date-fns/locale'
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog'
@@ -15,6 +15,7 @@ import { getCampaignState } from '@/util/campaign/campaign-utils'
 import { captureEvent } from '@/lib/posthog'
 import { CampaignDetailsModal } from './campaign-details-modal'
 import { ShareModal } from './share-modal'
+import { getPartnerByCostTitle } from '@/lib/specialists'
 
 import { Sheet, SheetContent } from '@/components/ui/sheet'
 import { SupportSelection } from '@/components/support-flow/steps/support-selection'
@@ -145,6 +146,9 @@ export const DonationSidebar: React.FC<DonationSidebarProps> = ({
   const displayedSupporters = supporters.slice(0, 3)
   const hasMoreSupporters = supporters.length > 3
 
+  // Check if campaign has any partner services
+  const hasPartners = campaign.needs.some((need) => getPartnerByCostTitle(need.title) !== undefined)
+
   return (
     <>
       <Card className="h-fit max-h-[620px] flex flex-col">
@@ -234,6 +238,27 @@ export const DonationSidebar: React.FC<DonationSidebarProps> = ({
               </Button>
             )}
           </div>
+
+          {/* Partnership Banner */}
+          {hasPartners && (
+            <div className="mb-5 p-3 bg-orange-50 border border-orange-200 rounded-lg">
+              <div className="text-center">
+                <p className="text-sm font-medium flex">
+                  <Handshake /> Această campanie este în colaborare cu parteneri oficiali.
+                </p>
+                <CampaignDetailsModal
+                  campaign={campaign}
+                  totalNeeded={totalNeeded}
+                  campaignProgressData={campaignProgressData}
+                  daysRemaining={daysRemaining}
+                >
+                  <button className="text-xs text-primaryOrange hover:text-orange-700 font-medium mt-1 underline">
+                    Vezi detalii
+                  </button>
+                </CampaignDetailsModal>
+              </div>
+            </div>
+          )}
         </CardHeader>
 
         <CardContent className="pt-0 flex-1 overflow-hidden">

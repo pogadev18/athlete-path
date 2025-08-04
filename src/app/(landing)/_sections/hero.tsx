@@ -2,10 +2,15 @@ import React from 'react'
 import { Button } from '@/components/ui/button'
 import Link from 'next/link'
 import { IntroVideo } from '@/components/intro-video'
-import { ACTIVE_ATHLETES } from '@/util/athletes'
-import { AthleteCard } from '@/components/athlete-card'
+import { HeroImpactStats } from '@/components/hero-impact-stats'
+// import { HeroAthleteSpotlight } from '@/components/hero-athlete-spotlight'
+import { getPlatformStats } from '../_actions/get-platform-stats'
+// import { getFeaturedAthletes } from '../_actions/get-featured-athletes'
 
 export const HeroSection = async () => {
+  // Fetch real data from database
+  const [platformStats] = await Promise.all([getPlatformStats()])
+
   return (
     <section
       className="relative py-10 2l:py-0 hero 2l:h-screen flex justify-center items-center bg-flashWhite"
@@ -53,10 +58,16 @@ export const HeroSection = async () => {
               </div>
             </div>
 
-            {/* <div className="w-full hero-expenses"> */}
-            {/* Progress Section */}
-            {/* <AthleteCard {...ACTIVE_ATHLETES[0]} className="mt-10" isOnHero buttonText="Vezi detalii" /> */}
-            {/* </div> */}
+            <div className="w-full 2l:max-w-md hero-expenses">
+              {/* Display platform stats and featured athlete */}
+              <div className="flex flex-col gap-6">
+                {/* Platform Impact Stats */}
+                <HeroImpactStats initialStats={platformStats} />
+
+                {/* Featured Athlete Spotlight */}
+                {/* {featuredAthletes.length > 0 && <HeroAthleteSpotlight athletes={featuredAthletes} />} */}
+              </div>
+            </div>
           </div>
         </div>
       </div>

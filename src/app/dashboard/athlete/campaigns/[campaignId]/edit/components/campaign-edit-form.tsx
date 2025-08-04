@@ -17,6 +17,9 @@ import { Calendar } from '@/components/ui/calendar'
 import { cn } from '@/lib/utils'
 import { ro } from 'date-fns/locale'
 import Link from 'next/link'
+import { env } from '@/env'
+import { SpecialistRecommendations } from '@/components/campaign/specialist-recommendations'
+import { PartnerRecommendation, getPartnerByCostTitle } from '@/lib/specialists'
 
 interface CampaignEditFormProps {
   campaign: {
@@ -40,6 +43,11 @@ interface CampaignEditFormProps {
 export function CampaignEditForm({ campaign }: CampaignEditFormProps) {
   const router = useRouter()
 
+  // Check if date validation should be disabled (for development/testing)
+  const isDateValidationDisabled = 
+    env.NEXT_PUBLIC_DISABLE_CAMPAIGN_DATE_VALIDATION === 'true' || 
+    env.NEXT_PUBLIC_APP_ENV === 'local'
+
   // Initialize state with campaign data
   const [title, setTitle] = useState(campaign.title)
   const [objective, setObjective] = useState(campaign.objective)
@@ -56,6 +64,37 @@ export function CampaignEditForm({ campaign }: CampaignEditFormProps) {
       amountCents: need.amountCents
     }))
   )
+  const [selectedPartners, setSelectedPartners] = useState<string[]>([])
+
+  // On component mount, check existing needs for partner titles
+  useEffect(() => {
+    const partnerIds = needs
+      .map((need) => {
+        const partner = getPartnerByCostTitle(need.title)
+        return partner?.id
+      })
+      .filter(Boolean) as string[]
+
+    setSelectedPartners(partnerIds)
+  }, [])
+
+  const handleTogglePartner = (partner: PartnerRecommendation, isSelected: boolean) => {
+    if (isSelected) {
+      // Add to needs
+      setNeeds([
+        ...needs,
+        {
+          title: partner.costTitle,
+          amountCents: partner.amountCents
+        }
+      ])
+      setSelectedPartners([...selectedPartners, partner.id])
+    } else {
+      // Remove from needs
+      setNeeds(needs.filter((need) => need.title !== partner.costTitle))
+      setSelectedPartners(selectedPartners.filter((id) => id !== partner.id))
+    }
+  }
 
   const { execute: updateCampaign, isPending } = useServerAction(updateCampaignAction, {
     onSuccess: () => {
@@ -115,6 +154,16 @@ export function CampaignEditForm({ campaign }: CampaignEditFormProps) {
     if (!startDate) {
       setDateError('Data de început este obligatorie')
       return false
+    }
+
+    // Check if start date is at least 5 days from today (only if validation is enabled)
+    if (!isDateValidationDisabled) {
+      const today = new Date()
+      const fiveDaysFromNow = new Date(today.getTime() + 5 * 24 * 60 * 60 * 1000)
+      if (startDate < fiveDaysFromNow) {
+        setDateError('Campania poate să înceapă peste minimum 5 zile. Aceasta necesită aprobare din partea echipei și este recomandat să aibă o perioadă de pre-lansare')
+        return false
+      }
     }
 
     if (!endDate) {
@@ -381,7 +430,16 @@ export function CampaignEditForm({ campaign }: CampaignEditFormProps) {
                         setTimeout(() => validateDates(), 100)
                       }
                     }}
-                    disabled={(date) => date < new Date()}
+                    disabled={(date) => {
+                      if (isDateValidationDisabled) {
+                        // In development/testing, only disable past dates
+                        return date < new Date()
+                      }
+                      // In production, disable dates less than 5 days from now
+                      const today = new Date()
+                      const fiveDaysFromNow = new Date(today.getTime() + 5 * 24 * 60 * 60 * 1000)
+                      return date < fiveDaysFromNow
+                    }}
                     initialFocus
                     locale={ro}
                   />
@@ -447,36 +505,43 @@ export function CampaignEditForm({ campaign }: CampaignEditFormProps) {
             </div>
           )}
 
-          {needs.map((need, index) => (
-            <div key={index} className="flex gap-4 items-end">
-              <div className="flex-1">
-                <Label>Costul #{index + 1}</Label>
-                <Input
-                  value={need.title}
-                  onChange={(e) => updateNeed(index, 'title', e.target.value)}
-                  placeholder="Ex: Taxă de participare"
-                  className="mt-1"
-                  required
-                />
+          {needs.map((need, index) => {
+            // Check if this is a partner recommendation
+            const isPartnerNeed = getPartnerByCostTitle(need.title) !== undefined
+
+            return (
+              <div key={index} className="flex gap-4 items-end">
+                <div className="flex-1">
+                  <Label>Costul #{index + 1}</Label>
+                  <Input
+                    value={need.title}
+                    onChange={(e) => updateNeed(index, 'title', e.target.value)}
+                    placeholder="Ex: Taxă de participare"
+                    className="mt-1"
+                    required
+                    disabled={isPartnerNeed}
+                  />
+                </div>
+                <div className="w-32">
+                  <Label>Sumă (EUR)</Label>
+                  <Input
+                    type="number"
+                    value={need.amountCents / 100 || ''}
+                    onChange={(e) => updateNeed(index, 'amountCents', e.target.value)}
+                    placeholder="0"
+                    className="mt-1"
+                    min="0"
+                    max="10000"
+                    required
+                    disabled={isPartnerNeed}
+                  />
+                </div>
+                <Button type="button" variant="ghost" size="icon" onClick={() => removeNeed(index)} className="mb-1">
+                  <Trash2 className="h-4 w-4" />
+                </Button>
               </div>
-              <div className="w-32">
-                <Label>Sumă (EUR)</Label>
-                <Input
-                  type="number"
-                  value={need.amountCents / 100 || ''}
-                  onChange={(e) => updateNeed(index, 'amountCents', e.target.value)}
-                  placeholder="0"
-                  className="mt-1"
-                  min="0"
-                  max="10000"
-                  required
-                />
-              </div>
-              <Button type="button" variant="ghost" size="icon" onClick={() => removeNeed(index)} className="mb-1">
-                <Trash2 className="h-4 w-4" />
-              </Button>
-            </div>
-          ))}
+            )
+          })}
 
           <Button type="button" variant="outline" onClick={addNeed} className="w-full" disabled={needs.length >= 10}>
             <Plus className="h-4 w-4 mr-2" />
@@ -489,6 +554,13 @@ export function CampaignEditForm({ campaign }: CampaignEditFormProps) {
               {budgetError}
             </div>
           )}
+
+          {/* Specialist Recommendations */}
+          <SpecialistRecommendations
+            selectedPartners={selectedPartners}
+            onTogglePartner={handleTogglePartner}
+            className="mt-6"
+          />
 
           {/* Platform Fee Calculator */}
           {needs.length > 0 && (

@@ -5,6 +5,8 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
 import { Info, Target, Calculator, TrendingUp, Users, Calendar, Euro } from 'lucide-react'
 import type { CampaignProgressData } from '@/use-cases/campaign-payments'
+import { getPartnerByCostTitle } from '@/lib/specialists'
+import Image from 'next/image'
 
 type CampaignDetailsModalProps = {
   campaign: {
@@ -182,15 +184,59 @@ export const CampaignDetailsModal: React.FC<CampaignDetailsModalProps> = ({
               <p className="text-sm ">Pentru a atinge obiectivul propus, următoarele costuri sunt esențiale:</p>
             </CardHeader>
             <CardContent>
-              <div className="space-y-3">
-                {campaign.needs.map((need, index) => (
-                  <div key={index} className="flex justify-between items-center">
-                    <span>{need.title}</span>
-                    <Badge variant="outline" className="font-medium">
-                      {formatAmount(need.amount)}
-                    </Badge>
-                  </div>
-                ))}
+              <div className="space-y-4">
+                {campaign.needs.map((need, index) => {
+                  const partner = getPartnerByCostTitle(need.title)
+
+                  if (partner) {
+                    // Partner cost - show with partner info
+                    return (
+                      <div key={index} className="border border-primaryOrange/20 rounded-lg p-3 2s:p-4 bg-orange-50/30">
+                        <div className="flex flex-col 2s:flex-row gap-2 2s:gap-0 justify-between items-center mb-5">
+                          <p>{need.title}</p>
+                          <Badge
+                            variant="outline"
+                            className="font-bold text-primaryOrange border-primaryOrange self-center 2s:self-start flex-shrink-0"
+                          >
+                            {formatAmount(need.amount)}
+                          </Badge>
+                        </div>
+                        <div className="flex flex-col 2s:flex-row items-start gap-3">
+                          <div className="relative h-12 w-12 2s:h-16 2s:w-16 flex-shrink-0 overflow-hidden rounded-full mx-auto 2s:mx-0">
+                            <Image src={partner.imageUrl} alt={partner.name} fill className="object-cover" />
+                          </div>
+                          <div className="flex-1 w-full">
+                            <div className="flex flex-col 2s:flex-row 2s:justify-between 2s:items-start gap-2 2s:gap-3">
+                              <div className="text-center 2s:text-left">
+                                <h4 className="font-semibold text-primaryOrange text-sm 2s:text-base">
+                                  {partner.displayName}
+                                </h4>
+                                <p className="text-xs 2s:text-sm text-gray-600 mt-1">{need.title}</p>
+                                <Badge variant="secondary" className="mt-2 text-xs">
+                                  Partener recomandat Athlete Path
+                                </Badge>
+                              </div>
+                            </div>
+                            <p className="text-xs text-gray-600 mt-2 line-clamp-2 text-center 2s:text-left">
+                              {partner.description}
+                            </p>
+                          </div>
+                        </div>
+                      </div>
+                    )
+                  } else {
+                    // Regular cost
+                    return (
+                      <div key={index} className="flex justify-between items-center py-2">
+                        <span>{need.title}</span>
+                        <Badge variant="outline" className="font-medium">
+                          {formatAmount(need.amount)}
+                        </Badge>
+                      </div>
+                    )
+                  }
+                })}
+
                 <div className="flex justify-between items-center pt-3 border-t font-semibold">
                   <span>Total costuri pentru sportiv:</span>
                   <Badge className="bg-primaryOrange">{formatAmount(totalNeeded)}</Badge>
@@ -199,9 +245,6 @@ export const CampaignDetailsModal: React.FC<CampaignDetailsModalProps> = ({
                   <span>Taxa platformei ({PLATFORM_FEE_PERCENTAGE}%):</span>
                   <span>{formatAmount(platformFee)}</span>
                 </div>
-              </div>
-              <div className="mt-4 p-3 bg-blue-50 rounded-lg border border-blue-200">
-                <p className="text-sm text-blue-800">Fiecare contribuție ajută să îndeplinim obiectivul.</p>
               </div>
             </CardContent>
           </Card>

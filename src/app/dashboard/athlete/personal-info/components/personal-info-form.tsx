@@ -725,6 +725,21 @@ export function PersonalInfoForm({ user, sports, pendingChanges }: PersonalInfoF
           </CardHeader>
           <CardContent className="space-y-4">
             <p>Adaugă handle-ul tău de Instagram pentru a afișa postările tale în galeria de media.</p>
+            <div className="p-4 bg-orange-50 border border-primaryOrange rounded-md mb-6">
+              <p className="mb-2">
+                <strong>Atenție:</strong> Dacă alegi să folosești contul tău de Instagram, acesta va fi vizibil pe
+                profilul tău public, iar potențialii susținători vor putea vedea postările tale.
+              </p>
+              <p className="mb-2">
+                Te încurajăm să îl utilizezi, deoarece le oferă susținătorilor șansa de a te cunoaște mai bine prin
+                imagini și videoclipuri din activitatea ta sportivă. Este foarte important să îți tratezi profilul de
+                Instagram cu profesionalism și să îl folosești într-un mod responsabil.
+              </p>
+              <p>
+                Gândește-l ca pe un instrument valoros pentru cariera ta – o vitrină prin care îți poți spune povestea
+                și atrage oportunități reale.
+              </p>
+            </div>
 
             <FormField
               control={form.control}

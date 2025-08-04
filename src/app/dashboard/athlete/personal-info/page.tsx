@@ -63,7 +63,7 @@ export default async function PersonalInfoPage() {
           <h3>Avatar profil</h3>
         </CardHeader>
         <CardContent>
-          <div className="flex flex-col s:flex-row s:items-center gap-6">
+          <div className="flex flex-col 2s:flex-row s:items-center gap-6">
             <div className="relative">
               <Image
                 src={`${process.env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/misc/avatar_placeholder.svg`}
