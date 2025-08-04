@@ -67,7 +67,7 @@ export function ProfileCompletionSteps({
   ]
 
   return (
-    <div className="bg-white rounded-md shadow-sm border p-6 mb-8">
+    <div className="bg-white rounded-md shadow-sm border p-4 m:p-6 mb-8">
       <h3 className="mb-6">Pași pentru completarea profilului</h3>
 
       <div className="space-y-4">
@@ -80,38 +80,42 @@ export function ProfileCompletionSteps({
               <Link
                 href={step.href}
                 className={cn(
-                  'flex items-start gap-4 p-4 rounded-lg transition-all hover:bg-gray-50',
+                  'flex flex-col 2s:flex-row 2s:items-start gap-3 2s:gap-4 p-3 m:p-4 rounded-lg transition-all hover:bg-gray-50',
                   !step.completed && 'hover:bg-orange-50'
                 )}
               >
-                <div className="flex-shrink-0 mt-0.5">
-                  <StatusIcon className={cn('h-6 w-6', step.completed ? 'text-green-600' : 'text-gray-400')} />
-                </div>
-
-                <div className="flex-shrink-0">
-                  <Icon className="h-5 w-5 text-gray-600" />
-                </div>
-
-                <div className="flex-1">
-                  <div className="flex items-center gap-2">
-                    <h4 className={cn('font-medium', step.completed ? 'text-gray-900' : 'text-gray-700')}>
-                      {step.title}
-                    </h4>
-                    {step.completed && <span className="text-xs text-green-600 font-medium">Completat</span>}
+                {/* Mobile: Stack elements vertically, Desktop: Keep horizontal */}
+                <div className="flex items-start gap-3 2s:gap-4">
+                  <div className="flex-shrink-0 mt-0.5">
+                    <StatusIcon
+                      className={cn('h-5 w-5 2s:h-6 2s:w-6', step.completed ? 'text-green-600' : 'text-gray-400')}
+                    />
                   </div>
-                  <p className="text-sm text-gray-600 mt-0.5">{step.description}</p>
-                </div>
 
-                <div className="flex-shrink-0">
-                  <span className="text-primaryOrange text-sm font-medium hover:underline">
-                    {step.completed ? 'Verifică' : 'Completează →'}
-                  </span>
+                  <div className="flex-shrink-0">
+                    <Icon className="h-5 w-5 text-gray-600" />
+                  </div>
+
+                  <div className="flex-1">
+                    <div className="flex flex-col 2s:flex-row  2s:items-center 2s:gap-2">
+                      <p className={cn('font-bold underline', step.completed ? 'text-gray-900' : 'text-gray-700')}>
+                        {step.title}
+                      </p>
+                      {step.completed && (
+                        <span className="text-xs text-green-600 font-medium mt-1 2s:mt-0">Completat</span>
+                      )}
+                    </div>
+                    <p className="text-sm text-gray-600 mt-1">{step.description}</p>
+                  </div>
                 </div>
               </Link>
 
               {index < steps.length - 1 && (
                 <div
-                  className={cn('absolute left-7 top-16 w-0.5 h-8', step.completed ? 'bg-green-600' : 'bg-gray-200')}
+                  className={cn(
+                    'absolute left-6 2s:left-7 top-[4.5rem] 2s:top-16 w-0.5 h-8',
+                    step.completed ? 'bg-green-600' : 'bg-gray-200'
+                  )}
                 />
               )}
             </div>
@@ -123,9 +127,11 @@ export function ProfileCompletionSteps({
         <div className="mt-8 pt-6 border-t">
           <div className="flex flex-col items-center text-center">
             <CheckCircle className="h-12 w-12 text-green-600 mb-3" />
-            <h4 className="font-semibold text-lg mb-2">Felicitări! Profilul tău este complet!</h4>
-            <p className="text-gray-600 mb-4">
-              Toate secțiunile obligatorii au fost completate. Acum poți trimite profilul pentru aprobare.
+            <p className="font-bold mb-2">Felicitări! Profilul tău este complet!</p>
+            <p className="mb-4">
+              Toate secțiunile obligatorii au fost completate. Acum poți trimite profilul pentru aprobare. Profilul tău
+              va fi vizibil public doar după ce va fi aprobat de echipa noastră. Acest proces durează de obicei 1-2 zile
+              lucrătoare după primirea documentelor de consimțământ.
             </p>
             <SendForApprovalButton isDisabled={false} />
           </div>

@@ -14,6 +14,7 @@ import {
 } from '@/components/ui/breadcrumb'
 import { getAthleteCampaignsAction } from './actions'
 import { CampaignsList } from './components/campaigns-list'
+import { CampaignResources } from './components/campaign-resources'
 
 export default async function CampaignsPage() {
   const user = await getCurrentUser()
@@ -67,7 +68,10 @@ export default async function CampaignsPage() {
           </p>
         </div>
       ) : (
-        <CampaignsList initialCampaigns={campaignsList} />
+        <>
+          <CampaignResources />
+          <CampaignsList initialCampaigns={campaignsList} />
+        </>
       )}
       <div className="flex justify-end">
         <Button variant="outline" className="mt-5" asChild>

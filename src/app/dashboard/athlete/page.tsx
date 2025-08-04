@@ -14,8 +14,7 @@ import {
   Users,
   CheckCircle,
   AlertCircle,
-  UserCheck,
-  NotebookText
+  UserCheck
 } from 'lucide-react'
 import { getActiveCampaignsUseCase } from '@/use-cases/campaigns'
 import { EmailVerificationBanner } from './components/email-verification-banner'
@@ -169,16 +168,6 @@ export default async function AthleteDashboardPage() {
         </div>
       )}
 
-      {/* Information Note */}
-      {!isEmailUnverified && !isApproved && (
-        <div className="my-8 p-4 bg-blue-50 border border-blue-200 rounded-lg">
-          <p>
-            <strong>Notă:</strong> Profilul tău va fi vizibil public doar după ce va fi aprobat de echipa noastră. Acest
-            proces durează de obicei 1-2 zile lucrătoare după primirea documentelor de consimțământ.
-          </p>
-        </div>
-      )}
-
       {/* Dashboard Sections Grid */}
       {!isEmailUnverified && (
         <div className="grid m:grid-cols-2 l:grid-cols-3 gap-6">
@@ -233,14 +222,6 @@ export default async function AthleteDashboardPage() {
             description="Vezi cine te susține și evoluția comunității"
             href="/dashboard/athlete/supporters"
             icon={Users}
-            status={{ type: 'empty' }}
-          />
-
-          <DashboardSectionCard
-            title="Ghiduri"
-            description="Tot ce trebuie să știi pentru un profil complet și o prezență cât mai puternică pe Athlete Path"
-            href="/dashboard/athlete/guides"
-            icon={NotebookText}
             status={{ type: 'empty' }}
           />
 
