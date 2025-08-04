@@ -1,7 +1,7 @@
 import { getCurrentUser } from '@/lib/session'
 import { redirect } from 'next/navigation'
 import { getProfileCompletionUseCase } from '@/use-cases/profile-completion'
-import { ProfileCompletionBar } from '@/components/dashboard/profile-completion-bar'
+import { ProfileCompletionSteps } from '@/components/dashboard/profile-completion-steps'
 import { DashboardSectionCard } from '@/components/dashboard/dashboard-section-card'
 import { Alert, AlertDescription } from '@/components/ui/alert'
 
@@ -17,7 +17,6 @@ import {
   UserCheck,
   NotebookText
 } from 'lucide-react'
-import { SendForApprovalButton } from './send-for-approval-button'
 import { getActiveCampaignsUseCase } from '@/use-cases/campaigns'
 import { EmailVerificationBanner } from './components/email-verification-banner'
 import Link from 'next/link'
@@ -145,19 +144,14 @@ export default async function AthleteDashboardPage() {
 
       {/* Profile Completion Section */}
       {!isEmailUnverified && !isApproved && (
-        <div className="bg-white rounded-md shadow-sm border p-6 mb-8">
-          <div className="flex flex-col m:flex-row m:items-center m:justify-between gap-4">
-            <div className="flex-1">
-              <ProfileCompletionBar percentage={completionData.overallPercentage} />
-            </div>
-            {showApprovalButton && <SendForApprovalButton isDisabled={!completionData.isReadyForApproval} />}
-          </div>
-          {!completionData.isReadyForApproval && (
-            <p className="mt-4 text-sm font-bold">
-              Completează toate secțiunile obligatorii pentru a putea trimite profilul spre aprobare.
-            </p>
-          )}
-        </div>
+        <ProfileCompletionSteps
+          personalInfoCompleted={completionData.personalInfo.completed}
+          mediaCompleted={completionData.media.completed}
+          storyCompleted={completionData.story.completed}
+          achievementsCompleted={completionData.achievements.completed}
+          isReadyForApproval={completionData.isReadyForApproval}
+          showApprovalButton={showApprovalButton}
+        />
       )}
 
       {/* Welcome Message for New Athletes */}
