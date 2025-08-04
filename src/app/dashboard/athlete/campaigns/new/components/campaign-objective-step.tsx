@@ -12,6 +12,7 @@ import { CalendarIcon, ChevronDownIcon, ChevronUpIcon } from 'lucide-react'
 import { format } from 'date-fns'
 import { ro } from 'date-fns/locale'
 import { cn } from '@/lib/utils'
+import { env } from '@/env'
 import { CampaignFormData } from './campaign-creation-form'
 
 interface CampaignObjectiveStepProps {
@@ -23,6 +24,10 @@ interface CampaignObjectiveStepProps {
 export function CampaignObjectiveStep({ data, updateData, onNext }: CampaignObjectiveStepProps) {
   const [errors, setErrors] = useState<Record<string, string>>({})
   const [showExample, setShowExample] = useState(false)
+
+  // Check if date validation should be disabled (for development/testing)
+  const isDateValidationDisabled =
+    env.NEXT_PUBLIC_DISABLE_CAMPAIGN_DATE_VALIDATION === 'true' || env.NEXT_PUBLIC_APP_ENV === 'local'
 
   const validateStep = () => {
     const newErrors: Record<string, string> = {}
@@ -45,12 +50,13 @@ export function CampaignObjectiveStep({ data, updateData, onNext }: CampaignObje
 
     if (!data.startDate) {
       newErrors.startDate = 'Data de început este obligatorie'
-    } else {
-      // Check if start date is at least 5 days from today
+    } else if (!isDateValidationDisabled) {
+      // Check if start date is at least 5 days from today (only if validation is enabled)
       const today = new Date()
       const fiveDaysFromNow = new Date(today.getTime() + 5 * 24 * 60 * 60 * 1000)
       if (data.startDate < fiveDaysFromNow) {
-        newErrors.startDate = 'Campania poate să înceapă peste minimum 5 zile. Aceasta necesită aprobare din partea echipei și este recomandat să aibă o perioadă de pre-lansare'
+        newErrors.startDate =
+          'Campania poate să înceapă peste minimum 5 zile. Aceasta necesită aprobare din partea echipei și este recomandat să aibă o perioadă de pre-lansare'
       }
     }
 
@@ -181,6 +187,11 @@ export function CampaignObjectiveStep({ data, updateData, onNext }: CampaignObje
                 selected={data.startDate}
                 onSelect={(date) => date && updateData({ startDate: date })}
                 disabled={(date) => {
+                  if (isDateValidationDisabled) {
+                    // In development/testing, only disable past dates
+                    return date < new Date()
+                  }
+                  // In production, disable dates less than 5 days from now
                   const today = new Date()
                   const fiveDaysFromNow = new Date(today.getTime() + 5 * 24 * 60 * 60 * 1000)
                   return date < fiveDaysFromNow

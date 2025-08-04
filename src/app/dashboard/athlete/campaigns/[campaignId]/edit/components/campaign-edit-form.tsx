@@ -17,6 +17,7 @@ import { Calendar } from '@/components/ui/calendar'
 import { cn } from '@/lib/utils'
 import { ro } from 'date-fns/locale'
 import Link from 'next/link'
+import { env } from '@/env'
 import { SpecialistRecommendations } from '@/components/campaign/specialist-recommendations'
 import { PartnerRecommendation, getPartnerByCostTitle } from '@/lib/specialists'
 
@@ -41,6 +42,11 @@ interface CampaignEditFormProps {
 
 export function CampaignEditForm({ campaign }: CampaignEditFormProps) {
   const router = useRouter()
+
+  // Check if date validation should be disabled (for development/testing)
+  const isDateValidationDisabled = 
+    env.NEXT_PUBLIC_DISABLE_CAMPAIGN_DATE_VALIDATION === 'true' || 
+    env.NEXT_PUBLIC_APP_ENV === 'local'
 
   // Initialize state with campaign data
   const [title, setTitle] = useState(campaign.title)
@@ -150,12 +156,14 @@ export function CampaignEditForm({ campaign }: CampaignEditFormProps) {
       return false
     }
 
-    // Check if start date is at least 5 days from today
-    const today = new Date()
-    const fiveDaysFromNow = new Date(today.getTime() + 5 * 24 * 60 * 60 * 1000)
-    if (startDate < fiveDaysFromNow) {
-      setDateError('Campania poate să înceapă peste minimum 5 zile. Aceasta necesită aprobare din partea echipei și este recomandat să aibă o perioadă de pre-lansare')
-      return false
+    // Check if start date is at least 5 days from today (only if validation is enabled)
+    if (!isDateValidationDisabled) {
+      const today = new Date()
+      const fiveDaysFromNow = new Date(today.getTime() + 5 * 24 * 60 * 60 * 1000)
+      if (startDate < fiveDaysFromNow) {
+        setDateError('Campania poate să înceapă peste minimum 5 zile. Aceasta necesită aprobare din partea echipei și este recomandat să aibă o perioadă de pre-lansare')
+        return false
+      }
     }
 
     if (!endDate) {
@@ -423,6 +431,11 @@ export function CampaignEditForm({ campaign }: CampaignEditFormProps) {
                       }
                     }}
                     disabled={(date) => {
+                      if (isDateValidationDisabled) {
+                        // In development/testing, only disable past dates
+                        return date < new Date()
+                      }
+                      // In production, disable dates less than 5 days from now
                       const today = new Date()
                       const fiveDaysFromNow = new Date(today.getTime() + 5 * 24 * 60 * 60 * 1000)
                       return date < fiveDaysFromNow
