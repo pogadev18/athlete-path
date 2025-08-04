@@ -45,6 +45,13 @@ export function CampaignObjectiveStep({ data, updateData, onNext }: CampaignObje
 
     if (!data.startDate) {
       newErrors.startDate = 'Data de început este obligatorie'
+    } else {
+      // Check if start date is at least 5 days from today
+      const today = new Date()
+      const fiveDaysFromNow = new Date(today.getTime() + 5 * 24 * 60 * 60 * 1000)
+      if (data.startDate < fiveDaysFromNow) {
+        newErrors.startDate = 'Campania poate să înceapă peste minimum 5 zile. Aceasta necesită aprobare din partea echipei și este recomandat să aibă o perioadă de pre-lansare'
+      }
     }
 
     if (!data.endDate) {
@@ -173,7 +180,11 @@ export function CampaignObjectiveStep({ data, updateData, onNext }: CampaignObje
                 mode="single"
                 selected={data.startDate}
                 onSelect={(date) => date && updateData({ startDate: date })}
-                disabled={(date) => date < new Date()}
+                disabled={(date) => {
+                  const today = new Date()
+                  const fiveDaysFromNow = new Date(today.getTime() + 5 * 24 * 60 * 60 * 1000)
+                  return date < fiveDaysFromNow
+                }}
                 initialFocus
                 locale={ro}
               />

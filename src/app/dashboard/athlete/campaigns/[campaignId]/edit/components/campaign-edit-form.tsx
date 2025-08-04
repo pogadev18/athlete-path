@@ -150,6 +150,14 @@ export function CampaignEditForm({ campaign }: CampaignEditFormProps) {
       return false
     }
 
+    // Check if start date is at least 5 days from today
+    const today = new Date()
+    const fiveDaysFromNow = new Date(today.getTime() + 5 * 24 * 60 * 60 * 1000)
+    if (startDate < fiveDaysFromNow) {
+      setDateError('Campania poate să înceapă peste minimum 5 zile. Aceasta necesită aprobare din partea echipei și este recomandat să aibă o perioadă de pre-lansare')
+      return false
+    }
+
     if (!endDate) {
       setDateError('Data de sfârșit este obligatorie')
       return false
@@ -414,7 +422,11 @@ export function CampaignEditForm({ campaign }: CampaignEditFormProps) {
                         setTimeout(() => validateDates(), 100)
                       }
                     }}
-                    disabled={(date) => date < new Date()}
+                    disabled={(date) => {
+                      const today = new Date()
+                      const fiveDaysFromNow = new Date(today.getTime() + 5 * 24 * 60 * 60 * 1000)
+                      return date < fiveDaysFromNow
+                    }}
                     initialFocus
                     locale={ro}
                   />

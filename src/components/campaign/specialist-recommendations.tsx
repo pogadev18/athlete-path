@@ -31,10 +31,8 @@ export function SpecialistRecommendations({
   return (
     <div className={cn('space-y-4', className)}>
       <div>
-        <h3 className="text-lg font-semibold">Recomandări de la Athlete Path</h3>
-        <p className="text-sm text-muted-foreground mt-1">
-          Adaugă servicii profesionale recomandate de noi pentru succesul tău sportiv
-        </p>
+        <h3>Recomandări de la Athlete Path</h3>
+        <p className="mt-1">Adaugă servicii profesionale recomandate de noi pentru succesul tău sportiv.</p>
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2">
