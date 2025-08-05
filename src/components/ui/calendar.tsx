@@ -14,18 +14,18 @@ function Calendar({ className, classNames, showOutsideDays = true, ...props }: C
 
   return (
     <DayPicker
-      captionLayout="dropdown"
+      captionLayout="buttons"
       showOutsideDays={showOutsideDays}
       className={cn('p-4', className)}
       classNames={{
         months: 'flex flex-col sm:flex-row space-y-4 sm:space-x-4 sm:space-y-0',
         month: 'space-y-4',
         caption: 'flex justify-center pt-1 relative items-center mb-6',
-        caption_label: 'hidden', // Hide the redundant month and year labels
+        caption_label: 'text-base font-medium', // Show the month and year labels
         caption_dropdowns: 'flex items-center justify-center gap-2',
-        dropdown_month: 'relative after:content-["▼"] after:ml-1 after:text-xs after:text-muted-foreground',
-        dropdown_year: 'relative after:content-["▼"] after:ml-1 after:text-xs after:text-muted-foreground',
-        dropdown: 'appearance-none bg-transparent border-none text-base font-medium cursor-pointer focus:outline-none',
+        dropdown_month: 'relative',
+        dropdown_year: 'relative', 
+        dropdown: 'px-2 py-1 rounded-md bg-transparent border border-input text-base font-medium cursor-pointer hover:bg-accent hover:text-accent-foreground focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2',
         dropdown_icon: 'hidden',
         nav: 'space-x-1 flex items-center',
         nav_button: cn(

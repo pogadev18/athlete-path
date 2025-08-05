@@ -7,7 +7,7 @@ import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '
 import { Input } from '@/components/ui/input'
 import { Button } from '@/components/ui/button'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
-import { Calendar } from '@/components/ui/calendar'
+import { CalendarWithDropdowns } from '@/components/ui/calendar-with-dropdowns'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
 import { CalendarIcon, Download, Info, CheckCircle, ChevronLeft, MessageCircle, ExternalLink } from 'lucide-react'
 import { Checkbox } from '@/components/ui/checkbox'
@@ -524,7 +524,7 @@ export function PersonalInfoForm({ user, sports, pendingChanges }: PersonalInfoF
                         </FormControl>
                       </PopoverTrigger>
                       <PopoverContent className="w-auto p-0 min-w-[300px]" align="start">
-                        <Calendar
+                        <CalendarWithDropdowns
                           mode="single"
                           selected={field.value}
                           onSelect={field.onChange}
@@ -532,6 +532,7 @@ export function PersonalInfoForm({ user, sports, pendingChanges }: PersonalInfoF
                           initialFocus
                           fromYear={1970}
                           toYear={new Date().getFullYear() - 9}
+                          locale={ro}
                         />
                       </PopoverContent>
                     </Popover>
@@ -790,7 +791,7 @@ export function PersonalInfoForm({ user, sports, pendingChanges }: PersonalInfoF
                   </FormControl>
                   <FormMessage />
                   <p className="text-sm">
-                    Postările tale de Instagram vor fi afișate în galeria de media de pe profilul public.
+                    Postările tale de Instagram vor fi afișate în galeria media de pe profilul public.
                   </p>
                 </FormItem>
               )}
@@ -1101,7 +1102,7 @@ export function PersonalInfoForm({ user, sports, pendingChanges }: PersonalInfoF
               <Button type="button" variant="outline" className="w-full" onClick={() => setShowConsentDialog(true)}>
                 Vizualizează și semnează formularul de consimțământ
               </Button>
-              
+
               {/* Hidden form field for consent validation with visible error */}
               <FormField
                 control={form.control}
@@ -1109,11 +1110,11 @@ export function PersonalInfoForm({ user, sports, pendingChanges }: PersonalInfoF
                 render={({ field }) => (
                   <FormItem>
                     <FormControl>
-                      <Checkbox 
+                      <Checkbox
                         name={field.name}
-                        checked={field.value || false} 
+                        checked={field.value || false}
                         onCheckedChange={field.onChange}
-                        className="hidden" 
+                        className="hidden"
                       />
                     </FormControl>
                     <FormMessage />
