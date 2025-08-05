@@ -44,9 +44,8 @@ export function CampaignEditForm({ campaign }: CampaignEditFormProps) {
   const router = useRouter()
 
   // Check if date validation should be disabled (for development/testing)
-  const isDateValidationDisabled = 
-    env.NEXT_PUBLIC_DISABLE_CAMPAIGN_DATE_VALIDATION === 'true' || 
-    env.NEXT_PUBLIC_APP_ENV === 'local'
+  const isDateValidationDisabled =
+    env.NEXT_PUBLIC_DISABLE_CAMPAIGN_DATE_VALIDATION === 'true' || env.NEXT_PUBLIC_APP_ENV === 'local'
 
   // Initialize state with campaign data
   const [title, setTitle] = useState(campaign.title)
@@ -161,7 +160,9 @@ export function CampaignEditForm({ campaign }: CampaignEditFormProps) {
       const today = new Date()
       const fiveDaysFromNow = new Date(today.getTime() + 5 * 24 * 60 * 60 * 1000)
       if (startDate < fiveDaysFromNow) {
-        setDateError('Campania poate să înceapă peste minimum 5 zile. Aceasta necesită aprobare din partea echipei și este recomandat să aibă o perioadă de pre-lansare')
+        setDateError(
+          'Campania poate să înceapă peste minimum 5 zile. Aceasta necesită aprobare din partea echipei și este recomandat să aibă o perioadă de pre-lansare'
+        )
         return false
       }
     }
@@ -357,7 +358,7 @@ export function CampaignEditForm({ campaign }: CampaignEditFormProps) {
               }}
               onBlur={(e) => validateObjective(e.target.value)}
               placeholder="Ex: Sunt Maria Popescu, atletă de 16 ani din București. Am nevoie de sprijin pentru a putea participa la Campionatul European de Juniori din iulie 2024..."
-              className={`mt-1 ${objectiveError ? 'border-red-500' : ''}`}
+              className={`mt-1 min-h-80 m:min-h-32 resize-none ${objectiveError ? 'border-red-500' : ''}`}
               rows={10}
               required
             />

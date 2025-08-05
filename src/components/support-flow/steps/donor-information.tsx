@@ -82,8 +82,6 @@ export const DonorInformation: React.FC<DonorInformationProps> = ({ campaign, am
             </CardContent>
           </Card>
 
-   
-
           {/* Donor Information Form */}
           <div>
             <div>
@@ -151,6 +149,7 @@ export const DonorInformation: React.FC<DonorInformationProps> = ({ campaign, am
                     Mesaj de susținere pentru {campaign.athleteName} (opțional)
                   </Label>
                   <Textarea
+                    className="min-h-80 m:min-h-32 resize-none"
                     id="supportMessage"
                     value={supportMessage}
                     onChange={(e) => setSupportMessage(e.target.value)}

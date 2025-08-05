@@ -243,7 +243,7 @@ export function AchievementForm({
               <FormControl>
                 <Textarea
                   placeholder="Orice detalii suplimentare despre această realizare"
-                  className="resize-none"
+                  className="min-h-80 m:min-h-32 resize-none"
                   {...field}
                   value={field.value || ""}
                 />
