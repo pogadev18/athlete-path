@@ -9,9 +9,9 @@ export default function useMediaQuery() {
 
   useEffect(() => {
     const checkDevice = () => {
-      if (window.matchMedia('(max-width: 640px)').matches) {
+      if (window.matchMedia('(max-width: 767px)').matches) {
         setDevice('mobile')
-      } else if (window.matchMedia('(min-width: 641px) and (max-width: 1024px)').matches) {
+      } else if (window.matchMedia('(min-width: 768px) and (max-width: 1023px)').matches) {
         setDevice('tablet')
       } else {
         setDevice('desktop')
