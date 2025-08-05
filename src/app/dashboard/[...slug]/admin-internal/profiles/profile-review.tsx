@@ -81,7 +81,7 @@ export default async function ProfileReview({ userId }: ProfileReviewProps) {
   return (
     <div className="s:px-4 2s:px-6 l:px-8">
       <AdminBreadcrumb currentPath={`profiles/review/${userId}`} />
-      
+
       {/* Header Section */}
       <div className="2s:flex 2s:items-start 2s:justify-between">
         <div className="min-w-0 flex-1">
@@ -393,7 +393,9 @@ export default async function ProfileReview({ userId }: ProfileReviewProps) {
                     <div className="space-y-3">
                       <div className="bg-white rounded p-2 border border-gray-200">
                         <p className="text-xs text-gray-500 mb-1">Valoare curentă:</p>
-                        <p className="text-sm text-gray-900">{user.instagramHandle ? `@${user.instagramHandle}` : 'Nespecificat'}</p>
+                        <p className="text-sm text-gray-900">
+                          {user.instagramHandle ? `@${user.instagramHandle}` : 'Nespecificat'}
+                        </p>
                       </div>
                       <div className="bg-green-50 rounded p-2 border border-green-200">
                         <p className="text-xs text-gray-500 mb-1">Valoare nouă:</p>
@@ -451,14 +453,24 @@ export default async function ProfileReview({ userId }: ProfileReviewProps) {
               </div>
               <div className="flex flex-col 2s:flex-row 2s:justify-between">
                 <span className=" font-medium text-gray-500">Instagram Handle</span>
-                <span className=" text-gray-900 2s:text-right">{user.instagramHandle ? `@${user.instagramHandle}` : 'Nespecificat'}</span>
+                <span className=" text-gray-900 2s:text-right">
+                  {user.instagramHandle ? `@${user.instagramHandle}` : 'Nespecificat'}
+                </span>
               </div>
               <div className="flex flex-col 2s:flex-row 2s:justify-between">
                 <span className=" font-medium text-gray-500">Termeni și Condtiții acceptate</span>
-              <span className=" text-gray-900 2s:text-right">{user.termsAccepted ? 'Da' : 'Nu'}</span>
+                <span className=" text-gray-900 2s:text-right">{user.termsAccepted ? 'Da' : 'Nu'}</span>
               </div>
               {user.termsAcceptedAt && (
                 <p>Acceptat pe: {format(new Date(user.termsAcceptedAt), 'd MMMM yyyy, HH:mm', { locale: ro })}</p>
+              )}
+
+              <div className="flex flex-col 2s:flex-row 2s:justify-between">
+                <span className=" font-medium text-gray-500">Acord de intrare in comunitatea WhatsApp</span>
+                <span className=" text-gray-900 2s:text-right">{user.communityAccepted ? 'Da' : 'Nu'}</span>
+              </div>
+              {user.communityAcceptedAt && (
+                <p>Acceptat pe: {format(new Date(user.communityAcceptedAt), 'd MMMM yyyy, HH:mm', { locale: ro })}</p>
               )}
             </div>
           </div>
