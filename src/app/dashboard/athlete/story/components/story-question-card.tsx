@@ -20,7 +20,12 @@ interface StoryQuestionCardProps {
   onAnswerDelete: (questionId: string) => void
 }
 
-export function StoryQuestionCard({ question, existingAnswer, onAnswerUpdate, onAnswerDelete }: StoryQuestionCardProps) {
+export function StoryQuestionCard({
+  question,
+  existingAnswer,
+  onAnswerUpdate,
+  onAnswerDelete
+}: StoryQuestionCardProps) {
   const [answer, setAnswer] = useState(existingAnswer?.answer || '')
   const [showExample, setShowExample] = useState(false)
   const [isFocused, setIsFocused] = useState(false)
@@ -121,7 +126,7 @@ export function StoryQuestionCard({ question, existingAnswer, onAnswerUpdate, on
             onFocus={() => setIsFocused(true)}
             onBlur={() => setIsFocused(false)}
             placeholder={question.placeholder}
-            className={cn('min-h-32 resize-none', {
+            className={cn('min-h-80 m:min-h-32 resize-none', {
               'border-red-300 focus:border-red-500': charCount > 0 && !isValid,
               'border-green-300 focus:border-green-500': isValid
             })}
@@ -177,8 +182,8 @@ export function StoryQuestionCard({ question, existingAnswer, onAnswerUpdate, on
           <Alert className="border-red-200 bg-red-50">
             <AlertCircle className="h-4 w-4 text-red-600" />
             <AlertDescription className="text-red-800">
-              {saveStatus === 'deleting' 
-                ? 'Răspunsul va fi șters din baza de date...' 
+              {saveStatus === 'deleting'
+                ? 'Răspunsul va fi șters din baza de date...'
                 : 'Răspunsul a fost șters. Scrie din nou pentru a-l salva.'}
             </AlertDescription>
           </Alert>
