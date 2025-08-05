@@ -140,7 +140,7 @@ const createPersonalInfoSchema = (
     .refine(
       (data) => {
         const age = differenceInYears(new Date(), data.dateOfBirth)
-        if (age < 18 && !data.parentFirstName) {
+        if (age < 18 && (!data.parentFirstName || data.parentFirstName.trim() === '')) {
           return false
         }
         return true
@@ -153,7 +153,7 @@ const createPersonalInfoSchema = (
     .refine(
       (data) => {
         const age = differenceInYears(new Date(), data.dateOfBirth)
-        if (age < 18 && !data.parentLastName) {
+        if (age < 18 && (!data.parentLastName || data.parentLastName.trim() === '')) {
           return false
         }
         return true
@@ -166,7 +166,7 @@ const createPersonalInfoSchema = (
     .refine(
       (data) => {
         const age = differenceInYears(new Date(), data.dateOfBirth)
-        if (age < 18 && !data.parentEmail) {
+        if (age < 18 && (!data.parentEmail || data.parentEmail.trim() === '')) {
           return false
         }
         return true
@@ -191,7 +191,7 @@ const createPersonalInfoSchema = (
     .refine(
       (data) => {
         const age = differenceInYears(new Date(), data.dateOfBirth)
-        if (age < 18 && !data.parentPhone) {
+        if (age < 18 && (!data.parentPhone || data.parentPhone.trim() === '')) {
           return false
         }
         return true
@@ -1092,6 +1092,25 @@ export function PersonalInfoForm({ user, sports, pendingChanges }: PersonalInfoF
               <Button type="button" variant="outline" className="w-full" onClick={() => setShowConsentDialog(true)}>
                 Vizualizează și semnează formularul de consimțământ
               </Button>
+              
+              {/* Hidden form field for consent validation with visible error */}
+              <FormField
+                control={form.control}
+                name="consentAccepted"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormControl>
+                      <Checkbox 
+                        name={field.name}
+                        checked={field.value || false} 
+                        onCheckedChange={field.onChange}
+                        className="hidden" 
+                      />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
             </CardContent>
           </Card>
         )}
