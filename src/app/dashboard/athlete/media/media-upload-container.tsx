@@ -209,6 +209,34 @@ export function MediaUploadContainer() {
         </CardContent>
       </Card>
 
+      {/* Upload Guidelines */}
+      <Card>
+        <CardHeader>
+          <h3>Ghid de încărcare</h3>
+        </CardHeader>
+        <CardContent className="flex flex-col 2s:flex-row gap-5 2s:gap-10 items-start justify-start">
+          <div>
+            <p className="font-bold mb-2">Fotografii</p>
+            <ul className="space-y-1">
+              <li>• Maximum 3 fotografii</li>
+              <li>• Formate acceptate: JPG, PNG, WebP</li>
+              <li>• Dimensiune maximă: 10MB per fișier</li>
+              <li>• Rezoluție minimă: 800x600 pixeli</li>
+              <li>• Rezoluție maximă: 4000x4000 pixeli</li>
+            </ul>
+          </div>
+          <div>
+            <p className="font-bold mb-2">Video-uri</p>
+            <ul className=" space-y-1">
+              <li>• Maximum 1 video</li>
+              <li>• Formate acceptate: MP4, MOV</li>
+              <li>• Dimensiune maximă: 30MB</li>
+              <li>• Durată maximă: 60 secunde</li>
+            </ul>
+          </div>
+        </CardContent>
+      </Card>
+
       {/* Media Management Tabs */}
       <Tabs defaultValue="upload" className="space-y-6">
         <TabsList className="grid w-full grid-cols-2">
@@ -224,34 +252,6 @@ export function MediaUploadContainer() {
             </CardHeader>
             <CardContent>
               <MediaUploadZone onUpload={handleUpload} limits={limits} isUploading={isPending} />
-            </CardContent>
-          </Card>
-
-          {/* Upload Guidelines */}
-          <Card>
-            <CardHeader>
-              <h3>Ghid de încărcare</h3>
-            </CardHeader>
-            <CardContent className="space-y-4">
-              <div>
-                <p className="font-bold mb-2">Fotografii</p>
-                <ul className="space-y-1">
-                  <li>• Maximum 3 fotografii</li>
-                  <li>• Formate acceptate: JPG, PNG, WebP</li>
-                  <li>• Dimensiune maximă: 10MB per fișier</li>
-                  <li>• Rezoluție minimă: 800x600 pixeli</li>
-                  <li>• Rezoluție maximă: 4000x4000 pixeli</li>
-                </ul>
-              </div>
-              <div>
-                <p className="font-bold mb-2">Video-uri</p>
-                <ul className=" space-y-1">
-                  <li>• Maximum 1 video</li>
-                  <li>• Formate acceptate: MP4, MOV</li>
-                  <li>• Dimensiune maximă: 30MB</li>
-                  <li>• Durată maximă: 60 secunde</li>
-                </ul>
-              </div>
             </CardContent>
           </Card>
         </TabsContent>
