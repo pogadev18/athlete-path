@@ -315,6 +315,8 @@ export function PersonalInfoForm({ user, sports, pendingChanges }: PersonalInfoF
 
   const form = useForm<z.infer<typeof personalInfoSchema>>({
     resolver: zodResolver(personalInfoSchema),
+    mode: 'onSubmit',
+    reValidateMode: 'onChange',
     defaultValues: {
       firstName: pendingChanges?.firstName || getFirstName(),
       lastName: pendingChanges?.lastName || getLastName(),
@@ -385,9 +387,16 @@ export function PersonalInfoForm({ user, sports, pendingChanges }: PersonalInfoF
     })
   }
 
+  function onError(errors: any) {
+    toast({
+      description: 'Te rugăm să completezi toate câmpurile obligatorii.',
+      variant: 'destructive'
+    })
+  }
+
   return (
     <Form {...form}>
-      <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
+      <form onSubmit={form.handleSubmit(onSubmit, onError)} className="space-y-6">
         {/* Pending Changes Banner */}
         {pendingChanges && (
           <Alert className="border-yellow-200 bg-yellow-50">
