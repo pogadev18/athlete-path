@@ -38,24 +38,22 @@ export const CampaignApprovedEmail = ({
             <Text className="text-black text-[14px] leading-[24px]">Salut {athleteName},</Text>
             <Text className="text-black text-[14px] leading-[24px]">Avem vești extraordinare! 🎉</Text>
             <Text className="text-black text-[14px] leading-[24px]">
-              Campania ta de crowdfunding <strong>"{campaignTitle}"</strong> a fost aprobată și este acum activă pe
-              platformă!
+              Campania ta de crowdfunding <strong>"{campaignTitle}"</strong> a fost aprobată și va fi activă pe
+              platformă la data începerii!
             </Text>
             <Text className="text-black text-[14px] leading-[24px]">Asta înseamnă că:</Text>
             <Text className="text-black text-[14px] leading-[24px] ml-4">
-              • Campania ta este vizibilă publicului
+              • Campania ta va fi vizibilă publicului
               <br />
-              • Susținătorii pot începe să contribuie
-              <br />
-              • Poți distribui link-ul campaniei către prieteni și familie
-              <br />• Vei primi notificări pentru fiecare contribuție
+              • Susținătorii vor începe să contribuie
+              <br />• Poți distribui link-ul campaniei către prieteni și familie îndată ce începe
             </Text>
             <Section className="text-center mt-[32px] mb-[32px]">
               <Link
                 className="text-[#fff] bg-[#CC5500] rounded text-[12px] font-semibold no-underline text-center px-5 py-3 inline-block"
-                href={`${BASE_URL}/athletes/${athleteId}/campaigns/${campaignId}`}
+                href={`${BASE_URL}/dashboard/athlete/suppoerters?campaignId=${campaignId}`}
               >
-                Vezi campania ta
+                Vezi campania în dashboard-ul tău
               </Link>
             </Section>
             <Text className="text-black text-[14px] leading-[24px]">

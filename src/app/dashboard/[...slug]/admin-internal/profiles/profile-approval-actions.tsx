@@ -178,7 +178,7 @@ export default function ProfileApprovalActions({
                     value={rejectReason}
                     onChange={(e) => setRejectReason(e.target.value)}
                     rows={4}
-                    className="block w-full rounded-md border-gray-300 shadow-sm focus:border-red-500 focus:ring-red-500 sm:text-sm"
+                    className="block w-full rounded-md border-gray-300 shadow-sm focus:border-red-500 focus:ring-red-500 s:text-sm min-h-80 m:min-h-32 resize-none"
                     placeholder="Motivul respingerii..."
                   />
                   <p className="mt-2 text-xs text-gray-500">Minimum 10 caractere ({rejectReason.length}/10)</p>
@@ -279,7 +279,7 @@ export default function ProfileApprovalActions({
                   value={rejectReason}
                   onChange={(e) => setRejectReason(e.target.value)}
                   rows={4}
-                  className="block w-full rounded-md border-gray-300 shadow-sm focus:border-red-500 focus:ring-red-500 sm:text-sm"
+                  className="block w-full rounded-md border-gray-300 shadow-sm focus:border-red-500 focus:ring-red-500 s:text-sm min-h-80 m:min-h-32 resize-none"
                   placeholder="Motivul respingerii..."
                 />
                 <p className="mt-2 text-xs text-gray-500">Minimum 10 caractere ({rejectReason.length}/10)</p>

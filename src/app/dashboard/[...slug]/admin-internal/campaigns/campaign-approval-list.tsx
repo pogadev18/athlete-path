@@ -232,6 +232,7 @@ export function CampaignApprovalList({ initialCampaigns }: CampaignApprovalListP
                   <Textarea
                     id={`rejection-${campaign.campaignId}`}
                     placeholder="Specifică motivul respingerii..."
+                    className="min-h-80 m:min-h-32 resize-none"
                     value={rejectionReasons[campaign.campaignId] || ''}
                     onChange={(e) => updateRejectionReason(campaign.campaignId, e.target.value)}
                     rows={3}

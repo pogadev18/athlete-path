@@ -85,10 +85,13 @@ export function StoryBuilder({ initialAnswers, completionStats }: StoryBuilderPr
     <div className="space-y-6">
       {/* Overall Progress Section */}
       <div className="bg-white rounded-lg border p-6">
-        <div className="flex items-center justify-between mb-4">
-          <div>
+        <div className="flex flex-col  items-start  justify-between mb-4">
+          <div className="mb-5">
             <h3 className="mb-2">Progresul general</h3>
-            <p>Minimum {MINIMUM_QUESTIONS_FOR_COMPLETION} întrebări completate pentru aprobare</p>
+            <p>
+              Minimum {MINIMUM_QUESTIONS_FOR_COMPLETION} întrebări completate pentru aprobare.{' '}
+              <span className="font-bold">Răspunsurile se salvează automat după ce sunt completate.</span>
+            </p>
           </div>
           <div className="flex items-center gap-2">
             {isCompleted ? (

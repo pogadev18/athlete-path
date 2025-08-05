@@ -81,7 +81,7 @@ export default async function ProfileReview({ userId }: ProfileReviewProps) {
   return (
     <div className="s:px-4 2s:px-6 l:px-8">
       <AdminBreadcrumb currentPath={`profiles/review/${userId}`} />
-      
+
       {/* Header Section */}
       <div className="2s:flex 2s:items-start 2s:justify-between">
         <div className="min-w-0 flex-1">
@@ -321,6 +321,62 @@ export default async function ProfileReview({ userId }: ProfileReviewProps) {
                   </div>
                 )}
 
+                {pendingChanges.parentFirstName !== user.parentFirstName && (
+                  <div className="border border-gray-200 rounded-lg p-4 bg-yellow-50">
+                    <h4 className="font-medium text-gray-900 mb-3 flex items-center gap-2">
+                      <svg className="h-4 w-4 text-yellow-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          strokeWidth={2}
+                          d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+                        />
+                      </svg>
+                      Prenume părinte
+                    </h4>
+                    <div className="space-y-3">
+                      <div className="bg-white rounded p-2 border border-gray-200">
+                        <p className="text-xs text-gray-500 mb-1">Valoare curentă:</p>
+                        <p className="text-sm text-gray-900">{user.parentFirstName || 'Nespecificat'}</p>
+                      </div>
+                      <div className="bg-green-50 rounded p-2 border border-green-200">
+                        <p className="text-xs text-gray-500 mb-1">Valoare nouă:</p>
+                        <p className="text-sm text-green-700 font-medium">
+                          {pendingChanges.parentFirstName || 'Nespecificat'}
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                )}
+
+                {pendingChanges.parentLastName !== user.parentLastName && (
+                  <div className="border border-gray-200 rounded-lg p-4 bg-yellow-50">
+                    <h4 className="font-medium text-gray-900 mb-3 flex items-center gap-2">
+                      <svg className="h-4 w-4 text-yellow-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          strokeWidth={2}
+                          d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+                        />
+                      </svg>
+                      Nume de familie părinte
+                    </h4>
+                    <div className="space-y-3">
+                      <div className="bg-white rounded p-2 border border-gray-200">
+                        <p className="text-xs text-gray-500 mb-1">Valoare curentă:</p>
+                        <p className="text-sm text-gray-900">{user.parentLastName || 'Nespecificat'}</p>
+                      </div>
+                      <div className="bg-green-50 rounded p-2 border border-green-200">
+                        <p className="text-xs text-gray-500 mb-1">Valoare nouă:</p>
+                        <p className="text-sm text-green-700 font-medium">
+                          {pendingChanges.parentLastName || 'Nespecificat'}
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                )}
+
                 {pendingChanges.parentEmail !== user.parentEmail && (
                   <div className="border border-gray-200 rounded-lg p-4 bg-yellow-50">
                     <h4 className="font-medium text-gray-900 mb-3 flex items-center gap-2">
@@ -393,7 +449,9 @@ export default async function ProfileReview({ userId }: ProfileReviewProps) {
                     <div className="space-y-3">
                       <div className="bg-white rounded p-2 border border-gray-200">
                         <p className="text-xs text-gray-500 mb-1">Valoare curentă:</p>
-                        <p className="text-sm text-gray-900">{user.instagramHandle ? `@${user.instagramHandle}` : 'Nespecificat'}</p>
+                        <p className="text-sm text-gray-900">
+                          {user.instagramHandle ? `@${user.instagramHandle}` : 'Nespecificat'}
+                        </p>
                       </div>
                       <div className="bg-green-50 rounded p-2 border border-green-200">
                         <p className="text-xs text-gray-500 mb-1">Valoare nouă:</p>
@@ -451,14 +509,35 @@ export default async function ProfileReview({ userId }: ProfileReviewProps) {
               </div>
               <div className="flex flex-col 2s:flex-row 2s:justify-between">
                 <span className=" font-medium text-gray-500">Instagram Handle</span>
-                <span className=" text-gray-900 2s:text-right">{user.instagramHandle ? `@${user.instagramHandle}` : 'Nespecificat'}</span>
+                <span className=" text-gray-900 2s:text-right">
+                  {user.instagramHandle ? `@${user.instagramHandle}` : 'Nespecificat'}
+                </span>
               </div>
               <div className="flex flex-col 2s:flex-row 2s:justify-between">
                 <span className=" font-medium text-gray-500">Termeni și Condtiții acceptate</span>
-              <span className=" text-gray-900 2s:text-right">{user.termsAccepted ? 'Da' : 'Nu'}</span>
+                <span className=" text-gray-900 2s:text-right">{user.termsAccepted ? 'Da' : 'Nu'}</span>
               </div>
               {user.termsAcceptedAt && (
                 <p>Acceptat pe: {format(new Date(user.termsAcceptedAt), 'd MMMM yyyy, HH:mm', { locale: ro })}</p>
+              )}
+
+              <div className="flex flex-col 2s:flex-row 2s:justify-between">
+                <span className=" font-medium text-gray-500">Acord de intrare in comunitatea WhatsApp</span>
+                <span className=" text-gray-900 2s:text-right">{user.communityAccepted ? 'Da' : 'Nu'}</span>
+              </div>
+              {user.communityAcceptedAt && (
+                <p>Acceptat pe: {format(new Date(user.communityAcceptedAt), 'd MMMM yyyy, HH:mm', { locale: ro })}</p>
+              )}
+
+              <div className="flex flex-col 2s:flex-row 2s:justify-between">
+                <span className=" font-medium text-gray-500">Formular de consimțământ acceptat</span>
+                <span className=" text-gray-900 2s:text-right">{user.consentAccepted ? 'Da' : 'Nu'}</span>
+              </div>
+              {user.consentAcceptedAt && (
+                <p>Acceptat pe: {format(new Date(user.consentAcceptedAt), 'd MMMM yyyy, HH:mm', { locale: ro })}</p>
+              )}
+              {user.consentSignedBy && (
+                <p>Semnat de: {user.consentSignedBy}</p>
               )}
             </div>
           </div>
@@ -470,6 +549,14 @@ export default async function ProfileReview({ userId }: ProfileReviewProps) {
             <div className="p-6">
               <h3 className="text-lg font-medium text-gray-900 mb-4">Contact părinte/tutor</h3>
               <div className="space-y-4">
+                <div className="flex flex-col 2s:flex-row 2s:justify-between">
+                  <span className=" font-medium text-gray-500">Nume părinte</span>
+                  <span className=" text-gray-900 2s:text-right truncate">
+                    {user.parentFirstName && user.parentLastName 
+                      ? `${user.parentFirstName} ${user.parentLastName}` 
+                      : 'Nespecificat'}
+                  </span>
+                </div>
                 <div className="flex flex-col 2s:flex-row 2s:justify-between">
                   <span className=" font-medium text-gray-500">Email părinte</span>
                   <span className=" text-gray-900 2s:text-right truncate">{user.parentEmail || 'Nespecificat'}</span>

@@ -13,6 +13,8 @@ export interface PendingChanges {
   city?: string
   country?: string
   clubAffiliation?: string
+  parentFirstName?: string
+  parentLastName?: string
   parentEmail?: string
   parentPhone?: string
   instagramHandle?: string
@@ -95,6 +97,8 @@ export async function approvePendingChanges(userId: UserId) {
   if (changes.city !== undefined) updateData.city = changes.city
   if (changes.country !== undefined) updateData.country = changes.country
   if (changes.clubAffiliation !== undefined) updateData.clubAffiliation = changes.clubAffiliation
+  if (changes.parentFirstName !== undefined) updateData.parentFirstName = changes.parentFirstName
+  if (changes.parentLastName !== undefined) updateData.parentLastName = changes.parentLastName
   if (changes.parentEmail !== undefined) updateData.parentEmail = changes.parentEmail
   if (changes.parentPhone !== undefined) updateData.parentPhone = changes.parentPhone
   if (changes.instagramHandle !== undefined) {

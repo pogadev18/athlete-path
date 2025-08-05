@@ -44,9 +44,8 @@ export function CampaignEditForm({ campaign }: CampaignEditFormProps) {
   const router = useRouter()
 
   // Check if date validation should be disabled (for development/testing)
-  const isDateValidationDisabled = 
-    env.NEXT_PUBLIC_DISABLE_CAMPAIGN_DATE_VALIDATION === 'true' || 
-    env.NEXT_PUBLIC_APP_ENV === 'local'
+  const isDateValidationDisabled =
+    env.NEXT_PUBLIC_DISABLE_CAMPAIGN_DATE_VALIDATION === 'true' || env.NEXT_PUBLIC_APP_ENV === 'local'
 
   // Initialize state with campaign data
   const [title, setTitle] = useState(campaign.title)
@@ -161,7 +160,9 @@ export function CampaignEditForm({ campaign }: CampaignEditFormProps) {
       const today = new Date()
       const fiveDaysFromNow = new Date(today.getTime() + 5 * 24 * 60 * 60 * 1000)
       if (startDate < fiveDaysFromNow) {
-        setDateError('Campania poate să înceapă peste minimum 5 zile. Aceasta necesită aprobare din partea echipei și este recomandat să aibă o perioadă de pre-lansare')
+        setDateError(
+          'Campania poate să înceapă peste minimum 5 zile. Aceasta necesită aprobare din partea echipei și este recomandat să aibă o perioadă de pre-lansare'
+        )
         return false
       }
     }
@@ -357,7 +358,7 @@ export function CampaignEditForm({ campaign }: CampaignEditFormProps) {
               }}
               onBlur={(e) => validateObjective(e.target.value)}
               placeholder="Ex: Sunt Maria Popescu, atletă de 16 ani din București. Am nevoie de sprijin pentru a putea participa la Campionatul European de Juniori din iulie 2024..."
-              className={`mt-1 ${objectiveError ? 'border-red-500' : ''}`}
+              className={`mt-1 min-h-80 m:min-h-32 resize-none ${objectiveError ? 'border-red-500' : ''}`}
               rows={10}
               required
             />
@@ -402,7 +403,7 @@ export function CampaignEditForm({ campaign }: CampaignEditFormProps) {
             )}
           </div>
 
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 2s:grid-cols-2 gap-4">
             <div>
               <Label htmlFor="startDate">Data de început</Label>
               <Popover>
@@ -510,34 +511,38 @@ export function CampaignEditForm({ campaign }: CampaignEditFormProps) {
             const isPartnerNeed = getPartnerByCostTitle(need.title) !== undefined
 
             return (
-              <div key={index} className="flex gap-4 items-end">
-                <div className="flex-1">
+              <div
+                key={index}
+                className="flex flex-col 2s:flex-row items-start gap-4 2s:items-end w-full bg-gray-50 p-2 rounded-md 2s:bg-transparent 2s:p-0 2s:rounded-none"
+              >
+                <div className="w-full">
                   <Label>Costul #{index + 1}</Label>
                   <Input
                     value={need.title}
                     onChange={(e) => updateNeed(index, 'title', e.target.value)}
                     placeholder="Ex: Taxă de participare"
-                    className="mt-1"
+                    className="mt-1 w-full 2s:w-full"
                     required
                     disabled={isPartnerNeed}
                   />
                 </div>
-                <div className="w-32">
+                <div className="w-full 2s:w-32">
                   <Label>Sumă (EUR)</Label>
                   <Input
                     type="number"
                     value={need.amountCents / 100 || ''}
                     onChange={(e) => updateNeed(index, 'amountCents', e.target.value)}
                     placeholder="0"
-                    className="mt-1"
+                    className="mt-1 w-full 2s:w-auto"
                     min="0"
                     max="10000"
                     required
                     disabled={isPartnerNeed}
                   />
                 </div>
-                <Button type="button" variant="ghost" size="icon" onClick={() => removeNeed(index)} className="mb-1">
-                  <Trash2 className="h-4 w-4" />
+                <Button type="button" variant="ghost" onClick={() => removeNeed(index)} className="mb-1">
+                  <Trash2 className="h-15 w-15 2s:w-4 2s:h-4" />
+                  <span className="2s:hidden inline-block ml-2">Șterge</span>
                 </Button>
               </div>
             )

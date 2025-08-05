@@ -119,7 +119,7 @@ export function CampaignObjectiveStep({ data, updateData, onNext }: CampaignObje
             placeholder="Ex: Sunt Maria Popescu, atletă de 16 ani din București. Am nevoie de sprijin pentru a putea participa la Campionatul European de Juniori din iulie 2024..."
             value={data.objective}
             onChange={(e) => updateData({ objective: e.target.value })}
-            className={cn(errors.objective && 'border-red-500', 'min-h-[120px]')}
+            className={cn(errors.objective && 'border-red-500', 'min-h-80 m:min-h-32 resize-none')}
           />
           <div className="flex justify-between text-sm text-muted-foreground">
             <span>{errors.objective ? <span className="text-red-500">{errors.objective}</span> : ''}</span>

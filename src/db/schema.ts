@@ -199,6 +199,13 @@ export const users = pgTable(
     communityAccepted: boolean('community_accepted').default(false),
     communityAcceptedAt: timestamp('community_accepted_at', { mode: 'date' }),
     
+    // Consent fields
+    parentFirstName: text('parent_first_name'),
+    parentLastName: text('parent_last_name'),
+    consentAccepted: boolean('consent_accepted').default(false),
+    consentAcceptedAt: timestamp('consent_accepted_at', { mode: 'date' }),
+    consentSignedBy: text('consent_signed_by'),
+    
     // Pending changes tracking fields
     pendingChanges: jsonb('pending_changes').$type<Record<string, any>>(),
     hasPendingChanges: boolean('has_pending_changes').default(false),
@@ -209,7 +216,9 @@ export const users = pgTable(
     hasPendingChangesIdx: index('idx_ap_user_has_pending_changes').on(table.hasPendingChanges),
     profileStatusPendingIdx: index('idx_ap_user_profile_status_pending').on(table.profileStatus, table.hasPendingChanges),
     termsAcceptedIdx: index('idx_ap_user_terms_accepted').on(table.termsAccepted),
-    communityAcceptedIdx: index('idx_ap_user_community_accepted').on(table.communityAccepted)
+    communityAcceptedIdx: index('idx_ap_user_community_accepted').on(table.communityAccepted),
+    consentAcceptedIdx: index('idx_ap_user_consent_accepted').on(table.consentAccepted),
+    consentAcceptedAtIdx: index('idx_ap_user_consent_accepted_at').on(table.consentAcceptedAt)
   })
 )
 

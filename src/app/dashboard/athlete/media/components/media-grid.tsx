@@ -14,6 +14,7 @@ import {
   closestCenter,
   KeyboardSensor,
   PointerSensor,
+  TouchSensor,
   useSensor,
   useSensors,
   DragEndEvent
@@ -26,6 +27,7 @@ import {
   useSortable
 } from '@dnd-kit/sortable'
 import { CSS } from '@dnd-kit/utilities'
+import useMediaQuery from '@/hooks/use-media-query'
 
 interface MediaGridProps {
   media: AthleteMedia[]
@@ -40,13 +42,14 @@ interface MediaItemProps {
   onDelete: (mediaId: string) => void
   onView: (item: AthleteMedia) => void
   isLoading?: boolean
+  isMobile?: boolean
 }
 
 interface SortableMediaItemProps extends MediaItemProps {
   id: string
 }
 
-function SortableMediaItem({ id, item, onDelete, onView, isLoading }: SortableMediaItemProps) {
+function SortableMediaItem({ id, item, onDelete, onView, isLoading, isMobile }: SortableMediaItemProps) {
   const { attributes, listeners, setNodeRef, transform, transition, isDragging } = useSortable({ id })
 
   const style = {
@@ -62,6 +65,7 @@ function SortableMediaItem({ id, item, onDelete, onView, isLoading }: SortableMe
         onDelete={onDelete}
         onView={onView}
         isLoading={isLoading}
+        isMobile={isMobile}
         dragAttributes={attributes}
         dragListeners={listeners}
       />
@@ -74,6 +78,7 @@ function MediaItem({
   onDelete,
   onView,
   isLoading,
+  isMobile,
   dragAttributes,
   dragListeners
 }: MediaItemProps & {
@@ -203,8 +208,20 @@ function MediaItem({
           </div>
 
           {/* Drag Handle */}
-          <div className="absolute top-2 left-2 opacity-100 transition-opacity" {...dragAttributes} {...dragListeners}>
-            <GripVertical className="h-5 w-5 text-white drop-shadow-lg cursor-move" />
+          <div 
+            className={cn(
+              "absolute transition-opacity cursor-move",
+              isMobile ? "top-1 left-1 p-2" : "top-2 left-2 p-1"
+            )} 
+            {...dragAttributes} 
+            {...dragListeners}
+          >
+            <GripVertical 
+              className={cn(
+                "text-white drop-shadow-lg",
+                isMobile ? "h-7 w-7" : "h-5 w-5"
+              )} 
+            />
           </div>
 
           {/* Media Type Icon */}
@@ -240,6 +257,7 @@ function MediaItem({
 
 export function MediaGrid({ media, onDelete, onReorder, isLoading, className }: MediaGridProps) {
   const [viewingMedia, setViewingMedia] = useState<AthleteMedia | null>(null)
+  const { isMobile } = useMediaQuery()
 
   // Initialize sorted media state
   const [sortedMedia, setSortedMedia] = useState<AthleteMedia[]>([])
@@ -256,7 +274,17 @@ export function MediaGrid({ media, onDelete, onReorder, isLoading, className }: 
   }, [media])
 
   const sensors = useSensors(
-    useSensor(PointerSensor),
+    useSensor(PointerSensor, {
+      activationConstraint: {
+        distance: isMobile ? 10 : 5,
+      },
+    }),
+    useSensor(TouchSensor, {
+      activationConstraint: {
+        delay: 200,
+        tolerance: 5,
+      },
+    }),
     useSensor(KeyboardSensor, {
       coordinateGetter: sortableKeyboardCoordinates
     })
@@ -339,6 +367,7 @@ export function MediaGrid({ media, onDelete, onReorder, isLoading, className }: 
                 onDelete={onDelete}
                 onView={handleView}
                 isLoading={isLoading}
+                isMobile={isMobile}
               />
             ))}
           </div>
