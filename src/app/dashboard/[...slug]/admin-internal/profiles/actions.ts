@@ -5,10 +5,12 @@ import { updateUserProfileStatus, logProfileReviewAction } from '@/data-access/a
 import { getUser } from '@/data-access/users'
 import { sendEmail } from '@/lib/send-email'
 import { ProfileApproved } from '@/emails/profile-approved'
+import { ProfileApprovedParent } from '@/emails/profile-approved-parent'
 import { ProfileRejected } from '@/emails/profile-rejected'
 import { z } from 'zod'
 import { revalidatePath } from 'next/cache'
 import { approvePendingChanges, rejectPendingChanges } from '@/data-access/pending-changes'
+import { differenceInYears } from 'date-fns'
 
 export const approveProfileAction = adminAction
   .createServerAction()
@@ -35,6 +37,24 @@ export const approveProfileAction = adminAction
       })
     } catch (error) {
       console.error('Failed to send approval email:', error)
+    }
+
+    // Send email to parent if athlete is a minor
+    if (user.dateOfBirth && user.parentEmail) {
+      const age = differenceInYears(new Date(), new Date(user.dateOfBirth))
+      if (age < 18) {
+        try {
+          await sendEmail({
+            email: user.parentEmail,
+            subject: `Profilul sportivului ${user.fullName || user.firstName || 'dvs.'} a fost aprobat pe AthletePath`,
+            body: ProfileApprovedParent({ 
+              athleteName: user.fullName || `${user.firstName} ${user.lastName}` || 'Sportiv'
+            })
+          })
+        } catch (error) {
+          console.error('Failed to send parent approval email:', error)
+        }
+      }
     }
 
     // Revalidate the admin paths
@@ -110,6 +130,25 @@ export const approvePendingChangesAction = adminAction
       })
     } catch (error) {
       console.error('Failed to send changes approval email:', error)
+    }
+
+    // Send email to parent if athlete is a minor
+    if (user.dateOfBirth && user.parentEmail) {
+      const age = differenceInYears(new Date(), new Date(user.dateOfBirth))
+      if (age < 18) {
+        try {
+          await sendEmail({
+            email: user.parentEmail,
+            subject: `Modificările profilului pentru ${user.fullName || user.firstName || 'sportivul dvs.'} au fost aprobate`,
+            body: ProfileApprovedParent({ 
+              athleteName: user.fullName || `${user.firstName} ${user.lastName}` || 'Sportiv',
+              isPendingChanges: true
+            })
+          })
+        } catch (error) {
+          console.error('Failed to send parent changes approval email:', error)
+        }
+      }
     }
 
     // Revalidate the admin paths

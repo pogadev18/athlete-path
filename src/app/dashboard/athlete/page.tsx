@@ -153,21 +153,6 @@ export default async function AthleteDashboardPage() {
         />
       )}
 
-      {/* Welcome Message for New Athletes */}
-      {!isEmailUnverified && completionData.overallPercentage === 0 && (
-        <div className="bg-orange-50 border border-primaryOrange rounded-lg p-6 mb-8">
-          <h3 className="mb-2">Ne bucurăm că ești aici.</h3>
-          <p className="text-lg">
-            Contul tău a fost creat cu succes! Pentru a-ți activa complet profilul și pentru a începe cu dreptul, intră
-            în secțiunea{' '}
-            <Link href="/dashboard/athlete/guides" className="text-primaryOrange underline font-bold">
-              Ghiduri
-            </Link>{' '}
-            și urmărește videoclipul care te va îndruma pas cu pas.
-          </p>
-        </div>
-      )}
-
       {/* Dashboard Sections Grid */}
       {!isEmailUnverified && (
         <div className="grid m:grid-cols-2 l:grid-cols-3 gap-6">
