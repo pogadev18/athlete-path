@@ -22,6 +22,7 @@ import { useServerAction } from 'zsa-react'
 import { useToast } from '@/components/ui/use-toast'
 import { useState } from 'react'
 import { PendingChanges } from '@/data-access/pending-changes'
+import { ConsentDialog } from './consent-dialog'
 
 const ROMANIAN_CITIES = [
   'București',
@@ -72,7 +73,8 @@ const createPersonalInfoSchema = (
   userEmail: string | null,
   userPhone: string | null | undefined,
   termsAlreadyAccepted: boolean,
-  communityAlreadyAccepted: boolean
+  communityAlreadyAccepted: boolean,
+  consentAlreadyAccepted: boolean
 ) =>
   z
     .object({
@@ -101,6 +103,8 @@ const createPersonalInfoSchema = (
       country: z.string().default('Romania'),
       city: z.string().min(1, 'Selectează orașului'),
       clubAffiliation: z.string().optional(),
+      parentFirstName: z.string().optional().or(z.literal('')),
+      parentLastName: z.string().optional().or(z.literal('')),
       parentEmail: z.string().email('Email-ul părintelui nu este valid').optional().or(z.literal('')),
       parentPhone: z
         .string()
@@ -126,8 +130,39 @@ const createPersonalInfoSchema = (
         : z.literal(true, {
             errorMap: () => ({ message: 'Trebuie să acceptați termenii și condițiile' })
           }),
-      communityAccepted: z.boolean().optional()
+      communityAccepted: z.boolean().optional(),
+      consentAccepted: consentAlreadyAccepted
+        ? z.boolean().optional()
+        : z.literal(true, {
+            errorMap: () => ({ message: 'Trebuie să acceptați formularul de consimțământ' })
+          })
     })
+    .refine(
+      (data) => {
+        const age = differenceInYears(new Date(), data.dateOfBirth)
+        if (age < 18 && !data.parentFirstName) {
+          return false
+        }
+        return true
+      },
+      {
+        message: 'Prenumele părintelui este obligatoriu pentru minorii sub 18 ani',
+        path: ['parentFirstName']
+      }
+    )
+    .refine(
+      (data) => {
+        const age = differenceInYears(new Date(), data.dateOfBirth)
+        if (age < 18 && !data.parentLastName) {
+          return false
+        }
+        return true
+      },
+      {
+        message: 'Numele de familie al părintelui este obligatoriu pentru minorii sub 18 ani',
+        path: ['parentLastName']
+      }
+    )
     .refine(
       (data) => {
         const age = differenceInYears(new Date(), data.dateOfBirth)
@@ -206,6 +241,8 @@ interface PersonalInfoFormProps {
     city?: string | null
     country?: string | null
     clubAffiliation?: string | null
+    parentFirstName?: string | null
+    parentLastName?: string | null
     parentEmail?: string | null
     parentPhone?: string | null
     instagramHandle?: string | null
@@ -214,6 +251,9 @@ interface PersonalInfoFormProps {
     termsVersion?: string | null
     communityAccepted?: boolean | null
     communityAcceptedAt?: Date | null
+    consentAccepted?: boolean | null
+    consentAcceptedAt?: Date | null
+    consentSignedBy?: string | null
     profileStatus?: string | null
     hasPendingChanges?: boolean | null
     lastChangeDate?: Date | null
@@ -226,6 +266,8 @@ export function PersonalInfoForm({ user, sports, pendingChanges }: PersonalInfoF
   // Check if user's current sport exists in the standard list
   const isCustomSport = user.sport && !sports.some((s) => s.name === user.sport)
   const [showCustomSport, setShowCustomSport] = useState(isCustomSport)
+  const [showConsentDialog, setShowConsentDialog] = useState(false)
+  const [consentAccepted, setConsentAccepted] = useState(!!user.consentAccepted)
   const { toast } = useToast()
 
   const { execute, isPending } = useServerAction(updatePersonalInfoAction, {
@@ -248,7 +290,8 @@ export function PersonalInfoForm({ user, sports, pendingChanges }: PersonalInfoF
     user.email,
     user.phone,
     !!user.termsAccepted,
-    !!user.communityAccepted
+    !!user.communityAccepted,
+    !!user.consentAccepted
   )
 
   // Split fullName into firstName and lastName if available
@@ -297,11 +340,14 @@ export function PersonalInfoForm({ user, sports, pendingChanges }: PersonalInfoF
       country: pendingChanges?.country || user.country || 'Romania',
       city: pendingChanges?.city || user.city || '',
       clubAffiliation: pendingChanges?.clubAffiliation || user.clubAffiliation || '',
+      parentFirstName: pendingChanges?.parentFirstName || user.parentFirstName || '',
+      parentLastName: pendingChanges?.parentLastName || user.parentLastName || '',
       parentEmail: pendingChanges?.parentEmail || user.parentEmail || '',
       parentPhone: pendingChanges?.parentPhone || user.parentPhone || '',
       instagramHandle: pendingChanges?.instagramHandle || user.instagramHandle || '',
       termsAccepted: user.termsAccepted ? true : false,
-      communityAccepted: user.communityAccepted ? true : false
+      communityAccepted: user.communityAccepted ? true : false,
+      consentAccepted: consentAccepted
     }
   })
 
@@ -328,11 +374,14 @@ export function PersonalInfoForm({ user, sports, pendingChanges }: PersonalInfoF
       city: values.city,
       country: values.country,
       clubAffiliation: values.clubAffiliation || undefined,
+      parentFirstName: values.parentFirstName || undefined,
+      parentLastName: values.parentLastName || undefined,
       parentEmail: values.parentEmail || undefined,
       parentPhone: values.parentPhone || undefined,
       instagramHandle: values.instagramHandle || undefined,
       termsAccepted: values.termsAccepted,
-      communityAccepted: values.communityAccepted
+      communityAccepted: values.communityAccepted,
+      consentAccepted: values.consentAccepted
     })
   }
 
@@ -353,63 +402,6 @@ export function PersonalInfoForm({ user, sports, pendingChanges }: PersonalInfoF
             </AlertDescription>
           </Alert>
         )}
-        <Card className="consent-docs">
-          <CardHeader>
-            <CardTitle className="flex items-center gap-2">Documente de consimțământ</CardTitle>
-          </CardHeader>
-          <CardContent className="space-y-4">
-            <Alert>
-              <Info className="h-4 w-4" />
-              <p>
-                <strong>Important:</strong> Documentele de consimțământ sunt obligatorii și trebuie să fie semnate și
-                trimise la <strong>contact@athletepath.pro</strong> cu subiectul:
-                <strong>
-                  {' '}
-                  "Formular consimțământ -{' '}
-                  {`${form.watch('firstName')} ${form.watch('lastName')}`.trim() || 'NUME_ATLET'}"
-                </strong>
-              </p>
-            </Alert>
-
-            <div className="grid m:grid-cols-2 gap-4">
-              <Button
-                type="button"
-                variant="outline"
-                className="w-full"
-                onClick={() => {
-                  window.open(
-                    `${process.env.NEXT_PUBLIC_R2_ASSETS_BASE_URL || ''}/docs/formulare/formular_consimtamant_majori.docx`,
-                    '_blank'
-                  )
-                }}
-              >
-                <Download className="mr-2 h-4 w-4" />
-                Descarcă formular adulți
-              </Button>
-
-              <Button
-                type="button"
-                variant="outline"
-                className="w-full"
-                onClick={() => {
-                  window.open(
-                    `${process.env.NEXT_PUBLIC_R2_ASSETS_BASE_URL || ''}/docs/formulare/formular_consimtamant_minori.docx`,
-                    '_blank'
-                  )
-                }}
-              >
-                <Download className="mr-2 h-4 w-4" />
-                Descarcă formular minori
-              </Button>
-            </div>
-
-            <div>
-              <p>• Pentru sportivii majori (18+ ani): descărcați și completați formularul pentru adulți</p>
-              <p>• Pentru sportivii minori (sub 18 ani): descărcați și completați formularul pentru minori</p>
-              <p>• Trimiteți formularul semnat la adresa de email menționată mai sus</p>
-            </div>
-          </CardContent>
-        </Card>
 
         <Card>
           <CardHeader>
@@ -807,6 +799,81 @@ export function PersonalInfoForm({ user, sports, pendingChanges }: PersonalInfoF
                 Pentru sportivii minori este necesară aprobarea părintelui sau tutorelui legal.
               </p>
 
+              <div className="grid md:grid-cols-2 gap-4">
+                <FormField
+                  control={form.control}
+                  name="parentFirstName"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel className="flex items-center gap-2">
+                        Prenume părinte/tutore *
+                        {pendingChanges?.parentFirstName && pendingChanges.parentFirstName !== user.parentFirstName && (
+                          <span className="text-xs text-amber-600 font-normal">(Modificare în așteptare)</span>
+                        )}
+                      </FormLabel>
+                      <FormControl>
+                        <div className="space-y-2">
+                          {pendingChanges?.parentFirstName &&
+                            pendingChanges.parentFirstName !== user.parentFirstName && (
+                              <div className="space-y-1">
+                                <p className="text-xs text-muted-foreground">Valoare curentă:</p>
+                                <Input value={user.parentFirstName || 'Necompletat'} disabled className="bg-gray-50" />
+                                <p className="text-xs text-amber-600 mt-1">Valoare nouă (în așteptare):</p>
+                              </div>
+                            )}
+                          <Input
+                            {...field}
+                            placeholder="Ion"
+                            className={
+                              pendingChanges?.parentFirstName && pendingChanges.parentFirstName !== user.parentFirstName
+                                ? 'border-amber-400 bg-amber-50'
+                                : ''
+                            }
+                          />
+                        </div>
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+
+                <FormField
+                  control={form.control}
+                  name="parentLastName"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel className="flex items-center gap-2">
+                        Nume de familie părinte/tutore *
+                        {pendingChanges?.parentLastName && pendingChanges.parentLastName !== user.parentLastName && (
+                          <span className="text-xs text-amber-600 font-normal">(Modificare în așteptare)</span>
+                        )}
+                      </FormLabel>
+                      <FormControl>
+                        <div className="space-y-2">
+                          {pendingChanges?.parentLastName && pendingChanges.parentLastName !== user.parentLastName && (
+                            <div className="space-y-1">
+                              <p className="text-xs text-muted-foreground">Valoare curentă:</p>
+                              <Input value={user.parentLastName || 'Necompletat'} disabled className="bg-gray-50" />
+                              <p className="text-xs text-amber-600 mt-1">Valoare nouă (în așteptare):</p>
+                            </div>
+                          )}
+                          <Input
+                            {...field}
+                            placeholder="Popescu"
+                            className={
+                              pendingChanges?.parentLastName && pendingChanges.parentLastName !== user.parentLastName
+                                ? 'border-amber-400 bg-amber-50'
+                                : ''
+                            }
+                          />
+                        </div>
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+              </div>
+
               <FormField
                 control={form.control}
                 name="parentEmail"
@@ -973,6 +1040,62 @@ export function PersonalInfoForm({ user, sports, pendingChanges }: PersonalInfoF
           </Card>
         )}
 
+        {/* Consent Acceptance Status */}
+        {user.consentAccepted ? (
+          <Card>
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                Formular de consimțământ
+                <CheckCircle className="h-5 w-5 text-green-600" />
+              </CardTitle>
+            </CardHeader>
+            <CardContent>
+              <div className="space-y-2">
+                <p className="flex items-center gap-2 text-green-600">
+                  <CheckCircle className="h-4 w-4" />
+                  Formularul de consimțământ a fost acceptat
+                </p>
+                {user.consentAcceptedAt && (
+                  <p className="text-sm text-gray-600">
+                    Data acceptării: {format(new Date(user.consentAcceptedAt), 'd MMMM yyyy, HH:mm', { locale: ro })}
+                  </p>
+                )}
+                {user.consentSignedBy && <p className="text-sm text-gray-600">Semnat de: {user.consentSignedBy}</p>}
+              </div>
+            </CardContent>
+          </Card>
+        ) : (
+          <Card>
+            <CardHeader>
+              <CardTitle>Formular de consimțământ</CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              <Alert>
+                <Info className="h-4 w-4" />
+                <AlertDescription>
+                  <strong>Important:</strong> Formularul de consimțământ este obligatoriu și trebuie să fie acceptat
+                  {isMinor ? ' de către părinte/tutore' : ''}. Acesta permite utilizarea imaginilor și datelor personale
+                  în scopuri de promovare și marketing.
+                </AlertDescription>
+              </Alert>
+
+              <div className="text-sm">
+                {/* <p>Prin acceptarea formularului de consimțământ, {isMinor ? 'părintele/tutorele' : ''} confirmă că:</p> */}
+                <p>Prin acceptarea formularului de consimțământ confirmă că:</p>
+                <ul className="list-disc pl-5 mt-2 space-y-1">
+                  <li>Permit utilizarea imaginilor în scopuri de promovare</li>
+                  <li>Accept prelucrarea datelor conform GDPR</li>
+                  <li>Înțeleg drepturile privind protecția datelor</li>
+                </ul>
+              </div>
+
+              <Button type="button" variant="outline" className="w-full" onClick={() => setShowConsentDialog(true)}>
+                Vizualizează și semnează formularul de consimțământ
+              </Button>
+            </CardContent>
+          </Card>
+        )}
+
         {/* Terms Acceptance Status - Only show if already accepted */}
         {user.termsAccepted ? (
           <Card>
@@ -1048,6 +1171,22 @@ export function PersonalInfoForm({ user, sports, pendingChanges }: PersonalInfoF
           </Button>
         </div>
       </form>
+
+      {/* Consent Dialog */}
+      <ConsentDialog
+        open={showConsentDialog}
+        onOpenChange={setShowConsentDialog}
+        isMinor={isMinor}
+        athleteName={`${form.watch('firstName')} ${form.watch('lastName')}`.trim()}
+        parentName={isMinor ? `${form.watch('parentFirstName')} ${form.watch('parentLastName')}`.trim() : undefined}
+        onAccept={() => {
+          setConsentAccepted(true)
+          form.setValue('consentAccepted', true)
+          toast({
+            description: 'Formularul de consimțământ a fost acceptat cu succes!'
+          })
+        }}
+      />
     </Form>
   )
 }

@@ -15,11 +15,14 @@ const updatePersonalInfoSchema = z.object({
   city: z.string(),
   country: z.string().default('Romania'),
   clubAffiliation: z.string().optional(),
+  parentFirstName: z.string().optional(),
+  parentLastName: z.string().optional(),
   parentEmail: z.string().email().optional(),
   parentPhone: z.string().optional(),
   instagramHandle: z.string().optional(),
   termsAccepted: z.boolean().optional(),
-  communityAccepted: z.boolean().optional()
+  communityAccepted: z.boolean().optional(),
+  consentAccepted: z.boolean().optional()
 })
 
 export const updatePersonalInfoAction = authenticatedAction
@@ -35,11 +38,14 @@ export const updatePersonalInfoAction = authenticatedAction
       city: input.city,
       country: input.country,
       clubAffiliation: input.clubAffiliation,
+      parentFirstName: input.parentFirstName,
+      parentLastName: input.parentLastName,
       parentEmail: input.parentEmail,
       parentPhone: input.parentPhone,
       instagramHandle: input.instagramHandle && input.instagramHandle.trim() !== '' ? input.instagramHandle : undefined,
       termsAccepted: input.termsAccepted,
-      communityAccepted: input.communityAccepted
+      communityAccepted: input.communityAccepted,
+      consentAccepted: input.consentAccepted
     })
 
     revalidatePath('/dashboard/athlete')

@@ -173,11 +173,14 @@ export interface PersonalInfoData {
   city: string
   country: string
   clubAffiliation?: string
+  parentFirstName?: string
+  parentLastName?: string
   parentEmail?: string
   parentPhone?: string
   instagramHandle?: string
   termsAccepted?: boolean
   communityAccepted?: boolean
+  consentAccepted?: boolean
 }
 
 // Helper function to compare current values with new values and return only changes
@@ -237,6 +240,16 @@ function getChangedFields(
   // Handle optional fields
   if (currentUser.clubAffiliation !== newData.clubAffiliation) {
     changes.clubAffiliation = newData.clubAffiliation
+    hasChanges = true
+  }
+  
+  if (currentUser.parentFirstName !== newData.parentFirstName) {
+    changes.parentFirstName = newData.parentFirstName
+    hasChanges = true
+  }
+  
+  if (currentUser.parentLastName !== newData.parentLastName) {
+    changes.parentLastName = newData.parentLastName
     hasChanges = true
   }
   
@@ -326,6 +339,8 @@ export async function updatePersonalInfoUseCase(
     city: data.city,
     country: data.country,
     clubAffiliation: data.clubAffiliation,
+    parentFirstName: data.parentFirstName,
+    parentLastName: data.parentLastName,
     parentEmail: data.parentEmail,
     parentPhone: data.parentPhone,
     instagramHandle: data.instagramHandle && data.instagramHandle.trim() !== '' ? data.instagramHandle : null,
@@ -337,6 +352,16 @@ export async function updatePersonalInfoUseCase(
     ...(data.communityAccepted !== undefined && {
       communityAccepted: data.communityAccepted,
       communityAcceptedAt: data.communityAccepted ? new Date() : undefined
+    }),
+    ...(data.consentAccepted !== undefined && {
+      consentAccepted: data.consentAccepted,
+      consentAcceptedAt: data.consentAccepted ? new Date() : undefined,
+      consentSignedBy: data.consentAccepted ? (
+        // Determine who signed based on age - if minor, use parent name, otherwise athlete name
+        differenceInYears(new Date(), data.dateOfBirth) < 18 && data.parentFirstName && data.parentLastName 
+          ? `${data.parentFirstName} ${data.parentLastName}` 
+          : `${data.firstName} ${data.lastName}`
+      ) : undefined
     })
   })
 
