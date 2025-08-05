@@ -511,34 +511,38 @@ export function CampaignEditForm({ campaign }: CampaignEditFormProps) {
             const isPartnerNeed = getPartnerByCostTitle(need.title) !== undefined
 
             return (
-              <div key={index} className="flex gap-4 items-end">
-                <div className="flex-1">
+              <div
+                key={index}
+                className="flex flex-col 2s:flex-row items-start gap-4 2s:items-end w-full bg-gray-50 p-2 rounded-md 2s:bg-transparent 2s:p-0 2s:rounded-none"
+              >
+                <div className="w-full">
                   <Label>Costul #{index + 1}</Label>
                   <Input
                     value={need.title}
                     onChange={(e) => updateNeed(index, 'title', e.target.value)}
                     placeholder="Ex: Taxă de participare"
-                    className="mt-1"
+                    className="mt-1 w-full 2s:w-full"
                     required
                     disabled={isPartnerNeed}
                   />
                 </div>
-                <div className="w-32">
+                <div className="w-full 2s:w-32">
                   <Label>Sumă (EUR)</Label>
                   <Input
                     type="number"
                     value={need.amountCents / 100 || ''}
                     onChange={(e) => updateNeed(index, 'amountCents', e.target.value)}
                     placeholder="0"
-                    className="mt-1"
+                    className="mt-1 w-full 2s:w-auto"
                     min="0"
                     max="10000"
                     required
                     disabled={isPartnerNeed}
                   />
                 </div>
-                <Button type="button" variant="ghost" size="icon" onClick={() => removeNeed(index)} className="mb-1">
-                  <Trash2 className="h-4 w-4" />
+                <Button type="button" variant="ghost" onClick={() => removeNeed(index)} className="mb-1">
+                  <Trash2 className="h-15 w-15 2s:w-4 2s:h-4" />
+                  <span className="2s:hidden inline-block ml-2">Șterge</span>
                 </Button>
               </div>
             )
