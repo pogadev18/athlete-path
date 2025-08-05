@@ -79,9 +79,9 @@ export function CampaignReviewStep({ data, onBack, onSubmit, isSubmitting }: Cam
 
           <div className="space-y-3">
             {data.needs.map((need, index) => (
-              <div key={index} className="flex justify-between items-center p-3 bg-gray-50 rounded-lg">
+              <div key={index} className="flex justify-between items-center p-3 bg-gray-50 rounded-md gap-5">
                 <p>{need.title}</p>
-                <p className="font-medium">{(need.amountCents / 100).toFixed(2)} EUR</p>
+                <p className="font-medium">{(need.amountCents / 100).toFixed(0)} EUR</p>
               </div>
             ))}
           </div>
@@ -96,23 +96,23 @@ export function CampaignReviewStep({ data, onBack, onSubmit, isSubmitting }: Cam
           <div className="space-y-2">
             <div className="flex justify-between">
               <p>Obiectivul tău:</p>
-              <p className="font-medium">{totalAmountEUR.toFixed(2)} EUR</p>
+              <p className="font-medium">{totalAmountEUR.toFixed(0)} EUR</p>
             </div>
             <div className="flex justify-between">
               <p>Taxa platformei (20%):</p>
-              <p className="font-medium">{platformFeeEUR.toFixed(2)} EUR</p>
+              <p className="font-medium">{platformFeeEUR.toFixed(0)} EUR</p>
             </div>
             <Separator />
             <div className="flex justify-between font-bold text-lg">
               <p>Total pentru susținători:</p>
-              <p>{totalForSupportersEUR.toFixed(2)} EUR</p>
+              <p>{totalForSupportersEUR.toFixed(0)} EUR</p>
             </div>
           </div>
 
-          <div className="bg-blue-50 p-4 rounded-lg">
+          <div className="bg-orange-50 p-4 rounded-lg">
             <p className="text-sm">
-              <strong>Notă:</strong> Susținătorii vor vedea suma totală de {totalForSupportersEUR.toFixed(2)} EUR care
-              include taxa platformei de 20%. Tu vei primi {totalAmountEUR.toFixed(2)} EUR dacă campania este finalizată
+              <strong>Notă:</strong> Susținătorii vor vedea suma totală de {totalForSupportersEUR.toFixed(0)} EUR care
+              include taxa platformei de 20%. Tu vei primi {totalAmountEUR.toFixed(0)} EUR dacă campania este finalizată
               cu succes.
             </p>
           </div>

@@ -131,7 +131,7 @@ export function CampaignBudgetStep({ data, updateData, onNext, onBack }: Campaig
       <CardContent className="space-y-6">
         {/* Budget Items */}
         <div className="space-y-4">
-          <div className="flex justify-between items-center">
+          <div className="flex flex-col 2s:flex-row items-start justify-between gap-3 2s:gap-0 2s:items-center">
             <Label className="text-base font-medium">
               Costuri pentru performanță<span className="text-red-500">*</span>
             </Label>
@@ -160,21 +160,21 @@ export function CampaignBudgetStep({ data, updateData, onNext, onBack }: Campaig
 
             return (
               <Card key={index} className="p-4">
-                <div className="flex gap-4 items-start">
-                  <div className="flex-1 space-y-2">
+                <div className="flex flex-col 2s:flex-row items-start gap-4 2s:items-end w-full bg-gray-50 p-2 rounded-md 2s:bg-transparent 2s:p-0 2s:rounded-none">
+                  <div className="w-full">
                     <Label htmlFor={`title-${index}`}>Titlu</Label>
                     <Input
                       id={`title-${index}`}
                       placeholder="Exemplu: Echipament sportiv"
                       value={need.title}
                       onChange={(e) => updateBudgetItem(index, 'title', e.target.value)}
-                      className={cn(errors[`title-${index}`] && 'border-red-500')}
+                      className={cn('mt-1 w-full 2s:w-full', errors[`title-${index}`] && 'border-red-500')}
                       disabled={isPartnerNeed}
                     />
                     {errors[`title-${index}`] && <p className="text-sm text-red-500">{errors[`title-${index}`]}</p>}
                   </div>
 
-                  <div className="w-32 space-y-2">
+                  <div className="w-full 2s:w-32">
                     <Label htmlFor={`amount-${index}`}>Sumă (EUR)</Label>
                     <Input
                       id={`amount-${index}`}
@@ -185,7 +185,7 @@ export function CampaignBudgetStep({ data, updateData, onNext, onBack }: Campaig
                       onChange={(e) =>
                         updateBudgetItem(index, 'amountCents', Math.round(parseFloat(e.target.value || '0') * 100))
                       }
-                      className={cn(errors[`amount-${index}`] && 'border-red-500')}
+                      className={cn('mt-1 w-full 2s:w-auto', errors[`amount-${index}`] && 'border-red-500')}
                       disabled={isPartnerNeed}
                     />
                     {errors[`amount-${index}`] && <p className="text-sm text-red-500">{errors[`amount-${index}`]}</p>}
@@ -198,7 +198,8 @@ export function CampaignBudgetStep({ data, updateData, onNext, onBack }: Campaig
                     onClick={() => removeBudgetItem(index)}
                     className="text-red-500 hover:text-red-600 mt-6"
                   >
-                    <Trash2 className="h-4 w-4" />
+                    <Trash2 className="h-15 w-15 2s:w-4 2s:h-4" />
+                    <span className="2s:hidden inline-block ml-2">Șterge</span>
                   </Button>
                 </div>
               </Card>
