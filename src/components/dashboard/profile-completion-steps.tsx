@@ -90,16 +90,16 @@ export function ProfileCompletionSteps({
 
   return (
     <div className="bg-white rounded-md shadow-sm border p-4 m:p-6 mb-8">
-      <div className="flex justify-between items-center mb-6">
+      <div className="flex flex-col 2s:flex-row justify-between items-start 2s:items-center mb-6">
         <h3>Pași pentru completarea profilului</h3>
-        <Button 
+        <Button
           onClick={handleRefresh}
           variant="outline"
           size="sm"
           disabled={isPending}
-          className="gap-2"
+          className="gap-2 mt-5 2s:mt-0 w-full 2s:w-auto"
         >
-          <RefreshCw className={cn("h-4 w-4", isPending && "animate-spin")} />
+          <RefreshCw className={cn('h-4 w-4', isPending && 'animate-spin')} />
           Actualizează
         </Button>
       </div>
