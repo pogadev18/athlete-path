@@ -83,17 +83,6 @@ export default async function AthleteDashboardPage() {
         {/* Email Verification Alert */}
         {isEmailUnverified && <EmailVerificationBanner />}
 
-        {/* Profile Status Alert */}
-        {!isEmailUnverified && isPendingApproval && (
-          <Alert className="mb-6 border-primaryOrange bg-orange-50">
-            <AlertCircle className="h-4 w-4 text-yellow-600" />
-            <AlertDescription>
-              <strong>Profil în curs de verificare:</strong> Profilul tău a fost trimis pentru aprobare. Vei primi un
-              email când verificarea este completă (1-2 zile lucrătoare).
-            </AlertDescription>
-          </Alert>
-        )}
-
         {!isEmailUnverified && isRejected && (
           <Alert className="mb-6 border-primaryOrange bg-orange-50">
             <AlertCircle className="h-4 w-4 text-yellow-600" />
@@ -156,6 +145,17 @@ export default async function AthleteDashboardPage() {
               showApprovalButton={showApprovalButton}
             />
           </div>
+        )}
+
+        {/* Profile Status Alert */}
+        {!isEmailUnverified && isPendingApproval && (
+          <Alert className="mb-6 border-primaryOrange bg-orange-50">
+            <AlertCircle className="h-4 w-4 text-yellow-600" />
+            <AlertDescription>
+              <strong>Profil în curs de verificare:</strong> Profilul tău a fost trimis pentru aprobare. Vei primi un
+              email când verificarea este completă (1-2 zile lucrătoare).
+            </AlertDescription>
+          </Alert>
         )}
 
         {/* Dashboard Sections Grid */}

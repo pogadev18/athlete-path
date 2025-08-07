@@ -165,7 +165,7 @@ export function ProfileCompletionSteps({
             <p className="mb-4">
               Toate secțiunile obligatorii au fost completate. Acum poți trimite profilul pentru aprobare. Profilul tău
               va fi vizibil public doar după ce va fi aprobat de echipa noastră. Acest proces durează de obicei 1-2 zile
-              lucrătoare după primirea documentelor de consimțământ.
+              lucrătoare.
             </p>
             <SendForApprovalButton isDisabled={false} />
           </div>
