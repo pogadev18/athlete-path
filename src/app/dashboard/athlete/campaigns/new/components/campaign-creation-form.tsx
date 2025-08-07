@@ -10,7 +10,6 @@ import { CampaignObjectiveStep } from './campaign-objective-step'
 import { CampaignBudgetStep } from './campaign-budget-step'
 import { CampaignReviewStep } from './campaign-review-step'
 import { toast } from 'sonner'
-import { cn } from '@/lib/utils'
 
 export interface CampaignFormData {
   campaignId?: string

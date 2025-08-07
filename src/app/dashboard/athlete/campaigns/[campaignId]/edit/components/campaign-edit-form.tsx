@@ -336,7 +336,7 @@ export function CampaignEditForm({ campaign }: CampaignEditFormProps) {
                 if (titleError) validateTitle(e.target.value)
               }}
               onBlur={(e) => validateTitle(e.target.value)}
-              placeholder="Ex: Participare la Campionatul European de Atletism 2025"
+              placeholder="Ex: Susține drumul meu spre Olimpiadă!"
               className={`mt-1 ${titleError ? 'border-red-500' : ''}`}
               required
             />
@@ -520,7 +520,7 @@ export function CampaignEditForm({ campaign }: CampaignEditFormProps) {
                   <Input
                     value={need.title}
                     onChange={(e) => updateNeed(index, 'title', e.target.value)}
-                    placeholder="Ex: Taxă de participare"
+                    placeholder="Ex: Bilete avion București-Madrid (dus-întors)"
                     className="mt-1 w-full 2s:w-full"
                     required
                     disabled={isPartnerNeed}
