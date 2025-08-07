@@ -182,7 +182,7 @@ export default function AchievementsClientPage({ achievements }: AchievementsCli
         </div>
       )}
       <div className="flex justify-end">
-        <Button variant="outline" className="mt-5" asChild>
+        <Button variant="outline" className="mt-5" size="lg" asChild>
           <Link href="/dashboard/athlete" className="inline-flex items-center gap-1">
             <ChevronLeft className="w-[16px]" />
             Înapoi

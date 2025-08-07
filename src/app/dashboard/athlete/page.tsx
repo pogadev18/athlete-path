@@ -70,14 +70,12 @@ export default async function AthleteDashboardPage() {
 
   const numberOfActiveCampaigns = await getActiveCampaignsUseCase()
 
-  const emailOrName = user.firstName ?? user.email
-
   return (
     <div className="container py-10 m:max-w-[1000px] m-auto">
       {/* Header Section */}
       <div className="mb-8">
         <h1 className="mb-3">Dashboard sportiv</h1>
-        <h3>Bine ai venit, {emailOrName}! Gestionează-ți profilul și campaniile.</h3>
+        <h3>Bine ai venit{user.firstName && ` ${user.firstName}`}! Gestionează-ți profilul și campaniile.</h3>
       </div>
 
       {/* Email Verification Alert */}
@@ -111,7 +109,9 @@ export default async function AthleteDashboardPage() {
             <strong>Profil aprobat!</strong> Profilul tău este acum public și poți crea campanii de strângere de
             fonduri. Vezi profilul public{' '}
             <strong>
-              <Link href={`/athletes/${user.id}`}>aici</Link>.
+              <Link href={`/athletes/${user.id}`} className="underline text-primaryOrange font-bold">
+                aici
+              </Link>
             </strong>
           </AlertDescription>
         </Alert>

@@ -1,6 +1,6 @@
 'use server'
 
-import { sendProfileForApprovalUseCase } from '@/use-cases/profile-completion'
+import { sendProfileForApprovalUseCase, getProfileCompletionUseCase } from '@/use-cases/profile-completion'
 import { revalidatePath } from 'next/cache'
 import { authenticatedAction } from '@/lib/safe-action'
 import { z } from 'zod'
@@ -20,6 +20,14 @@ export const sendProfileForApprovalAction = authenticatedAction
     
     await sendProfileForApprovalUseCase()
     revalidatePath('/dashboard/athlete')
+  })
+
+export const getProfileCompletionAction = authenticatedAction
+  .createServerAction()
+  .input(z.void())
+  .handler(async ({ ctx }) => {
+    const completionData = await getProfileCompletionUseCase()
+    return completionData
   })
 
 export const resendVerificationEmailAction = authenticatedAction
