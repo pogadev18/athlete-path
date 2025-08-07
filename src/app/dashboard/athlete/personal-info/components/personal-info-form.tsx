@@ -260,9 +260,10 @@ interface PersonalInfoFormProps {
   }
   sports: Array<{ id: number; name: string }>
   pendingChanges?: PendingChanges | null
+  dashboardHref?: string
 }
 
-export function PersonalInfoForm({ user, sports, pendingChanges }: PersonalInfoFormProps) {
+export function PersonalInfoForm({ user, sports, pendingChanges, dashboardHref = '/dashboard/athlete' }: PersonalInfoFormProps) {
   // Check if user's current sport exists in the standard list
   const isCustomSport = user.sport && !sports.some((s) => s.name === user.sport)
   const [showCustomSport, setShowCustomSport] = useState(isCustomSport)
@@ -1190,7 +1191,7 @@ export function PersonalInfoForm({ user, sports, pendingChanges }: PersonalInfoF
 
         <div className="flex justify-end gap-2">
           <Button variant="outline" size="lg" asChild>
-            <Link href="/dashboard/athlete" className="inline-flex items-center gap-1">
+            <Link href={dashboardHref} className="inline-flex items-center gap-1">
               <ChevronLeft className="w-[16px]" />
               Înapoi
             </Link>

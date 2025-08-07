@@ -32,13 +32,8 @@ export default function GuidesClientPage() {
               className="w-full h-full object-cover"
             />
           </div>
-          <Button className="mt-4 w-full s:w-auto" onClick={() => setIsWelcomeVideoOpen(true)}>
-            <PlayCircle className="h-4 w-4 mr-2" />
-            Vizionează videoclipul introductiv
-          </Button>
         </CardContent>
       </Card>
-
 
       {/* Video Popup */}
       <VideoPopup isOpen={isWelcomeVideoOpen} onClose={() => setIsWelcomeVideoOpen(false)} videoId="dQw4w9WgXcQ" />

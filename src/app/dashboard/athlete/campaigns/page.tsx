@@ -28,6 +28,7 @@ export default async function CampaignsPage() {
   }
 
   const isApproved = user.profileStatus === 'approved'
+  const dashboardHref = isApproved ? '/dashboard/athlete' : '/dashboard/athlete#dashboard-sections'
 
   // Get user's campaigns
   const [campaigns] = isApproved ? await getAthleteCampaignsAction({}) : [[] as any[]]
@@ -40,7 +41,7 @@ export default async function CampaignsPage() {
         <BreadcrumbList>
           <BreadcrumbItem>
             <BreadcrumbLink asChild>
-              <Link href="/dashboard/athlete">Dashboard</Link>
+              <Link href={dashboardHref}>Dashboard</Link>
             </BreadcrumbLink>
           </BreadcrumbItem>
           <BreadcrumbSeparator />
@@ -75,7 +76,7 @@ export default async function CampaignsPage() {
       )}
       <div className="flex justify-end">
         <Button variant="outline" className="mt-5" size="lg" asChild>
-          <Link href="/dashboard/athlete" className="inline-flex items-center gap-1">
+          <Link href={dashboardHref} className="inline-flex items-center gap-1">
             <ChevronLeft className="w-[16px]" />
             Înapoi
           </Link>

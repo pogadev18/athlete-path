@@ -15,6 +15,7 @@ import {
 import { Card, CardContent, CardHeader } from '@/components/ui/card'
 import { getAllActiveSports } from '@/data-access/sports'
 import { getUserWithPendingChangesUseCase } from '@/use-cases/users'
+import { getProfileCompletionUseCase } from '@/use-cases/profile-completion'
 
 export default async function PersonalInfoPage() {
   const user = await getCurrentUser()
@@ -33,6 +34,11 @@ export default async function PersonalInfoPage() {
   // Fetch all active sports from database
   const sports = await getAllActiveSports()
 
+  // Check if profile is approved
+  const completionData = await getProfileCompletionUseCase()
+  const isApproved = completionData.profileStatus === 'approved'
+  const dashboardHref = isApproved ? '/dashboard/athlete' : '/dashboard/athlete#dashboard-sections'
+
   return (
     <div className="container py-10 m:max-w-[1000px] m-auto">
       {/* Breadcrumb Navigation */}
@@ -40,7 +46,7 @@ export default async function PersonalInfoPage() {
         <BreadcrumbList>
           <BreadcrumbItem>
             <BreadcrumbLink asChild>
-              <Link href="/dashboard/athlete">Dashboard</Link>
+              <Link href={dashboardHref}>Dashboard</Link>
             </BreadcrumbLink>
           </BreadcrumbItem>
           <BreadcrumbSeparator />
@@ -84,6 +90,7 @@ export default async function PersonalInfoPage() {
         user={userWithPendingChanges}
         sports={sports}
         pendingChanges={userWithPendingChanges.pendingChanges}
+        dashboardHref={dashboardHref}
       />
     </div>
   )
