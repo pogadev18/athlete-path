@@ -3,10 +3,12 @@
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { AthleteAvatarProfile } from '../components/athlete-avatar-profile'
 import { CheckoutCampaignButton } from '@/components/stripe/campaign-button/checkout-campaign-button'
-import { ArrowLeft, CreditCard, User, MessageCircle, Heart } from 'lucide-react'
+import { ArrowLeft, CreditCard, User, MessageCircle, Dot, ChevronDown } from 'lucide-react'
 import { getPriceIdForAmount } from '@/util/stripe/price-id-utilities'
 import type { AthleteInfo } from '@/app/athletes/[id]/campaigns/components/hero-campaign'
 import type { SupportOption } from '../components/support-option-card'
+import Link from 'next/link'
+import { useState } from 'react'
 
 type CheckoutConfirmationProps = {
   campaign: AthleteInfo
@@ -30,6 +32,8 @@ export const CheckoutConfirmation: React.FC<CheckoutConfirmationProps> = ({
 }) => {
   const { option, amount } = selectedSupport
   const { donorDisplayName, isAnonymous, supportMessage } = donorInfo
+  const [isPlatformFeeOpen, setIsPlatformFeeOpen] = useState(false)
+  const [isFundsUsageOpen, setIsFundsUsageOpen] = useState(false)
 
   // Get price ID for the selected amount
   const priceId = option?.priceId || getPriceIdForAmount(amount) || ''
@@ -100,25 +104,59 @@ export const CheckoutConfirmation: React.FC<CheckoutConfirmationProps> = ({
           </Card>
 
           {/* Fee Transparency */}
-          <div className="px-2 py-3 2s:px-3 2s:py-4 bg-gray-50 rounded-lg border border-gray-200">
-            <div className="space-y-2 2s:space-y-2">
-              <p className="font-bold">Transparență completă:</p>
+          <div className="p-5 bg-gray-50 rounded-lg border border-gray-200">
+            <div className="">
+              <p className="font-bold mb-2">Transparență completă:</p>
 
               <div className="space-y-3 2s:space-y-2">
-                <div className="flex flex-col 2s:flex-row 2s:justify-between 2s:items-center">
-                  <span className="2s:text-base">Pentru sportiv ({campaign.athleteName}):</span>
-                  <span className="font-bold 2s:text-base">{(amount * 0.8).toLocaleString()} EUR (80%)</span>
-                </div>
-                <div className="flex flex-col 2s:flex-row 2s:justify-between 2s:items-center">
-                  <span className="2s:text-base">Pentru dezvoltarea platformei:</span>
-                  <span className="font-bold 2s:text-base">{(amount * 0.2).toLocaleString()} EUR (20%)</span>
-                </div>
+                <ul className="flex flex-col 2s:flex-row 2s:justify-between 2s:items-center">
+                  <li className="2s:text-base flex items-start">Pentru sportiv ({campaign.athleteName}):</li>
+                  <li className="font-bold 2s:text-base">{(amount * 0.8).toLocaleString()} EUR (80%)</li>
+                </ul>
+                <ul className="flex flex-col 2s:flex-row 2s:justify-between 2s:items-center">
+                  <li className="2s:text-base flex items-center">Pentru dezvoltarea platformei:</li>
+                  <li className="font-bold 2s:text-base">{(amount * 0.2).toLocaleString()} EUR (20%)</li>
+                </ul>
               </div>
 
-              <p className="text-sm mt-2 2s:mt-3 leading-relaxed ">
-                Taxa de 20% ne ajută să dezvoltăm platforma, să acoperim costurile operaționale și să promovăm proiectul
-                pentru a atrage mai mulți atleți și susținători.
-              </p>
+              <button
+                onClick={() => setIsPlatformFeeOpen(!isPlatformFeeOpen)}
+                className="flex items-center gap-2 text-sm font-medium hover:text-gray-900 transition-colors mt-5"
+              >
+                <ChevronDown className={`h-4 w-4 transition-transform ${isPlatformFeeOpen ? 'rotate-180' : ''}`} />
+                Află mai multe despre taxa platformei
+              </button>
+              {isPlatformFeeOpen && (
+                <p className="text-sm mt-3 leading-relaxed pl-6">
+                  Taxa de 20% ne ajută să dezvoltăm platforma, să acoperim costurile operaționale și să promovăm
+                  proiectul pentru a atrage mai mulți atleți și susținători.
+                </p>
+              )}
+
+              <hr className="my-4" />
+
+              <button
+                onClick={() => setIsFundsUsageOpen(!isFundsUsageOpen)}
+                className="flex items-center gap-2 text-sm font-medium hover:text-gray-900 transition-colors"
+              >
+                <ChevronDown className={`h-4 w-4 transition-transform ${isFundsUsageOpen ? 'rotate-180' : ''}`} />
+                Află cum sunt folosite fondurile
+              </button>
+              {isFundsUsageOpen && (
+                <p className="text-sm mt-3 pl-6">
+                  Fondurile nu intră direct în posesia sportivului; toți banii sunt încasați de către ATHLETE PATH SRL,
+                  iar decontarea se face doar pe baza unor justificări clare (facturi sau documente relevante). Fiecare
+                  susținător va primi un e-mail detaliat cu modul în care au fost folosiți banii, alături de fotografii
+                  și materiale video de mulțumire din partea sportivilor. Vezi mai multe detalii{' '}
+                  <Link
+                    target="_blank"
+                    href="/terms-of-service#money-use"
+                    className="text-primaryOrange font-bold underline"
+                  >
+                    aici
+                  </Link>
+                </p>
+              )}
             </div>
           </div>
 

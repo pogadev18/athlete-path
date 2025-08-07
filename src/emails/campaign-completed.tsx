@@ -52,7 +52,7 @@ export const CampaignCompletedEmail = ({
               <Text className="text-black text-[14px] leading-[20px] m-0 mt-2">
                 • Sumă strânsă: <strong>{totalRaisedAmount.toFixed(0)} EUR</strong>
                 <br />
-                • Număr susținători: <strong>{supportersCount}</strong>
+                • Număr susținători unici: <strong>{supportersCount}</strong>
                 <br />
                 • Status: <strong className="text-green-600">Completată cu succes ✓</strong>
               </Text>

@@ -154,7 +154,7 @@ export const DonationSidebar: React.FC<DonationSidebarProps> = ({
       <Card className="h-fit max-h-[620px] flex flex-col">
         <CardHeader className="pb-4">
           {/* Amount raised display */}
-          <div className="text-center space-y-1">
+          <div className="text-center space-y-1 mb-5">
             <h3 className="text-primaryOrange font-bold">
               {campaignProgressData ? `${Math.round(campaignProgressData.netAmountForAthlete)} EUR` : '0 EUR'}
             </h3>
@@ -205,21 +205,8 @@ export const DonationSidebar: React.FC<DonationSidebarProps> = ({
             </div>
           </div>
 
-          <div>
-            {/* Share button */}
-            <ShareModal
-              campaignUrl={`${typeof window !== 'undefined' ? window.location.origin : 'https://athletepath.pro'}/athletes/${campaign.athleteId}/campaigns/${campaign.id}`}
-              campaignTitle={campaign.title}
-              athleteName={campaign.athleteName}
-            >
-              <Button className="w-full mt-5" variant="secondary">
-                Share
-              </Button>
-            </ShareModal>
-          </div>
-
           {/* Support button */}
-          <div className="mb-5">
+          <div>
             {campaignState.isCompleted ? (
               <div className="text-center p-3 bg-green-50 border border-green-200 text-green-700 rounded-lg text-sm">
                 Obiectiv atins! Mulțumim susținătorilor!
@@ -230,7 +217,7 @@ export const DonationSidebar: React.FC<DonationSidebarProps> = ({
               </div>
             ) : (
               <Button
-                className="w-full bg-primaryOrange hover:bg-orange-700 text-white font-medium py-2"
+                className="w-full bg-primaryOrange hover:bg-orange-700 text-white font-medium py-2 "
                 onClick={() => onAthleteSelect(campaign)}
                 disabled={campaignState.buttonDisabled}
               >
@@ -238,10 +225,22 @@ export const DonationSidebar: React.FC<DonationSidebarProps> = ({
               </Button>
             )}
           </div>
+          <div>
+            {/* Share button */}
+            <ShareModal
+              campaignUrl={`${typeof window !== 'undefined' ? window.location.origin : 'https://athletepath.pro'}/athletes/${campaign.athleteId}/campaigns/${campaign.id}`}
+              campaignTitle={campaign.title}
+              athleteName={campaign.athleteName}
+            >
+              <Button className="w-full mb-5" variant="secondary">
+                Share
+              </Button>
+            </ShareModal>
+          </div>
 
           {/* Partnership Banner */}
           {hasPartners && (
-            <div className="mb-5 p-3 bg-orange-50 border border-orange-200 rounded-lg">
+            <div className="p-3 bg-orange-50 border border-primaryOrange rounded-md">
               <div className="text-center">
                 <p className="text-sm font-medium flex">
                   <Handshake /> Această campanie este în colaborare cu parteneri oficiali.
