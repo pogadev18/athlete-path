@@ -158,7 +158,7 @@ export default async function SupportersPage({ searchParams }: { searchParams: {
       </Alert>
       <div className="flex justify-end">
         <Button variant="outline" className="mt-5" size="lg" asChild>
-          <Link href={dashboardHref} className="inline-flex items-center gap-1">
+          <Link href={searchParams.campaignId ? '/dashboard/athlete/campaigns' : dashboardHref} className="inline-flex items-center gap-1">
             <ChevronLeft className="w-[16px]" />
             Înapoi
           </Link>
