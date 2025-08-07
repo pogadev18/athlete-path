@@ -11,9 +11,10 @@ import { sendEmail } from '@/lib/send-email'
 import { PasswordChangedEmail } from '@/emails/password-changed'
 import { getCurrentUser } from '@/lib/session'
 import { deleteSessionTokenCookie } from '@/lib/session'
-import { redirect } from 'next/navigation'
 import { AuthenticationError } from '@/app/util'
 import { rateLimitByKey } from '@/lib/limiter'
+import { hasActiveCampaign } from '@/data-access/campaigns'
+import { PublicError } from '@/use-cases/errors'
 
 const changePasswordSchema = z
   .object({
@@ -31,7 +32,7 @@ export const changePasswordAction = authenticatedAction
   .input(changePasswordSchema)
   .handler(async ({ input, ctx }) => {
     const user = ctx.user
-    
+
     // Rate limiting - only 3 password change attempts per hour
     await rateLimitByKey({
       key: `change-password-${user.id}`,
@@ -83,7 +84,7 @@ export const deleteAccountAction = authenticatedAction
     if (!user) {
       throw new AuthenticationError()
     }
-    
+
     // Rate limiting - only 1 account deletion attempt per hour
     await rateLimitByKey({
       key: `delete-account-athlete-${user.id}`,
@@ -96,6 +97,16 @@ export const deleteAccountAction = authenticatedAction
 
     if (!isPasswordCorrect) {
       throw new Error('Parola este incorectă')
+    }
+
+    // Check if athlete has active campaign
+    if (user.role === 'athlete') {
+      const hasActive = await hasActiveCampaign(user.id)
+      if (hasActive) {
+        throw new PublicError(
+          'Nu poți șterge contul în timp ce ai o campanie activă. Te rugăm să aștepți să fie finalizată campania.'
+        )
+      }
     }
 
     // Import the delete function and email template
@@ -129,3 +140,14 @@ export const deleteAccountAction = authenticatedAction
 
     return { success: true }
   })
+
+export const checkActiveAthleteCampaignAction = authenticatedAction.createServerAction().handler(async ({ ctx }) => {
+  const user = ctx.user
+
+  if (user.role !== 'athlete') {
+    return { hasActiveCampaign: false }
+  }
+
+  const hasActive = await hasActiveCampaign(user.id)
+  return { hasActiveCampaign: hasActive }
+})

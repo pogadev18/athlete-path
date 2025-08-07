@@ -165,7 +165,7 @@ export function CampaignBudgetStep({ data, updateData, onNext, onBack }: Campaig
                     <Label htmlFor={`title-${index}`}>Titlu</Label>
                     <Input
                       id={`title-${index}`}
-                      placeholder="Exemplu: Echipament sportiv"
+                      placeholder="Exemplu: Bilete avion București-Madrid (dus-întors)"
                       value={need.title}
                       onChange={(e) => updateBudgetItem(index, 'title', e.target.value)}
                       className={cn('mt-1 w-full 2s:w-full', errors[`title-${index}`] && 'border-red-500')}

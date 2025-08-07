@@ -10,7 +10,6 @@ import { CampaignObjectiveStep } from './campaign-objective-step'
 import { CampaignBudgetStep } from './campaign-budget-step'
 import { CampaignReviewStep } from './campaign-review-step'
 import { toast } from 'sonner'
-import { cn } from '@/lib/utils'
 
 export interface CampaignFormData {
   campaignId?: string
@@ -119,12 +118,16 @@ export function CampaignCreationForm({ initialDraft }: CampaignCreationFormProps
   const handleNext = () => {
     if (currentStep < STEPS.length) {
       setCurrentStep(currentStep + 1)
+      // Scroll to top of page
+      window.scrollTo({ top: 0, behavior: 'smooth' })
     }
   }
 
   const handleBack = () => {
     if (currentStep > 1) {
       setCurrentStep(currentStep - 1)
+      // Scroll to top of page
+      window.scrollTo({ top: 0, behavior: 'smooth' })
     }
   }
 

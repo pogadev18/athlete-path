@@ -51,7 +51,7 @@ export const CampaignApprovedEmail = ({
             <Section className="text-center mt-[32px] mb-[32px]">
               <Link
                 className="text-[#fff] bg-[#CC5500] rounded text-[12px] font-semibold no-underline text-center px-5 py-3 inline-block"
-                href={`${BASE_URL}/dashboard/athlete/suppoerters?campaignId=${campaignId}`}
+                href={`${BASE_URL}/dashboard/athlete/supporters?campaignId=${campaignId}`}
               >
                 Vezi campania în dashboard-ul tău
               </Link>

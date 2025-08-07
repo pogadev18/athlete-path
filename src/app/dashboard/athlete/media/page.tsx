@@ -12,6 +12,7 @@ import {
   BreadcrumbSeparator
 } from '@/components/ui/breadcrumb'
 import { Button } from '@/components/ui/button'
+import { getProfileCompletionUseCase } from '@/use-cases/profile-completion'
 
 export default async function MediaPage() {
   const user = await getCurrentUser()
@@ -24,6 +25,11 @@ export default async function MediaPage() {
     redirect('/dashboard')
   }
 
+  // Check if profile is approved
+  const completionData = await getProfileCompletionUseCase()
+  const isApproved = completionData.profileStatus === 'approved'
+  const dashboardHref = isApproved ? '/dashboard/athlete' : '/dashboard/athlete#dashboard-sections'
+
   return (
     <div className="container py-10 m:max-w-[1000px] m-auto">
       {/* Breadcrumb Navigation */}
@@ -31,7 +37,7 @@ export default async function MediaPage() {
         <BreadcrumbList>
           <BreadcrumbItem>
             <BreadcrumbLink asChild>
-              <Link href="/dashboard/athlete">Dashboard</Link>
+              <Link href={dashboardHref}>Dashboard</Link>
             </BreadcrumbLink>
           </BreadcrumbItem>
           <BreadcrumbSeparator />
@@ -50,8 +56,8 @@ export default async function MediaPage() {
       {/* Media Upload and Management */}
       <MediaUploadContainer />
       <div className="flex justify-end">
-        <Button variant="outline" className="mt-5" asChild>
-          <Link href="/dashboard/athlete" className="inline-flex items-center gap-1">
+        <Button variant="outline" className="mt-5" size="lg" asChild>
+          <Link href={dashboardHref} className="inline-flex items-center gap-1">
             <ChevronLeft className="w-[16px]" />
             Înapoi
           </Link>

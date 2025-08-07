@@ -118,8 +118,8 @@ export const HeroImpactStats: React.FC<HeroImpactStatsProps> = ({ initialStats }
       {/* Trust Badge */}
       <div className="mt-4 pt-4 border-t border-orange-100">
         <div className="flex flex-col items-center justify-center gap-2 text-xs">
-          <span>✓ Plăți securizate prin Stripe</span>
-          <span>• 80% direct către atlet</span>
+          <span>Plăți securizate prin Stripe.</span>
+          <span>80% direct către atlet.</span>
         </div>
       </div>
     </div>

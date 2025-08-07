@@ -30,6 +30,7 @@ import { SupportersTabs } from './components/supporters-tabs'
 // import { CampaignSupportersList } from './components/campaign-supporters-list'
 // import { SupporterGrowthChart } from './components/supporter-growth-chart'
 import { getCampaignWithDetails, getCampaignsByUserId } from '@/data-access/campaigns'
+import { getProfileCompletionUseCase } from '@/use-cases/profile-completion'
 
 export default async function SupportersPage({ searchParams }: { searchParams: { campaignId?: string } }) {
   const user = await getCurrentUser()
@@ -92,6 +93,11 @@ export default async function SupportersPage({ searchParams }: { searchParams: {
 
   const hasSupporters = metrics.totalUniqueSupporters > 0
 
+  // Check if profile is approved
+  const completionData = await getProfileCompletionUseCase()
+  const isApproved = completionData.profileStatus === 'approved'
+  const dashboardHref = isApproved ? '/dashboard/athlete' : '/dashboard/athlete#dashboard-sections'
+
   return (
     <div className="container py-10 sm:max-w-[1000px] m-auto">
       {/* Breadcrumb Navigation */}
@@ -99,7 +105,7 @@ export default async function SupportersPage({ searchParams }: { searchParams: {
         <BreadcrumbList>
           <BreadcrumbItem>
             <BreadcrumbLink asChild>
-              <Link href="/dashboard/athlete">Dashboard</Link>
+              <Link href={dashboardHref}>Dashboard</Link>
             </BreadcrumbLink>
           </BreadcrumbItem>
           <BreadcrumbSeparator />
@@ -151,8 +157,8 @@ export default async function SupportersPage({ searchParams }: { searchParams: {
         </div>
       </Alert>
       <div className="flex justify-end">
-        <Button variant="outline" className="mt-5" asChild>
-          <Link href="/dashboard/athlete" className="inline-flex items-center gap-1">
+        <Button variant="outline" className="mt-5" size="lg" asChild>
+          <Link href={searchParams.campaignId ? '/dashboard/athlete/campaigns' : dashboardHref} className="inline-flex items-center gap-1">
             <ChevronLeft className="w-[16px]" />
             Înapoi
           </Link>

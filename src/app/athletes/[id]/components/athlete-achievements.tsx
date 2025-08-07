@@ -45,7 +45,7 @@ export function AthleteAchievements({ achievements }: AthleteAchievementsProps) 
     switch (place) {
       case 1:
         variant = 'default'
-        icon = <Trophy className="h-3 w-3 text-yellow-600" />
+        icon = <Trophy className="h-3 w-3 text-yellow-100" />
         break
       case 2:
         variant = 'secondary'
@@ -115,7 +115,7 @@ export function AthleteAchievements({ achievements }: AthleteAchievementsProps) 
               </div>
             </CardHeader>
 
-            {isExpanded && (
+            {!isExpanded && (
               <CardContent className="pt-0">
                 <div className="space-y-3">
                   {yearAchievements

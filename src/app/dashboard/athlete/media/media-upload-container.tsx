@@ -155,7 +155,7 @@ export function MediaUploadContainer() {
       } catch (error) {
         toast({
           title: 'Eroare la încărcare',
-          description: error instanceof Error ? error.message : 'Eroare necunoscută',
+          description: 'Ceva nu a funcționat. Încearcă din nou!',
           variant: 'destructive'
         })
       }
@@ -240,8 +240,8 @@ export function MediaUploadContainer() {
       {/* Media Management Tabs */}
       <Tabs defaultValue="upload" className="space-y-6">
         <TabsList className="grid w-full grid-cols-2">
-          <TabsTrigger value="upload">Încărcare</TabsTrigger>
-          <TabsTrigger value="gallery">Galerie ({completedMedia.length})</TabsTrigger>
+          <TabsTrigger value="upload">Încărcă fișiere</TabsTrigger>
+          <TabsTrigger value="gallery">Galeria ta ({completedMedia.length})</TabsTrigger>
         </TabsList>
 
         <TabsContent value="upload" className="space-y-6">

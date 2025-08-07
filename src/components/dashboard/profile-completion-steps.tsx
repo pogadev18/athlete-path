@@ -1,9 +1,12 @@
 'use client'
 
 import Link from 'next/link'
-import { Circle, CheckCircle, UserCheck, ImageIcon, FileText, Trophy } from 'lucide-react'
+import { Circle, CheckCircle, UserCheck, ImageIcon, FileText, Trophy, RefreshCw } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { SendForApprovalButton } from '@/app/dashboard/athlete/send-for-approval-button'
+import { useState, useTransition } from 'react'
+import { getProfileCompletionAction } from '@/app/dashboard/athlete/actions'
+import { Button } from '@/components/ui/button'
 
 interface CompletionStep {
   id: string
@@ -24,13 +27,32 @@ interface ProfileCompletionStepsProps {
 }
 
 export function ProfileCompletionSteps({
-  personalInfoCompleted,
-  mediaCompleted,
-  storyCompleted,
-  achievementsCompleted,
-  isReadyForApproval,
+  personalInfoCompleted: initialPersonalInfo,
+  mediaCompleted: initialMedia,
+  storyCompleted: initialStory,
+  achievementsCompleted: initialAchievements,
+  isReadyForApproval: initialIsReady,
   showApprovalButton
 }: ProfileCompletionStepsProps) {
+  const [isPending, startTransition] = useTransition()
+  const [personalInfoCompleted, setPersonalInfoCompleted] = useState(initialPersonalInfo)
+  const [mediaCompleted, setMediaCompleted] = useState(initialMedia)
+  const [storyCompleted, setStoryCompleted] = useState(initialStory)
+  const [achievementsCompleted, setAchievementsCompleted] = useState(initialAchievements)
+  const [isReadyForApproval, setIsReadyForApproval] = useState(initialIsReady)
+
+  const handleRefresh = () => {
+    startTransition(async () => {
+      const [data, error] = await getProfileCompletionAction()
+      if (data && !error) {
+        setPersonalInfoCompleted(data.personalInfo.completed)
+        setMediaCompleted(data.media.completed)
+        setStoryCompleted(data.story.completed)
+        setAchievementsCompleted(data.achievements.completed)
+        setIsReadyForApproval(data.isReadyForApproval)
+      }
+    })
+  }
   const steps: CompletionStep[] = [
     {
       id: 'personal-info',
@@ -68,7 +90,19 @@ export function ProfileCompletionSteps({
 
   return (
     <div className="bg-white rounded-md shadow-sm border p-4 m:p-6 mb-8">
-      <h3 className="mb-6">Pași pentru completarea profilului</h3>
+      <div className="flex flex-col 2s:flex-row justify-between items-start 2s:items-center mb-6">
+        <h3>Pași pentru completarea profilului</h3>
+        <Button
+          onClick={handleRefresh}
+          variant="outline"
+          size="sm"
+          disabled={isPending}
+          className="gap-2 mt-5 2s:mt-0 w-full 2s:w-auto"
+        >
+          <RefreshCw className={cn('h-4 w-4', isPending && 'animate-spin')} />
+          Actualizează
+        </Button>
+      </div>
 
       <div className="space-y-4">
         {steps.map((step, index) => {
@@ -131,7 +165,7 @@ export function ProfileCompletionSteps({
             <p className="mb-4">
               Toate secțiunile obligatorii au fost completate. Acum poți trimite profilul pentru aprobare. Profilul tău
               va fi vizibil public doar după ce va fi aprobat de echipa noastră. Acest proces durează de obicei 1-2 zile
-              lucrătoare după primirea documentelor de consimțământ.
+              lucrătoare.
             </p>
             <SendForApprovalButton isDisabled={false} />
           </div>

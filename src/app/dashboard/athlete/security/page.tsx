@@ -15,6 +15,7 @@ import {
   BreadcrumbPage,
   BreadcrumbSeparator
 } from '@/components/ui/breadcrumb'
+import { getProfileCompletionUseCase } from '@/use-cases/profile-completion'
 
 export default async function ProfilePage() {
   const user = await getCurrentUser()
@@ -29,6 +30,11 @@ export default async function ProfilePage() {
 
   const profile = await getProfile(user.id)
 
+  // Check if profile is approved
+  const completionData = await getProfileCompletionUseCase()
+  const isApproved = completionData.profileStatus === 'approved'
+  const dashboardHref = isApproved ? '/dashboard/athlete' : '/dashboard/athlete#dashboard-sections'
+
   return (
     <div className="container py-10 m:max-w-[1000px] m-auto">
       {/* Breadcrumb Navigation */}
@@ -36,7 +42,7 @@ export default async function ProfilePage() {
         <BreadcrumbList>
           <BreadcrumbItem>
             <BreadcrumbLink asChild>
-              <Link href="/dashboard/athlete">Dashboard</Link>
+              <Link href={dashboardHref}>Dashboard</Link>
             </BreadcrumbLink>
           </BreadcrumbItem>
           <BreadcrumbSeparator />
@@ -82,8 +88,8 @@ export default async function ProfilePage() {
         </CardContent>
       </Card>
       <div className="flex justify-end">
-        <Button variant="outline" className="mt-5" asChild>
-          <Link href="/dashboard/athlete" className="inline-flex items-center gap-1">
+        <Button variant="outline" className="mt-5" size="lg" asChild>
+          <Link href={dashboardHref} className="inline-flex items-center gap-1">
             <ChevronLeft className="w-[16px]" />
             Înapoi
           </Link>

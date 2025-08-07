@@ -97,7 +97,7 @@ export function CampaignObjectiveStep({ data, updateData, onNext }: CampaignObje
           </Label>
           <Input
             id="title"
-            placeholder="Ex: Susține-mă spre Campionatul European"
+            placeholder="Ex: Susține drumul meu spre Olimpiadă!"
             value={data.title}
             onChange={(e) => updateData({ title: e.target.value })}
             className={cn(errors.title && 'border-red-500')}

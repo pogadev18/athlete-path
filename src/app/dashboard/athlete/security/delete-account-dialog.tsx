@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
@@ -18,7 +18,7 @@ import { Input } from '@/components/ui/input'
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form'
 import { LoaderButton } from '@/components/loader-button'
 import { useToast } from '@/components/ui/use-toast'
-import { deleteAccountAction } from './actions'
+import { deleteAccountAction, checkActiveAthleteCampaignAction } from './actions'
 import { AlertTriangle, Eye, EyeOff } from 'lucide-react'
 import { Alert, AlertDescription } from '@/components/ui/alert'
 import { useServerAction } from 'zsa-react'
@@ -34,6 +34,8 @@ export function DeleteAccountDialog() {
   const { toast } = useToast()
   const [open, setOpen] = useState(false)
   const [showPassword, setShowPassword] = useState(false)
+  const [hasActiveCampaign, setHasActiveCampaign] = useState(false)
+  const [checkingCampaign, setCheckingCampaign] = useState(false)
 
   const form = useForm<z.infer<typeof deleteAccountSchema>>({
     resolver: zodResolver(deleteAccountSchema),
@@ -42,6 +44,8 @@ export function DeleteAccountDialog() {
       confirmation: false
     }
   })
+
+  const { execute: checkCampaign } = useServerAction(checkActiveAthleteCampaignAction)
 
   const { execute: deleteAccount, isPending } = useServerAction(deleteAccountAction, {
     onError: ({ err }) => {
@@ -64,6 +68,27 @@ export function DeleteAccountDialog() {
     deleteAccount({ password: values.password })
   }
 
+  useEffect(() => {
+    if (open) {
+      setCheckingCampaign(true)
+      checkCampaign()
+        .then((result) => {
+          if (result?.[0]?.hasActiveCampaign) {
+            setHasActiveCampaign(true)
+          } else {
+            setHasActiveCampaign(false)
+          }
+        })
+        .catch(() => {
+          // In case of error, allow deletion (will be checked on backend anyway)
+          setHasActiveCampaign(false)
+        })
+        .finally(() => {
+          setCheckingCampaign(false)
+        })
+    }
+  }, [open, checkCampaign])
+
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
@@ -84,6 +109,18 @@ export function DeleteAccountDialog() {
             </DialogHeader>
 
             <div className="space-y-4 py-4">
+              {hasActiveCampaign && (
+                <Alert className="border-orange-200 bg-orange-50">
+                  <AlertTriangle className="h-4 w-4 text-orange-600" />
+                  <AlertDescription className="text-orange-900">
+                    <strong>Contul nu poate fi șters!</strong>
+                    <p className="mt-2">
+                      Ai o campanie activă în desfășurare. Pentru a șterge contul, trebuie mai întâi să închizi campania activă.
+                    </p>
+                  </AlertDescription>
+                </Alert>
+              )}
+
               <Alert className="border-red-200 bg-red-50">
                 <AlertTriangle className="h-4 w-4 text-red-600" />
                 <div>
@@ -110,6 +147,7 @@ export function DeleteAccountDialog() {
                           {...field}
                           type={showPassword ? 'text' : 'password'}
                           placeholder="Introdu parola curentă"
+                          disabled={hasActiveCampaign || checkingCampaign}
                         />
                         <Button
                           type="button"
@@ -133,7 +171,13 @@ export function DeleteAccountDialog() {
                 render={({ field }) => (
                   <FormItem className="flex items-start space-x-3 space-y-0">
                     <FormControl>
-                      <input type="checkbox" checked={field.value} onChange={field.onChange} className="mt-1" />
+                      <input 
+                        type="checkbox" 
+                        checked={field.value} 
+                        onChange={field.onChange} 
+                        disabled={hasActiveCampaign || checkingCampaign}
+                        className="mt-1" 
+                      />
                     </FormControl>
                     <div className="space-y-1 leading-none">
                       <FormLabel className="font-normal">
@@ -160,10 +204,11 @@ export function DeleteAccountDialog() {
               <LoaderButton
                 type="submit"
                 variant="destructive"
-                isLoading={isPending}
-                disabled={!form.watch('confirmation')}
+                isLoading={isPending || checkingCampaign}
+                disabled={!form.watch('confirmation') || hasActiveCampaign || checkingCampaign}
+                title={hasActiveCampaign ? 'Nu poți șterge contul cu o campanie activă' : undefined}
               >
-                Șterge contul definitiv
+                {checkingCampaign ? 'Verificare...' : 'Șterge contul definitiv'}
               </LoaderButton>
             </DialogFooter>
           </form>

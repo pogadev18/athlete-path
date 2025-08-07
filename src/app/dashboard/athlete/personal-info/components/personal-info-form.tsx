@@ -260,9 +260,10 @@ interface PersonalInfoFormProps {
   }
   sports: Array<{ id: number; name: string }>
   pendingChanges?: PendingChanges | null
+  dashboardHref?: string
 }
 
-export function PersonalInfoForm({ user, sports, pendingChanges }: PersonalInfoFormProps) {
+export function PersonalInfoForm({ user, sports, pendingChanges, dashboardHref = '/dashboard/athlete' }: PersonalInfoFormProps) {
   // Check if user's current sport exists in the standard list
   const isCustomSport = user.sport && !sports.some((s) => s.name === user.sport)
   const [showCustomSport, setShowCustomSport] = useState(isCustomSport)
@@ -449,7 +450,7 @@ export function PersonalInfoForm({ user, sports, pendingChanges }: PersonalInfoF
                         )}
                         <Input
                           {...field}
-                          placeholder="Ion"
+                          placeholder="Ion Radu"
                           className={
                             pendingChanges?.firstName && pendingChanges.firstName !== getFirstName()
                               ? 'border-amber-400 bg-amber-50'
@@ -585,7 +586,7 @@ export function PersonalInfoForm({ user, sports, pendingChanges }: PersonalInfoF
             <CardTitle>Informații Sportive</CardTitle>
           </CardHeader>
           <CardContent className="space-y-4">
-            <div className="grid md:grid-cols-2 gap-4">
+            <div className="grid m:grid-cols-2 gap-4">
               <FormField
                 control={form.control}
                 name="sport"
@@ -737,7 +738,7 @@ export function PersonalInfoForm({ user, sports, pendingChanges }: PersonalInfoF
             <CardTitle>Social Media</CardTitle>
           </CardHeader>
           <CardContent className="space-y-4">
-            <p>Adaugă handle-ul tău de Instagram pentru a afișa postările tale în galeria de media.</p>
+            <p>Adaugă numele profilului tău de Instagram pentru a afișa postările tale în galeria de media.</p>
             <div className="p-4 bg-orange-50 border border-primaryOrange rounded-md mb-6">
               <p className="mb-2">
                 <strong>Atenție:</strong> Dacă alegi să folosești contul tău de Instagram, acesta va fi vizibil pe
@@ -760,7 +761,7 @@ export function PersonalInfoForm({ user, sports, pendingChanges }: PersonalInfoF
               render={({ field }) => (
                 <FormItem>
                   <FormLabel className="flex items-center gap-2">
-                    Handle Instagram (opțional)
+                    Nume Profil Instagram (opțional)
                     {pendingChanges?.instagramHandle && pendingChanges.instagramHandle !== user.instagramHandle && (
                       <span className="text-xs text-amber-600 font-normal">(Modificare în așteptare)</span>
                     )}
@@ -1189,8 +1190,8 @@ export function PersonalInfoForm({ user, sports, pendingChanges }: PersonalInfoF
         )}
 
         <div className="flex justify-end gap-2">
-          <Button variant="outline" asChild>
-            <Link href="/dashboard/athlete" className="inline-flex items-center gap-1">
+          <Button variant="outline" size="lg" asChild>
+            <Link href={dashboardHref} className="inline-flex items-center gap-1">
               <ChevronLeft className="w-[16px]" />
               Înapoi
             </Link>

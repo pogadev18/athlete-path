@@ -7,10 +7,12 @@ export const BASE_URL = env.HOST_NAME
 export function ProfileApprovedParent({
   parentName,
   athleteName,
+  athleteId,
   isPendingChanges = false
 }: {
   parentName?: string
   athleteName: string
+  athleteId: number
   isPendingChanges?: boolean
 }) {
   return (
@@ -67,7 +69,7 @@ export function ProfileApprovedParent({
             <Section className="text-center mt-[32px] mb-[32px]">
               <Link
                 className="text-[#fff] bg-[#CC5500] rounded text-[12px] font-semibold no-underline text-center px-5 py-3 inline-block"
-                href={`${BASE_URL}`}
+                href={`${BASE_URL}/athletes/${athleteId}`}
               >
                 Vizualizați profilul sportivului
               </Link>

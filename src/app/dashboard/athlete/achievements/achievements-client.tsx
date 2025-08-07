@@ -28,9 +28,13 @@ interface Achievement {
 
 interface AchievementsClientPageProps {
   achievements: Achievement[]
+  dashboardHref?: string
 }
 
-export default function AchievementsClientPage({ achievements }: AchievementsClientPageProps) {
+export default function AchievementsClientPage({
+  achievements,
+  dashboardHref = '/dashboard/athlete'
+}: AchievementsClientPageProps) {
   const [isAddDialogOpen, setIsAddDialogOpen] = useState(false)
   const [editingAchievement, setEditingAchievement] = useState<Achievement | null>(null)
 
@@ -54,7 +58,7 @@ export default function AchievementsClientPage({ achievements }: AchievementsCli
         <BreadcrumbList>
           <BreadcrumbItem>
             <BreadcrumbLink asChild>
-              <Link href="/dashboard/athlete">Dashboard</Link>
+              <Link href={dashboardHref}>Dashboard</Link>
             </BreadcrumbLink>
           </BreadcrumbItem>
           <BreadcrumbSeparator />
@@ -68,8 +72,12 @@ export default function AchievementsClientPage({ achievements }: AchievementsCli
       <div className="mb-8">
         <div className="flex items-center justify-between">
           <div>
-            <h1 className="mb-3">Realizările mele</h1>
-            <h3>Gestionează-ți performanțele și realizările sportive</h3>
+            <h1>Realizările mele</h1>
+            <h3 className="my-3">Gestionează-ți performanțele și realizările sportive</h3>
+            <p>
+              Realizările tale vor fi afișate pe profilul public în ordine cronologică, de la cele mai recente la cele
+              mai vechi.
+            </p>
           </div>
         </div>
 
@@ -182,8 +190,8 @@ export default function AchievementsClientPage({ achievements }: AchievementsCli
         </div>
       )}
       <div className="flex justify-end">
-        <Button variant="outline" className="mt-5" asChild>
-          <Link href="/dashboard/athlete" className="inline-flex items-center gap-1">
+        <Button variant="outline" className="mt-5" size="lg" asChild>
+          <Link href={dashboardHref} className="inline-flex items-center gap-1">
             <ChevronLeft className="w-[16px]" />
             Înapoi
           </Link>

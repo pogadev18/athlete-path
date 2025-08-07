@@ -1,8 +1,10 @@
 'use client'
 
+import { useState } from 'react'
 import { InstagramEmbed } from 'react-social-media-embed'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
-import { ExternalLink, Instagram } from 'lucide-react'
+import { ExternalLink, Instagram, ChevronDown, ChevronUp } from 'lucide-react'
+import { Button } from '../ui/button'
 
 interface InstagramFeedProps {
   instagramHandle: string
@@ -12,6 +14,7 @@ interface InstagramFeedProps {
 }
 
 export function InstagramFeed({ instagramHandle, className, maxPosts = 3, postUrls }: InstagramFeedProps) {
+  const [showInstagramFeed, setShowInstagramFeed] = useState(false)
   const instagramUrl = `https://www.instagram.com/${instagramHandle}`
 
   if (!instagramHandle) {
@@ -41,7 +44,33 @@ export function InstagramFeed({ instagramHandle, className, maxPosts = 3, postUr
             </a>
           </div>
 
-          <InstagramEmbed url={instagramUrl} width="100%" />
+          {/* Toggle Button */}
+          <div className="text-center">
+            <Button
+              variant="outline"
+              onClick={() => setShowInstagramFeed(!showInstagramFeed)}
+              className="inline-flex items-center gap-2 px-4 py-2 "
+            >
+              Vezi mai multe în profilul de instagram
+              {showInstagramFeed ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
+            </Button>
+          </div>
+
+          {/* Collapsible Instagram Embed */}
+          {showInstagramFeed && (
+            <div className="space-y-4">
+              <InstagramEmbed url={instagramUrl} width="100%" />
+
+              {/* Show Instagram posts if URLs are provided */}
+              {postUrls && postUrls.length > 0 && (
+                <div className="space-y-4">
+                  {postUrls.slice(0, maxPosts).map((postUrl, index) => (
+                    <InstagramPostEmbed key={index} postUrl={postUrl} />
+                  ))}
+                </div>
+              )}
+            </div>
+          )}
         </CardContent>
       </Card>
     </div>
