@@ -47,8 +47,9 @@ export const approveProfileAction = adminAction
           await sendEmail({
             email: user.parentEmail,
             subject: `Profilul sportivului ${user.fullName || user.firstName || 'dvs.'} a fost aprobat pe AthletePath`,
-            body: ProfileApprovedParent({ 
-              athleteName: user.fullName || `${user.firstName} ${user.lastName}` || 'Sportiv'
+            body: ProfileApprovedParent({
+              athleteName: user.fullName || `${user.firstName} ${user.lastName}` || 'Sportiv',
+              athleteId: user.id
             })
           })
         } catch (error) {
@@ -140,9 +141,10 @@ export const approvePendingChangesAction = adminAction
           await sendEmail({
             email: user.parentEmail,
             subject: `Modificările profilului pentru ${user.fullName || user.firstName || 'sportivul dvs.'} au fost aprobate`,
-            body: ProfileApprovedParent({ 
+            body: ProfileApprovedParent({
               athleteName: user.fullName || `${user.firstName} ${user.lastName}` || 'Sportiv',
-              isPendingChanges: true
+              isPendingChanges: true,
+              athleteId: user.id
             })
           })
         } catch (error) {

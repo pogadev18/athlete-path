@@ -119,12 +119,16 @@ export function CampaignCreationForm({ initialDraft }: CampaignCreationFormProps
   const handleNext = () => {
     if (currentStep < STEPS.length) {
       setCurrentStep(currentStep + 1)
+      // Scroll to top of page
+      window.scrollTo({ top: 0, behavior: 'smooth' })
     }
   }
 
   const handleBack = () => {
     if (currentStep > 1) {
       setCurrentStep(currentStep - 1)
+      // Scroll to top of page
+      window.scrollTo({ top: 0, behavior: 'smooth' })
     }
   }
 
