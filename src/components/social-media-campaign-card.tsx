@@ -241,26 +241,53 @@ export function SocialMediaCampaignCard({ campaignId, open, onOpenChange }: Soci
       ctx.fillStyle = primaryOrange
       ctx.font = 'bold 48px FunnelSans, Arial, sans-serif'
 
-      // Wrap text if too long
-      const maxWidth = canvas.width - 100
-      const words = cardData.campaign.title.split(' ')
-      let line = ''
+      // Smart title wrapping logic
+      const maxCharsPerLine = 30 // Force two lines if title exceeds this
       let y = photoY + photoHeight + 130
       const lineHeight = 55
+      
+      const title = cardData.campaign.title
+      let firstLine = ''
+      let secondLine = ''
 
-      for (let i = 0; i < words.length; i++) {
-        const testLine = line + words[i] + ' '
-        const metrics = ctx.measureText(testLine)
-
-        if (metrics.width > maxWidth && i > 0) {
-          ctx.fillText(line, canvas.width / 2, y)
-          line = words[i] + ' '
-          y += lineHeight
-        } else {
-          line = testLine
+      // Check if title starts with "Ajuta-ma sa ajung la" and break after it
+      if (title.toLowerCase().startsWith('ajuta-ma sa ajung la ')) {
+        firstLine = 'Ajuta-ma sa ajung la'
+        secondLine = title.substring('ajuta-ma sa ajung la '.length)
+      } else if (title.length > maxCharsPerLine) {
+        // For other long titles, find a good breaking point
+        const words = title.split(' ')
+        let tempLine = ''
+        let breakIndex = 0
+        
+        for (let i = 0; i < words.length; i++) {
+          const testLine = tempLine + words[i] + ' '
+          if (testLine.length > maxCharsPerLine && i > 0) {
+            breakIndex = i
+            break
+          }
+          tempLine = testLine
         }
+        
+        if (breakIndex > 0) {
+          firstLine = words.slice(0, breakIndex).join(' ')
+          secondLine = words.slice(breakIndex).join(' ')
+        } else {
+          // Fallback: just break at character limit
+          firstLine = title.substring(0, maxCharsPerLine)
+          secondLine = title.substring(maxCharsPerLine)
+        }
+      } else {
+        // Title is short enough for one line
+        firstLine = title
       }
-      ctx.fillText(line, canvas.width / 2, y)
+
+      // Render the title lines
+      ctx.fillText(firstLine, canvas.width / 2, y)
+      if (secondLine) {
+        y += lineHeight
+        ctx.fillText(secondLine, canvas.width / 2, y)
+      }
 
       // Days countdown
       const countdownY = y + 80
@@ -270,8 +297,8 @@ export function SocialMediaCampaignCard({ campaignId, open, onOpenChange }: Soci
       if (cardData.campaign.daysUntilStart > 0) {
         const daysText =
           cardData.campaign.daysUntilStart === 1
-            ? 'Începe mâine!'
-            : `Începe în ${cardData.campaign.daysUntilStart} zile!`
+            ? 'Campania începe mâine!'
+            : `Campania începe în ${cardData.campaign.daysUntilStart} zile!`
         ctx.fillText(daysText, canvas.width / 2, countdownY)
       } else {
         ctx.fillText('Campania începe în curând!', canvas.width / 2, countdownY)
