@@ -191,7 +191,6 @@ export function SocialMediaCampaignCard({ campaignId, open, onOpenChange }: Soci
       const primaryOrange = '#e84b31'
       const primaryTurcoaz = '#4497a0'
       const primaryDark = '#181916'
-      const lightGray = '#f8f9fa'
 
       // Layout dimensions (60/40 split)
       const leftSectionWidth = canvas.width * 0.6 // 60% for photo
@@ -262,7 +261,7 @@ export function SocialMediaCampaignCard({ campaignId, open, onOpenChange }: Soci
         }
       }
       ctx.fillText(athleteNameLine.trim(), contentStartX, currentY)
-      currentY += 60
+      currentY += 70
 
       // Campaign title
       ctx.fillStyle = primaryOrange
@@ -273,11 +272,11 @@ export function SocialMediaCampaignCard({ campaignId, open, onOpenChange }: Soci
       const words = title.split(' ')
       let lines = []
       let currentLine = ''
-      
+
       for (let i = 0; i < words.length; i++) {
         const testLine = currentLine + (currentLine ? ' ' : '') + words[i]
         const metrics = ctx.measureText(testLine)
-        
+
         if (metrics.width > contentWidth - 20 && currentLine) {
           lines.push(currentLine)
           currentLine = words[i]
@@ -285,11 +284,11 @@ export function SocialMediaCampaignCard({ campaignId, open, onOpenChange }: Soci
           currentLine = testLine
         }
       }
-      
+
       if (currentLine) {
         lines.push(currentLine)
       }
-      
+
       // Limit to 3 lines maximum
       if (lines.length > 3) {
         lines = lines.slice(0, 3)
@@ -308,7 +307,7 @@ export function SocialMediaCampaignCard({ campaignId, open, onOpenChange }: Soci
 
       // Days countdown
       ctx.fillStyle = primaryDark
-      ctx.font = '28px FunnelSans, Arial, sans-serif'
+      ctx.font = '32px FunnelSans, Arial, sans-serif'
 
       if (cardData.campaign.daysUntilStart > 0) {
         const daysText =
@@ -319,60 +318,60 @@ export function SocialMediaCampaignCard({ campaignId, open, onOpenChange }: Soci
       } else {
         ctx.fillText('Campania începe în curând!', contentStartX, currentY)
       }
-      currentY += 60
+      currentY += 70
 
       // Campaign costs section
       if (cardData.costs.length > 0) {
         ctx.fillStyle = primaryDark
-        ctx.font = 'bold 30px FunnelSans, Arial, sans-serif'
+        ctx.font = 'bold 32px FunnelSans, Arial, sans-serif'
         ctx.fillText('Obiective', contentStartX, currentY)
-        currentY += 40
+        currentY += 50
 
         cardData.costs.slice(0, 2).forEach((cost) => {
           ctx.fillStyle = primaryDark
-          ctx.font = '22px FunnelSans, Arial, sans-serif'
+          ctx.font = '26px FunnelSans, Arial, sans-serif'
           const costText = `• ${cost.title}: ${cost.amount} EUR`
           ctx.fillText(costText, contentStartX, currentY)
           currentY += 35
         })
       }
 
-      // Footer section on right side only
-      const rightSideFooterY = canvas.height - 160
-      const rightSideFooterHeight = 140
+      // Footer section on right side only (no background)
+      let footerCurrentY = canvas.height - 200
 
-      // Footer background for right side only
-      ctx.fillStyle = lightGray
-      ctx.fillRect(leftSectionWidth, rightSideFooterY, rightSectionWidth, rightSideFooterHeight)
-
-      // Motto (left-aligned in right section)
-      ctx.fillStyle = primaryDark
-      ctx.font = 'italic 20px FunnelSans, Arial, sans-serif'
-      ctx.textAlign = 'left'
-      ctx.fillText('Construim viitorul sportului românesc', contentStartX, rightSideFooterY + 30)
-
-      // Call to action
+      // 1. Call to action (first element)
       ctx.fillStyle = primaryOrange
-      ctx.font = 'bold 26px FunnelSans, Arial, sans-serif'
-      ctx.fillText('Susține-mă pe', contentStartX, rightSideFooterY + 65)
+      ctx.font = 'bold 30px FunnelSans, Arial, sans-serif'
+      ctx.textAlign = 'left'
+      ctx.fillText('Susține-mă pe', contentStartX, footerCurrentY)
+      footerCurrentY += 50
 
-      // Logo (positioned in right section)
+      // 2. Logo (second element)
       if (assets.logo) {
         const logoWidth = 220
         const logoHeight = 28
         const logoX = contentStartX
-        const logoY = rightSideFooterY + 80
+        const logoY = footerCurrentY
 
         try {
           ctx.drawImage(assets.logo, logoX, logoY, logoWidth, logoHeight)
+          footerCurrentY += logoHeight + 25
         } catch (error) {
           console.error('Error drawing logo:', error)
           // Fallback text
           ctx.fillStyle = primaryDark
           ctx.font = 'bold 20px FunnelSans, Arial, sans-serif'
           ctx.fillText('ATHLETE PATH', contentStartX, logoY + 20)
+          footerCurrentY += 35
         }
+      } else {
+        footerCurrentY += 35
       }
+
+      // 3. Motto (third element)
+      ctx.fillStyle = primaryDark
+      ctx.font = 'italic 24px FunnelSans, Arial, sans-serif'
+      ctx.fillText('Construim viitorul sportului românesc', contentStartX, footerCurrentY)
 
       // Generate image
       const dataURL = canvas.toDataURL('image/png')
