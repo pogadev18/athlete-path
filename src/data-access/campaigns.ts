@@ -579,7 +579,8 @@ export async function getCampaignForSocialCard(campaignId: string, userId: UserI
   const media = await database
     .select({
       mediaId: athleteMedia.mediaId,
-      type: athleteMedia.type
+      type: athleteMedia.type,
+      originalFilename: athleteMedia.originalFilename
     })
     .from(athleteMedia)
     .where(and(
@@ -589,6 +590,11 @@ export async function getCampaignForSocialCard(campaignId: string, userId: UserI
     ))
     .orderBy(athleteMedia.orderIndex)
     .limit(1)
+
+  console.log(`Searched for photos for user ${userId}, found ${media.length} photos`)
+  if (media.length > 0) {
+    console.log('First photo:', media[0])
+  }
 
   return {
     campaign,

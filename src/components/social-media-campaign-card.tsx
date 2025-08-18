@@ -1,5 +1,5 @@
 import React, { useRef, useState, useEffect } from 'react'
-import { Download, Share2, X } from 'lucide-react'
+import { Download, Share2 } from 'lucide-react'
 import { Button } from './ui/button'
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from './ui/dialog'
 
@@ -116,6 +116,8 @@ export function SocialMediaCampaignCard({ campaignId, open, onOpenChange }: Soci
       }
 
       const data = await response.json()
+      console.log('API Response:', data)
+      console.log('Photo data received:', data.photo)
       setCardData(data)
     } catch (error: any) {
       console.error('Error fetching campaign data:', error)
@@ -139,17 +141,21 @@ export function SocialMediaCampaignCard({ campaignId, open, onOpenChange }: Soci
 
       // Load athlete photo if available
       if (cardData.photo) {
+        console.log('Attempting to load photo:', cardData.photo.url)
         const athletePhoto = new Image()
-        athletePhoto.crossOrigin = 'anonymous'
+        athletePhoto.crossOrigin = 'anonymous' // Safe to use since we're proxying through our own domain
         athletePhoto.onload = () => {
+          console.log('Photo loaded successfully!')
           setAssets((prev) => ({ ...prev, athletePhoto, athletePhotoLoaded: true }))
         }
-        athletePhoto.onerror = () => {
-          console.warn('Error loading athlete photo, will use initials')
+        athletePhoto.onerror = (error) => {
+          console.error('Error loading athlete photo:', error)
+          console.error('Failed URL:', cardData.photo?.url)
           setAssets((prev) => ({ ...prev, athletePhotoLoaded: true }))
         }
         athletePhoto.src = cardData.photo.url
       } else {
+        console.log('No photo data available')
         setAssets((prev) => ({ ...prev, athletePhotoLoaded: true }))
       }
     } catch (error) {
@@ -186,25 +192,28 @@ export function SocialMediaCampaignCard({ campaignId, open, onOpenChange }: Soci
       const primaryTurcoaz = '#4497a0'
       const primaryDark = '#181916'
 
-      // Draw athlete photo or initials (top section)
-      const photoSize = 200
-      const photoX = (canvas.width - photoSize) / 2
-      const photoY = 120
+      // Draw athlete photo or initials (top section) - rectangular with rounded corners
+      const photoWidth = 280
+      const photoHeight = 400
+      const photoX = (canvas.width - photoWidth) / 2
+      const photoY = 20
+      const cornerRadius = 20
 
+      // Create rounded rectangle clipping path
       ctx.save()
       ctx.beginPath()
-      ctx.arc(photoX + photoSize / 2, photoY + photoSize / 2, photoSize / 2, 0, 2 * Math.PI)
+      ctx.roundRect(photoX, photoY, photoWidth, photoHeight, cornerRadius)
       ctx.clip()
 
       console.log('assets!!', assets)
 
       if (assets.athletePhoto) {
         // Draw athlete photo
-        ctx.drawImage(assets.athletePhoto, photoX, photoY, photoSize, photoSize)
+        ctx.drawImage(assets.athletePhoto, photoX, photoY, photoWidth, photoHeight)
       } else {
         // Draw initials fallback
         ctx.fillStyle = primaryTurcoaz
-        ctx.fillRect(photoX, photoY, photoSize, photoSize)
+        ctx.fillRect(photoX, photoY, photoWidth, photoHeight)
 
         ctx.fillStyle = 'white'
         ctx.font = 'bold 80px FunnelSans, Arial, sans-serif'
@@ -218,7 +227,7 @@ export function SocialMediaCampaignCard({ campaignId, open, onOpenChange }: Soci
           .substring(0, 2)
           .toUpperCase()
 
-        ctx.fillText(initials, photoX + photoSize / 2, photoY + photoSize / 2)
+        ctx.fillText(initials, photoX + photoWidth / 2, photoY + photoHeight / 2)
       }
       ctx.restore()
 
@@ -226,7 +235,7 @@ export function SocialMediaCampaignCard({ campaignId, open, onOpenChange }: Soci
       ctx.fillStyle = primaryDark
       ctx.font = 'bold 42px FunnelSans, Arial, sans-serif'
       ctx.textAlign = 'center'
-      ctx.fillText(cardData.campaign.athleteName, canvas.width / 2, photoY + photoSize + 60)
+      ctx.fillText(cardData.campaign.athleteName, canvas.width / 2, photoY + photoHeight + 60)
 
       // Campaign title
       ctx.fillStyle = primaryOrange
@@ -236,7 +245,7 @@ export function SocialMediaCampaignCard({ campaignId, open, onOpenChange }: Soci
       const maxWidth = canvas.width - 100
       const words = cardData.campaign.title.split(' ')
       let line = ''
-      let y = photoY + photoSize + 130
+      let y = photoY + photoHeight + 130
       const lineHeight = 55
 
       for (let i = 0; i < words.length; i++) {
@@ -287,7 +296,7 @@ export function SocialMediaCampaignCard({ campaignId, open, onOpenChange }: Soci
       }
 
       // Call to action
-      const ctaY = canvas.height - 200
+      const ctaY = canvas.height - 150
       ctx.fillStyle = primaryOrange
       ctx.font = 'bold 40px FunnelSans, Arial, sans-serif'
       ctx.fillText('Susține-mă pe', canvas.width / 2, ctaY)
@@ -297,7 +306,7 @@ export function SocialMediaCampaignCard({ campaignId, open, onOpenChange }: Soci
         const logoWidth = 400
         const logoHeight = 50
         const logoX = (canvas.width - logoWidth) / 2
-        const logoY = ctaY + 60
+        const logoY = ctaY + 30
 
         try {
           ctx.drawImage(assets.logo, logoX, logoY, logoWidth, logoHeight)

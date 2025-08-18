@@ -31,6 +31,12 @@ export async function GET(
 
     const { campaign, needs, firstPhoto } = campaignData
 
+    // Debug: Log what we got
+    console.log('Campaign data:', { campaign: campaign.campaignId, needsCount: needs.length, hasPhoto: !!firstPhoto })
+    if (firstPhoto) {
+      console.log('Photo data:', { mediaId: firstPhoto.mediaId, originalFilename: firstPhoto.originalFilename })
+    }
+
     // Calculate days until start
     const now = new Date()
     const startDate = new Date(campaign.startDate)
@@ -53,7 +59,7 @@ export async function GET(
       })),
       photo: firstPhoto ? {
         mediaId: firstPhoto.mediaId,
-        url: `https://assets.athletepath.pro/users/${user.id}/media/photos/${firstPhoto.mediaId}.jpg`
+        url: `/api/media-proxy/users/${user.id}/media/photos/${firstPhoto.mediaId}.${firstPhoto.originalFilename?.split('.').pop()?.toLowerCase() || 'jpg'}`
       } : null
     }
 
