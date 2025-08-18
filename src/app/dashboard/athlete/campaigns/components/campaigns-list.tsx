@@ -5,7 +5,7 @@ import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { Badge } from '@/components/ui/badge'
-import { CalendarDays, Target, Eye, Edit3, Trash2, Send, Plus, Clock } from 'lucide-react'
+import { CalendarDays, Target, Eye, Edit3, Trash2, Send, Plus, Clock, Share2 } from 'lucide-react'
 import { useServerAction } from 'zsa-react'
 import { format } from 'date-fns'
 import { ro } from 'date-fns/locale'
@@ -13,6 +13,7 @@ import Link from 'next/link'
 import { Campaign } from '@/db/schema'
 import { getAthleteCampaignsAction, deleteCampaignAction, submitCampaignForApprovalAction } from '../actions'
 import { useToast } from '@/components/ui/use-toast'
+import { SocialMediaCampaignCard } from '@/components/social-media-campaign-card'
 
 interface CampaignsListProps {
   initialCampaigns: Campaign[]
@@ -21,6 +22,8 @@ interface CampaignsListProps {
 export function CampaignsList({ initialCampaigns }: CampaignsListProps) {
   const [campaigns, setCampaigns] = useState<Campaign[]>(initialCampaigns)
   const [activeTab, setActiveTab] = useState('all')
+  const [socialCardOpen, setSocialCardOpen] = useState(false)
+  const [selectedCampaignId, setSelectedCampaignId] = useState('')
   const { toast } = useToast()
 
   const { execute: getCampaigns } = useServerAction(getAthleteCampaignsAction, {
@@ -53,6 +56,11 @@ export function CampaignsList({ initialCampaigns }: CampaignsListProps) {
 
   const handleDeleteCampaign = (campaign: Campaign) => {
     deleteCampaign({ campaignId: campaign.campaignId })
+  }
+
+  const handleOpenSocialCard = (campaignId: string) => {
+    setSelectedCampaignId(campaignId)
+    setSocialCardOpen(true)
   }
 
   const { execute: submitForApproval } = useServerAction(submitCampaignForApprovalAction, {
@@ -363,6 +371,17 @@ export function CampaignsList({ initialCampaigns }: CampaignsListProps) {
                             <span className=" 2s:text-sm">Trimite pentru aprobare</span>
                           </Button>
                         )}
+                        {campaign.status === 'approved' && !campaign.isRunning && (
+                          <Button
+                            variant="outline"
+                            size="sm"
+                            className="w-full 2s:w-auto justify-center 2s:justify-start bg-primaryTurcoaz/10 border-primaryTurcoaz text-primaryTurcoaz hover:bg-primaryTurcoaz hover:text-white"
+                            onClick={() => handleOpenSocialCard(campaign.campaignId)}
+                          >
+                            <Share2 className="h-4 w-4 mr-2" />
+                            <span className="text-sm">Generează social media card</span>
+                          </Button>
+                        )}
                         <Button
                           variant="outline"
                           size="sm"
@@ -443,6 +462,13 @@ export function CampaignsList({ initialCampaigns }: CampaignsListProps) {
           ))}
         </TabsContent>
       </Tabs>
+
+      {/* Social Media Card Dialog */}
+      <SocialMediaCampaignCard
+        campaignId={selectedCampaignId}
+        open={socialCardOpen}
+        onOpenChange={setSocialCardOpen}
+      />
     </div>
   )
 }

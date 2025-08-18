@@ -4,6 +4,7 @@ import {
   campaignNeeds,
   campaignPayments,
   users,
+  athleteMedia,
   Campaign,
   NewCampaign,
   CampaignNeed,
@@ -525,4 +526,73 @@ export async function getPublicCampaignsByAthleteId(athleteId: number) {
   }))
 
   return campaignsWithStats
+}
+
+/**
+ * Get campaign data for social media card generation
+ * Returns campaign details, athlete info, top 2 campaign needs, and first photo
+ */
+export async function getCampaignForSocialCard(campaignId: string, userId: UserId) {
+  // Get the campaign with user details
+  const campaignData = await database
+    .select({
+      id: campaigns.id,
+      campaignId: campaigns.campaignId,
+      title: campaigns.title,
+      objective: campaigns.objective,
+      targetAmountCents: campaigns.targetAmountCents,
+      startDate: campaigns.startDate,
+      endDate: campaigns.endDate,
+      status: campaigns.status,
+      isRunning: campaigns.isRunning,
+      userId: campaigns.userId,
+      athleteName: users.fullName,
+      athleteSlug: users.fullName
+    })
+    .from(campaigns)
+    .innerJoin(users, eq(campaigns.userId, users.id))
+    .where(and(
+      eq(campaigns.campaignId, campaignId),
+      eq(campaigns.userId, userId),
+      eq(campaigns.status, 'approved')
+    ))
+    .limit(1)
+
+  if (campaignData.length === 0) {
+    return null
+  }
+
+  const campaign = campaignData[0]
+
+  // Get top 2 campaign needs (highest amounts first)
+  const needs = await database
+    .select({
+      title: campaignNeeds.title,
+      amountCents: campaignNeeds.amountCents
+    })
+    .from(campaignNeeds)
+    .where(eq(campaignNeeds.campaignId, campaign.id))
+    .orderBy(desc(campaignNeeds.amountCents))
+    .limit(2)
+
+  // Get the first photo from athlete's media gallery
+  const media = await database
+    .select({
+      mediaId: athleteMedia.mediaId,
+      type: athleteMedia.type
+    })
+    .from(athleteMedia)
+    .where(and(
+      eq(athleteMedia.userId, userId),
+      eq(athleteMedia.type, 'photo'),
+      eq(athleteMedia.uploadStatus, 'completed')
+    ))
+    .orderBy(athleteMedia.orderIndex)
+    .limit(1)
+
+  return {
+    campaign,
+    needs,
+    firstPhoto: media[0] || null
+  }
 }
