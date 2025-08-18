@@ -8,9 +8,14 @@ interface SocialCardData {
     id: string
     title: string
     startDate: string
+    endDate: string
     daysUntilStart: number
+    daysRemaining: number | null
+    isRunning: boolean
     athleteName: string
     athleteSlug: string
+    athleteSport: string | null
+    athleteAge: number | null
   }
   costs: Array<{
     title: string
@@ -20,6 +25,10 @@ interface SocialCardData {
     mediaId: string
     url: string
   } | null
+  stats: {
+    totalAmountCents: number
+    supporterCount: number
+  }
 }
 
 interface SocialMediaCampaignCardProps {
@@ -261,7 +270,25 @@ export function SocialMediaCampaignCard({ campaignId, open, onOpenChange }: Soci
         }
       }
       ctx.fillText(athleteNameLine.trim(), contentStartX, currentY)
-      currentY += 70
+      currentY += 50
+
+      // Sport and Age
+      const athleteInfo = []
+      if (cardData.campaign.athleteSport) {
+        athleteInfo.push(cardData.campaign.athleteSport)
+      }
+      if (cardData.campaign.athleteAge) {
+        athleteInfo.push(`${cardData.campaign.athleteAge} ani`)
+      }
+      
+      if (athleteInfo.length > 0) {
+        ctx.fillStyle = primaryTurcoaz
+        ctx.font = '28px FunnelSans, Arial, sans-serif'
+        ctx.fillText(athleteInfo.join(' • '), contentStartX, currentY)
+        currentY += 50
+      } else {
+        currentY += 20
+      }
 
       // Campaign title
       ctx.fillStyle = primaryOrange
@@ -305,20 +332,51 @@ export function SocialMediaCampaignCard({ campaignId, open, onOpenChange }: Soci
       currentY += 45
       currentY += 20
 
-      // Days countdown
+      // Campaign status and timing
       ctx.fillStyle = primaryDark
       ctx.font = '32px FunnelSans, Arial, sans-serif'
 
-      if (cardData.campaign.daysUntilStart > 0) {
-        const daysText =
-          cardData.campaign.daysUntilStart === 1
-            ? 'Campania începe mâine!'
-            : `Campania începe în ${cardData.campaign.daysUntilStart} zile!`
-        ctx.fillText(daysText, contentStartX, currentY)
+      if (cardData.campaign.isRunning) {
+        // Running campaign - show supporters and days remaining
+        if (cardData.stats.supporterCount > 0) {
+          const supportersText = `Alătură-te celor ${cardData.stats.supporterCount} susținători`
+          ctx.fillText(supportersText, contentStartX, currentY)
+          currentY += 45
+        }
+        
+        // Show amount raised if there are donations
+        if (cardData.stats.totalAmountCents > 0) {
+          const raisedAmount = (cardData.stats.totalAmountCents / 100).toFixed(0)
+          ctx.fillStyle = primaryTurcoaz
+          ctx.font = 'bold 30px FunnelSans, Arial, sans-serif'
+          ctx.fillText(`${raisedAmount} EUR strânși`, contentStartX, currentY)
+          currentY += 45
+          ctx.fillStyle = primaryDark
+          ctx.font = '32px FunnelSans, Arial, sans-serif'
+        }
+        
+        // Show days remaining
+        if (cardData.campaign.daysRemaining && cardData.campaign.daysRemaining > 0) {
+          const daysText = cardData.campaign.daysRemaining === 1
+            ? 'Mai este o zi!'
+            : `Mai sunt ${cardData.campaign.daysRemaining} zile`
+          ctx.fillText(daysText, contentStartX, currentY)
+          currentY += 45
+        }
       } else {
-        ctx.fillText('Campania începe în curând!', contentStartX, currentY)
+        // Pre-launch campaign
+        if (cardData.campaign.daysUntilStart > 0) {
+          const daysText =
+            cardData.campaign.daysUntilStart === 1
+              ? 'Campania începe mâine!'
+              : `Campania începe în ${cardData.campaign.daysUntilStart} zile!`
+          ctx.fillText(daysText, contentStartX, currentY)
+        } else {
+          ctx.fillText('Campania începe în curând!', contentStartX, currentY)
+        }
+        currentY += 45
       }
-      currentY += 70
+      currentY += 25
 
       // Campaign costs section
       if (cardData.costs.length > 0) {

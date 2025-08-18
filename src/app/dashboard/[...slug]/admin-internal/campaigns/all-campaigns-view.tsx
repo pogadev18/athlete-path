@@ -15,6 +15,7 @@ import {
   AlertDialogTitle,
 } from '@/components/ui/alert-dialog'
 import { Trash2, ExternalLink } from 'lucide-react'
+import { AdminSocialCardButton } from './components/admin-social-card-button'
 import { format } from 'date-fns'
 import { ro } from 'date-fns/locale'
 import { useServerAction } from 'zsa-react'
@@ -204,6 +205,9 @@ export function AllCampaignsView({ initialCampaigns }: AllCampaignsViewProps) {
                   </div>
 
                   <div className="flex justify-end gap-2">
+                    {(campaign.status === 'approved' || campaign.isRunning) && (
+                      <AdminSocialCardButton campaignId={campaign.campaignId} />
+                    )}
                     <Button
                       variant="outline"
                       size="sm"

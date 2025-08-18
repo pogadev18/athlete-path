@@ -547,14 +547,16 @@ export async function getCampaignForSocialCard(campaignId: string, userId: UserI
       isRunning: campaigns.isRunning,
       userId: campaigns.userId,
       athleteName: users.fullName,
-      athleteSlug: users.fullName
+      athleteSlug: users.fullName,
+      athleteSport: users.sport,
+      athleteDateOfBirth: users.dateOfBirth
     })
     .from(campaigns)
     .innerJoin(users, eq(campaigns.userId, users.id))
     .where(and(
       eq(campaigns.campaignId, campaignId),
       eq(campaigns.userId, userId),
-      eq(campaigns.status, 'approved')
+      or(eq(campaigns.status, 'approved'), eq(campaigns.status, 'active'))
     ))
     .limit(1)
 
@@ -596,9 +598,111 @@ export async function getCampaignForSocialCard(campaignId: string, userId: UserI
     console.log('First photo:', media[0])
   }
 
+  // Get campaign stats (supporters and amount raised)
+  const statsData = await database
+    .select({
+      totalAmountCents: sql`COALESCE(SUM(${campaignPayments.amountCents}), 0)`,
+      supporterCount: sql`COUNT(DISTINCT ${campaignPayments.customerEmail})`
+    })
+    .from(campaignPayments)
+    .where(eq(campaignPayments.campaignId, campaign.campaignId))
+    .groupBy(campaignPayments.campaignId)
+
+  const stats = statsData[0] || { totalAmountCents: 0, supporterCount: 0 }
+
   return {
     campaign,
     needs,
-    firstPhoto: media[0] || null
+    firstPhoto: media[0] || null,
+    stats: {
+      totalAmountCents: Number(stats.totalAmountCents),
+      supporterCount: Number(stats.supporterCount)
+    }
+  }
+}
+
+/**
+ * Get campaign data for social media card generation (Admin version)
+ * Returns campaign details, athlete info, top 2 campaign needs, first photo, and stats
+ */
+export async function getCampaignForSocialCardAdmin(campaignId: string) {
+  // Get the campaign with user details (no user restriction for admin)
+  const campaignData = await database
+    .select({
+      id: campaigns.id,
+      campaignId: campaigns.campaignId,
+      title: campaigns.title,
+      objective: campaigns.objective,
+      targetAmountCents: campaigns.targetAmountCents,
+      startDate: campaigns.startDate,
+      endDate: campaigns.endDate,
+      status: campaigns.status,
+      isRunning: campaigns.isRunning,
+      userId: campaigns.userId,
+      athleteName: users.fullName,
+      athleteSlug: users.fullName,
+      athleteSport: users.sport,
+      athleteDateOfBirth: users.dateOfBirth
+    })
+    .from(campaigns)
+    .innerJoin(users, eq(campaigns.userId, users.id))
+    .where(and(
+      eq(campaigns.campaignId, campaignId),
+      or(eq(campaigns.status, 'approved'), eq(campaigns.status, 'active'))
+    ))
+    .limit(1)
+
+  if (campaignData.length === 0) {
+    return null
+  }
+  const campaign = campaignData[0]
+
+  // Get top 2 campaign needs (highest amounts first)
+  const needs = await database
+    .select({
+      title: campaignNeeds.title,
+      amountCents: campaignNeeds.amountCents
+    })
+    .from(campaignNeeds)
+    .where(eq(campaignNeeds.campaignId, campaign.id))
+    .orderBy(desc(campaignNeeds.amountCents))
+    .limit(2)
+
+  // Get the first photo from athlete's media gallery
+  const media = await database
+    .select({
+      mediaId: athleteMedia.mediaId,
+      type: athleteMedia.type,
+      originalFilename: athleteMedia.originalFilename
+    })
+    .from(athleteMedia)
+    .where(and(
+      eq(athleteMedia.userId, campaign.userId),
+      eq(athleteMedia.type, 'photo'),
+      eq(athleteMedia.uploadStatus, 'completed')
+    ))
+    .orderBy(athleteMedia.orderIndex)
+    .limit(1)
+
+  // Get campaign stats (supporters and amount raised)
+  const statsData = await database
+    .select({
+      totalAmountCents: sql`COALESCE(SUM(${campaignPayments.amountCents}), 0)`,
+      supporterCount: sql`COUNT(DISTINCT ${campaignPayments.customerEmail})`
+    })
+    .from(campaignPayments)
+    .where(eq(campaignPayments.campaignId, campaign.campaignId))
+    .groupBy(campaignPayments.campaignId)
+
+  const stats = statsData[0] || { totalAmountCents: 0, supporterCount: 0 }
+
+  return {
+    campaign,
+    needs,
+    firstPhoto: media[0] || null,
+    stats: {
+      totalAmountCents: Number(stats.totalAmountCents),
+      supporterCount: Number(stats.supporterCount)
+    }
   }
 }

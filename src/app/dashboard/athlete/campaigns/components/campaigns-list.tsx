@@ -371,7 +371,7 @@ export function CampaignsList({ initialCampaigns }: CampaignsListProps) {
                             <span className=" 2s:text-sm">Trimite pentru aprobare</span>
                           </Button>
                         )}
-                        {campaign.status === 'approved' && !campaign.isRunning && (
+                        {campaign.status === 'approved' && (
                           <Button
                             variant="outline"
                             size="sm"
@@ -422,6 +422,17 @@ export function CampaignsList({ initialCampaigns }: CampaignsListProps) {
                       campaign.status === 'expired' ||
                       campaign.status === 'active') && (
                       <>
+                        {campaign.status === 'active' && (
+                          <Button
+                            variant="outline"
+                            size="sm"
+                            className="w-full 2s:w-auto justify-center 2s:justify-start bg-primaryTurcoaz/10 border-primaryTurcoaz text-primaryTurcoaz hover:bg-primaryTurcoaz hover:text-white"
+                            onClick={() => handleOpenSocialCard(campaign.campaignId)}
+                          >
+                            <Share2 className="h-4 w-4 mr-2" />
+                            <span className="text-sm">Generează social media card</span>
+                          </Button>
+                        )}
                         <Button
                           variant="outline"
                           size="sm"
