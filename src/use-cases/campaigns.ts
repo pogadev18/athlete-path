@@ -36,7 +36,7 @@ const createCampaignSchema = z
   .object({
     campaignId: z.string().optional(), // Optional for existing drafts
     title: z.string().min(5, 'Title must be at least 5 characters').max(60, 'Title too long'),
-    objective: z.string().min(50, 'Objective must be at least 50 characters').max(650, 'Objective too long'),
+    objective: z.string().min(50, 'Objective must be at least 50 characters').max(1450, 'Descrierea este prea lungă'),
     startDate: z.date(),
     endDate: z.date(),
     needs: z
@@ -72,7 +72,7 @@ const createCampaignSchema = z
 const updateCampaignSchema = z
   .object({
     title: z.string().min(5, 'Title must be at least 5 characters').max(60, 'Title too long'),
-    objective: z.string().min(50, 'Objective must be at least 50 characters').max(650, 'Objective too long'),
+    objective: z.string().min(50, 'Objective must be at least 50 characters').max(1450, 'Descrierea este prea lungă'),
     startDate: z.date().optional(),
     endDate: z.date().optional(),
     needs: z
@@ -111,7 +111,7 @@ const updateCampaignSchema = z
 const updateDraftCampaignSchema = z
   .object({
     title: z.string().max(60, 'Title too long').optional(),
-    objective: z.string().max(650, 'Objective too long').optional(),
+    objective: z.string().max(1450, 'Descrierea este prea lungă').optional(),
     startDate: z.date().optional(),
     endDate: z.date().optional(),
     needs: z.array(campaignNeedSchema).max(10, 'Maximum 10 budget items allowed').optional()
@@ -133,7 +133,7 @@ const updateDraftCampaignSchema = z
 const saveDraftSchema = z.object({
   campaignId: z.string().optional(), // Optional for new drafts
   title: z.string().max(60, 'Title too long').optional(),
-  objective: z.string().max(650, 'Objective too long').optional(),
+  objective: z.string().max(1450, 'Descrierea este prea lungă').optional(),
   startDate: z.date().optional(),
   endDate: z.date().optional(),
   needs: z

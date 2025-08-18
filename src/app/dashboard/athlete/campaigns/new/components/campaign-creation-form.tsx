@@ -71,7 +71,7 @@ export function CampaignCreationForm({ initialDraft }: CampaignCreationFormProps
   })
 
   // Setup draft saving action
-  const { execute: saveDraft, isPending: isSaving } = useServerAction(saveCampaignDraftAction, {
+  const { execute: saveDraft } = useServerAction(saveCampaignDraftAction, {
     onSuccess: ({ data }) => {
       // Update campaignId if this is a new draft
       if (data.isNew && data.campaignId && !formData.campaignId) {

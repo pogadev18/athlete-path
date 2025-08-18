@@ -44,8 +44,8 @@ export function CampaignObjectiveStep({ data, updateData, onNext }: CampaignObje
       newErrors.objective = 'Descrierea este obligatorie'
     } else if (data.objective.length < 150) {
       newErrors.objective = 'Descrierea trebuie să aibă cel puțin 150 de caractere'
-    } else if (data.objective.length > 650) {
-      newErrors.objective = 'Descrierea nu poate avea mai mult de 650 de caractere'
+    } else if (data.objective.length > 1450) {
+      newErrors.objective = 'Descrierea nu poate avea mai mult de 1450 de caractere'
     }
 
     if (!data.startDate) {
@@ -97,7 +97,7 @@ export function CampaignObjectiveStep({ data, updateData, onNext }: CampaignObje
           </Label>
           <Input
             id="title"
-            placeholder="Ex: Susține drumul meu spre Olimpiadă!"
+            placeholder="Ex: Ajută-mă să ajung la campionatul European!"
             value={data.title}
             onChange={(e) => updateData({ title: e.target.value })}
             className={cn(errors.title && 'border-red-500')}
@@ -116,14 +116,14 @@ export function CampaignObjectiveStep({ data, updateData, onNext }: CampaignObje
           </Label>
           <Textarea
             id="objective"
-            placeholder="Ex: Sunt Maria Popescu, atletă de 16 ani din București. Am nevoie de sprijin pentru a putea participa la Campionatul European de Juniori din iulie 2024..."
+            placeholder="Vezi exemplu mai jos..."
             value={data.objective}
             onChange={(e) => updateData({ objective: e.target.value })}
-            className={cn(errors.objective && 'border-red-500', 'min-h-80 m:min-h-32 resize-none')}
+            className={cn(errors.objective && 'border-red-500', 'min-h-80 m:min-h-50 resize-none')}
           />
           <div className="flex justify-between text-sm text-muted-foreground">
             <span>{errors.objective ? <span className="text-red-500">{errors.objective}</span> : ''}</span>
-            <span>{data.objective.length}/650</span>
+            <span>{data.objective.length}/1450</span>
           </div>
           <p>
             <strong>Notă:</strong> Descrie cine ești, ce sport practici sau ce obiective ai. O descriere detaliată
@@ -150,13 +150,21 @@ export function CampaignObjectiveStep({ data, updateData, onNext }: CampaignObje
           {showExample && (
             <div className="mt-2 p-3 border rounded-md text-sm">
               <p>
-                <strong>Exemplu:</strong> Sunt Andrei Ionescu, înotător de 14 ani din Cluj-Napoca și practic acest sport
-                de la vârsta de 6 ani. Mă antrenez zilnic cu pasiune și am obținut deja mai multe medalii la nivel
-                național. În această vară, am fost selecționat să reprezint România la Cupa Balcanică din Turcia, o
-                competiție extrem de importantă pentru parcursul meu sportiv. Pentru a putea participa, am nevoie de
-                sprijin financiar pentru acoperirea cheltuielilor de transport, cazare și taxă de înscriere. Cu ajutorul
-                tău, pot transforma acest vis în realitate și pot face un pas important spre performanță internațională.
-                Îți mulțumesc pentru susținere!
+                <strong>Exemplu:</strong> Sunt Maria Popescu, am 15 ani și sunt înotătoare la CSM Cluj. În 3 ani am
+                câștigat 12 medalii naționale și sunt prima junioare din Cluj care înoată 100m liber sub 57 secunde.
+                Tocmai m-am calificat pentru Campionatul European de Juniori! Am obținut locul 2 la Naționale și bronz
+                la Balcaniade. Mă antrenez 11 sesiuni pe săptămână - dimineața la 5:30 în bazin, seara pregătire fizică
+                până la 20:00. Campionatul are loc la Belgrad, Serbia - complexul Milan Gale Muškatirović, unde se vor
+                întrece 600 dintre cei mai buni înotători juniori din 45 de țări. Este șansa mea de a concura cu
+                viitoarele vedete mondiale. Competiția are loc în 2-7 iulie 2025 iar cantonamentul pregătitor începe în
+                martie. Trebuie să confirm participarea până pe 15 mai. Fiecare zi de antrenament contează! Vreau să fiu
+                prima medaliată română la Europene după 15 ani. Să demonstrez că poți ajunge departe chiar dacă te
+                antrenezi într-un bazin construit în 1970. Succesul meu poate inspira mii de copii români și atrage
+                resurse către sportul juvenil. Fondurile acoperă: transport și cazare, taxe participare, echipament
+                competițional și cantonament. Veți primi updates săptămânale și filmulețe de la competiție și rapoarte
+                transparente despre fiecare leu investit. Împreună putem demonstra că talentul românesc nu are limite!
+                Fiecare contribuție, oricât de mică, mă apropie de podium. Alăturați-vă echipei mele și să facem România
+                mândră!
               </p>
             </div>
           )}
