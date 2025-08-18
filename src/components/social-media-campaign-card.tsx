@@ -191,24 +191,29 @@ export function SocialMediaCampaignCard({ campaignId, open, onOpenChange }: Soci
       const primaryOrange = '#e84b31'
       const primaryTurcoaz = '#4497a0'
       const primaryDark = '#181916'
+      const lightGray = '#f8f9fa'
 
-      // Draw athlete photo or initials (top section) - rectangular with rounded corners
-      const photoWidth = 280
-      const photoHeight = 400
-      const photoX = (canvas.width - photoWidth) / 2
-      const photoY = 20
-      const cornerRadius = 20
+      // Layout dimensions (60/40 split)
+      const leftSectionWidth = canvas.width * 0.6 // 60% for photo
+      const rightSectionWidth = canvas.width * 0.4 // 40% for content
+      const padding = 40
+      const rightSectionX = leftSectionWidth + padding / 2
 
-      // Create rounded rectangle clipping path
+      // Draw athlete photo or initials (left section) - full height
+      const photoWidth = leftSectionWidth - padding
+      const photoHeight = canvas.height - padding * 2
+      const photoX = padding / 2
+      const photoY = padding
+      const cornerRadius = 30
+
+      // Create rounded rectangle clipping path for photo
       ctx.save()
       ctx.beginPath()
       ctx.roundRect(photoX, photoY, photoWidth, photoHeight, cornerRadius)
       ctx.clip()
 
-      console.log('assets!!', assets)
-
       if (assets.athletePhoto) {
-        // Draw athlete photo
+        // Draw athlete photo covering the entire left section
         ctx.drawImage(assets.athletePhoto, photoX, photoY, photoWidth, photoHeight)
       } else {
         // Draw initials fallback
@@ -216,7 +221,7 @@ export function SocialMediaCampaignCard({ campaignId, open, onOpenChange }: Soci
         ctx.fillRect(photoX, photoY, photoWidth, photoHeight)
 
         ctx.fillStyle = 'white'
-        ctx.font = 'bold 80px FunnelSans, Arial, sans-serif'
+        ctx.font = 'bold 120px FunnelSans, Arial, sans-serif'
         ctx.textAlign = 'center'
         ctx.textBaseline = 'middle'
 
@@ -231,109 +236,132 @@ export function SocialMediaCampaignCard({ campaignId, open, onOpenChange }: Soci
       }
       ctx.restore()
 
+      // Right section content
+      const contentStartX = rightSectionX
+      const contentWidth = rightSectionWidth - padding / 2
+      let currentY = padding + 40
+
       // Athlete name
       ctx.fillStyle = primaryDark
-      ctx.font = 'bold 42px FunnelSans, Arial, sans-serif'
-      ctx.textAlign = 'center'
-      ctx.fillText(cardData.campaign.athleteName, canvas.width / 2, photoY + photoHeight + 60)
+      ctx.font = 'bold 45px FunnelSans, Arial, sans-serif'
+      ctx.textAlign = 'left'
+      ctx.textBaseline = 'top'
+
+      // Wrap athlete name if needed
+      const athleteNameWords = cardData.campaign.athleteName.split(' ')
+      let athleteNameLine = ''
+      for (let i = 0; i < athleteNameWords.length; i++) {
+        const testLine = athleteNameLine + athleteNameWords[i] + ' '
+        const metrics = ctx.measureText(testLine)
+        if (metrics.width > contentWidth - 20 && i > 0) {
+          ctx.fillText(athleteNameLine.trim(), contentStartX, currentY)
+          athleteNameLine = athleteNameWords[i] + ' '
+          currentY += 40
+        } else {
+          athleteNameLine = testLine
+        }
+      }
+      ctx.fillText(athleteNameLine.trim(), contentStartX, currentY)
+      currentY += 60
 
       // Campaign title
       ctx.fillStyle = primaryOrange
-      ctx.font = 'bold 48px FunnelSans, Arial, sans-serif'
+      ctx.font = 'bold 36px FunnelSans, Arial, sans-serif'
 
-      // Smart title wrapping logic
-      const maxCharsPerLine = 30 // Force two lines if title exceeds this
-      let y = photoY + photoHeight + 130
-      const lineHeight = 55
-      
+      // Dynamic title wrapping based on available width
       const title = cardData.campaign.title
-      let firstLine = ''
-      let secondLine = ''
-
-      // Check if title starts with "Ajuta-ma sa ajung la" and break after it
-      if (title.toLowerCase().startsWith('ajuta-ma sa ajung la ')) {
-        firstLine = 'Ajuta-ma sa ajung la'
-        secondLine = title.substring('ajuta-ma sa ajung la '.length)
-      } else if (title.length > maxCharsPerLine) {
-        // For other long titles, find a good breaking point
-        const words = title.split(' ')
-        let tempLine = ''
-        let breakIndex = 0
+      const words = title.split(' ')
+      let lines = []
+      let currentLine = ''
+      
+      for (let i = 0; i < words.length; i++) {
+        const testLine = currentLine + (currentLine ? ' ' : '') + words[i]
+        const metrics = ctx.measureText(testLine)
         
-        for (let i = 0; i < words.length; i++) {
-          const testLine = tempLine + words[i] + ' '
-          if (testLine.length > maxCharsPerLine && i > 0) {
-            breakIndex = i
-            break
-          }
-          tempLine = testLine
-        }
-        
-        if (breakIndex > 0) {
-          firstLine = words.slice(0, breakIndex).join(' ')
-          secondLine = words.slice(breakIndex).join(' ')
+        if (metrics.width > contentWidth - 20 && currentLine) {
+          lines.push(currentLine)
+          currentLine = words[i]
         } else {
-          // Fallback: just break at character limit
-          firstLine = title.substring(0, maxCharsPerLine)
-          secondLine = title.substring(maxCharsPerLine)
+          currentLine = testLine
         }
-      } else {
-        // Title is short enough for one line
-        firstLine = title
+      }
+      
+      if (currentLine) {
+        lines.push(currentLine)
+      }
+      
+      // Limit to 3 lines maximum
+      if (lines.length > 3) {
+        lines = lines.slice(0, 3)
+        lines[2] = lines[2] + '...'
       }
 
-      // Render the title lines
-      ctx.fillText(firstLine, canvas.width / 2, y)
-      if (secondLine) {
-        y += lineHeight
-        ctx.fillText(secondLine, canvas.width / 2, y)
-      }
+      // Render title lines
+      lines.forEach((line, index) => {
+        ctx.fillText(line, contentStartX, currentY)
+        if (index < lines.length - 1) {
+          currentY += 45
+        }
+      })
+      currentY += 45
+      currentY += 20
 
       // Days countdown
-      const countdownY = y + 80
       ctx.fillStyle = primaryDark
-      ctx.font = '36px FunnelSans, Arial, sans-serif'
+      ctx.font = '28px FunnelSans, Arial, sans-serif'
 
       if (cardData.campaign.daysUntilStart > 0) {
         const daysText =
           cardData.campaign.daysUntilStart === 1
             ? 'Campania începe mâine!'
             : `Campania începe în ${cardData.campaign.daysUntilStart} zile!`
-        ctx.fillText(daysText, canvas.width / 2, countdownY)
+        ctx.fillText(daysText, contentStartX, currentY)
       } else {
-        ctx.fillText('Campania începe în curând!', canvas.width / 2, countdownY)
+        ctx.fillText('Campania începe în curând!', contentStartX, currentY)
       }
+      currentY += 60
 
       // Campaign costs section
-      const costsStartY = countdownY + 80
       if (cardData.costs.length > 0) {
         ctx.fillStyle = primaryDark
-        ctx.font = 'bold 38px FunnelSans, Arial, sans-serif'
-        ctx.fillText('Obiective', canvas.width / 2, costsStartY)
+        ctx.font = 'bold 30px FunnelSans, Arial, sans-serif'
+        ctx.fillText('Obiective', contentStartX, currentY)
+        currentY += 40
 
-        cardData.costs.slice(0, 2).forEach((cost, index) => {
-          const costY = costsStartY + 50 + index * 45
-
-          // Cost title
+        cardData.costs.slice(0, 2).forEach((cost) => {
           ctx.fillStyle = primaryDark
-          ctx.font = '28px FunnelSans, Arial, sans-serif'
+          ctx.font = '22px FunnelSans, Arial, sans-serif'
           const costText = `• ${cost.title}: ${cost.amount} EUR`
-          ctx.fillText(costText, canvas.width / 2, costY)
+          ctx.fillText(costText, contentStartX, currentY)
+          currentY += 35
         })
       }
 
-      // Call to action
-      const ctaY = canvas.height - 150
-      ctx.fillStyle = primaryOrange
-      ctx.font = 'bold 40px FunnelSans, Arial, sans-serif'
-      ctx.fillText('Susține-mă pe', canvas.width / 2, ctaY)
+      // Footer section on right side only
+      const rightSideFooterY = canvas.height - 160
+      const rightSideFooterHeight = 140
 
-      // Logo
+      // Footer background for right side only
+      ctx.fillStyle = lightGray
+      ctx.fillRect(leftSectionWidth, rightSideFooterY, rightSectionWidth, rightSideFooterHeight)
+
+      // Motto (left-aligned in right section)
+      ctx.fillStyle = primaryDark
+      ctx.font = 'italic 20px FunnelSans, Arial, sans-serif'
+      ctx.textAlign = 'left'
+      ctx.fillText('Construim viitorul sportului românesc', contentStartX, rightSideFooterY + 30)
+
+      // Call to action
+      ctx.fillStyle = primaryOrange
+      ctx.font = 'bold 26px FunnelSans, Arial, sans-serif'
+      ctx.fillText('Susține-mă pe', contentStartX, rightSideFooterY + 65)
+
+      // Logo (positioned in right section)
       if (assets.logo) {
-        const logoWidth = 400
-        const logoHeight = 50
-        const logoX = (canvas.width - logoWidth) / 2
-        const logoY = ctaY + 30
+        const logoWidth = 220
+        const logoHeight = 28
+        const logoX = contentStartX
+        const logoY = rightSideFooterY + 80
 
         try {
           ctx.drawImage(assets.logo, logoX, logoY, logoWidth, logoHeight)
@@ -341,8 +369,8 @@ export function SocialMediaCampaignCard({ campaignId, open, onOpenChange }: Soci
           console.error('Error drawing logo:', error)
           // Fallback text
           ctx.fillStyle = primaryDark
-          ctx.font = 'bold 32px FunnelSans, Arial, sans-serif'
-          ctx.fillText('ATHLETE PATH', canvas.width / 2, logoY + 30)
+          ctx.font = 'bold 20px FunnelSans, Arial, sans-serif'
+          ctx.fillText('ATHLETE PATH', contentStartX, logoY + 20)
         }
       }
 
