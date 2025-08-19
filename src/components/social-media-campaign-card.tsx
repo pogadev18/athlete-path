@@ -445,9 +445,25 @@ export function SocialMediaCampaignCard({ campaignId, open, onOpenChange }: Soci
         cardData.costs.slice(0, 2).forEach((cost) => {
           ctx.fillStyle = primaryDark
           ctx.font = '26px FunnelSans, Arial, sans-serif'
-          const costText = `• ${cost.title}: ${cost.amount} EUR`
-          ctx.fillText(costText, contentStartX, currentY)
-          currentY += 35
+          
+          // Check if cost text needs wrapping
+          const costTitle = `• ${cost.title}:`
+          const costAmount = ` ${cost.amount} EUR`
+          const fullCostText = costTitle + costAmount
+          
+          const metrics = ctx.measureText(fullCostText)
+          
+          if (metrics.width > contentWidth - 10) {
+            // Text is too long, wrap it
+            ctx.fillText(costTitle, contentStartX, currentY)
+            currentY += 30
+            ctx.fillText(`  ${cost.amount} EUR`, contentStartX, currentY)
+            currentY += 35
+          } else {
+            // Text fits on one line
+            ctx.fillText(fullCostText, contentStartX, currentY)
+            currentY += 35
+          }
         })
       }
 
