@@ -422,17 +422,6 @@ export function CampaignsList({ initialCampaigns }: CampaignsListProps) {
                       campaign.status === 'expired' ||
                       campaign.status === 'active') && (
                       <>
-                        {campaign.status === 'active' && (
-                          <Button
-                            variant="outline"
-                            size="sm"
-                            className="w-full 2s:w-auto justify-center 2s:justify-start bg-primaryTurcoaz/10 border-primaryTurcoaz text-primaryTurcoaz hover:bg-primaryTurcoaz hover:text-white"
-                            onClick={() => handleOpenSocialCard(campaign.campaignId)}
-                          >
-                            <Share2 className="h-4 w-4 mr-2" />
-                            <span className="text-sm">Generează social media card</span>
-                          </Button>
-                        )}
                         <Button
                           variant="outline"
                           size="sm"
@@ -459,6 +448,19 @@ export function CampaignsList({ initialCampaigns }: CampaignsListProps) {
                     )}
                   </div>
                 </div>
+                {campaign.status === 'active' && (
+                  <div className="flex justify-end">
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      className="w-full 2s:w-auto justify-center 2s:justify-start bg-primaryTurcoaz/10 border-primaryTurcoaz text-primaryTurcoaz hover:bg-primaryTurcoaz hover:text-white"
+                      onClick={() => handleOpenSocialCard(campaign.campaignId)}
+                    >
+                      <Share2 className="h-4 w-4 mr-2" />
+                      <span className="text-sm">Generează social media card</span>
+                    </Button>
+                  </div>
+                )}
               </div>
 
               {campaign.status === 'rejected' && campaign.rejectionReason && (
@@ -475,11 +477,7 @@ export function CampaignsList({ initialCampaigns }: CampaignsListProps) {
       </Tabs>
 
       {/* Social Media Card Dialog */}
-      <SocialMediaCampaignCard
-        campaignId={selectedCampaignId}
-        open={socialCardOpen}
-        onOpenChange={setSocialCardOpen}
-      />
+      <SocialMediaCampaignCard campaignId={selectedCampaignId} open={socialCardOpen} onOpenChange={setSocialCardOpen} />
     </div>
   )
 }

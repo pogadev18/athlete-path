@@ -280,12 +280,12 @@ export function SocialMediaCampaignCard({ campaignId, open, onOpenChange }: Soci
       if (cardData.campaign.athleteAge) {
         athleteInfo.push(`${cardData.campaign.athleteAge} ani`)
       }
-      
+
       if (athleteInfo.length > 0) {
         ctx.fillStyle = primaryTurcoaz
         ctx.font = '28px FunnelSans, Arial, sans-serif'
         ctx.fillText(athleteInfo.join(' • '), contentStartX, currentY)
-        currentY += 50
+        currentY += 70
       } else {
         currentY += 20
       }
@@ -343,7 +343,7 @@ export function SocialMediaCampaignCard({ campaignId, open, onOpenChange }: Soci
           ctx.fillText(supportersText, contentStartX, currentY)
           currentY += 45
         }
-        
+
         // Show amount raised if there are donations
         if (cardData.stats.totalAmountCents > 0) {
           const raisedAmount = (cardData.stats.totalAmountCents / 100).toFixed(0)
@@ -354,12 +354,13 @@ export function SocialMediaCampaignCard({ campaignId, open, onOpenChange }: Soci
           ctx.fillStyle = primaryDark
           ctx.font = '32px FunnelSans, Arial, sans-serif'
         }
-        
+
         // Show days remaining
         if (cardData.campaign.daysRemaining && cardData.campaign.daysRemaining > 0) {
-          const daysText = cardData.campaign.daysRemaining === 1
-            ? 'Mai este o zi!'
-            : `Mai sunt ${cardData.campaign.daysRemaining} zile`
+          const daysText =
+            cardData.campaign.daysRemaining === 1
+              ? 'Mai este o zi!'
+              : `Mai sunt ${cardData.campaign.daysRemaining} zile`
           ctx.fillText(daysText, contentStartX, currentY)
           currentY += 45
         }
