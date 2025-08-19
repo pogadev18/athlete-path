@@ -291,7 +291,7 @@ export function SocialMediaCampaignCard({ campaignId, open, onOpenChange }: Soci
       }
 
       // Campaign title
-      ctx.fillStyle = primaryOrange
+      ctx.fillStyle = primaryDark
       ctx.font = 'bold 36px FunnelSans, Arial, sans-serif'
 
       // Dynamic title wrapping based on available width
@@ -349,8 +349,9 @@ export function SocialMediaCampaignCard({ campaignId, open, onOpenChange }: Soci
         if (cardData.stats.totalAmountCents > 0) {
           currentY += 10 // Add space above
 
-          const raisedAmount = (cardData.stats.totalAmountCents / 100).toFixed(0)
-          const amountText = `€ ${raisedAmount} EUR strânși`
+          // Calculate net amount for athlete (80%)
+          const netAmount = ((cardData.stats.totalAmountCents * 0.8) / 100).toFixed(0)
+          const amountText = `€ ${netAmount} EUR strânși`
 
           // Measure text for background
           ctx.font = 'bold 32px FunnelSans, Arial, sans-serif'
@@ -381,15 +382,41 @@ export function SocialMediaCampaignCard({ campaignId, open, onOpenChange }: Soci
 
         // Show days remaining
         if (cardData.campaign.daysRemaining && cardData.campaign.daysRemaining > 0) {
+          currentY += 10 // Add space on top
+
+          // Draw clock/time icon using simple shapes
+          ctx.save()
+          ctx.strokeStyle = primaryDark
+          ctx.lineWidth = 2
+          const iconSize = 20
+          const iconX = contentStartX
+          const iconY = currentY + 5
+
+          // Draw circle for clock
+          ctx.beginPath()
+          ctx.arc(iconX + iconSize / 2, iconY + iconSize / 2, iconSize / 2, 0, Math.PI * 2)
+          ctx.stroke()
+
+          // Draw clock hands
+          ctx.beginPath()
+          ctx.moveTo(iconX + iconSize / 2, iconY + iconSize / 2)
+          ctx.lineTo(iconX + iconSize / 2, iconY + 4)
+          ctx.moveTo(iconX + iconSize / 2, iconY + iconSize / 2)
+          ctx.lineTo(iconX + iconSize - 4, iconY + iconSize / 2)
+          ctx.stroke()
+          ctx.restore()
+
           ctx.font = '30px FunnelSans, Arial, sans-serif'
+          const timeTextX = contentStartX + iconSize + 10
+
           if (cardData.campaign.daysRemaining === 1) {
-            ctx.fillText('Mai este o zi', contentStartX, currentY)
+            ctx.fillText('Mai este o zi', timeTextX, currentY)
             currentY += 35
-            ctx.fillText('din campanie!', contentStartX, currentY)
+            ctx.fillText('din campanie!', timeTextX, currentY)
           } else {
-            ctx.fillText(`Mai sunt ${cardData.campaign.daysRemaining} de zile`, contentStartX, currentY)
+            ctx.fillText(`Mai sunt ${cardData.campaign.daysRemaining} de zile`, timeTextX, currentY)
             currentY += 35
-            ctx.fillText('din campanie', contentStartX, currentY)
+            ctx.fillText('din campanie', timeTextX, currentY)
           }
           currentY += 45
         }
@@ -429,7 +456,7 @@ export function SocialMediaCampaignCard({ campaignId, open, onOpenChange }: Soci
       const centerX = contentStartX + contentWidth / 2
 
       // 1. Call to action (first element)
-      ctx.fillStyle = primaryOrange
+      ctx.fillStyle = primaryDark
       ctx.font = 'bold 30px FunnelSans, Arial, sans-serif'
       ctx.textAlign = 'center'
       ctx.fillText('Susține-mă pe', centerX, footerCurrentY)
@@ -460,13 +487,13 @@ export function SocialMediaCampaignCard({ campaignId, open, onOpenChange }: Soci
 
       // 3. Motto (third element)
       ctx.fillStyle = primaryDark
-      ctx.font = 'italic 24px FunnelSans, Arial, sans-serif'
+      ctx.font = 'italic 22px FunnelSans, Arial, sans-serif'
       ctx.textAlign = 'center'
       ctx.fillText('Construim viitorul sportului românesc', centerX, footerCurrentY)
       footerCurrentY += 35
 
       // 4. Website URL (fourth element)
-      ctx.fillStyle = primaryTurcoaz
+      ctx.fillStyle = primaryDark
       ctx.font = '22px FunnelSans, Arial, sans-serif'
       ctx.textAlign = 'center'
       ctx.fillText('www.athletepath.pro', centerX, footerCurrentY)
