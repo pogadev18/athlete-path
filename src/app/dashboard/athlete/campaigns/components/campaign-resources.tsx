@@ -5,6 +5,7 @@ import { PlayCircle, Download, ChevronDown, ChevronUp, BookOpen } from 'lucide-r
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader } from '@/components/ui/card'
 import { VideoPopup } from '@/components/intro-video'
+import { env } from '@/env'
 
 interface CampaignResourcesProps {
   hasCampaigns: boolean
@@ -64,11 +65,7 @@ export function CampaignResources({ hasCampaigns }: CampaignResourcesProps) {
               </p>
               <div>
                 <Button asChild className="block w-full mb-3 2s:w-[300px]">
-                  <a
-                    href="/guides/best-practices-campanii.pdf"
-                    download
-                    className="flex items-center justify-center gap-2"
-                  >
+                  <a href="/ghid_crowdfunding.pdf" download className="flex items-center justify-center gap-2">
                     <Download className="h-4 w-4" />
                     Descarcă ghidul PDF
                   </a>
