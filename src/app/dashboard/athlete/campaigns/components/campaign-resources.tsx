@@ -50,10 +50,6 @@ export function CampaignResources({ hasCampaigns }: CampaignResourcesProps) {
                   className="w-full h-full object-cover"
                 />
               </div>
-              <Button variant="outline" className="w-full sm:w-auto" onClick={() => setIsCampaignVideoOpen(true)}>
-                <PlayCircle className="h-4 w-4 mr-2" />
-                Vezi ghidul video
-              </Button>
             </div>
 
             {/* PDF Guide Section */}
