@@ -25,7 +25,6 @@ const getYouTubeEmbedUrl = (videoId: string) => {
     enablejsapi: '1', // Enable JS API
     origin: typeof window !== 'undefined' ? window.location.origin : '' // Security
   })
-
   return `https://www.youtube.com/embed/${videoId}?${params.toString()}`
 }
 

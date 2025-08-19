@@ -51,10 +51,10 @@ const createCampaignSchema = z
   .refine(
     (data) => {
       const diffDays = Math.ceil((data.endDate.getTime() - data.startDate.getTime()) / (1000 * 60 * 60 * 24))
-      return diffDays >= 21 && diffDays <= 180
+      return diffDays >= 30 && diffDays <= 45
     },
     {
-      message: 'Campaign duration must be between 21 and 180 days',
+      message: 'Campaign duration must be between 30 and 45 days',
       path: ['endDate']
     }
   )

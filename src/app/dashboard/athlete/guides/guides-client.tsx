@@ -2,10 +2,10 @@
 
 import { useState } from 'react'
 import { PlayCircle } from 'lucide-react'
-import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader } from '@/components/ui/card'
 
 import { VideoPopup } from '@/components/intro-video'
+import { env } from '@/env'
 
 export default function GuidesClientPage() {
   const [isWelcomeVideoOpen, setIsWelcomeVideoOpen] = useState(false)
@@ -27,7 +27,7 @@ export default function GuidesClientPage() {
               <PlayCircle className="h-20 w-20 text-white" />
             </div>
             <img
-              src="https://img.youtube.com/vi/dQw4w9WgXcQ/maxresdefault.jpg"
+              src={`${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/misc/intro_video_thumb.png`}
               alt="Video introductiv Athlete Path"
               className="w-full h-full object-cover"
             />
@@ -36,7 +36,7 @@ export default function GuidesClientPage() {
       </Card>
 
       {/* Video Popup */}
-      <VideoPopup isOpen={isWelcomeVideoOpen} onClose={() => setIsWelcomeVideoOpen(false)} videoId="dQw4w9WgXcQ" />
+      <VideoPopup isOpen={isWelcomeVideoOpen} onClose={() => setIsWelcomeVideoOpen(false)} videoId="XLSGIByT6zw" />
     </div>
   )
 }

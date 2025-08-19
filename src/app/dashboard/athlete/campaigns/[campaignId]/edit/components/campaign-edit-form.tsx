@@ -155,13 +155,13 @@ export function CampaignEditForm({ campaign }: CampaignEditFormProps) {
       return false
     }
 
-    // Check if start date is at least 5 days from today (only if validation is enabled)
+    // Check if start date is at least 7 days from today (only if validation is enabled)
     if (!isDateValidationDisabled) {
       const today = new Date()
-      const fiveDaysFromNow = new Date(today.getTime() + 5 * 24 * 60 * 60 * 1000)
-      if (startDate < fiveDaysFromNow) {
+      const sevenDaysFromNow = new Date(today.getTime() + 7 * 24 * 60 * 60 * 1000)
+      if (startDate < sevenDaysFromNow) {
         setDateError(
-          'Campania poate să înceapă peste minimum 5 zile. Aceasta necesită aprobare din partea echipei și este recomandat să aibă o perioadă de pre-lansare'
+          'Campania poate să înceapă peste minimum 7 zile. Aceasta necesită aprobare din partea echipei și este recomandat să aibă o perioadă de pre-lansare'
         )
         return false
       }
@@ -178,13 +178,13 @@ export function CampaignEditForm({ campaign }: CampaignEditFormProps) {
     }
 
     const diffDays = Math.ceil((endDate.getTime() - startDate.getTime()) / (1000 * 60 * 60 * 24))
-    if (diffDays < 21) {
-      setDateError('Campania trebuie să dureze cel puțin 21 de zile')
+    if (diffDays < 30) {
+      setDateError('Campania trebuie să dureze cel puțin 30 de zile')
       return false
     }
 
-    if (diffDays > 180) {
-      setDateError('Campania nu poate dura mai mult de 180 de zile')
+    if (diffDays > 45) {
+      setDateError('Campania nu poate dura mai mult de 45 de zile')
       return false
     }
 
@@ -444,10 +444,10 @@ export function CampaignEditForm({ campaign }: CampaignEditFormProps) {
                         // In development/testing, only disable past dates
                         return date < new Date()
                       }
-                      // In production, disable dates less than 5 days from now
+                      // In production, disable dates less than 7 days from now
                       const today = new Date()
-                      const fiveDaysFromNow = new Date(today.getTime() + 5 * 24 * 60 * 60 * 1000)
-                      return date < fiveDaysFromNow
+                      const sevenDaysFromNow = new Date(today.getTime() + 7 * 24 * 60 * 60 * 1000)
+                      return date < sevenDaysFromNow
                     }}
                     initialFocus
                     locale={ro}
@@ -509,7 +509,7 @@ export function CampaignEditForm({ campaign }: CampaignEditFormProps) {
         <CardContent className="space-y-4">
           {needs.length === 0 && (
             <div className="text-center py-6 text-gray-500 bg-gray-50 rounded-lg border-2 border-dashed border-gray-200">
-              <p className="text-sm">Încă nu ai adăugat elemente de buget</p>
+              <p className="text-sm">Încă nu ai adăugat costuri!</p>
               <p className="text-xs mt-1">Folosește butonul de mai jos pentru a adăuga costurile campaniei</p>
             </div>
           )}

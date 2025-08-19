@@ -51,12 +51,12 @@ export function CampaignObjectiveStep({ data, updateData, onNext }: CampaignObje
     if (!data.startDate) {
       newErrors.startDate = 'Data de început este obligatorie'
     } else if (!isDateValidationDisabled) {
-      // Check if start date is at least 5 days from today (only if validation is enabled)
+      // Check if start date is at least 7 days from today (only if validation is enabled)
       const today = new Date()
-      const fiveDaysFromNow = new Date(today.getTime() + 5 * 24 * 60 * 60 * 1000)
-      if (data.startDate < fiveDaysFromNow) {
+      const sevenDaysFromNow = new Date(today.getTime() + 7 * 24 * 60 * 60 * 1000)
+      if (data.startDate < sevenDaysFromNow) {
         newErrors.startDate =
-          'Campania poate să înceapă peste minimum 5 zile. Aceasta necesită aprobare din partea echipei și este recomandat să aibă o perioadă de pre-lansare'
+          'Campania poate să înceapă peste minimum 7 zile. Aceasta necesită aprobare din partea echipei și este recomandat să aibă o perioadă de pre-lansare'
       }
     }
 
@@ -66,10 +66,10 @@ export function CampaignObjectiveStep({ data, updateData, onNext }: CampaignObje
       newErrors.endDate = 'Data de sfârșit trebuie să fie după data de început'
     } else {
       const diffDays = Math.ceil((data.endDate.getTime() - data.startDate.getTime()) / (1000 * 60 * 60 * 24))
-      if (diffDays < 21) {
-        newErrors.endDate = 'Campania trebuie să dureze cel puțin 21 de zile'
-      } else if (diffDays > 180) {
-        newErrors.endDate = 'Campania nu poate dura mai mult de 180 de zile'
+      if (diffDays < 30) {
+        newErrors.endDate = 'Campania trebuie să dureze cel puțin 30 de zile'
+      } else if (diffDays > 45) {
+        newErrors.endDate = 'Campania nu poate dura mai mult de 45 de zile'
       }
     }
 
@@ -199,10 +199,10 @@ export function CampaignObjectiveStep({ data, updateData, onNext }: CampaignObje
                     // In development/testing, only disable past dates
                     return date < new Date()
                   }
-                  // In production, disable dates less than 5 days from now
+                  // In production, disable dates less than 7 days from now
                   const today = new Date()
-                  const fiveDaysFromNow = new Date(today.getTime() + 5 * 24 * 60 * 60 * 1000)
-                  return date < fiveDaysFromNow
+                  const sevenDaysFromNow = new Date(today.getTime() + 7 * 24 * 60 * 60 * 1000)
+                  return date < sevenDaysFromNow
                 }}
                 initialFocus
                 locale={ro}
