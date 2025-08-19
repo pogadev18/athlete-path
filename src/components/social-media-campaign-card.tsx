@@ -270,7 +270,7 @@ export function SocialMediaCampaignCard({ campaignId, open, onOpenChange }: Soci
         }
       }
       ctx.fillText(athleteNameLine.trim(), contentStartX, currentY)
-      currentY += 50
+      currentY += 60
 
       // Sport and Age
       const athleteInfo = []
@@ -339,29 +339,58 @@ export function SocialMediaCampaignCard({ campaignId, open, onOpenChange }: Soci
       if (cardData.campaign.isRunning) {
         // Running campaign - show supporters and days remaining
         if (cardData.stats.supporterCount > 0) {
-          const supportersText = `Alătură-te celor ${cardData.stats.supporterCount} susținători`
+          const supportersText = `Susținători activi: ${cardData.stats.supporterCount}`
+
           ctx.fillText(supportersText, contentStartX, currentY)
           currentY += 45
         }
 
         // Show amount raised if there are donations
         if (cardData.stats.totalAmountCents > 0) {
+          currentY += 10 // Add space above
+
           const raisedAmount = (cardData.stats.totalAmountCents / 100).toFixed(0)
+          const amountText = `€ ${raisedAmount} EUR strânși`
+
+          // Measure text for background
+          ctx.font = 'bold 32px FunnelSans, Arial, sans-serif'
+          const textMetrics = ctx.measureText(amountText)
+          const bgPadding = 20
+          const bgHeight = 50
+          const bgY = currentY
+
+          // Draw background highlight for amount
+          ctx.save()
           ctx.fillStyle = primaryTurcoaz
-          ctx.font = 'bold 30px FunnelSans, Arial, sans-serif'
-          ctx.fillText(`${raisedAmount} EUR strânși`, contentStartX, currentY)
-          currentY += 45
+          ctx.globalAlpha = 0.1
+          ctx.roundRect(contentStartX - bgPadding, bgY, textMetrics.width + bgPadding * 2, bgHeight, 8)
+          ctx.fill()
+          ctx.restore()
+
+          // Draw amount text centered in background
+          ctx.fillStyle = primaryTurcoaz
+          ctx.font = 'bold 32px FunnelSans, Arial, sans-serif'
+          ctx.textBaseline = 'middle'
+          ctx.fillText(amountText, contentStartX, bgY + bgHeight / 2)
+          ctx.textBaseline = 'top'
+
+          currentY += bgHeight + 10 // Add space below
           ctx.fillStyle = primaryDark
           ctx.font = '32px FunnelSans, Arial, sans-serif'
         }
 
         // Show days remaining
         if (cardData.campaign.daysRemaining && cardData.campaign.daysRemaining > 0) {
-          const daysText =
-            cardData.campaign.daysRemaining === 1
-              ? 'Mai este o zi!'
-              : `Mai sunt ${cardData.campaign.daysRemaining} zile`
-          ctx.fillText(daysText, contentStartX, currentY)
+          ctx.font = '30px FunnelSans, Arial, sans-serif'
+          if (cardData.campaign.daysRemaining === 1) {
+            ctx.fillText('Mai este o zi', contentStartX, currentY)
+            currentY += 35
+            ctx.fillText('din campanie!', contentStartX, currentY)
+          } else {
+            ctx.fillText(`Mai sunt ${cardData.campaign.daysRemaining} de zile`, contentStartX, currentY)
+            currentY += 35
+            ctx.fillText('din campanie', contentStartX, currentY)
+          }
           currentY += 45
         }
       } else {
@@ -395,21 +424,22 @@ export function SocialMediaCampaignCard({ campaignId, open, onOpenChange }: Soci
         })
       }
 
-      // Footer section on right side only (no background)
+      // Footer section on right side only (no background) - CENTER ALIGNED
       let footerCurrentY = canvas.height - 200
+      const centerX = contentStartX + contentWidth / 2
 
       // 1. Call to action (first element)
       ctx.fillStyle = primaryOrange
       ctx.font = 'bold 30px FunnelSans, Arial, sans-serif'
-      ctx.textAlign = 'left'
-      ctx.fillText('Susține-mă pe', contentStartX, footerCurrentY)
+      ctx.textAlign = 'center'
+      ctx.fillText('Susține-mă pe', centerX, footerCurrentY)
       footerCurrentY += 50
 
       // 2. Logo (second element)
       if (assets.logo) {
         const logoWidth = 220
         const logoHeight = 28
-        const logoX = contentStartX
+        const logoX = centerX - logoWidth / 2
         const logoY = footerCurrentY
 
         try {
@@ -420,7 +450,8 @@ export function SocialMediaCampaignCard({ campaignId, open, onOpenChange }: Soci
           // Fallback text
           ctx.fillStyle = primaryDark
           ctx.font = 'bold 20px FunnelSans, Arial, sans-serif'
-          ctx.fillText('ATHLETE PATH', contentStartX, logoY + 20)
+          ctx.textAlign = 'center'
+          ctx.fillText('ATHLETE PATH', centerX, logoY + 20)
           footerCurrentY += 35
         }
       } else {
@@ -430,7 +461,18 @@ export function SocialMediaCampaignCard({ campaignId, open, onOpenChange }: Soci
       // 3. Motto (third element)
       ctx.fillStyle = primaryDark
       ctx.font = 'italic 24px FunnelSans, Arial, sans-serif'
-      ctx.fillText('Construim viitorul sportului românesc', contentStartX, footerCurrentY)
+      ctx.textAlign = 'center'
+      ctx.fillText('Construim viitorul sportului românesc', centerX, footerCurrentY)
+      footerCurrentY += 35
+
+      // 4. Website URL (fourth element)
+      ctx.fillStyle = primaryTurcoaz
+      ctx.font = '22px FunnelSans, Arial, sans-serif'
+      ctx.textAlign = 'center'
+      ctx.fillText('www.athletepath.pro', centerX, footerCurrentY)
+
+      // Reset text alignment
+      ctx.textAlign = 'left'
 
       // Generate image
       const dataURL = canvas.toDataURL('image/png')
