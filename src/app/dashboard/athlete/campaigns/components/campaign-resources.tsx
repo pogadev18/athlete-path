@@ -46,7 +46,7 @@ export function CampaignResources({ hasCampaigns }: CampaignResourcesProps) {
                   <PlayCircle className="h-16 w-16 text-white" />
                 </div>
                 <img
-                  src="https://img.youtube.com/vi/dQw4w9WgXcQ/maxresdefault.jpg"
+                  src={`${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/misc/intro_video_thumb.png`}
                   alt="Ghid creare campanie"
                   className="w-full h-full object-cover"
                 />
@@ -86,7 +86,7 @@ export function CampaignResources({ hasCampaigns }: CampaignResourcesProps) {
       </Card>
 
       {/* Video Popup */}
-      <VideoPopup isOpen={isCampaignVideoOpen} onClose={() => setIsCampaignVideoOpen(false)} videoId="dQw4w9WgXcQ" />
+      <VideoPopup isOpen={isCampaignVideoOpen} onClose={() => setIsCampaignVideoOpen(false)} videoId="bGfN9OWrboI" />
     </>
   )
 }

@@ -6,8 +6,7 @@
  *
  * As a reminder, this type of rate limiter only works when deploying to a single VPS instance.
  * The moment you scale up, you'll need to use a distributed rate limiter such as redis (or use upstash).
- * To keep this starter kit as slim as possible, I decided to NOT require you to also
- * setup a redis instance just to launch your saas product.
+
  */
 
 import { getIp } from '@/lib/get-ip'

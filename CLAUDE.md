@@ -30,7 +30,7 @@ AthletePath is a crowdfunding platform for Romanian athletes built with Next.js 
 - `/Docs/STRIPE_INTEGRATION.md` - Payment processing and webhook handling
 - `/Docs/SECURITY.md` - Security best practices and rate limiting
 
-## 🔧 Quick Commands
+## Quick Commands
 
 ```bash
 npm run dev              # Start development server

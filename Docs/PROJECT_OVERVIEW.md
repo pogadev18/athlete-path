@@ -29,11 +29,12 @@ AthletePath is a comprehensive ecosystem for Romanian athletes, built with Next.
 - Browse and support athlete campaigns
 - Newsletter subscriptions
 - Social sharing capabilities
+- Benefits for their support (gamification, exposure)
 
 ### Platform Features
 - Custom authentication system with session management
 - Google OAuth integration
-- Email verification with consent document attachments
+- Email verification
 - Rate limiting on all critical operations
 - Romanian language support throughout
 - Mobile-responsive design
