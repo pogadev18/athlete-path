@@ -14,16 +14,19 @@ AthletePath is a crowdfunding platform for Romanian athletes built with Next.js 
 ## Documentation Structure
 
 ### Core Documentation
+
 - `/Docs/PROJECT_OVERVIEW.md` - Project description, tech stack, and key features
 - `/Docs/WORKFLOW.md` - Standard workflow for all tasks (READ THIS FIRST!)
 - `/Docs/COMMANDS.md` - Essential commands for development, database, and testing
 
 ### Technical Documentation
+
 - `/Docs/ARCHITECTURE.md` - System architecture, directory structure, and patterns
 - `/Docs/DATABASE.md` - Database schema, migrations, and management
 - `/Docs/DEVELOPMENT_GUIDE.md` - Development best practices and conventions
 
 ### Feature Documentation
+
 - `/Docs/AUTHENTICATION.md` - Authentication flows, registration, and security
 - `/Docs/CAMPAIGNS.md` - Campaign management, automated status updates, and testing
 - `/Docs/DASHBOARD.md` - Athlete dashboard features and implementation
@@ -60,6 +63,36 @@ For detailed workflow, see `/Docs/WORKFLOW.md`.
 - **Test Everything** - Run tests, lint, and typecheck
 - **Romanian Language** - All user-facing messages in Romanian
 
+## Visual Development
+
+### Design Principles
+
+- Comprehensive design checklist in `/Docs/DESIGN_PRINCIPLES.md`
+- Brand style guide in `/tailwind.config.ts`
+- When making visual (front-end, UI/UX) changes, always refer to these files for guidance
+
+### Quick Visual Check
+
+IMMEDIATELY after implementing any front-end change:
+
+1. **Identify what changed** - Review the modified components/pages
+2. **Navigate to affected pages** - Use `mcp__playwright__browser_navigate` to visit each changed view
+3. **Verify design compliance** - Compare against `/Docs/DESIGN_PRINCIPLES.md` and `/tailwind.config.ts`
+4. **Validate feature implementation** - Ensure the change fulfills the user's specific request
+5. **Check acceptance criteria** - Review any provided context files or requirements
+6. **Capture evidence** - Take full page screenshot at desktop viewport (1440px) of each changed view
+7. **Check for errors** - Run `mcp__playwright__browser_console_messages`
+
+This verification ensures changes meet design standards and user requirements.
+
+### Comprehensive Design Review
+
+Invoke the `@agent-design-review` subagent for thorough design validation when:
+
+- Completing significant UI/UX features
+- Before finalizing PRs with visual changes
+- Needing comprehensive accessibility and responsiveness testing
+
 ## Important Reminders
 
 - Never create files unless absolutely necessary
@@ -67,10 +100,12 @@ For detailed workflow, see `/Docs/WORKFLOW.md`.
 - Never proactively create documentation unless requested
 - Follow the conventions detailed in `/Docs/DEVELOPMENT_GUIDE.md`
 - Check `/Docs/SECURITY.md` for rate limiting requirements
+- Use `/tailwind.config.ts` for styling guides and responsive breakpoints
 
 ## Need More Information?
 
 All detailed documentation is organized in the `/Docs/` folder:
+
 - Architecture details → `/Docs/ARCHITECTURE.md`
 - Database schema → `/Docs/DATABASE.md`
 - Authentication flows → `/Docs/AUTHENTICATION.md`
