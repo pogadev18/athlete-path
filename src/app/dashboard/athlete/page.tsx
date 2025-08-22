@@ -14,7 +14,8 @@ import {
   Users,
   CheckCircle,
   AlertCircle,
-  UserCheck
+  UserCheck,
+  MessageSquare
 } from 'lucide-react'
 import { getActiveCampaignsUseCase } from '@/use-cases/campaigns'
 import { EmailVerificationBanner } from './components/email-verification-banner'
@@ -213,6 +214,14 @@ export default async function AthleteDashboardPage() {
               href="/dashboard/athlete/supporters"
               icon={Users}
               status={{ type: 'empty' }}
+            />
+
+            <DashboardSectionCard
+              title="Mesaje de la susținători"
+              description="Citește și răspunde la mesajele primite de la susținători"
+              href="/dashboard/athlete/messages"
+              icon={MessageSquare}
+              status={{ type: 'count', value: '3 noi' }}
             />
 
             <DashboardSectionCard
