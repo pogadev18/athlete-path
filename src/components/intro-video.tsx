@@ -117,8 +117,7 @@ export const IntroVideo = () => {
       >
         <Tv2Icon className="mr-2" /> Vezi povestea din spate
       </Button>
-
-      <VideoPopup isOpen={isVideoOpen} onClose={() => setIsVideoOpen(false)} videoId="K13iOI1QveM" />
+      <VideoPopup isOpen={isVideoOpen} onClose={() => setIsVideoOpen(false)} videoId="KAmgLUAnIH4" />
     </div>
   )
 }
