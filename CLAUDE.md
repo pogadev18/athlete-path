@@ -77,7 +77,7 @@ IMMEDIATELY after implementing any front-end change:
 
 1. **Identify what changed** - Review the modified components/pages
 2. **Navigate to affected pages** - Use `mcp__playwright__browser_navigate` to visit each changed view
-3. **Sigin into the application** - if the affected page is protected by authentication, navigate to `/sign-in/email` and use the following credentials. - email: "pogacean.bogdan18@gmail.com" and password: "FuckingDev*18" and then continue
+3. **Sigin into the application** - if the affected page is protected by authentication, navigate to `/sign-in/email` and use the following credentials. - email: "-" and password: "-" and then continue
 4. **Verify design compliance** - Compare against `/Docs/DESIGN_PRINCIPLES.md` and `/tailwind.config.ts`
 5. **Validate feature implementation** - Ensure the change fulfills the user's specific request
 6. **Check acceptance criteria** - Review any provided context files or requirements
