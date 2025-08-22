@@ -71,7 +71,7 @@ For detailed workflow, see `/Docs/WORKFLOW.md`.
 - Brand style guide in `/tailwind.config.ts`
 - When making visual (front-end, UI/UX) changes, always refer to these files for guidance
 
-### Quick Visual Check
+<!-- ### Quick Visual Check
 
 IMMEDIATELY after implementing any front-end change:
 
@@ -92,7 +92,7 @@ Invoke the `@agent-design-review` subagent for thorough design validation when:
 
 - Completing significant UI/UX features
 - Before finalizing PRs with visual changes
-- Needing comprehensive accessibility and responsiveness testing
+- Needing comprehensive accessibility and responsiveness testing -->
 
 ## Important Reminders
 
