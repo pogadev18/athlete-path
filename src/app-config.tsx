@@ -1,7 +1,10 @@
 export const appConfig: {
   mode: 'comingSoon' | 'maintenance' | 'live'
 } = {
-  mode: 'live'
+  // MAINTENANCE MODE: Currently active - shows maintenance screen to all users
+  // To go live: Change mode to 'live' and restart the application
+  // To show coming soon page: Change mode to 'comingSoon'
+  mode: 'maintenance'
 }
 
 export const protectedRoutes = ['/purchases', '/dashboard']
