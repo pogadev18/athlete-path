@@ -85,7 +85,7 @@ export function Providers({ children }: { children: ReactNode }) {
       {/* IMPORTANT: Always provide the QueryClientProvider */}
       <QueryClientProvider client={queryClient}>
         {/* The modal will block interaction until a choice is made */}
-        {showConsent && <CookieConsent onAccept={handleAccept} onDecline={handleDecline} />}
+        {/* {showConsent && <CookieConsent onAccept={handleAccept} onDecline={handleDecline} />} */}
 
         {/* Only wrap with PostHogProvider if consent is given */}
         {hasConsent ? <PostHogProvider client={posthog}>{children}</PostHogProvider> : children}
