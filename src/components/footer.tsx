@@ -73,7 +73,7 @@ export const Footer = () => {
           {/* Legal */}
           <FooterSection title="Legal">
             <FooterLink href="/privacy">Politica de Confidențialitate</FooterLink>
-            <FooterLink href="/terms-of-service">Termene și Condiții</FooterLink>
+            <FooterLink href="/terms-of-service">Termeni și Condiții</FooterLink>
           </FooterSection>
         </div>
 

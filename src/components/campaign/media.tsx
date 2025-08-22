@@ -32,6 +32,7 @@ export const MediaGallery: React.FC<MediaGalleryProps> = ({
   gap = 'gap-4',
   className = ''
 }) => {
+  console.log('items!!', items)
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null)
   const [isLightboxOpen, setIsLightboxOpen] = useState(false)
   const [isMuted, setIsMuted] = useState(false)
@@ -170,7 +171,7 @@ export const MediaGallery: React.FC<MediaGalleryProps> = ({
   // Determine grid columns based on screen size
   const getGridClass = () => {
     const { sm = 1, md = 2, lg = 3 } = columns
-    return `grid grid-cols-${sm} md:grid-cols-${md} lg:grid-cols-${lg} ${gap}`
+    return `grid grid-cols-${sm} m:grid-cols-${md} l:grid-cols-${lg} ${gap}`
   }
 
   return (

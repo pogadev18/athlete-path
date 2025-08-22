@@ -1,5 +1,5 @@
 import '@/app/globals.css'
-import type { Metadata } from 'next'
+import type { Metadata, Viewport } from 'next'
 import NextTopLoader from 'nextjs-toploader'
 import { Toaster } from '@/components/ui/toaster'
 import { cn } from '@/lib/utils'
@@ -41,6 +41,13 @@ export const metadata: Metadata = {
     locale: 'ro_RO',
     siteName: applicationName
   }
+}
+
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  maximumScale: 1,
+  userScalable: false,
 }
 
 export default async function RootLayout({

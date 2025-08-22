@@ -1,10 +1,23 @@
 import { NextResponse } from 'next/server'
 
 export async function streamImageFromUrl(url: string) {
-  const fetchResponse = await fetch(url)
+  console.log('Attempting to fetch from URL:', url)
+  
+  let fetchResponse: Response
+  try {
+    fetchResponse = await fetch(url)
+    console.log('Fetch response status:', fetchResponse.status)
+    console.log('Fetch response headers:', Object.fromEntries(fetchResponse.headers.entries()))
 
-  if (!fetchResponse.ok) {
-    return NextResponse.json({ error: 'File not found' }, { status: 404 })
+    if (!fetchResponse.ok) {
+      console.log('Fetch failed with status:', fetchResponse.status)
+      const errorText = await fetchResponse.text()
+      console.log('Error response body:', errorText)
+      return NextResponse.json({ error: 'File not found', details: errorText, status: fetchResponse.status }, { status: 404 })
+    }
+  } catch (error) {
+    console.error('Fetch error:', error)
+    return NextResponse.json({ error: 'Fetch failed', details: error }, { status: 500 })
   }
 
   const file = fetchResponse.body

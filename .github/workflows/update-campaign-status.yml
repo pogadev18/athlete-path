@@ -1,0 +1,59 @@
+name: Update Campaign Status
+
+on:
+  schedule:
+    # Runs at 00:00, 06:00, 12:00, 18:00 UTC every day
+    - cron: '0 */6 * * *'
+  
+  # Allows manual triggering from GitHub Actions tab
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: 'Environment to run against'
+        required: true
+        default: 'production'
+        type: choice
+        options:
+          - production
+          - staging
+
+jobs:
+  update-campaign-status:
+    runs-on: ubuntu-latest
+    name: Update Campaign Status
+    
+    steps:
+      - name: Call Campaign Status Update Endpoint
+        id: update_status
+        run: |
+          echo "🚀 Starting campaign status update..."
+          echo "Environment: ${{ github.event.inputs.environment || 'production' }}"
+          echo "Time: $(date)"
+          
+          # Make the API call
+          response=$(curl -X POST "${{ secrets.PRODUCTION_URL }}/api/cron/update-campaign-status" \
+            -H "Authorization: Bearer ${{ secrets.CRON_SECRET }}" \
+            -H "Content-Type: application/json" \
+            -w "\n%{http_code}" \
+            -s)
+          
+          # Extract body and status code
+          body=$(echo "$response" | head -n -1)
+          status_code=$(echo "$response" | tail -n 1)
+          
+          echo "Response status: $status_code"
+          echo "Response body: $body"
+          
+          # Check if request was successful
+          if [ "$status_code" -ne 200 ]; then
+            echo "❌ Campaign status update failed with status $status_code"
+            exit 1
+          fi
+          
+          echo "✅ Campaign status update completed successfully"
+          
+      - name: Send notification on failure
+        if: failure()
+        run: |
+          echo "⚠️ Campaign status update job failed!"
+          # Add notification logic here (Slack, email, etc.)

@@ -1,10 +1,7 @@
 import type { Metadata } from 'next'
 
 import { applicationName } from '@/app-config'
-import { env } from '@/env'
-
-import { ACTIVE_ATHLETES } from '@/util/athletes'
-
+import { getApprovedAthletesWithBasicInfo } from '@/data-access/athletes'
 import { MiniAthleteCard } from '@/components/mini-athlete-card'
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -13,7 +10,10 @@ export async function generateMetadata(): Promise<Metadata> {
   }
 }
 
-export default function AthletesPage() {
+export default async function AthletesPage() {
+  // Fetch approved athletes from database
+  const athletes = await getApprovedAthletesWithBasicInfo()
+
   return (
     <div className="container py-10 m:max-w-[1000px] m-auto">
       <section className="mb-12">
@@ -24,11 +24,15 @@ export default function AthletesPage() {
         </p>
       </section>
       <section>
-        <div className="grid grid-cols-1 2s:grid-cols-2 m:grid-cols-3 gap-4">
-          {ACTIVE_ATHLETES.map((athlete, index) => (
-            <MiniAthleteCard key={index} {...athlete} buttonText="Vezi detalii" />
-          ))}
-        </div>
+        {athletes.length === 0 ? (
+          <p className="text-center text-gray-500 py-8">Nu există atleți aprobați momentan.</p>
+        ) : (
+          <div className="grid grid-cols-1 2s:grid-cols-2 m:grid-cols-3 gap-4">
+            {athletes.map((athlete) => (
+              <MiniAthleteCard key={athlete.id} athleteId={athlete.id} buttonText="Vezi detalii" />
+            ))}
+          </div>
+        )}
       </section>
     </div>
   )

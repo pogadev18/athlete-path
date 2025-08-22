@@ -20,6 +20,10 @@ export async function createCampaignPaymentUseCase(paymentData: {
   athleteName: string
   customerEmail?: string | null
   subscribedToNewsletter?: boolean
+  donorDisplayName?: string | null
+  isAnonymous?: boolean
+  supportMessage?: string | null
+  messageApproved?: boolean
   paidAt?: Date
   createdAt?: Date
 }): Promise<CampaignPayment> {
@@ -34,6 +38,10 @@ export async function updateCampaignPaymentUseCase(
   paymentData: {
     customerEmail?: string | null
     subscribedToNewsletter?: boolean
+    donorDisplayName?: string | null
+    isAnonymous?: boolean
+    supportMessage?: string | null
+    messageApproved?: boolean
     paidAt?: Date
   }
 ): Promise<CampaignPayment> {
@@ -83,6 +91,9 @@ export async function getCampaignProgressUseCase(
 
   // Calculate progress percentage, capped at 100%
   const progressPercentage = Math.min((netAmountForAthlete / totalNeeded) * 100, 100)
+
+  console.log('progressPercentage', progressPercentage)
+
   return {
     amountRaised,
     netAmountForAthlete,

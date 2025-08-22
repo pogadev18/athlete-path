@@ -1,7 +1,7 @@
 import { TOKEN_LENGTH, TOKEN_TTL } from '@/app-config'
 import { generateRandomToken } from '@/data-access/utils'
 import { database } from '@/db'
-import { resetTokens, verifyEmailTokens } from '@/db/schema'
+import { verifyEmailTokens } from '@/db/schema'
 import { UserId } from '@/use-cases/types'
 import { eq } from 'drizzle-orm'
 
@@ -37,4 +37,8 @@ export async function getVerifyEmailToken(token: string) {
 
 export async function deleteVerifyEmailToken(token: string) {
   await database.delete(verifyEmailTokens).where(eq(verifyEmailTokens.token, token))
+}
+
+export async function deleteVerifyEmailTokenByUserId(userId: UserId) {
+  await database.delete(verifyEmailTokens).where(eq(verifyEmailTokens.userId, userId))
 }

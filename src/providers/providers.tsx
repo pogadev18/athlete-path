@@ -8,7 +8,6 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { env } from '@/env'
 import { CookieConsent } from '@/components/cookie-consent'
 import { getPostHogConfig } from '@/lib/posthog'
-import { BackToTopArrow } from '@/app/(landing)/back-to-top-arrow'
 
 // Constants for local storage
 const CONSENT_KEY = 'analytics-consent'

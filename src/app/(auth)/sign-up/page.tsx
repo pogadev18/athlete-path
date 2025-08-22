@@ -1,122 +1,77 @@
 'use client'
 
-import { z } from 'zod'
+import Link from 'next/link'
+import { useRouter } from 'next/navigation'
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
+import { Medal, Users } from 'lucide-react'
 
-import { Input } from '@/components/ui/input'
-import { zodResolver } from '@hookform/resolvers/zod'
-import { useForm } from 'react-hook-form'
-import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form'
-import { useServerAction } from 'zsa-react'
-import { signUpAction } from './actions'
-import { LoaderButton } from '@/components/loader-button'
-import { useToast } from '@/components/ui/use-toast'
-import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
-import { Terminal } from 'lucide-react'
-
-const registrationSchema = z
-  .object({
-    email: z.string().email('Email-ul nu este valid'),
-    password: z
-      .string()
-      .min(8, 'Parola trebuie să aibă cel puțin 8 caractere')
-      .refine((val) => !val.includes(' '), {
-        message: 'Parola nu poate conține spații'
-      }),
-    passwordConfirmation: z.string().min(8, 'Confirmarea parolei trebuie să aibă cel puțin 8 caractere')
-  })
-  .refine((data) => data.password === data.passwordConfirmation, {
-    message: 'Parolele nu se potrivesc',
-    path: ['passwordConfirmation']
-  })
-
-export default function RegisterPage() {
-  const { toast } = useToast()
-
-  const { execute, isPending, error } = useServerAction(signUpAction, {
-    onError({ err }) {
-      toast({
-        title: 'Something went wrong',
-        description: err.message,
-        variant: 'destructive'
-      })
-    }
-  })
-
-  const form = useForm<z.infer<typeof registrationSchema>>({
-    resolver: zodResolver(registrationSchema),
-    defaultValues: {
-      email: '',
-      password: '',
-      passwordConfirmation: ''
-    }
-  })
-
-  function onSubmit(values: z.infer<typeof registrationSchema>) {
-    execute(values)
-  }
+export default function RoleSelectionPage() {
+  const router = useRouter()
 
   return (
     <div className="container py-10 m:max-w-[1000px] m-auto">
-      <h1 className="text-center">Creează cont</h1>
+      <div className="text-center mb-10">
+        <h1 className="mb-3">Creează cont</h1>
+        <h3>Selectează rolul care te reprezintă pentru a continua</h3>
+      </div>
 
-      <div className="m:w-[400px] mt-10 mx-auto">
-        <Form {...form}>
-          <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
-            <FormField
-              control={form.control}
-              name="email"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>Email</FormLabel>
-                  <FormControl>
-                    <Input {...field} className="w-full" placeholder="exemplu@gmail.com" type="email" />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
+      <div className="grid m:grid-cols-2 gap-6 mx-auto">
+        {/* Athlete Card */}
+        <Card
+          className="cursor-pointer hover:shadow-lg transition-shadow duration-200 hover:border-primaryOrange"
+          onClick={() => router.push('/athlete/create-account')}
+        >
+          <CardHeader className="text-center">
+            <div className="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
+              <Medal className="w-8 h-8 text-primary" />
+            </div>
+            <h3>Sunt sportiv</h3>
+            <p className="mt-2">
+              Creează-ți profilul de sportiv pentru a atrage susținători și a-ți finanța visurile sportive
+            </p>
+          </CardHeader>
+          <CardContent className="text-center">
+            <ul className="space-y-2 text-left inline-block">
+              <li>• Prezintă-ți realizările sportive</li>
+              <li>• Primește donații de la susținători</li>
+              <li>• Lansează campanii de strângere de fonduri</li>
+              <li>• Conectează-te cu fanii tăi</li>
+            </ul>
+          </CardContent>
+        </Card>
 
-            <FormField
-              control={form.control}
-              name="password"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>Parolă (minimum 8 caractere)</FormLabel>
-                  <FormControl>
-                    <Input {...field} className="w-full" type="password" placeholder="********" />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
+        {/* Fan Card */}
+        <Card
+          className="cursor-pointer hover:shadow-lg transition-shadow duration-200 hover:border-primary"
+          onClick={() => router.push('/sign-up/fan')}
+        >
+          <CardHeader className="text-center">
+            <div className="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
+              <Users className="w-8 h-8 text-primary" />
+            </div>
+            <h3>Sunt susținător</h3>
+            <p className="mt-2">
+              Înregistrează-te pentru a susține sportivii români și a-i ajuta să își atingă obiectivele
+            </p>
+          </CardHeader>
+          <CardContent className="text-center">
+            <ul className="space-y-2 text-left inline-block">
+              <li>• Descoperă talente sportive românești</li>
+              <li>• Susține financiar sportivii preferați</li>
+              <li>• Urmărește progresul campaniilor</li>
+              <li>• Primește actualizări de la sportivi</li>
+            </ul>
+          </CardContent>
+        </Card>
+      </div>
 
-            <FormField
-              control={form.control}
-              name="passwordConfirmation"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>Confirmă parola</FormLabel>
-                  <FormControl>
-                    <Input {...field} className="w-full" type="password" placeholder="********" />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
-
-            {error && (
-              <Alert variant="destructive">
-                <Terminal className="h-4 w-4" />
-                <AlertTitle>Din păcate ceva nu a funcționat</AlertTitle>
-                <AlertDescription>{error.message}</AlertDescription>
-              </Alert>
-            )}
-
-            <LoaderButton isLoading={isPending} className="w-full" type="submit">
-              Înregistrează-te
-            </LoaderButton>
-          </form>
-        </Form>
+      <div className="text-center mt-8">
+        <p>
+          Ai deja un cont?{' '}
+          <Link href="/sign-in" className="text-primaryOrange hover:underline">
+            Conectează-te
+          </Link>
+        </p>
       </div>
     </div>
   )

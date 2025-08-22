@@ -21,6 +21,7 @@ describe('SupportSelection', () => {
     createdAt: '2025-01-01',
     endDate: '2025-05-18',
     objective: 'Participare turneu Republica Moldova J30 (19 Mai - 23 Mai 2025)',
+    title: 'Test title',
     needs: [
       { title: 'Cazare', amount: 300 },
       { title: 'Transport', amount: 160 },

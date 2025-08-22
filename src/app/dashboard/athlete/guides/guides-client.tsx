@@ -1,0 +1,42 @@
+'use client'
+
+import { useState } from 'react'
+import { PlayCircle } from 'lucide-react'
+import { Card, CardContent, CardHeader } from '@/components/ui/card'
+
+import { VideoPopup } from '@/components/intro-video'
+import { env } from '@/env'
+
+export default function GuidesClientPage() {
+  const [isWelcomeVideoOpen, setIsWelcomeVideoOpen] = useState(false)
+
+  return (
+    <div>
+      {/* Welcome Video Section - Most Prominent */}
+      <Card className="mb-8 bg-orange-50 border-primaryOrange">
+        <CardHeader>
+          <h3 className="flex items-center gap-2">Bine ai venit pe Athlete Path!</h3>
+          <p>Urmărește acest video pentru a înțelege care sunt pașii următori.</p>
+        </CardHeader>
+        <CardContent>
+          <div
+            className="aspect-video bg-gray-200 rounded-lg overflow-hidden relative group cursor-pointer"
+            onClick={() => setIsWelcomeVideoOpen(true)}
+          >
+            <div className="absolute inset-0 flex items-center justify-center bg-black/30 group-hover:bg-black/40 transition-colors">
+              <PlayCircle className="h-20 w-20 text-white" />
+            </div>
+            <img
+              src={`${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/misc/intro_video_thumb.png`}
+              alt="Video introductiv Athlete Path"
+              className="w-full h-full object-cover"
+            />
+          </div>
+        </CardContent>
+      </Card>
+
+      {/* Video Popup */}
+      <VideoPopup isOpen={isWelcomeVideoOpen} onClose={() => setIsWelcomeVideoOpen(false)} videoId="XLSGIByT6zw" />
+    </div>
+  )
+}

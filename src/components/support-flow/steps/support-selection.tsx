@@ -5,8 +5,7 @@ import { SupportOptionCard, type SupportOption } from '../components/support-opt
 import { CustomAmmountSelection } from '../components/custom-ammount-selection'
 import { AthleteAvatarProfile } from '../components/athlete-avatar-profile'
 import { env } from '@/env'
-import { CheckoutCampaignButton } from '@/components/stripe/campaign-button/checkout-campaign-button'
-import { getPriceIdForAmount } from '@/util/stripe/price-id-utilities'
+import { Button } from '@/components/ui/button'
 import { AthleteInfo } from '@/app/athletes/[id]/campaigns/components/hero-campaign'
 
 export const supportOptions: SupportOption[] = [
@@ -41,7 +40,7 @@ type SupportSelectionProps = {
   onContinue: (option: SupportOption | null, amount: number) => void
 }
 
-export const SupportSelection = ({ campaign }: SupportSelectionProps) => {
+export const SupportSelection = ({ campaign, onBack, onContinue }: SupportSelectionProps) => {
   const [selectedOption, setSelectedOption] = useState<SupportOption | null>(null)
   const [customAmount, setCustomAmount] = useState<string>('')
   const [validationError, setValidationError] = useState<ValidationError | null>(null)
@@ -166,26 +165,7 @@ export const SupportSelection = ({ campaign }: SupportSelectionProps) => {
     return true
   }
 
-  // Get the price ID for checkout based on selection or custom amount
-  const getCheckoutPriceId = (): string => {
-    // If we have a selected option with a priceId, use that
-    if (selectedOption?.priceId) {
-      return selectedOption.priceId
-    }
-
-    // If we have a custom amount that matches a predefined amount, return its price ID
-    const numAmount = Number(customAmount)
-    if (!isNaN(numAmount) && numAmount >= 5) {
-      const matchingPriceId = getPriceIdForAmount(numAmount)
-      if (matchingPriceId) {
-        return matchingPriceId
-      }
-    }
-
-    // For true custom amounts, return empty string
-    return ''
-  }
-  // Get the effective amount for checkout based on selection or custom input
+  // Get the effective amount based on selection or custom input
   const getEffectiveAmount = (): number => {
     // If we have a selected option, use its price
     if (selectedOption) {
@@ -195,6 +175,11 @@ export const SupportSelection = ({ campaign }: SupportSelectionProps) => {
     // Otherwise, use the custom amount if valid
     const numAmount = Number(customAmount)
     return !isNaN(numAmount) ? numAmount : 0
+  }
+
+  const handleContinue = () => {
+    const amount = getEffectiveAmount()
+    onContinue(selectedOption, amount)
   }
 
   return (
@@ -251,18 +236,13 @@ export const SupportSelection = ({ campaign }: SupportSelectionProps) => {
 
       {/* Fixed Footer */}
       <div className="sticky bottom-0 px-6 py-5 bg-white border-t border-gray-300">
-        <CheckoutCampaignButton
-          athleteName={campaign.athleteName}
-          athleteSport={campaign.athleteSport}
-          athleteId={campaign.athleteId}
-          priceId={getCheckoutPriceId()}
-          campaignId={campaign.id}
-          isDisabled={isButtonDisabled()}
-          customAmount={getEffectiveAmount().toString()}
+        <Button
+          onClick={handleContinue}
+          disabled={isButtonDisabled()}
           className="w-full bg-primaryOrange hover:bg-orange-700 text-white disabled:bg-gray-300"
         >
           Continuă cu {getDisplayAmount()}€
-        </CheckoutCampaignButton>
+        </Button>
       </div>
     </div>
   )

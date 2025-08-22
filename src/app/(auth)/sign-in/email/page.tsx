@@ -39,8 +39,8 @@ export default function SignInPage() {
     },
     onSuccess() {
       toast({
-        title: "Let's Go!",
-        description: 'Enjoy your session'
+        title: 'Te-ai conectat cu succes!',
+        description: 'Echipa Athlete Path îți dorește baftă și este alături de tine.'
       })
     }
   })
@@ -122,7 +122,9 @@ export default function SignInPage() {
         </div>
 
         <Button className="w-full" variant={'secondary'}>
-          <Link href="/sign-up">Crează cont în 20 de secunde</Link>
+          <Link href="/sign-up" className="w-full">
+            Creează cont
+          </Link>
         </Button>
       </div>
     </div>

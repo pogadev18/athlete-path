@@ -146,26 +146,28 @@ export default function TermsAndConditions() {
             <li>Sportivii primesc sprijin în structurarea campaniei și în înțelegerea procedurii de decontare.</li>
           </ul>
 
-          <h3 className=" mb-3">Desfășurarea campaniilor:</h3>
-          <ul className="list-disc pl-6 mb-4 space-y-2">
-            <li>După ce sportivul este acceptat, campania sa este publicată pe site.</li>
-            <li>
-              Fondurile nu intră direct în posesia sportivului; toți banii sunt încasați de către ATHLETE PATH SRL, iar
-              decontarea se face doar pe baza unor justificări clare (facturi sau documente relevante).
-            </li>
-            <li>
-              Echipa Athlete Path verifică validitatea documentelor și aprobă plățile dacă acestea sunt în concordanță
-              cu obiectivele campaniei.
-            </li>
-            <li>
-              Sportivii sunt responsabili pentru furnizarea de dovezi privind utilizarea fondurilor, care sunt afișate
-              pe platformă.
-            </li>
-            <li>
-              Este strict interzisă utilizarea platformei Athlete Path în scopuri ilegale, de manipulare sau spălare de
-              bani.
-            </li>
-          </ul>
+          <div id="money-use">
+            <h3 className="mb-3">Desfășurarea campaniilor:</h3>
+            <ul className="list-disc pl-6 mb-4 space-y-2">
+              <li>După ce sportivul este acceptat, campania sa este publicată pe site.</li>
+              <li>
+                Fondurile nu intră direct în posesia sportivului; toți banii sunt încasați de către ATHLETE PATH SRL,
+                iar decontarea se face doar pe baza unor justificări clare (facturi sau documente relevante).
+              </li>
+              <li>
+                Echipa Athlete Path verifică validitatea documentelor și aprobă plățile dacă acestea sunt în concordanță
+                cu obiectivele campaniei.
+              </li>
+              <li>
+                Sportivii sunt responsabili pentru furnizarea de dovezi privind utilizarea fondurilor, care sunt afișate
+                pe platformă.
+              </li>
+              <li>
+                Este strict interzisă utilizarea platformei Athlete Path în scopuri ilegale, de manipulare sau spălare
+                de bani.
+              </li>
+            </ul>
+          </div>
         </div>
 
         <div className="mb-6">
@@ -432,9 +434,9 @@ export default function TermsAndConditions() {
         <h2 className="font-semibold mb-4">8. Proprietate Intelectuală</h2>
 
         <p className="mb-4">
-          Tot conținutul disponibil prin intermediul site-ului https://athletepath.pro, precum și orice material furnizat
-          în cadrul campaniilor publicate, al activităților de comunicare sau promovare realizate de Athlete Path, este
-          protejat de legislația în vigoare privind drepturile de autor și drepturile conexe.
+          Tot conținutul disponibil prin intermediul site-ului https://athletepath.pro, precum și orice material
+          furnizat în cadrul campaniilor publicate, al activităților de comunicare sau promovare realizate de Athlete
+          Path, este protejat de legislația în vigoare privind drepturile de autor și drepturile conexe.
         </p>
 
         <div className="mb-6">

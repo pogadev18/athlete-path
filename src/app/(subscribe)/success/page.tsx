@@ -1,21 +1,24 @@
 'use client'
 
 import { useSearchParams } from 'next/navigation'
-import { Suspense } from 'react'
+import { Suspense, useState } from 'react'
 import { SubstackSubscribe } from '@/components/substack-subscribe'
 
 import Confetti from '@/components/confetti'
 import { Button } from '@/components/ui/button'
 import Link from 'next/link'
-import { LinkedinIcon, InstagramIcon, ChevronLeft } from 'lucide-react'
+import { LinkedinIcon, InstagramIcon, ChevronLeft, PlayCircle } from 'lucide-react'
 import { FaqSection } from '@/app/(landing)/_sections/faq'
 import { SUCCESS_PAGE_FAQS_SECTION } from '@/util/constants'
 import { CanvasCertificate } from '@/components/digital-support-certificate'
+import { VideoPopup } from '@/components/intro-video'
+import { env } from '@/env'
 
 function PageContent() {
   const searchParams = useSearchParams()
   const athleteName = searchParams.get('athleteName')
   const numberOfAthletes = athleteName?.includes('și') ? 2 : 1
+  const [isThankYouVideoOpen, setIsThankYouVideoOpen] = useState(false)
 
   const athleteSport = searchParams.get('athleteSport')
 
@@ -32,6 +35,24 @@ function PageContent() {
           </Link>
         </Button>
         <h1 className="mb-6">Mulțumim pentru susținere</h1>
+
+        <div className="mb-8">
+          <p className="mb-4">Avem un mesaj special pentru tine. Apasă play pentru a viziona video-ul de mulțumire:</p>
+          <div
+            className="aspect-video bg-gray-200 rounded-lg overflow-hidden relative group cursor-pointer max-w-2xl"
+            onClick={() => setIsThankYouVideoOpen(true)}
+          >
+            <div className="absolute inset-0 flex items-center justify-center bg-black/30 group-hover:bg-black/40 transition-colors">
+              <PlayCircle className="h-20 w-20 text-white" />
+            </div>
+            <img
+              src={`${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/misc/intro_video_thumb.png`}
+              alt="Video de mulțumire Athlete Path"
+              className="w-full h-full object-cover"
+            />
+          </div>
+        </div>
+
         <p className="mb-2">
           Plata ta a fost procesată cu succes.
           {athleteName && (
@@ -130,6 +151,8 @@ function PageContent() {
         </Button>
       </section>
       <Confetti />
+      {/* Video Popup */}
+      <VideoPopup isOpen={isThankYouVideoOpen} onClose={() => setIsThankYouVideoOpen(false)} videoId="WE-wvt-hkq0" />
     </div>
   )
 }

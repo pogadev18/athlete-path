@@ -16,7 +16,7 @@ const SUPPORTER_STEPS = [
   },
   {
     title: 'Urmărește progresul',
-    substep: 'Primește actualizări și fii parte din călătoria lor.'
+    substep: 'Primește beneficii, actualizări și fii parte din călătoria lor.'
   }
 ]
 
@@ -83,7 +83,7 @@ export const HowItWorksSection = () => {
         {/* Athletes Card */}
         <StepCard
           iconSrc={`${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/svg/illustrations/how_it_works_step1.svg`}
-          title="Pentru sportivi (minimum 10 ani)"
+          title="Pentru sportivi (minimum 9 ani)"
           subtitle="Dezvoltă-ți cariera"
           steps={ATHLETES_STEPS}
           buttonText="Alătură-te ca sportiv"

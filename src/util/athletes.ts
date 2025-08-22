@@ -241,6 +241,7 @@ export const ACTIVE_ATHLETES = [
         id: 'duna-andrei-c-1',
         amountRaised: 0,
         isRunning: true,
+        title: 'Test',
         createdAt: '2025-05-28',
         endDate: '2025-07-10', // YYYY-MM-DD
         objective: 'Sprijin pentru echipament',

@@ -1,55 +1,79 @@
 import * as React from 'react'
 
-import { Body, Container, Head, Hr, Html, Img, Link, Preview, Section, Tailwind, Text } from '@react-email/components'
+import { Body, Container, Head, Hr, Html, Img, Link, Preview, Section, Text } from '@react-email/components'
+import { Tailwind } from '@react-email/tailwind'
 
 import { env } from '@/env'
 import { applicationName } from '@/app-config'
 
 export const BASE_URL = env.HOST_NAME
 
-export function VerifyEmail({ token }: { token: string }) {
+export function VerifyEmail({
+  token,
+  athleteName,
+  isParentEmail = false
+}: {
+  token: string
+  athleteName?: string
+  isParentEmail?: boolean
+}) {
   return (
     <Html>
       <Head />
       <Preview>Verify your Email</Preview>
       <Tailwind>
-        <React.Fragment>
-          <Body className="bg-white my-auto mx-auto font-sans">
-            <Container className="border border-solid border-[#eaeaea] rounded my-[40px] mx-auto p-[20px] w-[465px]">
-              <Section className="mt-[32px]">
-                <Img
-                  src={`${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/misc/logo_AP.png`}
-                  width="210"
-                  height="40"
-                  alt="Athlete Path Logo"
-                  className="my-0 mx-auto"
-                />
-              </Section>
+        <Body className="bg-white my-auto mx-auto font-sans">
+          <Container className="border border-solid border-[#eaeaea] rounded my-[40px] mx-auto p-[20px] w-[900px]">
+            <Section className="mt-[32px]">
+              <Img
+                src={`${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/misc/logo_AP.png`}
+                width="210"
+                height="30"
+                alt="Athlete Path Logo"
+                className="my-0 mx-auto"
+              />
+            </Section>
 
-              <Section className="text-center mt-[32px] mb-[32px]">
-                <Text className="text-black font-medium text-[14px] leading-[24px] mb-8">
-                  Accesează următorul link pentru a-ți verifica adresa de email
+            {isParentEmail ? (
+              <>
+                <Text className="text-black text-[14px] leading-[24px]">Salut,</Text>
+                <Text className="text-black text-[14px] leading-[24px]">
+                  {athleteName} s-a înregistrat pe AthletePath.
                 </Text>
-
-                <Text className="text-black font-medium text-[14px] leading-[24px]">
+                <Text className="text-black text-[14px] leading-[24px]">
+                  Ați primit acest email deoarece {athleteName} s-a înregistrat pe platforma noastră. Dorim să vă
+                  informăm că {athleteName} a primit de asemenea un email de confirmare cu un link pentru a-și verifica
+                  adresa de email și contul.
+                </Text>
+              </>
+            ) : (
+              <>
+                <Text className="text-black text-[14px] leading-[24px]">Salut {athleteName ? athleteName : ''},</Text>
+                <Text className="text-black text-[14px] leading-[24px]">
+                  Bun venit pe AthletePath! Pentru a-ți activa contul, te rog să îți verifici adresa de email.
+                </Text>
+                <Text className="text-black text-[14px] leading-[24px]">
+                  Apasă pe butonul de mai jos pentru a-ți verifica contul:
+                </Text>
+                <Section className="text-center mt-[32px] mb-[32px]">
                   <Link
+                    className="text-[#fff] bg-[#CC5500] rounded text-[12px] font-semibold no-underline text-center px-5 py-3 inline-block"
                     href={`${BASE_URL}/api/login/verify-email?token=${token}`}
-                    target="_blank"
-                    className="text-[#000] underline"
                   >
-                    Verifică email
+                    Verifică email-ul
                   </Link>
-                </Text>
-              </Section>
+                </Section>
+              </>
+            )}
 
-              <Hr className="border border-solid border-[#eaeaea] my-[26px] mx-0 w-full" />
-
-              <Text className="text-[#666666] text-[12px] leading-[24px] flex items-center justify-center">
-                © 2025 {applicationName} S.R.L | Construim viitorul sportului românesc.
-              </Text>
-            </Container>
-          </Body>
-        </React.Fragment>
+            <Text className="text-gray-500 text-[12px] leading-[20px] mt-[32px]">
+              Dacă ai întrebări sau ai nevoie de ajutor, nu ezita să ne contactezi la{' '}
+              <Link href="mailto:contact@athletepath.com" className="text-primaryOrange underline">
+                contact@athletepath.com
+              </Link>
+            </Text>
+          </Container>
+        </Body>
       </Tailwind>
     </Html>
   )

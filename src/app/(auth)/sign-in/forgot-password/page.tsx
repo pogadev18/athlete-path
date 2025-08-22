@@ -44,38 +44,40 @@ export default function ForgotPasswordPage() {
   }
 
   return (
-    <div className="py-24 mx-auto max-w-[400px] space-y-6">
-      <h1 className={cn(pageTitleStyles, 'text-center')}>Forgot Password</h1>
+    <div className="container py-10 m:max-w-[1000px] m-auto">
+      <h1 className="text-center">Resetează parola</h1>
 
       {isSuccess && (
         <Alert variant="success">
           <Terminal className="h-4 w-4" />
-          <AlertTitle>Reset link sent</AlertTitle>
-          <AlertDescription>We have sent you an email with a link to reset your password.</AlertDescription>
+          <AlertTitle>Email trimis</AlertTitle>
+          <AlertDescription>Ți-am trimis un email cu un link pentru resetarea parolei.</AlertDescription>
         </Alert>
       )}
 
-      <Form {...form}>
-        <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
-          <FormField
-            control={form.control}
-            name="email"
-            render={({ field }) => (
-              <FormItem>
-                <FormLabel>Email</FormLabel>
-                <FormControl>
-                  <Input {...field} className="w-full" placeholder="Enter your email" type="email" />
-                </FormControl>
-                <FormMessage />
-              </FormItem>
-            )}
-          />
+      <div className="m:w-[400px] mt-10 mx-auto">
+        <Form {...form}>
+          <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
+            <FormField
+              control={form.control}
+              name="email"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Email</FormLabel>
+                  <FormControl>
+                    <Input {...field} className="w-full" placeholder="Enter your email" type="email" />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
 
-          <LoaderButton isLoading={isPending} className="w-full" type="submit">
-            Send Reset Email
-          </LoaderButton>
-        </form>
-      </Form>
+            <LoaderButton isLoading={isPending} className="w-full" type="submit">
+              Trimite email
+            </LoaderButton>
+          </form>
+        </Form>
+      </div>
     </div>
   )
 }

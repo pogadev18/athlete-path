@@ -8,6 +8,7 @@ import { getAccountByUserId } from '@/data-access/accounts'
 const ITERATIONS = 10000
 
 export async function deleteUser(userId: UserId) {
+  // Hard delete - permanently remove user
   await database.delete(users).where(eq(users.id, userId))
 }
 
@@ -28,11 +29,12 @@ async function hashPassword(plainTextPassword: string, salt: string) {
   })
 }
 
-export async function createUser(email: string) {
+export async function createUser(email: string, additionalData?: Partial<User>) {
   const [user] = await database
     .insert(users)
     .values({
-      email
+      email,
+      ...additionalData
     })
     .returning()
 

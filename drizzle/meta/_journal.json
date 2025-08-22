@@ -15,6 +15,153 @@
       "when": 1750226500000,
       "tag": "0001_production_cleanup",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1751395197153,
+      "tag": "0002_certain_chamber",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "6",
+      "when": 1751466577046,
+      "tag": "0003_outgoing_shiva",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "6",
+      "when": 1751467706972,
+      "tag": "0004_sad_stingray",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "6",
+      "when": 1751554455439,
+      "tag": "0005_thankful_speedball",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "6",
+      "when": 1751974895603,
+      "tag": "0006_marvelous_machine_man",
+      "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "6",
+      "when": 1752217403991,
+      "tag": "0007_warm_runaways",
+      "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "6",
+      "when": 1752219769398,
+      "tag": "0008_friendly_secret_warriors",
+      "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "6",
+      "when": 1752669684743,
+      "tag": "0009_mysterious_sharon_carter",
+      "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "6",
+      "when": 1752669720268,
+      "tag": "0010_useful_ted_forrester",
+      "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "6",
+      "when": 1752857799130,
+      "tag": "0011_reflective_ben_parker",
+      "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "6",
+      "when": 1753352692622,
+      "tag": "0012_illegal_otto_octavius",
+      "breakpoints": true
+    },
+    {
+      "idx": 13,
+      "version": "6",
+      "when": 1753605142407,
+      "tag": "0013_mean_corsair",
+      "breakpoints": true
+    },
+    {
+      "idx": 14,
+      "version": "6",
+      "when": 1753610088523,
+      "tag": "0014_giant_harrier",
+      "breakpoints": true
+    },
+    {
+      "idx": 15,
+      "version": "6",
+      "when": 1753621170937,
+      "tag": "0015_natural_gunslinger",
+      "breakpoints": true
+    },
+    {
+      "idx": 16,
+      "version": "6",
+      "when": 1753621214207,
+      "tag": "0016_fair_colleen_wing",
+      "breakpoints": true
+    },
+    {
+      "idx": 17,
+      "version": "6",
+      "when": 1753694025114,
+      "tag": "0017_overjoyed_yellow_claw",
+      "breakpoints": true
+    },
+    {
+      "idx": 18,
+      "version": "6",
+      "when": 1753716416128,
+      "tag": "0018_amused_talon",
+      "breakpoints": true
+    },
+    {
+      "idx": 19,
+      "version": "6",
+      "when": 1753778696984,
+      "tag": "0019_smooth_purple_man",
+      "breakpoints": true
+    },
+    {
+      "idx": 20,
+      "version": "6",
+      "when": 1754045702940,
+      "tag": "0020_serious_human_fly",
+      "breakpoints": true
+    },
+    {
+      "idx": 21,
+      "version": "6",
+      "when": 1754319661962,
+      "tag": "0021_broken_mockingbird",
+      "breakpoints": true
+    },
+    {
+      "idx": 22,
+      "version": "6",
+      "when": 1754388714389,
+      "tag": "0022_simple_magik",
+      "breakpoints": true
     }
   ]
 }

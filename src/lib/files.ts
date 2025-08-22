@@ -1,5 +1,5 @@
 import { env } from '@/env'
-import { S3Client, GetObjectCommand } from '@aws-sdk/client-s3'
+import { S3Client, GetObjectCommand, DeleteObjectCommand } from '@aws-sdk/client-s3'
 import { getSignedUrl } from '@aws-sdk/s3-request-presigner'
 import { Upload } from '@aws-sdk/lib-storage'
 import { createPresignedPost } from '@aws-sdk/s3-presigned-post'
@@ -77,5 +77,21 @@ export async function getFileUrl({ key }: { key: string }) {
     }),
     { expiresIn: 3600 }
   )
+
   return url
+}
+
+export async function deleteFileFromBucket(key: string) {
+  try {
+    const command = new DeleteObjectCommand({
+      Bucket: env.CLOUDFLARE_BUCKET_NAME,
+      Key: key
+    })
+    
+    await s3Client.send(command)
+    return { success: true }
+  } catch (error) {
+    console.error('Error deleting file from R2:', error)
+    throw error
+  }
 }

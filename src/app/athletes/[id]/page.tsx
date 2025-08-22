@@ -6,67 +6,55 @@ import clsx from 'clsx'
 import { ChevronRight } from 'lucide-react'
 
 import { applicationName } from '@/app-config'
-import { ACTIVE_ATHLETES } from '@/util/athletes'
+import { getAthleteById } from '@/data-access/athletes'
 import { Button } from '@/components/ui/button'
-import {
-  PAUL_MIRCEA_STORY,
-  REMUS_DAICU_STORY,
-  BIANCA_BORDEIAU_STORY,
-  ANDREI_DUNA_STORY,
-  TUDOR_IONESCU_STORY,
-  MAXIM_IACOB_STORY,
-  ANDREEA_COSTACHE_STORY,
-  ALEXIS_LUCA_STAN_STORY
-} from '@/util/stories'
-
 import { redirect } from 'next/navigation'
 import { AchievementsTab, GeneralInfoTabs, MediaTab, StoryTab } from './components/general-info-tabs'
-import { CampaignStoryContent } from './campaigns/components/campaign-story-content'
-import { AchievementsTabContent } from './campaigns/components/achievements-tab-content'
-import { MediaTabContent } from './campaigns/components/media-tab-content'
-import { type Campaing, type Athlete, calculateCampaignDateNotExpired } from '@/util/campaign/campaign-utils'
-
-const athleteStories = {
-  'paul-mircea-popoaca': PAUL_MIRCEA_STORY,
-  'remus-daicu-florin': REMUS_DAICU_STORY,
-  'bianca-bordeianu': BIANCA_BORDEIAU_STORY,
-  'duna-andrei': ANDREI_DUNA_STORY,
-  'ionescu-tudor-stefan': TUDOR_IONESCU_STORY,
-  'iacob-maxim': MAXIM_IACOB_STORY,
-  'costache-andreea-elena': ANDREEA_COSTACHE_STORY,
-  'alexis-luca-stan': ALEXIS_LUCA_STAN_STORY
-}
-
-const getMockAthlete = (id: string): Athlete => {
-  return ACTIVE_ATHLETES.find((athlete: Athlete) => athlete.id === id) as unknown as Athlete
-}
+import { AthleteStory } from './components/athlete-story'
+import { AthleteMediaGallery } from './components/athlete-media-gallery'
+import { AthleteAchievements } from './components/athlete-achievements'
+import { InstagramFeed } from '@/components/instagram/instagram-feed'
+import { getPublicAthleteCampaignsUseCase } from '@/use-cases/campaigns'
+import { CampaignMediaCarousel } from './campaigns/components/campaign-media-carousel'
 
 export async function generateMetadata({ params }: { params: { id: string } }): Promise<Metadata> {
-  const campaignAthlete = getMockAthlete(params.id)
+  const athleteId = parseInt(params.id, 10)
 
-  if (!campaignAthlete) {
+  if (isNaN(athleteId)) {
     return {
-      title: 'Campanie inexistentă'
+      title: 'Atlet inexistent'
+    }
+  }
+
+  const athlete = await getAthleteById(athleteId)
+
+  if (!athlete) {
+    return {
+      title: 'Atlet inexistent'
     }
   }
 
   return {
-    title: `${applicationName} | ${campaignAthlete.name}`,
-    description: `Atlet ${campaignAthlete.name} - ${campaignAthlete.dream}`
+    title: `${applicationName} | ${athlete.fullName || 'Atlet'}`,
+    description: `Atlet ${athlete.fullName} - ${athlete.sport}`
   }
 }
 
 export default async function AthletePage(props: { params: { id: string } }) {
-  const athlete = getMockAthlete(props.params.id)
+  const athleteId = parseInt(props.params.id, 10)
+
+  if (isNaN(athleteId)) {
+    redirect('/athletes')
+  }
+
+  const athlete = await getAthleteById(athleteId)
 
   if (!athlete) {
     redirect('/athletes')
   }
 
-  const athleteStory = athleteStories[athlete.id as keyof typeof athleteStories]
-  const runningCampaigns = athlete.campaigns.filter((campaign: Campaing) => campaign.isRunning)
-  const isCampaignExpired = calculateCampaignDateNotExpired(athlete.campaigns[0])
-  const hasUrgentCampaign = athlete.campaigns?.some((campaign) => campaign.isUrgent && campaign.isRunning)
+  // Get active campaigns for this athlete (ony 1 can be active)
+  const activeCampaigns = await getPublicAthleteCampaignsUseCase(athleteId)
 
   return (
     <div className="container py-10 m:max-w-[1000px] m-auto">
@@ -80,71 +68,64 @@ export default async function AthletePage(props: { params: { id: string } }) {
         </Link>
       </Button>
 
-      {/* Hero Section */}
-      <div className="bg-white rounded-md shadow-md overflow-hidden mb-8">
-        <div className="flex flex-col gap-5 m:gap-0 m:flex-row">
-          {/* Image Container - Fixed height on mobile, responsive on larger screens */}
-          <div className="relative w-full m:w-2/5 h-80 m:h-auto">
-            <Image
-              src={athlete.imageSrc}
-              alt={athlete.imageAlt}
-              fill
-              className="object-cover"
-              sizes="(max-width: 768px) 100vw, 40vw"
-            />
-            {hasUrgentCampaign && (
-              <div className="absolute bottom-2 right-2 left-2 text-center font-bold bg-red-500 text-white px-2 py-1 rounded">
-                Prioritar - nevoie de mănuși noi
-              </div>
-            )}
-          </div>
+      {/* Top Section */}
+      <h1 className="">{athlete.fullName || 'Atlet'}</h1>
+      <div className="flex flex-wrap gap-2 my-4">
+        {athlete.dateOfBirth && (
+          <span className="bg-primaryOrange px-3 py-1 rounded-full text-sm text-white">
+            {new Date().getFullYear() - new Date(athlete.dateOfBirth).getFullYear()} ani
+          </span>
+        )}
+        {athlete.sport && (
+          <span className="bg-primaryOrange px-3 py-1 rounded-full text-sm text-white">{athlete.sport}</span>
+        )}
+        {athlete.city && (
+          <span className="bg-primaryOrange px-3 py-1 rounded-full text-sm text-white">{athlete.city}</span>
+        )}
+        {athlete.clubAffiliation && (
+          <span className="bg-primaryOrange px-3 py-1 rounded-full text-sm text-white">
+            Club: {athlete.clubAffiliation}
+          </span>
+        )}
+      </div>
 
-          {/* Athlete Info */}
-          <div className="p-6 pt-0 m:w-3/5">
-            <h1 className="">{athlete.name}</h1>
-            <div className="flex flex-wrap gap-2 my-4">
-              <span className="bg-primaryOrange px-3 py-1 rounded-full text-sm text-white">{athlete.age} ani</span>
-              <span className="bg-primaryOrange px-3 py-1 rounded-full text-sm text-white">{athlete.sport}</span>
-              {athlete.specialty && (
-                <span className="bg-primaryOrange px-3 py-1 rounded-full text-sm text-white">{athlete.specialty}</span>
-              )}
-              <span className="bg-primaryOrange px-3 py-1 rounded-full text-sm text-white">Club: {athlete.club}</span>
-            </div>
-
-            <blockquote className="border-l-4 border-primaryOrange pl-4 mb-6">{athlete.dream}</blockquote>
-
-            {/* Quick access to active campaing (if exists) or to all campaings */}
-            <div className="flex flex-col 2s:flex-row m:items-center">
-              {runningCampaigns.length > 0 && !isCampaignExpired && (
-                <Button className="w-[200px] bg-primaryOrange hover:bg-orange-700  text-white rounded-md text-center">
-                  <Link
-                    className="block w-full h-full"
-                    href={`/athletes/${athlete.id}/campaigns/${runningCampaigns[0].id}`}
-                  >
-                    Susține campania activă
-                  </Link>
-                </Button>
-              )}
-              <Button variant="link" className={clsx('text-black hover:underline p-0 m-0 w-[200px]', {})}>
-                <Link href={`/athletes/${props.params.id}/campaigns/`}>Vezi toate campaniile</Link>{' '}
-                <ChevronRight className="inline h-4 w-4" />
-              </Button>
-            </div>
-          </div>
+      {/* Quick brief about campaigns */}
+      <div className="my-5">
+        <div className="flex flex-col 2s:flex-row items-start 2s:items-center gap-4">
+          {activeCampaigns.length > 0 && (
+            <Button variant="default" className={clsx('', {})}>
+              <Link href={`/athletes/${props.params.id}/campaigns/${activeCampaigns[0].campaignId}`}>
+                Susține-i campania activă
+              </Link>
+              <ChevronRight className="inline h-4 w-4" />
+            </Button>
+          )}
+          <Button variant="outline" className={clsx('text-black p-2 m-0', {})}>
+            <Link href={`/athletes/${props.params.id}/campaigns/`}>Vezi toate campaniile</Link>
+            <ChevronRight className="inline h-4 w-4" />
+          </Button>
         </div>
       </div>
+
+      {/* Media Carousel */}
+      <CampaignMediaCarousel media={athlete.media} athleteId={athlete.id} athleteName={athlete.fullName || ''} />
+
+      {/* Instagram Feed */}
+      {athlete.instagramHandle && (
+        <InstagramFeed
+          instagramHandle={athlete.instagramHandle}
+          className="mt-8 mb-6"
+        />
+      )}
 
       {/* Tabs Navigation */}
       <GeneralInfoTabs defaultTab="story">
         <StoryTab>
-          <CampaignStoryContent athleteStory={athleteStory} />
+          <AthleteStory storyAnswers={athlete.story} />
         </StoryTab>
         <AchievementsTab>
-          <AchievementsTabContent athleteId={athlete.id} />
+          <AthleteAchievements achievements={athlete.achievements} />
         </AchievementsTab>
-        <MediaTab>
-          <MediaTabContent />
-        </MediaTab>
       </GeneralInfoTabs>
     </div>
   )

@@ -18,4 +18,4 @@ export const VERIFY_EMAIL_TTL = 1000 * 60 * 60 * 24 * 7 // 7 days
 export const MAX_GROUP_LIMIT = 10
 export const MAX_GROUP_PREMIUM_LIMIT = 50
 
-export const afterLoginUrl = '/dashboard'
+export const afterLoginUrl = '/dashboard/athlete' // todo: make it dybnamic in the future, if athelte -> /athlete or if fan -> /fan

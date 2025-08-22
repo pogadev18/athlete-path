@@ -10,6 +10,7 @@ type CampaignCostsProps = {
 
 export const CampaignCostsContent: React.FC<CampaignCostsProps> = ({ needs }) => {
   const totalAmount = needs.reduce((sum, need) => sum + need.amount, 0)
+  const platformFee = totalAmount * 0.2
 
   return (
     <div className="mb-10">
@@ -39,8 +40,12 @@ export const CampaignCostsContent: React.FC<CampaignCostsProps> = ({ needs }) =>
       </div>
 
       <div className="bg-orange-50 rounded-lg p-4 flex justify-between items-center">
-        <span className="font-semibold">Total costuri</span>
+        <span className="font-semibold">Total costuri pentru sportiv</span>
         <span className="font-bold text-lg">{totalAmount.toLocaleString()}€</span>
+      </div>
+      <div className="bg-orange-50 rounded-lg p-4 flex justify-between items-center">
+        <span className="font-semibold">Taxa platformei (20%)</span>
+        <span className="font-bold text-lg">{platformFee.toLocaleString()}€</span>
       </div>
 
       <div className="mt-4 text-sm ">
