@@ -89,7 +89,7 @@ export default function AchievementsClientPage({
                 Adaugă realizare
               </Button>
             </DialogTrigger>
-            <DialogContent className="max-w-2xl">
+            <DialogContent className="max-w-2xl h-[750px] m:h-auto overflow-y-auto">
               <DialogHeader>
                 <h3>Adaugă o realizare</h3>
                 <p>Completează informațiile despre realizarea ta sportivă</p>
