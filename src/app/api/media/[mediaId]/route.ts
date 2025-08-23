@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { getAthleteMediaById } from '@/data-access/media'
 import { assertAuthenticated } from '@/lib/session'
+import { getAdminSession } from '@/lib/admin-session'
 import { getFileUrl } from '@/lib/files'
 import { getMediaPath, getFileExtension } from '@/lib/media-upload'
 import { streamImageFromUrl } from '../../streams'
@@ -18,8 +18,6 @@ export async function GET(request: NextRequest, { params }: { params: { mediaId:
       where: eq(athleteMedia.mediaId, mediaId)
     })
 
-    console.log('media!!!', media)
-
     if (!media) {
       return NextResponse.json({ error: 'Media not found' }, { status: 404 })
     }
@@ -29,15 +27,19 @@ export async function GET(request: NextRequest, { params }: { params: { mediaId:
       where: and(eq(users.id, media.userId), eq(users.role, 'athlete'), eq(users.profileStatus, 'approved'))
     })
 
-    console.log('athlete', athlete)
-
     if (!athlete) {
-      // If media doesn't belong to an approved athlete, check authentication
-      const user = await assertAuthenticated()
+      // If media doesn't belong to an approved athlete, check for admin session first
+      const adminSession = await getAdminSession()
+      
+      if (!adminSession) {
+        // If no admin session, check regular user authentication
+        const user = await assertAuthenticated()
 
-      if (user.role !== 'athlete' || user.id !== media.userId) {
-        return NextResponse.json({ error: 'Unauthorized' }, { status: 403 })
+        if (user.role !== 'athlete' || user.id !== media.userId) {
+          return NextResponse.json({ error: 'Unauthorized' }, { status: 403 })
+        }
       }
+      // Admin session exists - allow access to any media
     }
 
     if (media.uploadStatus !== 'completed') {
@@ -47,18 +49,13 @@ export async function GET(request: NextRequest, { params }: { params: { mediaId:
     // Get the file extension from the original filename
     const extension = media.originalFilename ? getFileExtension(media.originalFilename) : 'jpg'
 
-    console.log('extension!!', extension)
-
     // Get the media URL from cloud storage
     const mediaUrl = await getFileUrl({
       key: getMediaPath(media.userId, media.type, media.mediaId, extension)
     })
 
-    console.log('media url!', mediaUrl)
-
     // Redirect to the signed URL
     const finalUrl = await streamImageFromUrl(mediaUrl)
-    console.log('final URL', finalUrl)
     return finalUrl
   } catch (error) {
     console.error('Error serving media:', error)
