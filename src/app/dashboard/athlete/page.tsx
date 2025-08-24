@@ -159,7 +159,7 @@ export default async function AthleteDashboardPage() {
         )}
 
         {/* Dashboard Sections Grid */}
-        {!isEmailUnverified && (
+        {!isEmailUnverified && !isPendingApproval && (
           <div className="grid m:grid-cols-2 l:grid-cols-3 gap-6">
             <DashboardSectionCard
               title="Informații personale"

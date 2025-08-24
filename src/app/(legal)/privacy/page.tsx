@@ -13,7 +13,7 @@ export default function PrivacyPage() {
     <div className="container py-10 m:max-w-[700px] m-auto">
       <section className="mb-12">
         <h1 className="text-4xl m:text-5xl mb-6">Politica privind Protecția Datelor cu Caracter Personal</h1>
-        <p className="text-gray-500 mb-8">Ultima actualizare: 04.04.2025</p>
+        <p className="text-gray-500 mb-8">Ultima actualizare: 11.08.2025</p>
       </section>
 
       <section className="mb-8">
@@ -35,8 +35,8 @@ export default function PrivacyPage() {
         </ul>
 
         <p className="mb-4">
-          Dacă aveți întrebări sau solicitări legate de protecția datelor, ne puteți contacta oricând la adresa de
-          e-mail{' '}
+          Dacă aveți întrebări sau solicitări legate de protecția datelor, ne puteți contacta oricând la
+          adresa de e-mail{' '}
           <a href="mailto:contact@athletepath.pro" className="text-blue-600 hover:underline">
             contact@athletepath.pro
           </a>{' '}
@@ -126,10 +126,11 @@ export default function PrivacyPage() {
         <h2 className="font-semibold mb-4">Cine suntem?</h2>
 
         <p className="mb-4">
-          Athlete Path („noi", „platforma", „Athlete Path") este un proiect operat de ATHLETE PATH SRL, o societate
-          comercială înregistrată în România, cu sediul în Cluj-Napoca, Aleea Azuga nr. 3, Et. 3, Ap. 40, județul Cluj,
-          având Cod Unic de Înregistrare 51495966 și Număr de Înregistrare la Registrul Comerțului J2025020519000,
-          reprezentată legal prin dl. Bogdan Pogăcean, în calitate de administrator.
+          Athlete Path („noi", „platforma", „Athlete Path") este un proiect operat de ATHLETE PATH
+          SRL, o societate comercială înregistrată în România, cu sediul în Cluj-Napoca, Aleea Azuga nr.
+          3, Et. 3, Ap. 40, județul Cluj, având Cod Unic de Înregistrare 51495966 și Număr de
+          Înregistrare la Registrul Comerțului J2025020519000, reprezentată legal prin dl. Bogdan
+          Pogăcean, în calitate de administrator.
         </p>
 
         <p className="mb-4">
@@ -157,11 +158,11 @@ export default function PrivacyPage() {
         </p>
 
         <div className="mb-6">
-          <h3 className="font-medium mb-3">A. Pentru Sportivi (prin părinți sau tutori legali)</h3>
+          <h3 className="font-medium mb-3">A. Pentru Sportivi</h3>
 
           <p className="mb-2">
-            Atunci când un sportiv este înscris pe platformă de către părintele sau tutorele său legal, prelucrăm
-            următoarele categorii de date personale:
+            Atunci când un sportiv este înscris pe platformă, prelucrăm următoarele categorii de date
+            personale:
           </p>
 
           <h4 className="font-medium mt-4 mb-2">1. Date de identificare și contact</h4>
@@ -169,17 +170,22 @@ export default function PrivacyPage() {
             <li>Nume și prenume al sportivului</li>
             <li>Vârsta sportivului</li>
             <li>Sportul practicat</li>
-            <li>Nume și prenume al tutorelui legal</li>
-            <li>Adresă de e-mail și număr de telefon al tutorelui</li>
+            <li>Nume și prenume al tutorelui legal (dacă este cazul)</li>
+            <li>Adresă de e-mail și număr de telefon al tutorelui legal (dacă este cazul)</li>
             <li>Localitate (dacă este furnizată)</li>
+            <li>Fotografii de profil și alte imagini relevante</li>
+            <li>Video reprezentativ sau alt material media</li>
           </ul>
 
           <h4 className="font-medium mt-4 mb-2">2. Date privind campania</h4>
           <ul className="list-disc pl-6 mb-4 space-y-1">
             <li>Povestea sportivului și obiectivele personale</li>
             <li>Sumele solicitate și descrierea scopului campaniei</li>
-            <li>Conținut media furnizat (fotografii, videoclipuri, descrieri), inclusiv imaginea și vocea minorului</li>
-            <li>Actualizări sau testimoniale despre progres</li>
+            <li>Conținut media furnizat (fotografii, videoclipuri, descrieri), inclusiv imaginea și
+            vocea sportivului minor (dacă este cazul)</li>
+            <li>Actualizări sau testimoniale despre progresul sportivului</li>
+            <li>Detalii despre evenimentele, competițiile sau alte activități pentru care se
+            solicită susținere</li>
           </ul>
 
           <h4 className="font-medium mt-4 mb-2">3. Date legate de justificarea fondurilor</h4>
@@ -200,9 +206,21 @@ export default function PrivacyPage() {
             <li>Cookie-uri (conform Politicii de Cookie-uri)</li>
           </ul>
 
+          <h4 className="font-medium mt-4 mb-2">5. Date privind participarea la activități promoționale</h4>
+          <ul className="list-disc pl-6 mb-4 space-y-1">
+            <li>Informații privind participarea sportivului la filmări și înregistrări video pentru
+            campaniile sale</li>
+            <li>Materiale media generate (fotografii, videoclipuri) care vor fi utilizate în scopuri
+            promoționale pe platformă sau pe canale externe</li>
+          </ul>
+
+          <p className="font-medium">Notă:</p>
           <p className="italic text-sm mb-4">
-            Notă: Toate informațiile sunt colectate și gestionate de către ATHLETE PATH SRL prin intermediul tutorelui
-            legal. Minorii nu creează conturi și nu interacționează direct cu platforma în mod autonom.
+            Sportivii pot crea conturi pe platformă începând de la vârsta de 16 ani, direct, fără intervenția
+            părintelui sau a tutorelui legal. Pentru sportivii minori sub 18 ani, părintele sau tutorele legal
+            trebuie să își exprime acordul explicit și va fi notificat prin email cu privire la activitățile contului
+            minorului. Toate materialele media care includ imaginea sau vocea sportivului minor sunt
+            utilizate exclusiv în conformitate cu acordul părintelui sau tutorelui legal.
           </p>
         </div>
 
@@ -383,23 +401,54 @@ export default function PrivacyPage() {
           <h3 className="font-medium mb-3">5. Pentru promovarea sportivilor și a activităților platformei</h3>
 
           <p className="mb-4">
-            Putem utiliza conținutul media (fotografii, video, texte) furnizat de părinți sau tutori pentru a promova
-            campaniile sportivilor, inclusiv pe rețele sociale, în newslettere, bannere sau alte materiale publice.
+            Putem utiliza conținutul media (fotografii, video, texte) furnizat de părinți sau tutori
+            pentru a promova campaniile sportivilor, inclusiv pe rețele sociale, în newslettere,
+            bannere sau alte materiale publice.
           </p>
 
           <p className="mb-4">
-            Această prelucrare se bazează pe acordul tutorelui legal și/sau interesul legitim al platformei de a-și
-            promova activitatea într-un mod transparent și etic.
+            Această prelucrare se bazează pe acordul tutorelui legal și/sau interesul legitim al
+            platformei de a-și promova activitatea într-un mod transparent și etic.
           </p>
 
           <p className="mb-4">
-            În unele cazuri, putem publica testimoniale scrise sau video despre impactul campaniilor, cu acordul
-            explicit al persoanelor vizate.
+            În unele cazuri, putem publica testimoniale scrise sau video despre impactul
+            campaniilor, cu acordul explicit al persoanelor vizate.
           </p>
+
+          <p className="mb-2">Temei legal: consimțământ / interes legitim.</p>
         </div>
 
         <div className="mb-6">
-          <h3 className="font-medium mb-3">6. Pentru analize statistice și îmbunătățirea serviciilor</h3>
+          <h3 className="font-medium mb-3">6. Pentru crearea și utilizarea de conținut video și foto</h3>
+
+          <p className="mb-4">
+            Prelucrăm conținutul media generat de sportivi (fotografii, videoclipuri, înregistrări
+            audio) pentru a promova campaniile acestora pe platformă sau pe canale externe. De
+            asemenea, putem solicita sportivilor să participe la filmări și sesiuni foto, în scopul
+            promovării campaniilor lor. Această prelucrare este o condiție contractuală necesară
+            pentru a putea utiliza platforma și a lansa campanii. Sportivii trebuie să fie de acord cu
+            această prelucrare pentru a putea beneficia de serviciile platformei.
+          </p>
+
+          <p className="mb-2">Temei legal: interes legitim / contract.</p>
+        </div>
+
+        <div className="mb-6">
+          <h3 className="font-medium mb-3">7. Pentru punerea în legătură cu serviciile de pe platformă</h3>
+
+          <p className="mb-4">
+            Putem utiliza datele sportivilor pentru a-i conecta cu diverse servicii disponibile pe
+            platformă, cum ar fi psihologi sportivi, antrenori sau alte servicii specializate care pot
+            sprijini dezvoltarea acestora. Prelucrarea acestor date se va face doar cu acordul
+            explicit al sportivului sau al tutorelui legal, în cazul minorilor.
+          </p>
+
+          <p className="mb-2">Temei legal: consimțământ.</p>
+        </div>
+
+        <div className="mb-6">
+          <h3 className="font-medium mb-3">8. Pentru analize statistice și îmbunătățirea serviciilor</h3>
 
           <p className="mb-2">
             Colectăm date tehnice privind utilizarea site-ului (adresă IP, browser, comportament de navigare etc.)
@@ -421,7 +470,7 @@ export default function PrivacyPage() {
         </div>
 
         <div className="mb-6">
-          <h3 className="font-medium mb-3">7. Pentru protejarea drepturilor noastre legale</h3>
+          <h3 className="font-medium mb-3">9. Pentru protejarea drepturilor noastre legale</h3>
 
           <p className="mb-4">
             În cazul unor litigii, suspiciuni de fraudă, solicitări din partea autorităților sau controale, este posibil
@@ -430,24 +479,50 @@ export default function PrivacyPage() {
 
           <p className="mb-2">Temei legal: interes legitim / obligație legală.</p>
         </div>
+
+        <div className="mb-6">
+          <h3 className="font-medium mb-3">10. Pentru gestionarea și validarea contribuțiilor financiare</h3>
+
+          <p className="mb-4">
+            Prelucrăm datele financiare (ex: detalii tranzacționale, date de plată) pentru a asigura
+            procesarea corectă a contribuțiilor, efectuarea de rambursări, precum și pentru
+            prevenirea fraudelor și gestionarea disputelor.
+          </p>
+
+          <p className="mb-2">Temei legal: executarea unui contract / obligație legală.</p>
+        </div>
+
+        <div className="mb-6">
+          <h3 className="font-medium mb-3">11. Pentru gestionarea campaniilor și interacțiunii cu susținătorii</h3>
+
+          <p className="mb-4">
+            Prelucrăm datele legate de campaniile publicate pe platformă pentru a facilita procesul
+            de susținere a sportivilor, inclusiv interacțiunea directă cu susținătorii și actualizarea
+            acestora cu privire la progresul campaniilor.
+          </p>
+
+          <p className="mb-2">Temei legal: executarea unui contract / interes legitim.</p>
+        </div>
       </section>
 
       <section id="perioada-pastrare" className="mb-8">
-        <h2 className="font-semibold mb-4">Pentru cât timp păstrăm datele dumneavoastră cu caracter personal?</h2>
+        <h2 className="font-semibold mb-4">Pentru cât timp păstrăm datele dumneavoastră cu caracter
+        personal?</h2>
 
         <p className="mb-4">
-          Athlete Path păstrează datele dumneavoastră cu caracter personal doar pe perioada necesară pentru atingerea
-          scopurilor pentru care au fost colectate sau cât timp este impus de obligațiile legale aplicabile.
+          Athlete Path păstrează datele dumneavoastră cu caracter personal doar pe perioada necesară
+          pentru atingerea scopurilor pentru care au fost colectate sau cât timp este impus de obligațiile
+          legale aplicabile.
         </p>
 
         <div className="mb-6">
           <h3 className="font-medium mb-3">1. Date legate de campaniile sportivilor și contribuțiile susținătorilor</h3>
 
           <p className="mb-4">
-            Datele furnizate pentru lansarea campaniilor, susținerea acestora, transmiterea dovezilor sau justificarea
-            fondurilor vor fi păstrate pe durata derulării campaniei și pentru o perioadă de până la 3 ani după
-            finalizarea acesteia, pentru a permite auditul intern, verificarea utilizării fondurilor și soluționarea
-            eventualelor dispute.
+            Datele furnizate pentru lansarea campaniilor, susținerea acestora, transmiterea dovezilor sau
+            justificarea fondurilor vor fi păstrate pe durata derulării campaniei și pentru o perioadă de până
+            la 3 ani după finalizarea acesteia, pentru a permite auditul intern, verificarea utilizării fondurilor
+            și soluționarea eventualelor dispute.
           </p>
         </div>
 
@@ -512,24 +587,25 @@ export default function PrivacyPage() {
         <ul className="list-disc pl-6 mb-4 space-y-2">
           <li>Persoane împuternicite în sensul art. 28 GDPR (prestatori care prelucrează date în numele nostru);</li>
           <li>
-            Furnizori de servicii de plată, precum Stripe, care procesează contribuțiile financiare efectuate prin
-            platformă;
+            Furnizori de servicii de plată, precum Stripe, care procesează contribuțiile financiare
+            efectuate prin platformă;
           </li>
           <li>Furnizori de servicii IT, de găzduire și mentenanță tehnică, care susțin infrastructura platformei;</li>
           <li>
-            Furnizori de servicii de contabilitate, implicați în evidența și raportarea veniturilor din contribuții;
+            Furnizori de servicii de contabilitate, implicați în evidența și raportarea veniturilor din
+            contribuții;
           </li>
           <li>
-            Furnizori de servicii de e-mail și comunicare, precum Substack, prin care trimitem newslettere sau
-            notificări legate de activitatea platformei;
+            Furnizori de servicii de e-mail și comunicare, precum Substack, prin care trimitem
+            newslettere sau notificări legate de activitatea platformei;
           </li>
           <li>
-            Furnizori de servicii juridice (avocați, consultanți) – în cazul gestionării unor litigii, reclamații sau
-            obligații legale;
+            Furnizori de servicii juridice (avocați, consultanți) – în cazul gestionării unor litigii,
+            reclamații sau obligații legale;
           </li>
           <li>
-            Autorități publice (ANAF, instanțe de judecată, autorități de supraveghere) – în măsura în care ni se
-            solicită, conform legii.
+            Autorități publice (ANAF, instanțe de judecată, autorități de supraveghere) – în măsura
+            în care ni se solicită, conform legii.
           </li>
         </ul>
 

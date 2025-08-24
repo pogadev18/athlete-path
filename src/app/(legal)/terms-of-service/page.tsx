@@ -14,7 +14,22 @@ export default function TermsAndConditions() {
       <section className="mb-12">
         <h1 className="mb-6">Termene și Condiții</h1>
 
-        <p className="text-gray-500 mb-8">Ultima actualizare: 04.04.2025</p>
+        <p className="text-gray-500 mb-8">Ultima actualizare: 14.08.2025</p>
+        
+        <div className="bg-blue-50 border border-blue-200 rounded-lg p-6 mb-8">
+          <h2 className="text-lg font-semibold mb-3 text-blue-900">Structura documentului</h2>
+          <p className="text-blue-800 mb-4">
+            Acest document conține două seturi de termene și condiții:
+          </p>
+          <ul className="list-disc pl-6 space-y-2 text-blue-800">
+            <li><strong>Termene și Condiții Generale</strong> - Aplicabile tuturor utilizatorilor platformei</li>
+            <li><strong>Termene și Condiții pentru Sportivi</strong> - Aplicabile sportivilor care creează conturi și lansează campanii</li>
+          </ul>
+        </div>
+
+        <h2 className="text-xl font-bold mb-6 text-blue-900 border-b-2 border-blue-200 pb-2">
+          PARTEA I: TERMENE ȘI CONDIȚII GENERALE
+        </h2>
       </section>
 
       <section id="introducere" className="mb-8">
@@ -78,7 +93,13 @@ export default function TermsAndConditions() {
           </li>
           <li>
             <strong>Servicii</strong> – Toate funcționalitățile și acțiunile puse la dispoziție prin intermediul
-            platformei Athlete Path.
+            platformei Athlete Path, inclusiv dar fără a se limita la:
+            <ul className="list-disc pl-6 mt-2 space-y-1">
+              <li>Crearea unui cont de utilizator</li>
+              <li>Accesarea și susținerea campaniilor sportivilor</li>
+              <li>Vizualizarea profilurilor sportivilor</li>
+              <li>Comunicarea actualizărilor despre progresul campaniilor</li>
+            </ul>
           </li>
           <li>
             <strong>Campanie</strong> – Proiect individual publicat pe platformă de către un sportiv înregistrat, prin
@@ -96,16 +117,13 @@ export default function TermsAndConditions() {
             susținere.
           </li>
           <li>
-            <strong>Program Fondator</strong> – Inițiativă limitată în timp și locuri, dedicată primilor utilizatori și
-            sportivi înregistrați, care beneficiază de avantaje speciale și vizibilitate crescută.
-          </li>
-          <li>
             <strong>Procesator de Plăți</strong> – Platforma terță autorizată (ex: Stripe) utilizată de Athlete Path
             pentru procesarea plăților online într-un mod securizat și conform cu cerințele GDPR.
           </li>
           <li>
             <strong>Date cu Caracter Personal</strong> – Orice informații privind o persoană fizică identificată sau
-            identificabilă, conform Regulamentului (UE) 2016/679 (GDPR).
+            identificabilă, conform Regulamentului (UE) 2016/679 (GDPR), incluzând dar fără a se limita la:
+            nume, adresă de e-mail, vârstă, sport practicat, date de plată sau preferințe de utilizare.
           </li>
           <li>
             <strong>Termene și Condiții / Acord</strong> – Prezentul document care reglementează relația contractuală
@@ -135,7 +153,7 @@ export default function TermsAndConditions() {
           <h3 className=" mb-3">Criterii și proces de selecție:</h3>
           <ul className="list-disc pl-6 mb-4 space-y-2">
             <li>
-              Sportivii trebuie să aibă, în general, minimum 10 ani (cu excepții pentru discipline sportive unde vârsta
+              Sportivii trebuie să aibă, în general, minimum 9 ani (cu excepții pentru discipline sportive unde vârsta
               competițională este mai mică, ex: gimnastică).
             </li>
             <li>
@@ -160,11 +178,11 @@ export default function TermsAndConditions() {
               </li>
               <li>
                 Sportivii sunt responsabili pentru furnizarea de dovezi privind utilizarea fondurilor, care sunt afișate
-                pe platformă.
+                pe platformă. Momentan acest proces este manual, dar va fi automatizat în viitor.
               </li>
               <li>
                 Este strict interzisă utilizarea platformei Athlete Path în scopuri ilegale, de manipulare sau spălare
-                de bani.
+                de bani. Ne rezervăm dreptul de a bloca orice campanie suspectă și de a colabora cu autoritățile competente.
               </li>
             </ul>
           </div>
@@ -194,7 +212,7 @@ export default function TermsAndConditions() {
             </li>
             <li>
               Pentru a utiliza serviciile Athlete Path și a susține o campanie, trebuie să ai minimum 18 ani și
-              capacitate deplină de exercițiu.
+              capacitate deplină de exercițiu. Prin efectuarea unei susțineri, declari că acționezi în nume propriu și că ești autorizat să folosești mijlocul de plată utilizat.
             </li>
           </ul>
         </div>
@@ -569,6 +587,342 @@ export default function TermsAndConditions() {
           </li>
         </ul>
       </section>
+
+      {/* Athletes-specific Terms and Conditions */}
+      <div className="mt-16 pt-8 border-t-4 border-green-200">
+        <h2 className="text-xl font-bold mb-6 text-green-900 border-b-2 border-green-200 pb-2">
+          PARTEA II: TERMENE ȘI CONDIȚII PENTRU SPORTIVI
+        </h2>
+
+        <div className="bg-green-50 border border-green-200 rounded-lg p-6 mb-8">
+          <h3 className="text-lg font-semibold mb-3 text-green-900">Important pentru sportivi</h3>
+          <p className="text-green-800">
+            Dacă ești sportiv și îți creezi un cont pentru a lansa o campanie, te rugăm să consulți și această secțiune dedicată sportivilor, în plus față de Termenele și Condițiile Generale de mai sus.
+          </p>
+        </div>
+
+        <section id="crearea-contului-sportiv" className="mb-8">
+          <h2 className="font-semibold mb-4">4.3. Crearea și Administrarea Contului de Sportiv</h2>
+
+          <p className="mb-4">
+            Pentru a beneficia de toate funcționalitățile platformei Athlete Path și a lansa o campanie de susținere, 
+            este necesar ca sportivul să își creeze un cont personal. Acest cont permite publicarea unui profil, 
+            încărcarea de materiale, urmărirea progresului campaniei și comunicarea cu echipa platformei.
+          </p>
+
+          <div className="mb-6">
+            <h3 className="mb-3">4.3.1. Cine poate crea un cont</h3>
+            
+            <p className="mb-4">
+              Contul poate fi creat de orice persoană activă în domeniul sportului, cu respectarea următoarelor condiții:
+            </p>
+
+            <ul className="list-disc pl-6 mb-4 space-y-2">
+              <li>
+                <strong>Vârsta minimă standard este de 16 ani.</strong> Pentru sportivii sub 18 ani este necesar acordul scris 
+                al unui părinte sau tutore legal. Acesta trebuie să ofere o adresă de e-mail și un număr de telefon de contact.
+              </li>
+              <li>
+                <strong>Prin excepție</strong>, sportivii cu vârsta sub 16 ani pot fi acceptați pe platformă, cu condiția ca întregul 
+                cont să fie administrat exclusiv de către părintele sau tutorele legal. Toate interacțiunile cu platforma, încărcarea 
+                de materiale, completarea informațiilor și comunicarea se vor face prin intermediul adultului responsabil.
+              </li>
+              <li>
+                Sportivul trebuie să practice un sport în mod activ.
+              </li>
+            </ul>
+
+            <p className="mb-4">
+              Pentru sportivii minori, părintele sau tutorele legal trebuie să își exprime acordul explicit, iar acesta va fi 
+              notificat prin e-mail cu privire la orice activitate a contului minorului. În plus, părintele va trebui să confirme 
+              acordul pentru participarea sportivului la filmări și utilizarea materialelor vizuale în scopuri promoționale.
+            </p>
+
+            <p className="mb-4">
+              Ne rezervăm dreptul de a solicita dovezi despre identitate, vârstă sau activitatea sportivă, atunci când este 
+              necesar pentru validarea profilului.
+            </p>
+          </div>
+
+          <div className="mb-6">
+            <h3 className="mb-3">4.3.2. Ce date sunt necesare la înregistrare</h3>
+            
+            <p className="mb-4">
+              La crearea contului, sportivul trebuie să completeze următoarele informații:
+            </p>
+
+            <ul className="list-disc pl-6 mb-4 space-y-2">
+              <li>Adresă de e-mail și parolă</li>
+              <li>Nume complet</li>
+              <li>Data nașterii</li>
+              <li>Număr de telefon</li>
+              <li>Sportul practicat</li>
+              <li>Orașul de reședință</li>
+              <li>Clubul sportiv</li>
+            </ul>
+
+            <div className="mb-4">
+              <strong>Pentru minorii sub 18 ani:</strong>
+              <ul className="list-disc pl-6 mt-2 space-y-1">
+                <li>Se solicită și datele de contact ale părintelui/tutorelui</li>
+                <li>Este necesar consimțământul acestuia pentru participarea pe platformă și pentru prelucrarea datelor personale</li>
+              </ul>
+            </div>
+
+            <p className="mb-4">
+              Toate datele oferite trebuie să fie reale și corecte. Dacă observăm date false, contul poate fi suspendat sau șters.
+            </p>
+          </div>
+
+          <div className="mb-6">
+            <h3 className="mb-3">4.3.3. Acceptarea termenilor și protecția datelor</h3>
+            
+            <p className="mb-4">Prin finalizarea procesului de înregistrare:</p>
+
+            <ul className="list-disc pl-6 mb-4 space-y-2">
+              <li>
+                Sportivul (sau părintele/tutorele) confirmă că este de acord cu aceste Termene și Condiții și cu Politica de Confidențialitate;
+              </li>
+              <li>
+                În cazul minorilor, formularul de consimțământ este pus la dispoziție direct în platformă în timpul înregistrării și 
+                trebuie citit și acceptat prin bifarea unei căsuțe dedicate (checkbox).
+              </li>
+            </ul>
+
+            <p className="mb-4">
+              Contul nu va fi activat complet și nu va fi publicat până nu sunt primite toate documentele necesare.
+            </p>
+          </div>
+
+          <div className="mb-6">
+            <h3 className="mb-3">4.3.4. Completarea profilului</h3>
+            
+            <p className="mb-4">După activare, sportivul are acces la zona de profil. Aici poate adăuga:</p>
+
+            <ul className="list-disc pl-6 mb-4 space-y-2">
+              <li>O fotografie de profil</li>
+              <li>Informații personale și de contact</li>
+              <li>Istoricul competițiilor și rezultatele obținute (se pot adăuga mai multe realizări)</li>
+              <li>Până la 3 fotografii și un videoclip reprezentativ</li>
+              <li>Răspunsuri la cel puțin 9 din cele 18 întrebări predefinite despre povestea personală, motivație, inspirație etc.</li>
+            </ul>
+
+            <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-4 mb-4">
+              <p className="text-yellow-800">
+                <strong>Important:</strong> Profilul nu este vizibil automat pe site. Va deveni public doar după verificarea 
+                și aprobarea de către echipa Athlete Path.
+              </p>
+            </div>
+
+            <p className="mb-4">
+              Sportivii pot conecta conturile lor de Instagram la platformă pentru a adăuga mai multe fotografii și materiale 
+              vizuale relevante pentru campania lor. Prin conectarea acestor conturi, sportivii își dau acordul pentru ca 
+              materialele respective să fie utilizate în scopuri promoționale, conform Politicii de Confidențialitate.
+            </p>
+          </div>
+
+          <div className="mb-6">
+            <h3 className="mb-3">4.3.5. Reguli de folosire a contului</h3>
+            
+            <p className="mb-4">
+              Sportivul se obligă să folosească platforma în mod responsabil, pentru scopurile pentru care a fost creată. Nu este permis:
+            </p>
+
+            <ul className="list-disc pl-6 mb-4 space-y-2">
+              <li>Să se ofere informații false</li>
+              <li>Să fie transferat contul altei persoane</li>
+              <li>Să se folosească contul pentru scopuri comerciale, politice sau ilegale</li>
+            </ul>
+
+            <p className="mb-4">Athlete Path își rezervă dreptul de a bloca sau dezactiva un cont dacă:</p>
+
+            <ul className="list-disc pl-6 mb-4 space-y-2">
+              <li>Sunt încălcate regulile platformei</li>
+              <li>Nu sunt trimise documentele cerute</li>
+              <li>Există suspiciuni de fraudă sau comportament incorect</li>
+            </ul>
+          </div>
+
+          <div className="mb-6">
+            <h3 className="mb-3">4.3.6. Procesul de Aprobare al Contului și Verificări Manuale</h3>
+            
+            <p className="mb-4">
+              Indiferent de statutul sportivului, ultima etapă de activare a contului va implica verificarea manuală de către 
+              echipa Athlete Path. În cazul sportivilor minori, un membru al echipei va contacta telefonic părintele sau tutorele 
+              legal pentru a confirma acordul acestora privind participarea sportivului la platformă și la campaniile de crowdfunding. 
+              Acesta este un pas obligatoriu pentru a garanta că părinții sunt pe deplin informați și de acord cu implicarea minorului.
+            </p>
+
+            <p className="mb-4">De asemenea, profilul și campania vor fi respinse în următoarele cazuri:</p>
+
+            <ul className="list-disc pl-6 mb-4 space-y-2">
+              <li>Prezentarea unor imagini sau videoclipuri indecente, inadecvate sau de calitate slabă.</li>
+              <li>Utilizarea unui email dubios sau greu de verificat.</li>
+              <li>Furnizarea unui număr de telefon care nu poate fi contactat.</li>
+              <li>Lipsa acordului explicit al părintelui sau tutorelui pentru sportivii minori.</li>
+            </ul>
+
+            <p className="mb-4">
+              Aceste măsuri sunt implementate pentru a asigura integritatea și transparența procesului de lansare a campaniilor pe platformă.
+            </p>
+          </div>
+
+          <div className="mb-6">
+            <h3 className="mb-3">4.3.7. Participarea la Activități Promoționale și Media</h3>
+            
+            <p className="mb-4">
+              Sportivii care utilizează platforma Athlete Path au obligația de a participa activ la filmări, înregistrări video 
+              și alte activități media legate de campaniile lor. Aceasta include, dar nu se limitează la, filmarea de videoclipuri 
+              pentru promovarea campaniilor, realizarea de sesiuni foto și înregistrări video care vor fi folosite în scopuri 
+              promoționale, atât pe platformă cât și pe canale externe, cum ar fi rețelele sociale sau materiale de marketing.
+            </p>
+
+            <p className="mb-4">
+              Participarea la aceste activități reprezintă o condiție esențială pentru accesul și utilizarea platformei. Toate 
+              aceste activități fac parte din obligațiile contractuale ale sportivului față de Athlete Path și sunt necesare 
+              pentru susținerea și promovarea campaniilor de crowdfunding.
+            </p>
+
+            <p className="mb-4">
+              Prin urmare, sportivii își dau acordul ca materialele generate (inclusiv fotografii, videoclipuri și înregistrări) 
+              să fie utilizate de Athlete Path în scopuri promoționale, marketing, și informare a susținătorilor. Aceste activități 
+              sunt parte integrantă a colaborării cu platforma și contribuie la succesul și vizibilitatea campaniilor lansate.
+            </p>
+
+            <p className="mb-4">
+              Prin acceptarea acestor Termene și Condiții, sportivul (sau părintele/tutorele acestuia, în cazul minorilor) își 
+              exprimă acordul pentru ca platforma Athlete Path să utilizeze imaginile, videoclipurile și înregistrările audio ale 
+              sportivului în scopuri promoționale și publicitare, inclusiv pe rețelele sociale și în materialele de marketing ale 
+              platformei. Aceste materiale vor fi folosite pentru a susține și promova campaniile de crowdfunding. În cazul 
+              sportivilor minori, consimțământul părinților sau tutorilor legali este esențial.
+            </p>
+          </div>
+
+          <div className="mb-6">
+            <h3 className="mb-3">4.3.8. Ștergerea contului</h3>
+            
+            <p className="mb-4">
+              Sportivul poate decide oricând să își șteargă contul, direct din interfața platformei sau printr-o cerere 
+              trimisă la adresa noastră de e-mail. Totuși:
+            </p>
+
+            <ul className="list-disc pl-6 mb-4 space-y-2">
+              <li>
+                Pentru a solicita ștergerea contului, este necesar ca orice campanie activă să fie finalizată. În caz contrar, 
+                contul nu va putea fi șters până când campania nu va fi închisă oficial.
+              </li>
+              <li>Campaniile deja lansate sau fondurile colectate nu sunt afectate de această decizie</li>
+              <li>Păstrăm anumite informații pentru respectarea obligațiilor legale, conform Politicii de Confidențialitate</li>
+            </ul>
+          </div>
+        </section>
+
+        <section id="crearea-campaniilor" className="mb-8">
+          <h2 className="font-semibold mb-4">4.4. Crearea și Publicarea Campaniilor</h2>
+
+          <p className="mb-4">
+            Platforma Athlete Path permite sportivilor înregistrați să creeze campanii de susținere prin care își prezintă 
+            obiectivele și nevoile financiare, cu scopul de a obține sprijin din partea comunității. Campaniile sunt supuse 
+            unui proces de verificare și aprobare, pentru a ne asigura că informațiile publicate sunt clare, reale și relevante.
+          </p>
+
+          <div className="mb-6">
+            <h3 className="mb-3">4.4.1. Condiții generale pentru lansarea unei campanii</h3>
+            
+            <p className="mb-4">Pentru a putea crea o campanie, sportivul trebuie:</p>
+
+            <ul className="list-disc pl-6 mb-4 space-y-2">
+              <li>Să aibă un cont activ și completat corespunzător (inclusiv cu fotografie, poveste sportivă și materiale media);</li>
+              <li>Să fie validat de echipa Athlete Path și să fi trimis, dacă este cazul, toate documentele de consimțământ necesare;</li>
+              <li>Să respecte criteriul de finanțare minimă de 300 EUR, indiferent de scopul declarat al campaniei.</li>
+            </ul>
+
+            <p className="mb-4">
+              Campaniile pot fi inițiate atât de sportivi majori, cât și de minori. În cazul minorilor sub 16 ani, campania 
+              este creată și administrată în întregime de către părintele sau tutorele legal, inclusiv redactarea conținutului, 
+              gestionarea documentelor și trimiterea spre aprobare.
+            </p>
+          </div>
+
+          <div className="mb-6">
+            <h3 className="mb-3">4.4.2. Pașii de creare a unei campanii</h3>
+            
+            <p className="mb-4">Pentru lansarea unei campanii, sportivul parcurge următorii pași:</p>
+
+            <ol className="list-decimal pl-6 mb-4 space-y-2">
+              <li>
+                <strong>Completarea formularului de campanie</strong>, care include:
+                <ul className="list-disc pl-6 mt-2 space-y-1">
+                  <li>Titlul campaniei</li>
+                  <li>Scopul urmărit (ex: participare la o competiție, achiziție de echipamente, pregătire sportivă)</li>
+                  <li>Perioada de desfășurare (date de început și de sfârșit)</li>
+                  <li>Obiectivul financiar total</li>
+                  <li>Detalierea costurilor: lista cheltuielilor estimative, pe categorii, cu sume alocate fiecărui element</li>
+                </ul>
+              </li>
+              <li>
+                <strong>Adăugarea unui rezumat financiar</strong>, unde sportivul trebuie să explice:
+                <ul className="list-disc pl-6 mt-2 space-y-1">
+                  <li>Ce tipuri de cheltuieli vor fi acoperite (ex: transport, cazare, echipament, taxe de participare etc.)</li>
+                  <li>Cum a fost estimat bugetul</li>
+                  <li>De ce este justificată suma cerută</li>
+                </ul>
+              </li>
+              <li>
+                <strong>Salvarea campaniei</strong> – După completarea tuturor câmpurilor, campania este salvată în platformă 
+                în stare de „Draft". În acest stadiu, sportivul poate reveni oricând asupra conținutului pentru a-l edita sau îmbunătăți.
+              </li>
+              <li>
+                <strong>Trimiterea spre aprobare</strong> – Când este pregătit, sportivul trimite campania către echipa 
+                Athlete Path pentru verificare și validare.
+              </li>
+            </ol>
+          </div>
+
+          <div className="mb-6">
+            <h3 className="mb-3">4.4.3. Procesul de aprobare</h3>
+            
+            <p className="mb-4">Toate campaniile trec printr-un proces intern de evaluare, care poate avea următoarele rezultate:</p>
+
+            <ul className="list-disc pl-6 mb-4 space-y-2">
+              <li><strong>Campanie aprobată</strong> – Devine vizibilă public pe platformă și poate primi susțineri.</li>
+              <li><strong>Campanie respinsă</strong> – Sportivul primește un e-mail cu motivul respingerii, împreună cu sugestii pentru corectare sau completare.</li>
+            </ul>
+
+            <div className="bg-red-50 border border-red-200 rounded-lg p-4 mb-4">
+              <p className="text-red-800">
+                <strong>Important:</strong> Nu toate campaniile vor fi aprobate. Decizia finală aparține echipei Athlete Path, 
+                care evaluează campaniile în funcție de calitatea informațiilor, relevența scopului, transparența bugetului și coerența generală.
+              </p>
+            </div>
+
+            <p className="mb-4">
+              După o respingere, sportivul are posibilitatea să editeze campania, să țină cont de observațiile primite și să o retrimită pentru o nouă analiză.
+            </p>
+          </div>
+
+          <div className="mb-6">
+            <h3 className="mb-3">4.4.4. Răspunderea sportivului</h3>
+            
+            <p className="mb-4">
+              Sportivul (sau tutorele, în cazul minorilor) este responsabil pentru acuratețea informațiilor incluse în campanie. 
+              În mod particular, se angajează să:
+            </p>
+
+            <ul className="list-disc pl-6 mb-4 space-y-2">
+              <li>Furnizeze date reale, verificabile și conforme cu scopul declarat;</li>
+              <li>Nu exagereze sau deformeze informațiile cu scopul de a atrage mai multe susțineri;</li>
+              <li>Actualizeze campania, dacă obiectivul se modifică sau intervine un impediment;</li>
+              <li>Trimită documente justificative privind utilizarea fondurilor, dacă acestea sunt solicitate în etapele ulterioare (ex. deconturi, facturi, chitanțe).</li>
+            </ul>
+
+            <p className="mb-4">
+              Athlete Path își rezervă dreptul de a suspenda sau elimina o campanie în cazul în care există suspiciuni 
+              rezonabile de fraudă, informații false sau utilizare incorectă a platformei.
+            </p>
+          </div>
+        </section>
+      </div>
     </div>
   )
 }
