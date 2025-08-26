@@ -7,9 +7,10 @@ AthletePath is a crowdfunding platform for Romanian athletes built with Next.js 
 ## Before Starting Any Task
 
 1. **Read the relevant documentation** in the `/Docs/` folder
-2. **Follow the standard workflow** outlined in `/Docs/WORKFLOW.md`
-3. **Use the todo list** to track your progress
-4. **Keep changes simple** - avoid massive or complex modifications
+2. **Read the branching strategy** in the `/Docs/BRANCHING_STRATEGY.md`
+3. **Follow the standard workflow** outlined in `/Docs/WORKFLOW.md`
+4. **Use the todo list** to track your progress
+5. **Keep changes simple** - avoid massive or complex modifications
 
 ## Documentation Structure
 
