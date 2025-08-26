@@ -24,6 +24,14 @@ const getStoryAnswersByCategorySchema = z.object({
   categoryId: z.string().min(1)
 })
 
+const batchSaveStoryAnswersSchema = z.object({
+  answers: z.array(z.object({
+    questionId: z.string().min(1),
+    categoryId: z.string().min(1),
+    answer: z.string().max(MAXIMUM_ANSWER_LENGTH)
+  })).min(1).max(10) // Limit to 10 answers at once
+})
+
 /**
  * Save or update a story answer
  */
@@ -157,6 +165,66 @@ export async function getCategoryCompletionStats(userId: number, categoryId: str
     percentage
   }
 }
+
+/**
+ * Batch save multiple story answers
+ */
+export const batchSaveStoryAnswersUseCase = authenticatedAction
+  .createServerAction()
+  .input(batchSaveStoryAnswersSchema)
+  .handler(async ({ input: { answers }, ctx }) => {
+    const { user } = ctx
+    
+    // Validate all questions exist
+    const allQuestions = STORY_CATEGORIES.flatMap(category => category.questions)
+    
+    const results = []
+    const errors = []
+    
+    for (const answerData of answers) {
+      try {
+        const question = allQuestions.find(q => q.id === answerData.questionId)
+        
+        if (!question) {
+          errors.push(`Question ${answerData.questionId} not found`)
+          continue
+        }
+
+        // Validate that the category matches
+        if (question.categoryId !== answerData.categoryId) {
+          errors.push(`Category mismatch for question ${answerData.questionId}`)
+          continue
+        }
+
+        // Calculate character count
+        const charCount = answerData.answer.trim().length
+
+        // Save the answer
+        const savedAnswer = await upsertStoryAnswer({
+          userId: user.id,
+          questionId: answerData.questionId,
+          categoryId: answerData.categoryId,
+          answer: answerData.answer.trim(),
+          charCount
+        })
+
+        results.push({
+          success: true,
+          answer: savedAnswer
+        })
+      } catch (error) {
+        errors.push(`Error saving ${answerData.questionId}: ${error}`)
+      }
+    }
+
+    return {
+      success: results.length > 0,
+      results,
+      errors,
+      savedCount: results.length,
+      totalCount: answers.length
+    }
+  })
 
 /**
  * Check if user has completed minimum required questions

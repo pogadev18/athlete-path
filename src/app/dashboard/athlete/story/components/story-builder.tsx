@@ -1,12 +1,12 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useCallback } from 'react'
 import { STORY_CATEGORIES, MINIMUM_QUESTIONS_FOR_COMPLETION } from '../constants/story-questions'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { Progress } from '@/components/ui/progress'
 import { Badge } from '@/components/ui/badge'
 import { Alert, AlertDescription } from '@/components/ui/alert'
-import { CheckCircle, Clock, Target } from 'lucide-react'
+import { CheckCircle, Clock } from 'lucide-react'
 import { StoryQuestionCard } from './story-question-card'
 import { StoryProgressBar } from './story-progress-bar'
 import type { AthleteStoryAnswer } from '@/db/schema'
@@ -25,6 +25,11 @@ export function StoryBuilder({ initialAnswers, completionStats }: StoryBuilderPr
   const [answers, setAnswers] = useState<AthleteStoryAnswer[]>(initialAnswers)
   const [currentStats, setCurrentStats] = useState(completionStats)
   const [selectedCategory, setSelectedCategory] = useState(STORY_CATEGORIES[0].id)
+  const [unsavedChanges, setUnsavedChanges] = useState<Record<string, boolean>>({})
+
+  // Track questions that need saving
+  const questionsWithUnsavedChanges = Object.keys(unsavedChanges).filter((questionId) => unsavedChanges[questionId])
+  const hasUnsavedChanges = questionsWithUnsavedChanges.length > 0
 
   // Update stats when answers change
   useEffect(() => {
@@ -61,7 +66,35 @@ export function StoryBuilder({ initialAnswers, completionStats }: StoryBuilderPr
 
   const handleAnswerDelete = (questionId: string) => {
     setAnswers((prev) => prev.filter((a) => a.questionId !== questionId))
+    // Remove from unsaved changes since it's now deleted
+    setUnsavedChanges((prev) => {
+      const updated = { ...prev }
+      delete updated[questionId]
+      return updated
+    })
   }
+
+  const handleUnsavedChange = useCallback((questionId: string, hasUnsaved: boolean) => {
+    setUnsavedChanges((prev) => ({
+      ...prev,
+      [questionId]: hasUnsaved
+    }))
+  }, [])
+
+  // Warning before page unload if there are unsaved changes
+  useEffect(() => {
+    const handleBeforeUnload = (e: BeforeUnloadEvent) => {
+      if (hasUnsavedChanges) {
+        e.preventDefault()
+        e.returnValue = 'Ai modificări nesalvate. Ești sigur că vrei să părăsești pagina?'
+        return e.returnValue
+      }
+    }
+
+    window.addEventListener('beforeunload', handleBeforeUnload)
+    return () => window.removeEventListener('beforeunload', handleBeforeUnload)
+  }, [hasUnsavedChanges])
+
 
   const getAnswerForQuestion = (questionId: string) => {
     return answers.find((answer) => answer.questionId === questionId)
@@ -90,7 +123,7 @@ export function StoryBuilder({ initialAnswers, completionStats }: StoryBuilderPr
             <h3 className="mb-2">Progresul general</h3>
             <p>
               Minimum {MINIMUM_QUESTIONS_FOR_COMPLETION} întrebări completate pentru aprobare.{' '}
-              <span className="font-bold">Răspunsurile se salvează automat după ce sunt completate.</span>
+              <span className="font-bold">Folosește butonul "Salvează răspuns" pentru a salva progresul.</span>
             </p>
           </div>
           <div className="flex items-center gap-2">
@@ -114,6 +147,36 @@ export function StoryBuilder({ initialAnswers, completionStats }: StoryBuilderPr
           totalQuestions={currentStats.totalQuestions}
         />
       </div>
+
+      {/* Unsaved Changes Alert */}
+      {hasUnsavedChanges && (
+        <Alert className="border-yellow-200 bg-yellow-50">
+          <Clock className="h-4 w-4 text-yellow-600" />
+          <AlertDescription className="text-yellow-800">
+            <div className="space-y-3">
+              <p>
+                Ai <strong>{questionsWithUnsavedChanges.length}</strong> răspuns
+                {questionsWithUnsavedChanges.length > 1 ? 'uri' : ''} nesalvat
+                {questionsWithUnsavedChanges.length > 1 ? 'e' : ''}. Folosește butoanele de salvare pentru a salva
+                progresul.
+              </p>
+              {/* <div className="flex items-center gap-3">
+                <p className="text-sm">Sau salvează toate răspunsurile:</p>
+                <Button
+                  onClick={handleSaveAll}
+                  disabled={isSavingAll}
+                  size="sm"
+                  variant="default"
+                >
+                  {isSavingAll && <Loader2 className="h-3 w-3 mr-2 animate-spin" />}
+                  <Save className="h-3 w-3 mr-2" />
+                  Salvează toate ({questionsWithUnsavedChanges.length})
+                </Button>
+              </div> */}
+            </div>
+          </AlertDescription>
+        </Alert>
+      )}
 
       {/* Completion Alert */}
       {isCompleted && (
@@ -209,6 +272,7 @@ export function StoryBuilder({ initialAnswers, completionStats }: StoryBuilderPr
                   existingAnswer={getAnswerForQuestion(question.id)}
                   onAnswerUpdate={handleAnswerUpdate}
                   onAnswerDelete={handleAnswerDelete}
+                  onUnsavedChange={handleUnsavedChange}
                 />
               ))}
             </div>

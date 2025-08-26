@@ -44,6 +44,15 @@ npm run test             # Run tests
 
 For all commands, see `/Docs/COMMANDS.md`.
 
+## Production Changes
+
+```bash
+# Always check production changes before starting work
+cat CHANGELOG.md         # View recent production updates and bug fixes
+```
+
+**Important**: Before making any production changes, review `CHANGELOG.md` to understand recent updates and maintain consistency with established patterns.
+
 ## Standard Workflow (Summary)
 
 1. **Understand** - Read relevant Docs and code
