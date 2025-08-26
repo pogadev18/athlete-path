@@ -1100,7 +1100,7 @@ export function PersonalInfoForm({ user, sports, pendingChanges, dashboardHref =
                 </ul>
               </div>
 
-              <Button type="button" variant="outline" className="w-full" onClick={() => setShowConsentDialog(true)}>
+              <Button type="button" variant="outline" className="w-full whitespace-normal" onClick={() => setShowConsentDialog(true)}>
                 Vizualizează și semnează formularul de consimțământ
               </Button>
 
