@@ -96,7 +96,7 @@ export function AthleteAchievements({ achievements }: AthleteAchievementsProps) 
                   <div>
                     <h3>{year}</h3>
                     <p className="mt-1">
-                      {yearAchievements.length} realizare{yearAchievements.length !== 1 ? 'i' : ''}
+                      {yearAchievements.length === 1 ? 'o realizare' : `${yearAchievements.length} realizări`}
                     </p>
                   </div>
                 </div>

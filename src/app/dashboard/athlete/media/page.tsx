@@ -12,6 +12,8 @@ import {
   BreadcrumbSeparator
 } from '@/components/ui/breadcrumb'
 import { Button } from '@/components/ui/button'
+import { Alert, AlertDescription } from '@/components/ui/alert'
+import { Info } from 'lucide-react'
 import { getProfileCompletionUseCase } from '@/use-cases/profile-completion'
 
 export default async function MediaPage() {
@@ -52,6 +54,14 @@ export default async function MediaPage() {
         <h1 className="mb-3">Media</h1>
         <h3>Încarcă fotografii și video pentru a-ți prezenta parcursul sportiv</h3>
       </div>
+
+      {/* First Image Notice */}
+      <Alert className="mb-6">
+        <Info className="h-4 w-4" />
+        <AlertDescription>
+          Prima imagine din galerie va fi afișată ca imagine principală pe profilul tău public.
+        </AlertDescription>
+      </Alert>
 
       {/* Media Upload and Management */}
       <MediaUploadContainer />

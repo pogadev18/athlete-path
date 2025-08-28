@@ -753,6 +753,9 @@ export function PersonalInfoForm({ user, sports, pendingChanges, dashboardHref =
                 Gândește-l ca pe un instrument valoros pentru cariera ta – o vitrină prin care îți poți spune povestea
                 și atrage oportunități reale.
               </p>
+              <p className="mt-2 font-semibold">
+                Asigură-te că profilul tău de Instagram este public pentru ca susținătorii să îl poată vedea.
+              </p>
             </div>
 
             <FormField

@@ -100,9 +100,6 @@ export function AthleteStory({ storyAnswers }: AthleteStoryProps) {
         )
       })}
 
-      <div className="text-center text-sm pb-6">
-        <p>Povestea a fost completată cu {storyAnswers.length} din 18 răspunsuri posibile</p>
-      </div>
     </div>
   )
 }
