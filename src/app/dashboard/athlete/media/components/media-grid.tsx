@@ -210,16 +210,20 @@ function MediaItem({
           {/* Drag Handle */}
           <div 
             className={cn(
-              "absolute transition-opacity cursor-move",
-              isMobile ? "top-1 left-1 p-2" : "top-2 left-2 p-1"
-            )} 
+              "absolute transition-all cursor-move",
+              "hover:opacity-80 active:scale-110", // Visual feedback
+              isMobile ? "top-1 left-1 p-3" : "top-2 left-2 p-1" // Increased padding for better touch target
+            )}
+            style={{
+              touchAction: 'none' // Prevent browser gestures during drag
+            }}
             {...dragAttributes} 
             {...dragListeners}
           >
             <GripVertical 
               className={cn(
-                "text-white drop-shadow-lg",
-                isMobile ? "h-7 w-7" : "h-5 w-5"
+                "text-white drop-shadow-lg transition-all",
+                isMobile ? "h-8 w-8" : "h-5 w-5" // Larger icon for mobile
               )} 
             />
           </div>
@@ -274,17 +278,21 @@ export function MediaGrid({ media, onDelete, onReorder, isLoading, className }: 
   }, [media])
 
   const sensors = useSensors(
-    useSensor(PointerSensor, {
-      activationConstraint: {
-        distance: isMobile ? 10 : 5,
-      },
-    }),
-    useSensor(TouchSensor, {
-      activationConstraint: {
-        delay: 200,
-        tolerance: 5,
-      },
-    }),
+    // Use different sensors based on device type to avoid conflicts
+    ...(isMobile ? [
+      useSensor(TouchSensor, {
+        activationConstraint: {
+          delay: 100, // Reduced from 200ms for quicker response
+          tolerance: 10, // Increased from 5px for better touch accuracy
+        },
+      })
+    ] : [
+      useSensor(PointerSensor, {
+        activationConstraint: {
+          distance: 5,
+        },
+      })
+    ]),
     useSensor(KeyboardSensor, {
       coordinateGetter: sortableKeyboardCoordinates
     })
