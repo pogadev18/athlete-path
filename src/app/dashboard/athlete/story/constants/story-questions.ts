@@ -44,7 +44,7 @@ export const STORY_QUESTIONS: StoryQuestion[] = [
     placeholder: 'Ce sfat i-ai da copilului care tocmai descoperea sportul...',
     minChars: 100,
     maxChars: 500,
-    exampleAnswer: 'I-aș spune să se bucure de fiecare moment, să nu se grăbească și să nu se compare cu ceilalți. Fiecare are ritmul său și drumul său. Ceea ce contează cu adevărat este să nu renunțe niciodată la visele sale, indiferent cât de mari par.'
+    exampleAnswer: 'I-aș spune să se bucure de fiecare moment, să nu se grăbească și să nu se compare cu ceilalți. Fiecare are ritmul său și drumul său. Ceea ce contează cu adevărat este să nu renunțe niciodată la visurile sale, indiferent cât de mari par.'
   },
 
   // Category 2: Sacrificii și obstacole - Momentele care te-au definit

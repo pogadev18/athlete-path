@@ -73,36 +73,6 @@ For detailed workflow, see `/Docs/WORKFLOW.md`.
 - **Test Everything** - Run tests, lint, and typecheck
 - **Romanian Language** - All user-facing messages in Romanian
 
-## Visual Development
-
-### Design Principles
-
-- Comprehensive design checklist in `/Docs/DESIGN_PRINCIPLES.md`
-- Brand style guide in `/tailwind.config.ts`
-- When making visual (front-end, UI/UX) changes, always refer to these files for guidance
-
-<!-- ### Quick Visual Check
-
-IMMEDIATELY after implementing any front-end change:
-
-1. **Identify what changed** - Review the modified components/pages
-2. **Navigate to affected pages** - Use `mcp__playwright__browser_navigate` to visit each changed view
-3. **Sigin into the application** - if the affected page is protected by authentication, navigate to `/sign-in/email` and use the following credentials. - email: "pogacean.bogdan18@gmail.com" and password: "FuckingDev*18" and then continue
-4. **Verify design compliance** - Compare against `/Docs/DESIGN_PRINCIPLES.md` and `/tailwind.config.ts`
-5. **Validate feature implementation** - Ensure the change fulfills the user's specific request
-6. **Check acceptance criteria** - Review any provided context files or requirements
-7. **Capture evidence** - Take full page screenshot at desktop viewport (1440px) of each changed view
-8. **Check for errors** - Run `mcp__playwright__browser_console_messages`
-
-This verification ensures changes meet design standards and user requirements.
-
-### Comprehensive Design Review
-
-Invoke the `@agent-design-review` subagent for thorough design validation when:
-
-- Completing significant UI/UX features
-- Before finalizing PRs with visual changes
-- Needing comprehensive accessibility and responsiveness testing -->
 
 ## Important Reminders
 
