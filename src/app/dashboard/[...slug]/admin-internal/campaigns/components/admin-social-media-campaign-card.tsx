@@ -67,6 +67,40 @@ const drawDiagonalStripes = (ctx: CanvasRenderingContext2D, width: number, heigh
   ctx.globalAlpha = 1.0
 }
 
+const drawImageWithCover = (
+  ctx: CanvasRenderingContext2D,
+  image: HTMLImageElement,
+  dx: number,
+  dy: number,
+  dWidth: number,
+  dHeight: number
+) => {
+  // Calculate aspect ratios
+  const imageAspect = image.naturalWidth / image.naturalHeight
+  const containerAspect = dWidth / dHeight
+
+  let sx = 0
+  let sy = 0
+  let sWidth = image.naturalWidth
+  let sHeight = image.naturalHeight
+
+  // Determine how to crop the image to fill the container while maintaining aspect ratio
+  if (imageAspect > containerAspect) {
+    // Image is wider than container - crop sides
+    const scaledWidth = image.naturalHeight * containerAspect
+    sx = (image.naturalWidth - scaledWidth) / 2
+    sWidth = scaledWidth
+  } else {
+    // Image is taller than container - crop top/bottom
+    const scaledHeight = image.naturalWidth / containerAspect
+    sy = (image.naturalHeight - scaledHeight) / 2
+    sHeight = scaledHeight
+  }
+
+  // Draw the cropped and scaled image
+  ctx.drawImage(image, sx, sy, sWidth, sHeight, dx, dy, dWidth, dHeight)
+}
+
 export function AdminSocialMediaCampaignCard({ campaignId, open, onOpenChange }: AdminSocialMediaCampaignCardProps) {
   const [cardData, setCardData] = useState<SocialCardData | null>(null)
   const [cardImage, setCardImage] = useState('')
@@ -222,8 +256,8 @@ export function AdminSocialMediaCampaignCard({ campaignId, open, onOpenChange }:
       ctx.clip()
 
       if (assets.athletePhoto) {
-        // Draw athlete photo covering the entire left section
-        ctx.drawImage(assets.athletePhoto, photoX, photoY, photoWidth, photoHeight)
+        // Draw athlete photo covering the entire left section with proper aspect ratio
+        drawImageWithCover(ctx, assets.athletePhoto, photoX, photoY, photoWidth, photoHeight)
       } else {
         // Draw initials fallback
         ctx.fillStyle = primaryTurcoaz
