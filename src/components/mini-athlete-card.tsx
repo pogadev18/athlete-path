@@ -115,7 +115,7 @@ export const MiniAthleteCard: FC<AthleteCardProps> = async ({
             <Button
               asChild
               variant="secondary"
-              className="w-full rounded-md transition-colors bg-blue-50 text-blue-700 hover:bg-blue-100"
+              className="w-full rounded-md transition-colors border-green-200 bg-green-50"
             >
               <Link href={`/athletes/${athlete.id}/campaigns/${upcomingCampaigns[0].campaignId}`}>
                 <div className="flex flex-col items-center">
@@ -123,11 +123,6 @@ export const MiniAthleteCard: FC<AthleteCardProps> = async ({
                     <Clock className="w-4 h-4 mr-2" />
                     Vezi campania viitoare
                   </div>
-                  {countdownInfo && (
-                    <div className="text-xs mt-1 opacity-80">
-                      {countdownInfo.formattedMessage}
-                    </div>
-                  )}
                 </div>
               </Link>
             </Button>

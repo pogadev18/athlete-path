@@ -172,57 +172,62 @@ export const DonationSidebar: React.FC<DonationSidebarProps> = ({
     <>
       <Card className="h-fit max-h-[620px] flex flex-col">
         <CardHeader className="pb-4">
-          {/* Amount raised display */}
-          <div className="text-center space-y-1 mb-5">
-            <h3 className="text-primaryOrange font-bold">
-              {campaignProgressData ? `${Math.round(campaignProgressData.netAmountForAthlete)} EUR` : '0 EUR'}
-            </h3>
-            <p>strânși din {Math.round(totalNeeded)} EUR</p>
+          {/* Only show fundraising stats for active, completed, or expired campaigns */}
+          {campaignState.state !== 'upcoming' && (
+            <>
+              {/* Amount raised display */}
+              <div className="text-center space-y-1 mb-5">
+                <h3 className="text-primaryOrange font-bold">
+                  {campaignProgressData ? `${Math.round(campaignProgressData.netAmountForAthlete)} EUR` : '0 EUR'}
+                </h3>
+                <p>strânși din {Math.round(totalNeeded)} EUR</p>
 
-            {/* Progress percentage */}
-            {campaignProgressData && (
-              <div className="w-full bg-gray-200 rounded-full h-2 mt-2">
-                <div
-                  className="bg-primaryOrange h-2 rounded-full transition-all duration-300"
-                  style={{ width: `${Math.min(campaignProgressData.progressPercentage, 100)}%` }}
-                ></div>
+                {/* Progress percentage */}
+                {campaignProgressData && (
+                  <div className="w-full bg-gray-200 rounded-full h-2 mt-2">
+                    <div
+                      className="bg-primaryOrange h-2 rounded-full transition-all duration-300"
+                      style={{ width: `${Math.min(campaignProgressData.progressPercentage, 100)}%` }}
+                    ></div>
+                  </div>
+                )}
+
+                {/* Campaign stats */}
+                <div className="space-y-2 pt-2">
+                  <p className="text-sm flex justify-between">
+                    <span>
+                      <span className="font-bold">{numberOfDonations}</span>&nbsp;
+                      {Number(numberOfDonations) === 1 ? 'susținere' : 'susțineri'}
+                    </span>
+                    <span>{daysRemaining > 0 ? `${daysRemaining} zile rămase` : 'Campanie încheiată'}</span>
+                  </p>
+
+                  {/* Average donation and info button */}
+                  <div className="flex justify-between items-center text-sm">
+                    <p className="text-sm">
+                      Susținere medie:{' '}
+                      <span className="font-bold">
+                        {campaignProgressData?.averageAmountCents
+                          ? `${Math.round(campaignProgressData.averageAmountCents / 100)} EUR`
+                          : '0 EUR'}
+                      </span>
+                    </p>
+                    <CampaignDetailsModal
+                      campaign={campaign}
+                      totalNeeded={totalNeeded}
+                      campaignProgressData={campaignProgressData}
+                      daysRemaining={daysRemaining}
+                    >
+                      <button className="flex items-center gap-1 text-primaryOrange hover:text-orange-700 transition-colors text-xs font-medium">
+                        <Info className="h-3 w-3" />
+                        Detalii
+                      </button>
+                    </CampaignDetailsModal>
+                  </div>
+                </div>
               </div>
-            )}
-
-            {/* Campaign stats */}
-            <div className="space-y-2 pt-2">
-              <p className="text-sm flex justify-between">
-                <span>
-                  <span className="font-bold">{numberOfDonations}</span>&nbsp;
-                  {Number(numberOfDonations) === 1 ? 'susținere' : 'susțineri'}
-                </span>
-                <span>{daysRemaining > 0 ? `${daysRemaining} zile rămase` : 'Campanie încheiată'}</span>
-              </p>
-
-              {/* Average donation and info button */}
-              <div className="flex justify-between items-center text-sm">
-                <p className="text-sm">
-                  Susținere medie:{' '}
-                  <span className="font-bold">
-                    {campaignProgressData?.averageAmountCents
-                      ? `${Math.round(campaignProgressData.averageAmountCents / 100)} EUR`
-                      : '0 EUR'}
-                  </span>
-                </p>
-                <CampaignDetailsModal
-                  campaign={campaign}
-                  totalNeeded={totalNeeded}
-                  campaignProgressData={campaignProgressData}
-                  daysRemaining={daysRemaining}
-                >
-                  <button className="flex items-center gap-1 text-primaryOrange hover:text-orange-700 transition-colors text-xs font-medium">
-                    <Info className="h-3 w-3" />
-                    Detalii
-                  </button>
-                </CampaignDetailsModal>
-              </div>
-            </div>
-          </div>
+            </>
+          )}
 
           {/* Support button */}
           <div>
@@ -235,14 +240,35 @@ export const DonationSidebar: React.FC<DonationSidebarProps> = ({
                 Campanie încheiată
               </div>
             ) : campaignState.state === 'upcoming' ? (
-              <div className="space-y-3">
-                <div className="text-center p-4 bg-blue-50 border border-blue-200 text-blue-800 rounded-lg">
-                  <div className="flex items-center justify-center mb-2">
+              <div className="space-y-4">
+                {/* Enhanced upcoming campaign info */}
+                <div className="text-center p-4 border-green-200 bg-green-50 rounded-lg">
+                  <div className="flex items-center justify-center mb-3">
                     <Clock className="h-5 w-5 mr-2" />
-                    <span className="font-semibold">Campania va începe în curând</span>
+                    <span className="font-semibold text-lg">Campania va începe în curând</span>
                   </div>
-                  <p className="text-sm mb-2">{campaignState.statusMessage}</p>
-                  <p className="text-xs opacity-75">Susținerea va fi disponibilă când campania devine activă.</p>
+                  <p className="text-sm mb-3 font-medium">{campaignState.statusMessage}</p>
+
+                  {/* Campaign target info */}
+                  <div className="mb-3 p-3 border-green-200 bg-green-50 rounded-md">
+                    <p className="text-sm font-medium mb-1">Obiectiv campanie:</p>
+                    <p className="text-xl font-bold ">{Math.round(totalNeeded)} EUR</p>
+                  </div>
+
+                  <p className="text-sm mb-3">Susținerea va fi disponibilă când campania devine activă.</p>
+
+                  {/* Details button */}
+                  <CampaignDetailsModal
+                    campaign={campaign}
+                    totalNeeded={totalNeeded}
+                    campaignProgressData={campaignProgressData}
+                    daysRemaining={daysRemaining}
+                  >
+                    <Button variant="outline" size="sm" className="border-green-200 bg-green-50">
+                      <Info className="h-4 w-4 mr-2" />
+                      Vezi detaliile campaniei
+                    </Button>
+                  </CampaignDetailsModal>
                 </div>
                 <Button
                   className="w-full font-medium py-2 bg-gray-100 text-gray-500 cursor-not-allowed"
@@ -391,9 +417,18 @@ export const DonationSidebar: React.FC<DonationSidebarProps> = ({
 
           {/* Empty state */}
           {supporters.length === 0 && (
-            <div className="text-center py-8 text-gray-500">
-              <Heart className="h-8 w-8 mx-auto mb-2 text-gray-300" />
-              <p className="text-sm">Fii primul susținător!</p>
+            <div className="text-center py-8 ">
+              {campaignState.state === 'upcoming' ? (
+                <>
+                  <Clock className="h-8 w-8 mx-auto mb-2 " />
+                  <p>Activitatea va fi disponibilă după ce campania începe.</p>
+                </>
+              ) : (
+                <>
+                  <Heart className="h-8 w-8 mx-auto mb-2 text-gray-300" />
+                  <p className="text-sm">Fii primul susținător!</p>
+                </>
+              )}
             </div>
           )}
         </CardContent>

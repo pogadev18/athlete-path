@@ -53,9 +53,9 @@ const getCampaignData = async (campaignId: string) => {
           title: need.title,
           amount: need.amountCents / 100
         })),
-        // Convert dates for compatibility (keep startDate as Date object for consistent countdown calculations)
+        // Convert dates for compatibility
         createdAt: dbCampaign.createdAt.toISOString().split('T')[0],
-        startDate: dbCampaign.startDate, // Keep as Date object
+        startDate: dbCampaign.startDate.toISOString().split('T')[0],
         endDate: dbCampaign.endDate.toISOString().split('T')[0],
         // Add campaign status information
         status: dbCampaign.status,
@@ -71,7 +71,9 @@ const getCampaignData = async (campaignId: string) => {
         isRunning: dbCampaign.isRunning || false,
         tournaments: undefined,
         // Include athlete media for the carousel
-        athleteMedia: athlete.media || []
+        athleteMedia: athlete.media || [],
+        // Store raw startDate for consistent countdown calculations
+        rawStartDate: dbCampaign.startDate
       }
     }
   }
@@ -111,14 +113,15 @@ export default async function CampaignPage(props: { params: { campaignId: string
   // Calculate days remaining for this campaign
   // For upcoming campaigns, calculate days until start. For active/completed campaigns, calculate days until end.
   const isUpcoming = campaign.status === 'approved' && !campaign.isRunning
-  const daysRemaining = isUpcoming 
-    ? calculateTimeUntilStart(campaign.startDate).days
+  
+  // Use the raw database Date object for consistent calculations across all components
+  const daysRemaining = isUpcoming && campaign.rawStartDate
+    ? calculateTimeUntilStart(campaign.rawStartDate).days
     : calculateDaysRemaining(campaign)
 
   // Calculate countdown info for upcoming campaigns (same as used in athlete page and mini card)
-  // Use the same Date object for consistent calculations across all components
-  const countdownInfo = isUpcoming && campaign.startDate
-    ? formatCampaignTimeMessage(campaign.startDate, 'start')
+  const countdownInfo = isUpcoming && campaign.rawStartDate
+    ? formatCampaignTimeMessage(campaign.rawStartDate, 'start')
     : null
 
   // Fetch recent supporters for the sidebar
