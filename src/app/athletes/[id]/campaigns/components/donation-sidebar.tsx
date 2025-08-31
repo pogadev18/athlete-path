@@ -11,7 +11,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from 
 
 import type { AthleteInfo, SelectedAthlete } from './hero-campaign'
 import type { CampaignProgressData } from '@/use-cases/campaign-payments'
-import { getCampaignState } from '@/util/campaign/campaign-utils'
+import { getCampaignState, formatCampaignTimeMessage } from '@/util/campaign/campaign-utils'
 import { captureEvent } from '@/lib/posthog'
 import { CampaignDetailsModal } from './campaign-details-modal'
 import { ShareModal } from './share-modal'
@@ -76,6 +76,21 @@ export const DonationSidebar: React.FC<DonationSidebarProps> = ({
           buttonDisabled: true,
           statusMessage: 'Campanie încheiată',
           statusColor: 'red-600'
+        }
+        break
+      case 'approved':
+        if (!campaign.isRunning) {
+          const timeUntilStart = formatCampaignTimeMessage(campaign.startDate || '', 'start')
+          
+          campaignState = {
+            state: 'upcoming' as any,
+            isActive: false,
+            isCompleted: false,
+            isExpired: false,
+            buttonDisabled: true,
+            statusMessage: timeUntilStart.formattedMessage,
+            statusColor: 'blue-600'
+          }
         }
         break
     }
@@ -217,11 +232,18 @@ export const DonationSidebar: React.FC<DonationSidebarProps> = ({
               </div>
             ) : (
               <Button
-                className="w-full bg-primaryOrange hover:bg-orange-700 text-white font-medium py-2 "
+                className={`w-full font-medium py-2 ${
+                  campaignState.state === 'upcoming' 
+                    ? 'bg-blue-100 text-blue-700 hover:bg-blue-200 cursor-not-allowed' 
+                    : 'bg-primaryOrange hover:bg-orange-700 text-white'
+                }`}
                 onClick={() => onAthleteSelect(campaign)}
                 disabled={campaignState.buttonDisabled}
               >
-                Susține acum
+                {campaignState.state === 'upcoming' 
+                  ? campaignState.statusMessage
+                  : 'Susține acum'
+                }
               </Button>
             )}
           </div>

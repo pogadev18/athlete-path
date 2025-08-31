@@ -10,7 +10,7 @@ import {
   CampaignNeed,
   NewCampaignNeed
 } from '@/db/schema'
-import { eq, desc, sql, and, or } from 'drizzle-orm'
+import { eq, desc, sql, and, or, lte } from 'drizzle-orm'
 import { UserId } from '@/use-cases/types'
 
 /**
@@ -521,6 +521,76 @@ export async function getPublicCampaignsByAthleteId(athleteId: number) {
 
   // Map stats to campaigns
   const campaignsWithStats = publicCampaigns.map((campaign) => ({
+    ...campaign,
+    stats: statsByCampaignId[campaign.campaignId] || { totalAmountCents: 0, supporterCount: 0 }
+  }))
+
+  return campaignsWithStats
+}
+
+/**
+ * Get upcoming campaigns for an athlete (approved campaigns not yet running)
+ */
+export async function getUpcomingCampaignsByAthleteId(athleteId: number, daysThreshold = 7) {
+  const futureDate = new Date()
+  futureDate.setDate(futureDate.getDate() + daysThreshold)
+  
+  const upcomingCampaigns = await database
+    .select({
+      id: campaigns.id,
+      campaignId: campaigns.campaignId,
+      objective: campaigns.objective,
+      targetAmountCents: campaigns.targetAmountCents,
+      startDate: campaigns.startDate,
+      endDate: campaigns.endDate,
+      status: campaigns.status,
+      isRunning: campaigns.isRunning,
+      createdAt: campaigns.createdAt
+    })
+    .from(campaigns)
+    .where(
+      and(
+        eq(campaigns.userId, athleteId),
+        eq(campaigns.status, 'approved'),
+        eq(campaigns.isRunning, false),
+        lte(campaigns.startDate, futureDate)
+      )
+    )
+    .orderBy(desc(campaigns.startDate))
+
+  // Get payment stats for each campaign (should be zero, but maintaining consistency)
+  const campaignIds = upcomingCampaigns.map((c) => c.campaignId)
+
+  if (campaignIds.length === 0) {
+    return []
+  }
+
+  // Fetch stats for all campaigns
+  const statsPromises = campaignIds.map(async (campaignId) => {
+    const stats = await database
+      .select({
+        campaignId: campaignPayments.campaignId,
+        totalAmountCents: sql`COALESCE(SUM(${campaignPayments.amountCents}), 0)`,
+        supporterCount: sql`COUNT(DISTINCT ${campaignPayments.customerEmail})`
+      })
+      .from(campaignPayments)
+      .where(eq(campaignPayments.campaignId, campaignId))
+      .groupBy(campaignPayments.campaignId)
+
+    return stats[0] || { campaignId, totalAmountCents: 0, supporterCount: 0 }
+  })
+
+  const allStats = await Promise.all(statsPromises)
+  const statsByCampaignId = allStats.reduce(
+    (acc, stat) => {
+      acc[stat.campaignId] = stat
+      return acc
+    },
+    {} as Record<string, (typeof allStats)[0]>
+  )
+
+  // Map stats to campaigns
+  const campaignsWithStats = upcomingCampaigns.map((campaign) => ({
     ...campaign,
     stats: statsByCampaignId[campaign.campaignId] || { totalAmountCents: 0, supporterCount: 0 }
   }))

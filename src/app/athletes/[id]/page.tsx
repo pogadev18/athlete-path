@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { ChevronLeft } from 'lucide-react'
+import { ChevronLeft, Clock } from 'lucide-react'
 import Link from 'next/link'
 import Image from 'next/image'
 import clsx from 'clsx'
@@ -11,10 +11,11 @@ import { Button } from '@/components/ui/button'
 import { redirect } from 'next/navigation'
 import { AchievementsTab, GeneralInfoTabs, MediaTab, StoryTab } from './components/general-info-tabs'
 import { AthleteStory } from './components/athlete-story'
-import { AthleteMediaGallery } from './components/athlete-media-gallery'
 import { AthleteAchievements } from './components/athlete-achievements'
 import { InstagramFeed } from '@/components/instagram/instagram-feed'
 import { getPublicAthleteCampaignsUseCase } from '@/use-cases/campaigns'
+import { getUpcomingCampaignsByAthleteId } from '@/data-access/campaigns'
+import { formatCampaignTimeMessage } from '@/util/campaign/campaign-utils'
 import { CampaignMediaCarousel } from './campaigns/components/campaign-media-carousel'
 
 export async function generateMetadata({ params }: { params: { id: string } }): Promise<Metadata> {
@@ -53,8 +54,15 @@ export default async function AthletePage(props: { params: { id: string } }) {
     redirect('/athletes')
   }
 
-  // Get active campaigns for this athlete (ony 1 can be active)
+  // Get active campaigns for this athlete (only 1 can be active)
   const activeCampaigns = await getPublicAthleteCampaignsUseCase(athleteId)
+
+  // Get upcoming campaigns if no active campaigns
+  const upcomingCampaigns = activeCampaigns.length === 0 ? await getUpcomingCampaignsByAthleteId(athleteId) : []
+
+  // Calculate countdown for upcoming campaigns
+  const countdownInfo =
+    upcomingCampaigns.length > 0 ? formatCampaignTimeMessage(upcomingCampaigns[0].startDate, 'start') : null
 
   return (
     <div className="container py-10 m:max-w-[1000px] m-auto">
@@ -100,6 +108,15 @@ export default async function AthletePage(props: { params: { id: string } }) {
               <ChevronRight className="inline h-4 w-4" />
             </Button>
           )}
+          {!activeCampaigns.length && upcomingCampaigns.length > 0 && (
+            <Button variant="outline" className={clsx('text-blue-700 border-blue-200 hover:bg-blue-50', {})}>
+              <Link href={`/athletes/${props.params.id}/campaigns/${upcomingCampaigns[0].campaignId}`}>
+                <Clock className="inline h-4 w-4 mr-2" />
+                {countdownInfo ? countdownInfo.formattedMessage : 'Campanie în curând'}
+              </Link>
+              <ChevronRight className="inline h-4 w-4" />
+            </Button>
+          )}
           <Button variant="outline" className={clsx('text-black p-2 m-0', {})}>
             <Link href={`/athletes/${props.params.id}/campaigns/`}>Vezi toate campaniile</Link>
             <ChevronRight className="inline h-4 w-4" />
@@ -111,12 +128,7 @@ export default async function AthletePage(props: { params: { id: string } }) {
       <CampaignMediaCarousel media={athlete.media} athleteId={athlete.id} athleteName={athlete.fullName || ''} />
 
       {/* Instagram Feed */}
-      {athlete.instagramHandle && (
-        <InstagramFeed
-          instagramHandle={athlete.instagramHandle}
-          className="mt-8 mb-6"
-        />
-      )}
+      {athlete.instagramHandle && <InstagramFeed instagramHandle={athlete.instagramHandle} className="mt-8 mb-6" />}
 
       {/* Tabs Navigation */}
       <GeneralInfoTabs defaultTab="story">

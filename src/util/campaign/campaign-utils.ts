@@ -1,6 +1,6 @@
 import type { CampaignProgressData } from '@/use-cases/campaign-payments'
 
-export type CampaignState = 'active' | 'completed' | 'expired'
+export type CampaignState = 'active' | 'completed' | 'expired' | 'upcoming'
 
 export type Need = {
   title: string
@@ -9,6 +9,7 @@ export type Need = {
 }
 export type Campaing = {
   createdAt: string
+  startDate?: string
   endDate: string
   id: string
   title: string
@@ -18,7 +19,7 @@ export type Campaing = {
   objective: string
   needs: Need[]
   tournaments?: string[]
-  status?: 'active' | 'completed' | 'expired'
+  status?: 'active' | 'approved' | 'completed' | 'expired'
   updatedAt?: string
   completedAt?: string
   supporterCount?: number
@@ -135,4 +136,147 @@ export const calculateCampaignDateNotExpired = (campaign: Campaing) => {
 
   // Check if the end date is in the future
   return endDate < today
+}
+
+/**
+ * Calculate days and hours until campaign starts
+ */
+export function calculateDaysAndHoursUntilStart(startDate: string | Date) {
+  const now = new Date()
+  const start = new Date(startDate)
+  const diffMs = start.getTime() - now.getTime()
+  
+  if (diffMs <= 0) return null // Campaign already started
+  
+  const days = Math.floor(diffMs / (1000 * 60 * 60 * 24))
+  const hours = Math.floor((diffMs % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60))
+  
+  return { days, hours, totalHours: Math.floor(diffMs / (1000 * 60 * 60)) }
+}
+
+/**
+ * Get upcoming campaign threshold days from environment or default
+ */
+export function getUpcomingCampaignThreshold() {
+  if (typeof window !== 'undefined') {
+    return parseInt(process.env.NEXT_PUBLIC_UPCOMING_CAMPAIGN_THRESHOLD_DAYS || '7', 10)
+  }
+  return 7
+}
+
+/**
+ * Calculate time until campaign starts with unified logic
+ */
+export function calculateTimeUntilStart(targetDate: Date | string): {
+  days: number
+  hours: number
+  totalHours: number
+} {
+  const now = new Date()
+  const target = new Date(targetDate)
+  
+  // Set both dates to noon to avoid timezone issues
+  now.setHours(12, 0, 0, 0)
+  target.setHours(12, 0, 0, 0)
+  
+  const diffMs = target.getTime() - now.getTime()
+  
+  if (diffMs <= 0) {
+    return { days: 0, hours: 0, totalHours: 0 }
+  }
+  
+  const totalHours = Math.floor(diffMs / (1000 * 60 * 60))
+  const days = Math.floor(totalHours / 24)
+  const hours = totalHours % 24
+  
+  return { days, hours, totalHours }
+}
+
+/**
+ * Calculate time remaining until campaign ends with unified logic
+ */
+export function calculateTimeRemaining(targetDate: Date | string): {
+  days: number
+  hours: number
+  totalHours: number
+} {
+  const now = new Date()
+  const target = new Date(targetDate)
+  
+  // Set both dates to noon to avoid timezone issues
+  now.setHours(12, 0, 0, 0)
+  target.setHours(12, 0, 0, 0)
+  
+  const diffMs = target.getTime() - now.getTime()
+  
+  if (diffMs <= 0) {
+    return { days: 0, hours: 0, totalHours: 0 }
+  }
+  
+  const totalHours = Math.floor(diffMs / (1000 * 60 * 60))
+  const days = Math.floor(totalHours / 24)
+  const hours = totalHours % 24
+  
+  return { days, hours, totalHours }
+}
+
+/**
+ * Format campaign time message with standardized Romanian grammar
+ */
+export function formatCampaignTimeMessage(
+  targetDate: Date | string,
+  type: 'start' | 'end'
+): {
+  days: number
+  hours: number
+  totalHours: number
+  formattedMessage: string
+} {
+  const timeData = type === 'start' 
+    ? calculateTimeUntilStart(targetDate)
+    : calculateTimeRemaining(targetDate)
+    
+  const { days, hours, totalHours } = timeData
+  
+  if (totalHours <= 0) {
+    return {
+      ...timeData,
+      formattedMessage: type === 'start' 
+        ? 'Campania a început' 
+        : 'Campania s-a încheiat'
+    }
+  }
+  
+  let message = ''
+  
+  if (type === 'start') {
+    if (days > 1) {
+      message = `Campania începe în ${days} zile`
+    } else if (days === 1) {
+      message = 'Campania începe în 1 zi'
+    } else if (hours > 1) {
+      message = `Campania începe în ${hours} ore`
+    } else if (hours === 1) {
+      message = 'Campania începe în 1 oră'
+    } else {
+      message = 'Campania începe în curând'
+    }
+  } else {
+    if (days > 1) {
+      message = `Mai sunt ${days} zile din campanie`
+    } else if (days === 1) {
+      message = 'Mai este 1 zi din campanie'
+    } else if (hours > 1) {
+      message = `Mai sunt ${hours} ore din campanie`
+    } else if (hours === 1) {
+      message = 'Mai este 1 oră din campanie'
+    } else {
+      message = 'Campania se încheie în curând'
+    }
+  }
+  
+  return {
+    ...timeData,
+    formattedMessage: message
+  }
 }

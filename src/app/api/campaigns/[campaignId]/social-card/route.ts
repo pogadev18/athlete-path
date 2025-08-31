@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { getCurrentUser } from '@/lib/session'
 import { getCampaignForSocialCard } from '@/data-access/campaigns'
 import { normalizeToSlug } from '@/lib/string-utils'
+import { calculateTimeUntilStart } from '@/util/campaign/campaign-utils'
 
 export async function GET(
   request: NextRequest,
@@ -37,11 +38,9 @@ export async function GET(
       console.log('Photo data:', { mediaId: firstPhoto.mediaId, originalFilename: firstPhoto.originalFilename })
     }
 
-    // Calculate days until start
-    const now = new Date()
-    const startDate = new Date(campaign.startDate)
-    const diffTime = startDate.getTime() - now.getTime()
-    const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24))
+    // Calculate days until start using centralized function
+    const timeUntilStart = calculateTimeUntilStart(campaign.startDate)
+    const daysUntilStart = Math.max(0, timeUntilStart.days)
 
     // Calculate age from date of birth
     const calculateAge = (dateOfBirth: Date | null) => {
@@ -55,9 +54,8 @@ export async function GET(
       return age
     }
 
-    // Calculate days remaining for running campaigns
-    const endDate = new Date(campaign.endDate)
-    const daysRemaining = campaign.isRunning ? Math.max(0, Math.ceil((endDate.getTime() - now.getTime()) / (1000 * 60 * 60 * 24))) : null
+    // Calculate days remaining for running campaigns using centralized function
+    const daysRemaining = campaign.isRunning ? Math.max(0, calculateTimeUntilStart(campaign.endDate).days) : null
 
     // Format the response
     const response = {
@@ -66,7 +64,7 @@ export async function GET(
         title: campaign.title,
         startDate: campaign.startDate,
         endDate: campaign.endDate,
-        daysUntilStart: Math.max(0, diffDays),
+        daysUntilStart,
         daysRemaining,
         isRunning: campaign.isRunning,
         athleteName: campaign.athleteName,

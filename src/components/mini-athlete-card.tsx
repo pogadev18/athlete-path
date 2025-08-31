@@ -4,9 +4,10 @@ import Image from 'next/image'
 import { Button } from './ui/button'
 import { cn } from '@/lib/utils'
 import Link from 'next/link'
-import { Star, Heart } from 'lucide-react'
+import { Star, Heart, Clock } from 'lucide-react'
 import { getAthleteById } from '@/data-access/athletes'
-import { getPublicCampaignsByAthleteId } from '@/data-access/campaigns'
+import { getPublicCampaignsByAthleteId, getUpcomingCampaignsByAthleteId } from '@/data-access/campaigns'
+import { formatCampaignTimeMessage } from '@/util/campaign/campaign-utils'
 
 type AthleteCardProps = {
   className?: string
@@ -33,6 +34,9 @@ export const MiniAthleteCard: FC<AthleteCardProps> = async ({
   // Get active campaigns for this athlete
   const activeCampaigns = await getPublicCampaignsByAthleteId(athleteId)
 
+  // Get upcoming campaigns if no active campaigns
+  const upcomingCampaigns = activeCampaigns.length === 0 ? await getUpcomingCampaignsByAthleteId(athleteId) : []
+
   const isBrandAmbassador = type === 'brand-ambassador'
   const hasUrgentCampaign = campaigns?.some((campaign) => campaign.isUrgent && campaign.isRunning)
 
@@ -41,6 +45,10 @@ export const MiniAthleteCard: FC<AthleteCardProps> = async ({
 
   // Calculate age from dateOfBirth
   const age = athlete.dateOfBirth ? new Date().getFullYear() - new Date(athlete.dateOfBirth).getFullYear() : null
+
+  // Calculate countdown for upcoming campaigns
+  const countdownInfo =
+    upcomingCampaigns.length > 0 ? formatCampaignTimeMessage(upcomingCampaigns[0].startDate, 'start') : null
 
   return (
     <div
@@ -100,6 +108,18 @@ export const MiniAthleteCard: FC<AthleteCardProps> = async ({
               <Link href={`/athletes/${athlete.id}/campaigns/${activeCampaigns[0].campaignId}`}>
                 <Heart className="w-4 h-4 mr-2" />
                 Susține-i campania
+              </Link>
+            </Button>
+          )}
+          {!activeCampaigns.length && upcomingCampaigns.length > 0 && (
+            <Button
+              asChild
+              variant="secondary"
+              className="w-full rounded-md transition-colors bg-blue-50 text-blue-700 hover:bg-blue-100"
+            >
+              <Link href={`/athletes/${athlete.id}/campaigns/${upcomingCampaigns[0].campaignId}`}>
+                <Clock className="w-4 h-4 mr-2" />
+                {countdownInfo ? countdownInfo.formattedMessage : 'Campanie în curând'}
               </Link>
             </Button>
           )}

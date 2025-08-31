@@ -20,7 +20,10 @@ const getCampaignData = async (campaignId: string) => {
   const dbCampaign = await getCampaignWithDetails(campaignId)
   if (
     dbCampaign &&
-    (dbCampaign.status === 'active' || dbCampaign.status === 'completed' || dbCampaign.status === 'expired')
+    (dbCampaign.status === 'active' || 
+     dbCampaign.status === 'approved' || 
+     dbCampaign.status === 'completed' || 
+     dbCampaign.status === 'expired')
   ) {
     // Get athlete information
     const athlete = await getAthleteById(dbCampaign.userId)
@@ -52,6 +55,7 @@ const getCampaignData = async (campaignId: string) => {
         })),
         // Convert dates for compatibility
         createdAt: dbCampaign.createdAt.toISOString().split('T')[0],
+        startDate: dbCampaign.startDate.toISOString().split('T')[0],
         endDate: dbCampaign.endDate.toISOString().split('T')[0],
         // Add campaign status information
         status: dbCampaign.status,

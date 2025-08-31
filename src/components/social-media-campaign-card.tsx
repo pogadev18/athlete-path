@@ -455,13 +455,11 @@ export function SocialMediaCampaignCard({ campaignId, open, onOpenChange }: Soci
           currentY += 45
         }
       } else {
-        // Pre-launch campaign
-        if (cardData.campaign.daysUntilStart > 0) {
-          const daysText =
-            cardData.campaign.daysUntilStart === 1
-              ? 'Campania începe mâine!'
-              : `Campania începe în ${cardData.campaign.daysUntilStart} zile!`
-          ctx.fillText(daysText, contentStartX, currentY)
+        // Pre-launch campaign - use consistent messaging
+        if (cardData.campaign.daysUntilStart > 1) {
+          ctx.fillText(`Campania începe în ${cardData.campaign.daysUntilStart} zile!`, contentStartX, currentY)
+        } else if (cardData.campaign.daysUntilStart === 1) {
+          ctx.fillText('Campania începe în 1 zi!', contentStartX, currentY)
         } else {
           ctx.fillText('Campania începe în curând!', contentStartX, currentY)
         }
