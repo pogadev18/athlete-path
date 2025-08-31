@@ -141,7 +141,7 @@ export default async function CampaignPage(props: { params: { campaignId: string
 
       {/* Campaign header info */}
       <div className="grid grid-cols-1 l:grid-cols-10 gap-5">
-        <div className="title-media-and-objective l:col-span-6">
+        <div className="title-media-and-objective l:col-span-6 order-1 l:order-1">
           <h2 className="mb-5">{campaign.title}</h2>
 
           {/* Athlete media carousel */}
@@ -153,9 +153,9 @@ export default async function CampaignPage(props: { params: { campaignId: string
             />
           )}
           <hr className="mb-6 block" />
-          <p className="mb-4">{campaign.objective}</p>
+          <p className="mb-4 l:block hidden">{campaign.objective}</p>
         </div>
-        <div className="supporters-list l:col-span-4">
+        <div className="supporters-list l:col-span-4 order-2 l:order-2">
           <DonationSidebar
             campaign={campaign}
             totalNeeded={totalNeeded}
@@ -164,6 +164,9 @@ export default async function CampaignPage(props: { params: { campaignId: string
             countdownInfo={countdownInfo}
             supporters={supporters}
           />
+        </div>
+        <div className="campaign-objective-mobile l:hidden order-3">
+          <p className="mb-4">{campaign.objective}</p>
         </div>
       </div>
     </div>
