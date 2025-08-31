@@ -11,7 +11,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from 
 
 import type { AthleteInfo, SelectedAthlete } from './hero-campaign'
 import type { CampaignProgressData } from '@/use-cases/campaign-payments'
-import { getCampaignState, formatCampaignTimeMessage } from '@/util/campaign/campaign-utils'
+import { getCampaignState } from '@/util/campaign/campaign-utils'
 import { captureEvent } from '@/lib/posthog'
 import { CampaignDetailsModal } from './campaign-details-modal'
 import { ShareModal } from './share-modal'
@@ -31,6 +31,12 @@ type DonationSidebarProps = {
   totalNeeded: number
   campaignProgressData: CampaignProgressData | null
   daysRemaining: number
+  countdownInfo?: {
+    days: number
+    hours: number
+    totalHours: number
+    formattedMessage: string
+  } | null
   supporters: Array<{
     id: number
     displayName: string
@@ -45,6 +51,7 @@ export const DonationSidebar: React.FC<DonationSidebarProps> = ({
   totalNeeded,
   campaignProgressData,
   daysRemaining,
+  countdownInfo,
   supporters
 }) => {
   const [selectedAthlete, setSelectedAthlete] = useState<SelectedAthlete | null>(null)
@@ -79,16 +86,14 @@ export const DonationSidebar: React.FC<DonationSidebarProps> = ({
         }
         break
       case 'approved':
-        if (!campaign.isRunning) {
-          const timeUntilStart = formatCampaignTimeMessage(campaign.startDate || '', 'start')
-          
+        if (!campaign.isRunning && countdownInfo) {
           campaignState = {
             state: 'upcoming' as any,
             isActive: false,
             isCompleted: false,
             isExpired: false,
             buttonDisabled: true,
-            statusMessage: timeUntilStart.formattedMessage,
+            statusMessage: countdownInfo.formattedMessage,
             statusColor: 'blue-600'
           }
         }
@@ -157,7 +162,6 @@ export const DonationSidebar: React.FC<DonationSidebarProps> = ({
   }
 
   const numberOfDonations = supporters.length
-  const numberOfUniqueSupporters = campaignProgressData?.supporterCount
   const displayedSupporters = supporters.slice(0, 3)
   const hasMoreSupporters = supporters.length > 3
 
@@ -230,20 +234,30 @@ export const DonationSidebar: React.FC<DonationSidebarProps> = ({
               <div className="text-center p-3 bg-red-50 border border-red-200 text-red-700 rounded-lg text-sm">
                 Campanie încheiată
               </div>
+            ) : campaignState.state === 'upcoming' ? (
+              <div className="space-y-3">
+                <div className="text-center p-4 bg-blue-50 border border-blue-200 text-blue-800 rounded-lg">
+                  <div className="flex items-center justify-center mb-2">
+                    <Clock className="h-5 w-5 mr-2" />
+                    <span className="font-semibold">Campania va începe în curând</span>
+                  </div>
+                  <p className="text-sm mb-2">{campaignState.statusMessage}</p>
+                  <p className="text-xs opacity-75">Susținerea va fi disponibilă când campania devine activă.</p>
+                </div>
+                <Button
+                  className="w-full font-medium py-2 bg-gray-100 text-gray-500 cursor-not-allowed"
+                  disabled={true}
+                >
+                  Susținerea nu este încă disponibilă
+                </Button>
+              </div>
             ) : (
               <Button
-                className={`w-full font-medium py-2 ${
-                  campaignState.state === 'upcoming' 
-                    ? 'bg-blue-100 text-blue-700 hover:bg-blue-200 cursor-not-allowed' 
-                    : 'bg-primaryOrange hover:bg-orange-700 text-white'
-                }`}
+                className="w-full font-medium py-2 bg-primaryOrange hover:bg-orange-700 text-white"
                 onClick={() => onAthleteSelect(campaign)}
                 disabled={campaignState.buttonDisabled}
               >
-                {campaignState.state === 'upcoming' 
-                  ? campaignState.statusMessage
-                  : 'Susține acum'
-                }
+                Susține acum
               </Button>
             )}
           </div>

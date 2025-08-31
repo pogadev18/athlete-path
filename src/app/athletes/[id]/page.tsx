@@ -111,10 +111,19 @@ export default async function AthletePage(props: { params: { id: string } }) {
           {!activeCampaigns.length && upcomingCampaigns.length > 0 && (
             <Button variant="outline" className={clsx('text-blue-700 border-blue-200 hover:bg-blue-50', {})}>
               <Link href={`/athletes/${props.params.id}/campaigns/${upcomingCampaigns[0].campaignId}`}>
-                <Clock className="inline h-4 w-4 mr-2" />
-                {countdownInfo ? countdownInfo.formattedMessage : 'Campanie în curând'}
+                <div className="flex items-center">
+                  <Clock className="inline h-4 w-4 mr-2" />
+                  <div className="flex flex-col items-start">
+                    <span>Vezi campania viitoare</span>
+                    {countdownInfo && (
+                      <span className="text-xs opacity-80">
+                        {countdownInfo.formattedMessage}
+                      </span>
+                    )}
+                  </div>
+                </div>
               </Link>
-              <ChevronRight className="inline h-4 w-4" />
+              <ChevronRight className="inline h-4 w-4 ml-2" />
             </Button>
           )}
           <Button variant="outline" className={clsx('text-black p-2 m-0', {})}>

@@ -3,7 +3,7 @@ import type { Metadata } from 'next'
 import { applicationName } from '@/app-config'
 
 import { cachedCampaignProgress } from '@/components/campaign/actions'
-import { calculateDaysRemaining } from '@/util/campaign/campaign-utils'
+import { calculateDaysRemaining, calculateTimeUntilStart, formatCampaignTimeMessage } from '@/util/campaign/campaign-utils'
 import Link from 'next/link'
 import { ChevronLeft } from 'lucide-react'
 import { Button } from '@/components/ui/button'
@@ -53,9 +53,9 @@ const getCampaignData = async (campaignId: string) => {
           title: need.title,
           amount: need.amountCents / 100
         })),
-        // Convert dates for compatibility
+        // Convert dates for compatibility (keep startDate as Date object for consistent countdown calculations)
         createdAt: dbCampaign.createdAt.toISOString().split('T')[0],
-        startDate: dbCampaign.startDate.toISOString().split('T')[0],
+        startDate: dbCampaign.startDate, // Keep as Date object
         endDate: dbCampaign.endDate.toISOString().split('T')[0],
         // Add campaign status information
         status: dbCampaign.status,
@@ -109,7 +109,17 @@ export default async function CampaignPage(props: { params: { campaignId: string
   const campaignProgressData = campaignProgressFromDB[0]
 
   // Calculate days remaining for this campaign
-  const daysRemaining = calculateDaysRemaining(campaign)
+  // For upcoming campaigns, calculate days until start. For active/completed campaigns, calculate days until end.
+  const isUpcoming = campaign.status === 'approved' && !campaign.isRunning
+  const daysRemaining = isUpcoming 
+    ? calculateTimeUntilStart(campaign.startDate).days
+    : calculateDaysRemaining(campaign)
+
+  // Calculate countdown info for upcoming campaigns (same as used in athlete page and mini card)
+  // Use the same Date object for consistent calculations across all components
+  const countdownInfo = isUpcoming && campaign.startDate
+    ? formatCampaignTimeMessage(campaign.startDate, 'start')
+    : null
 
   // Fetch recent supporters for the sidebar
   const supporters = await getCampaignSupporters(props.params.campaignId, 10)
@@ -148,6 +158,7 @@ export default async function CampaignPage(props: { params: { campaignId: string
             totalNeeded={totalNeeded}
             campaignProgressData={campaignProgressData}
             daysRemaining={daysRemaining}
+            countdownInfo={countdownInfo}
             supporters={supporters}
           />
         </div>

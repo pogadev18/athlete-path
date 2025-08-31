@@ -531,7 +531,7 @@ export async function getPublicCampaignsByAthleteId(athleteId: number) {
 /**
  * Get upcoming campaigns for an athlete (approved campaigns not yet running)
  */
-export async function getUpcomingCampaignsByAthleteId(athleteId: number, daysThreshold = 7) {
+export async function getUpcomingCampaignsByAthleteId(athleteId: number, daysThreshold = 30) {
   const futureDate = new Date()
   futureDate.setDate(futureDate.getDate() + daysThreshold)
   

@@ -1,4 +1,5 @@
 import type { CampaignProgressData } from '@/use-cases/campaign-payments'
+import { env } from '@/env'
 
 export type CampaignState = 'active' | 'completed' | 'expired' | 'upcoming'
 
@@ -159,7 +160,7 @@ export function calculateDaysAndHoursUntilStart(startDate: string | Date) {
  */
 export function getUpcomingCampaignThreshold() {
   if (typeof window !== 'undefined') {
-    return parseInt(process.env.NEXT_PUBLIC_UPCOMING_CAMPAIGN_THRESHOLD_DAYS || '7', 10)
+    return parseInt(env.NEXT_PUBLIC_UPCOMING_CAMPAIGN_THRESHOLD_DAYS || '30', 10)
   }
   return 7
 }
