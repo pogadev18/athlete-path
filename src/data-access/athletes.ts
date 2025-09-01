@@ -52,7 +52,7 @@ export async function getApprovedAthletes(filters?: AthleteFilters) {
     conditions.push(
       exists(
         database
-          .select({ userId: campaigns.userId })
+          .select({ id: campaigns.id })
           .from(campaigns)
           .where(and(
             eq(campaigns.userId, users.id),
@@ -63,10 +63,11 @@ export async function getApprovedAthletes(filters?: AthleteFilters) {
     )
   }
 
-  const approvedAthletes = await database.query.users.findMany({
-    where: and(...conditions),
-    orderBy: (users, { desc }) => [desc(users.id)]
-  })
+  const approvedAthletes = await database
+    .select()
+    .from(users)
+    .where(and(...conditions))
+    .orderBy(sql`${users.id} DESC`)
 
   return approvedAthletes
 }

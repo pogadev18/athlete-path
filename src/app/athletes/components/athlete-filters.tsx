@@ -150,29 +150,35 @@ export function AthleteFilters({ cities, sports, ageRange, initialFilters }: Ath
         {/* Age Range */}
         <div className="flex items-center gap-2">
           <span className="text-sm font-medium">Vârstă:</span>
-          <Select value={filters.ageMin?.toString() || 'all'} onValueChange={handleAgeMinChange}>
-            <SelectTrigger className="w-20">
-              <SelectValue placeholder="Min" />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectItem value="all">Toate</SelectItem>
-              {ageOptions.map(age => (
-                <SelectItem key={age} value={age.toString()}>{age}</SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
+          <div className="flex items-center gap-1">
+            <span className="text-xs text-gray-600">Min:</span>
+            <Select value={filters.ageMin?.toString() || 'all'} onValueChange={handleAgeMinChange}>
+              <SelectTrigger className="w-20">
+                <SelectValue placeholder="Toate" />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="all">Toate</SelectItem>
+                {ageOptions.map(age => (
+                  <SelectItem key={age} value={age.toString()}>{age}</SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </div>
           <span className="text-xs text-gray-500">-</span>
-          <Select value={filters.ageMax?.toString() || 'all'} onValueChange={handleAgeMaxChange}>
-            <SelectTrigger className="w-20">
-              <SelectValue placeholder="Max" />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectItem value="all">Toate</SelectItem>
-              {ageOptions.map(age => (
-                <SelectItem key={age} value={age.toString()}>{age}</SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
+          <div className="flex items-center gap-1">
+            <span className="text-xs text-gray-600">Max:</span>
+            <Select value={filters.ageMax?.toString() || 'all'} onValueChange={handleAgeMaxChange}>
+              <SelectTrigger className="w-20">
+                <SelectValue placeholder="Toate" />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="all">Toate</SelectItem>
+                {ageOptions.map(age => (
+                  <SelectItem key={age} value={age.toString()}>{age}</SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </div>
         </div>
 
         {/* Cities */}
