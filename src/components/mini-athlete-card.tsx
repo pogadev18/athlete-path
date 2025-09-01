@@ -1,4 +1,3 @@
-// MiniAthleteCard.tsx
 import React, { FC } from 'react'
 import Image from 'next/image'
 import { Button } from './ui/button'
@@ -7,7 +6,7 @@ import Link from 'next/link'
 import { Star, Heart, Clock } from 'lucide-react'
 import { getAthleteById } from '@/data-access/athletes'
 import { getPublicCampaignsByAthleteId, getUpcomingCampaignsByAthleteId } from '@/data-access/campaigns'
-import { formatCampaignTimeMessage } from '@/util/campaign/campaign-utils'
+import { MiniAthleteCardWrapper } from './mini-athlete-card-wrapper'
 
 type AthleteCardProps = {
   className?: string
@@ -46,17 +45,14 @@ export const MiniAthleteCard: FC<AthleteCardProps> = async ({
   // Calculate age from dateOfBirth
   const age = athlete.dateOfBirth ? new Date().getFullYear() - new Date(athlete.dateOfBirth).getFullYear() : null
 
-  // Calculate countdown for upcoming campaigns
-  const countdownInfo =
-    upcomingCampaigns.length > 0 ? formatCampaignTimeMessage(upcomingCampaigns[0].startDate, 'start') : null
-
   return (
-    <div
-      className={cn(
-        'bg-white rounded-md shadow-md overflow-hidden h-full flex flex-col transition-transform hover:shadow-lg',
-        className
-      )}
-    >
+    <MiniAthleteCardWrapper athleteId={athlete.id}>
+      <div
+        className={cn(
+          'bg-white rounded-md shadow-md overflow-hidden h-full flex flex-col transition-transform hover:shadow-lg',
+          className
+        )}
+      >
       {/* Image Container - Full width with aspect ratio */}
       <div className="relative w-full aspect-square">
         {profilePhoto ? (
@@ -132,6 +128,7 @@ export const MiniAthleteCard: FC<AthleteCardProps> = async ({
           </Button>
         </div>
       </div>
-    </div>
+      </div>
+    </MiniAthleteCardWrapper>
   )
 }

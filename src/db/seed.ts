@@ -2,9 +2,10 @@ import 'dotenv/config'
 
 import { database, pg } from './index'
 import { accounts, profiles, users } from '@/db/schema'
+import { eq } from 'drizzle-orm'
 
 async function main() {
-  const [user] = await database
+  let [user] = await database
     .insert(users)
     .values({
       email: 'testing@example.com',
@@ -12,6 +13,15 @@ async function main() {
     })
     .onConflictDoNothing()
     .returning()
+
+  // If user already exists, fetch it
+  if (!user) {
+    [user] = await database
+      .select()
+      .from(users)
+      .where(eq(users.email, 'testing@example.com'))
+      .limit(1)
+  }
 
   const [account] = await database
     .insert(accounts)
