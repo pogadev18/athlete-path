@@ -60,7 +60,7 @@ export default async function AthletesPage({ searchParams }: AthletesPageProps) 
     getAthleteFilterOptions()
   ])
 
-  const hasActiveFilters = Object.keys(filters).some(key => {
+  const hasActiveFilters = Object.keys(filters).some((key) => {
     const value = filters[key as keyof AthleteFilters]
     if (Array.isArray(value)) {
       return value.length > 0
@@ -101,15 +101,15 @@ export default async function AthletesPage({ searchParams }: AthletesPageProps) 
       <section>
         {/* Results Count */}
         <div className="mb-4 flex items-center justify-between">
-          <div className="text-sm text-gray-600">
+          <div className="text-sm">
             {hasActiveFilters ? (
               <>
-                <span className="font-medium">{athletes.length}</span> 
+                <span className="font-medium">{athletes.length}</span>
                 {athletes.length === 1 ? ' atlet găsit' : ' atleți găsiți'}
               </>
             ) : (
               <>
-                <span className="font-medium">{athletes.length}</span> 
+                <span className="font-medium">{athletes.length}</span>
                 {athletes.length === 1 ? ' atlet total' : ' atleți totali'}
               </>
             )}
@@ -121,13 +121,11 @@ export default async function AthletesPage({ searchParams }: AthletesPageProps) 
           <div className="text-center py-12">
             {hasActiveFilters ? (
               <>
-                <p className="text-gray-500 mb-4">Nu s-au găsit atleți care să corespundă filtrelor selectate.</p>
-                <p className="text-sm text-gray-400">
-                  Încercați să modificați filtrele pentru a vedea mai mulți atleți.
-                </p>
+                <p className="mb-4">Nu s-au găsit atleți care să corespundă filtrelor selectate.</p>
+                <p className="text-sm">Încercați să modificați filtrele pentru a vedea mai mulți atleți.</p>
               </>
             ) : (
-              <p className="text-gray-500">Nu există atleți aprobați momentan.</p>
+              <p>Nu există atleți aprobați momentan.</p>
             )}
           </div>
         ) : (

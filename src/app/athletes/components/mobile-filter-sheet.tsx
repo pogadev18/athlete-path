@@ -150,15 +150,27 @@ export function MobileFilterSheet({ cities, sports, ageRange, initialFilters }: 
               )}
             </Button>
           </SheetTrigger>
-          <SheetContent side="bottom" className="h-[80vh] overflow-y-auto">
-            <SheetHeader className="text-left">
+          <SheetContent side="bottom" className="h-[80vh] flex flex-col">
+            <SheetHeader className="text-left flex-shrink-0">
               <SheetTitle>Filtrează atleți</SheetTitle>
               <SheetDescription>
                 Folosește filtrele de mai jos pentru a găsi atleții care te interesează.
               </SheetDescription>
             </SheetHeader>
 
-            <div className="space-y-6 py-6">
+            <div className="flex-1 overflow-y-auto space-y-6 py-6">
+              {/* Active Campaign */}
+              <div className="flex items-center space-x-3 p-3 border rounded-md">
+                <Checkbox
+                  id="mobile-active-campaign"
+                  checked={filters.hasActiveCampaign || false}
+                  onCheckedChange={handleActiveCampaignToggle}
+                />
+                <label htmlFor="mobile-active-campaign" className="text-sm cursor-pointer">
+                  Doar atleți cu campanie activă
+                </label>
+              </div>
+
               {/* Age Range */}
               <div className="space-y-3">
                 <Label className="text-base font-medium">Interval vârstă</Label>
@@ -241,21 +253,9 @@ export function MobileFilterSheet({ cities, sports, ageRange, initialFilters }: 
                   ))}
                 </div>
               </div>
-
-              {/* Active Campaign */}
-              <div className="flex items-center space-x-3 p-3 border rounded-md">
-                <Checkbox
-                  id="mobile-active-campaign"
-                  checked={filters.hasActiveCampaign || false}
-                  onCheckedChange={handleActiveCampaignToggle}
-                />
-                <label htmlFor="mobile-active-campaign" className="text-sm cursor-pointer">
-                  Doar atleți cu campanie activă
-                </label>
-              </div>
             </div>
 
-            <SheetFooter className="flex-col space-y-2">
+            <SheetFooter className="flex-col space-y-2 flex-shrink-0 border-t pt-4 bg-white">
               <Button onClick={applyFilters} className="w-full">
                 Aplică filtre ({activeFiltersCount})
               </Button>

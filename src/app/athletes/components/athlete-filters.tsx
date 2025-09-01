@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { Button } from '@/components/ui/button'
@@ -44,11 +44,34 @@ export function AthleteFilters({ cities, sports, ageRange, initialFilters }: Ath
   const [showCityDropdown, setShowCityDropdown] = useState(false)
   const [showSportDropdown, setShowSportDropdown] = useState(false)
 
+  const cityDropdownRef = useRef<HTMLDivElement>(null)
+  const sportDropdownRef = useRef<HTMLDivElement>(null)
+
   // Generate age options
   const ageOptions = []
   for (let age = ageRange.min; age <= ageRange.max; age++) {
     ageOptions.push(age)
   }
+
+  // Close dropdowns when clicking outside
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      const target = event.target as Node
+
+      if (cityDropdownRef.current && !cityDropdownRef.current.contains(target)) {
+        setShowCityDropdown(false)
+      }
+
+      if (sportDropdownRef.current && !sportDropdownRef.current.contains(target)) {
+        setShowSportDropdown(false)
+      }
+    }
+
+    document.addEventListener('mousedown', handleClickOutside)
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside)
+    }
+  }, [])
 
   const updateURL = (newFilters: FilterState) => {
     const params = new URLSearchParams()
@@ -56,7 +79,7 @@ export function AthleteFilters({ cities, sports, ageRange, initialFilters }: Ath
     if (newFilters.ageMin) {
       params.set('age_min', newFilters.ageMin.toString())
     }
-    
+
     if (newFilters.ageMax) {
       params.set('age_max', newFilters.ageMax.toString())
     }
@@ -91,9 +114,9 @@ export function AthleteFilters({ cities, sports, ageRange, initialFilters }: Ath
 
   const handleCityToggle = (city: string) => {
     const newCities = filters.cities.includes(city)
-      ? filters.cities.filter(c => c !== city)
+      ? filters.cities.filter((c) => c !== city)
       : [...filters.cities, city]
-    
+
     const newFilters = { ...filters, cities: newCities }
     setFilters(newFilters)
     updateURL(newFilters)
@@ -101,9 +124,9 @@ export function AthleteFilters({ cities, sports, ageRange, initialFilters }: Ath
 
   const handleSportToggle = (sport: string) => {
     const newSports = filters.sports.includes(sport)
-      ? filters.sports.filter(s => s !== sport)
+      ? filters.sports.filter((s) => s !== sport)
       : [...filters.sports, sport]
-    
+
     const newFilters = { ...filters, sports: newSports }
     setFilters(newFilters)
     updateURL(newFilters)
@@ -136,7 +159,7 @@ export function AthleteFilters({ cities, sports, ageRange, initialFilters }: Ath
   }
 
   // Count active filters
-  const activeFiltersCount = 
+  const activeFiltersCount =
     (filters.ageMin !== undefined ? 1 : 0) +
     (filters.ageMax !== undefined ? 1 : 0) +
     filters.cities.length +
@@ -158,8 +181,10 @@ export function AthleteFilters({ cities, sports, ageRange, initialFilters }: Ath
               </SelectTrigger>
               <SelectContent>
                 <SelectItem value="all">Toate</SelectItem>
-                {ageOptions.map(age => (
-                  <SelectItem key={age} value={age.toString()}>{age}</SelectItem>
+                {ageOptions.map((age) => (
+                  <SelectItem key={age} value={age.toString()}>
+                    {age}
+                  </SelectItem>
                 ))}
               </SelectContent>
             </Select>
@@ -173,8 +198,10 @@ export function AthleteFilters({ cities, sports, ageRange, initialFilters }: Ath
               </SelectTrigger>
               <SelectContent>
                 <SelectItem value="all">Toate</SelectItem>
-                {ageOptions.map(age => (
-                  <SelectItem key={age} value={age.toString()}>{age}</SelectItem>
+                {ageOptions.map((age) => (
+                  <SelectItem key={age} value={age.toString()}>
+                    {age}
+                  </SelectItem>
                 ))}
               </SelectContent>
             </Select>
@@ -182,7 +209,7 @@ export function AthleteFilters({ cities, sports, ageRange, initialFilters }: Ath
         </div>
 
         {/* Cities */}
-        <div className="relative">
+        <div className="relative" ref={cityDropdownRef}>
           <Button
             variant="outline"
             onClick={() => {
@@ -196,7 +223,7 @@ export function AthleteFilters({ cities, sports, ageRange, initialFilters }: Ath
           {showCityDropdown && (
             <div className="absolute top-12 left-0 z-10 w-64 bg-white border rounded-md shadow-lg max-h-60 overflow-y-auto">
               <div className="p-2">
-                {cities.map(city => (
+                {cities.map((city) => (
                   <div key={city} className="flex items-center space-x-2 p-2 hover:bg-gray-50 rounded">
                     <Checkbox
                       id={`city-${city}`}
@@ -214,7 +241,7 @@ export function AthleteFilters({ cities, sports, ageRange, initialFilters }: Ath
         </div>
 
         {/* Sports */}
-        <div className="relative">
+        <div className="relative" ref={sportDropdownRef}>
           <Button
             variant="outline"
             onClick={() => {
@@ -228,7 +255,7 @@ export function AthleteFilters({ cities, sports, ageRange, initialFilters }: Ath
           {showSportDropdown && (
             <div className="absolute top-12 left-0 z-10 w-64 bg-white border rounded-md shadow-lg max-h-60 overflow-y-auto">
               <div className="p-2">
-                {sports.map(sport => (
+                {sports.map((sport) => (
                   <div key={sport} className="flex items-center space-x-2 p-2 hover:bg-gray-50 rounded">
                     <Checkbox
                       id={`sport-${sport}`}
@@ -259,29 +286,25 @@ export function AthleteFilters({ cities, sports, ageRange, initialFilters }: Ath
 
         {/* Clear Filters */}
         {activeFiltersCount > 0 && (
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={clearAllFilters}
-            className="ml-auto"
-          >
+          <Button variant="outline" size="sm" onClick={clearAllFilters} className="ml-auto">
             Șterge filtre ({activeFiltersCount})
           </Button>
         )}
       </div>
 
       {/* Active Filter Badges */}
-      {(filters.cities.length > 0 || filters.sports.length > 0 || filters.ageMin || filters.ageMax || filters.hasActiveCampaign) && (
+      {(filters.cities.length > 0 ||
+        filters.sports.length > 0 ||
+        filters.ageMin ||
+        filters.ageMax ||
+        filters.hasActiveCampaign) && (
         <div className="flex flex-wrap items-center gap-2">
-          <span className="text-sm text-gray-600">Filtre active:</span>
-          
+          <span className="text-sm">Filtre active:</span>
+
           {filters.ageMin && (
             <Badge variant="secondary" className="flex items-center gap-1">
               Vârstă min: {filters.ageMin}
-              <button
-                onClick={() => handleAgeMinChange('all')}
-                className="ml-1 hover:text-red-600"
-              >
+              <button onClick={() => handleAgeMinChange('all')} className="ml-1 hover:text-red-600">
                 <X className="h-3 w-3" />
               </button>
             </Badge>
@@ -290,34 +313,25 @@ export function AthleteFilters({ cities, sports, ageRange, initialFilters }: Ath
           {filters.ageMax && (
             <Badge variant="secondary" className="flex items-center gap-1">
               Vârstă max: {filters.ageMax}
-              <button
-                onClick={() => handleAgeMaxChange('all')}
-                className="ml-1 hover:text-red-600"
-              >
+              <button onClick={() => handleAgeMaxChange('all')} className="ml-1 hover:text-red-600">
                 <X className="h-3 w-3" />
               </button>
             </Badge>
           )}
 
-          {filters.cities.map(city => (
+          {filters.cities.map((city) => (
             <Badge key={city} variant="secondary" className="flex items-center gap-1">
               {city}
-              <button
-                onClick={() => removeCityFilter(city)}
-                className="ml-1 hover:text-red-600"
-              >
+              <button onClick={() => removeCityFilter(city)} className="ml-1 hover:text-red-600">
                 <X className="h-3 w-3" />
               </button>
             </Badge>
           ))}
 
-          {filters.sports.map(sport => (
+          {filters.sports.map((sport) => (
             <Badge key={sport} variant="secondary" className="flex items-center gap-1">
               {sport}
-              <button
-                onClick={() => removeSportFilter(sport)}
-                className="ml-1 hover:text-red-600"
-              >
+              <button onClick={() => removeSportFilter(sport)} className="ml-1 hover:text-red-600">
                 <X className="h-3 w-3" />
               </button>
             </Badge>
@@ -326,10 +340,7 @@ export function AthleteFilters({ cities, sports, ageRange, initialFilters }: Ath
           {filters.hasActiveCampaign && (
             <Badge variant="secondary" className="flex items-center gap-1">
               Cu campanie activă
-              <button
-                onClick={() => handleActiveCampaignToggle(false)}
-                className="ml-1 hover:text-red-600"
-              >
+              <button onClick={() => handleActiveCampaignToggle(false)} className="ml-1 hover:text-red-600">
                 <X className="h-3 w-3" />
               </button>
             </Badge>
@@ -338,14 +349,4 @@ export function AthleteFilters({ cities, sports, ageRange, initialFilters }: Ath
       )}
     </div>
   )
-}
-
-// Close dropdowns when clicking outside
-if (typeof document !== 'undefined') {
-  document.addEventListener('click', (e) => {
-    const target = e.target as HTMLElement
-    if (!target.closest('[data-dropdown]')) {
-      // This would close dropdowns, but we need to handle this in the component
-    }
-  })
 }
