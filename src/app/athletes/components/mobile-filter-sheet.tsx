@@ -5,9 +5,6 @@ import { useRouter } from 'next/navigation'
 import {
   Sheet,
   SheetContent,
-  SheetDescription,
-  SheetHeader,
-  SheetTitle,
   SheetTrigger,
   SheetFooter
 } from '@/components/ui/sheet'
@@ -16,7 +13,8 @@ import { Checkbox } from '@/components/ui/checkbox'
 import { Badge } from '@/components/ui/badge'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
-import { FilterIcon, X } from 'lucide-react'
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible'
+import { FilterIcon, X, ChevronDown, ChevronUp } from 'lucide-react'
 
 interface MobileFilterSheetProps {
   cities: string[]
@@ -51,6 +49,16 @@ export function MobileFilterSheet({ cities, sports, ageRange, initialFilters }: 
     sports: initialFilters?.sports || [],
     hasActiveCampaign: initialFilters?.hasActiveCampaign
   })
+
+  // Collapsible sections state
+  const [citiesExpanded, setCitiesExpanded] = useState(true)
+  const [sportsExpanded, setSportsExpanded] = useState(true)
+
+  // Truncation state
+  const [showAllCities, setShowAllCities] = useState(false)
+  const [showAllSports, setShowAllSports] = useState(false)
+  
+  const INITIAL_ITEMS_COUNT = 8
 
   const updateURL = (newFilters: FilterState) => {
     const params = new URLSearchParams()
@@ -233,42 +241,108 @@ export function MobileFilterSheet({ cities, sports, ageRange, initialFilters }: 
               </div>
 
               {/* Cities */}
-              <div className="space-y-3">
-                <Label className="text-base font-medium">Orașe ({filters.cities.length} selectate)</Label>
-                <div className="max-h-40 overflow-y-auto border rounded-md">
-                  {cities.map((city) => (
-                    <div key={city} className="flex items-center space-x-3 p-3 border-b last:border-b-0">
-                      <Checkbox
-                        id={`mobile-city-${city}`}
-                        checked={filters.cities.includes(city)}
-                        onCheckedChange={() => handleCityToggle(city)}
-                      />
-                      <label htmlFor={`mobile-city-${city}`} className="flex-1 text-sm cursor-pointer">
-                        {city}
-                      </label>
+              <Collapsible open={citiesExpanded} onOpenChange={setCitiesExpanded}>
+                <div className="space-y-3">
+                  <CollapsibleTrigger asChild>
+                    <Button
+                      variant="ghost"
+                      className="w-full justify-between p-0 h-auto font-medium text-base hover:bg-transparent"
+                    >
+                      <Label className="text-base font-medium cursor-pointer">
+                        Orașe ({filters.cities.length} selectate)
+                      </Label>
+                      {citiesExpanded ? (
+                        <ChevronUp className="h-4 w-4" />
+                      ) : (
+                        <ChevronDown className="h-4 w-4" />
+                      )}
+                    </Button>
+                  </CollapsibleTrigger>
+                  <CollapsibleContent className="space-y-2">
+                    <div className="border rounded-md">
+                      {(showAllCities ? cities : cities.slice(0, INITIAL_ITEMS_COUNT)).map((city) => (
+                        <div key={city} className="flex items-center space-x-3 p-4 border-b last:border-b-0">
+                          <Checkbox
+                            id={`mobile-city-${city}`}
+                            checked={filters.cities.includes(city)}
+                            onCheckedChange={() => handleCityToggle(city)}
+                            className="h-5 w-5"
+                          />
+                          <label htmlFor={`mobile-city-${city}`} className="flex-1 text-sm cursor-pointer">
+                            {city}
+                          </label>
+                        </div>
+                      ))}
+                      {cities.length > INITIAL_ITEMS_COUNT && (
+                        <div className="p-3 border-t">
+                          <Button
+                            variant="ghost"
+                            size="sm"
+                            onClick={() => setShowAllCities(!showAllCities)}
+                            className="w-full text-sm text-muted-foreground"
+                          >
+                            {showAllCities
+                              ? `Afișează mai puține (${INITIAL_ITEMS_COUNT})`
+                              : `Afișează toate (${cities.length})`}
+                          </Button>
+                        </div>
+                      )}
                     </div>
-                  ))}
+                  </CollapsibleContent>
                 </div>
-              </div>
+              </Collapsible>
 
               {/* Sports */}
-              <div className="space-y-3">
-                <Label className="text-base font-medium">Sporturi ({filters.sports.length} selectate)</Label>
-                <div className="max-h-40 overflow-y-auto border rounded-md">
-                  {sports.map((sport) => (
-                    <div key={sport} className="flex items-center space-x-3 p-3 border-b last:border-b-0">
-                      <Checkbox
-                        id={`mobile-sport-${sport}`}
-                        checked={filters.sports.includes(sport)}
-                        onCheckedChange={() => handleSportToggle(sport)}
-                      />
-                      <label htmlFor={`mobile-sport-${sport}`} className="flex-1 text-sm cursor-pointer">
-                        {sport}
-                      </label>
+              <Collapsible open={sportsExpanded} onOpenChange={setSportsExpanded}>
+                <div className="space-y-3">
+                  <CollapsibleTrigger asChild>
+                    <Button
+                      variant="ghost"
+                      className="w-full justify-between p-0 h-auto font-medium text-base hover:bg-transparent"
+                    >
+                      <Label className="text-base font-medium cursor-pointer">
+                        Sporturi ({filters.sports.length} selectate)
+                      </Label>
+                      {sportsExpanded ? (
+                        <ChevronUp className="h-4 w-4" />
+                      ) : (
+                        <ChevronDown className="h-4 w-4" />
+                      )}
+                    </Button>
+                  </CollapsibleTrigger>
+                  <CollapsibleContent className="space-y-2">
+                    <div className="border rounded-md">
+                      {(showAllSports ? sports : sports.slice(0, INITIAL_ITEMS_COUNT)).map((sport) => (
+                        <div key={sport} className="flex items-center space-x-3 p-4 border-b last:border-b-0">
+                          <Checkbox
+                            id={`mobile-sport-${sport}`}
+                            checked={filters.sports.includes(sport)}
+                            onCheckedChange={() => handleSportToggle(sport)}
+                            className="h-5 w-5"
+                          />
+                          <label htmlFor={`mobile-sport-${sport}`} className="flex-1 text-sm cursor-pointer">
+                            {sport}
+                          </label>
+                        </div>
+                      ))}
+                      {sports.length > INITIAL_ITEMS_COUNT && (
+                        <div className="p-3 border-t">
+                          <Button
+                            variant="ghost"
+                            size="sm"
+                            onClick={() => setShowAllSports(!showAllSports)}
+                            className="w-full text-sm text-muted-foreground"
+                          >
+                            {showAllSports
+                              ? `Afișează mai puține (${INITIAL_ITEMS_COUNT})`
+                              : `Afișează toate (${sports.length})`}
+                          </Button>
+                        </div>
+                      )}
                     </div>
-                  ))}
+                  </CollapsibleContent>
                 </div>
-              </div>
+              </Collapsible>
             </div>
 
             <SheetFooter className="flex-col space-y-2 flex-shrink-0 border-t pt-4 bg-white">
