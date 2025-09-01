@@ -2,14 +2,14 @@
 
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
-import { 
-  Sheet, 
-  SheetContent, 
-  SheetDescription, 
-  SheetHeader, 
-  SheetTitle, 
+import {
+  Sheet,
+  SheetContent,
+  SheetDescription,
+  SheetHeader,
+  SheetTitle,
   SheetTrigger,
-  SheetFooter 
+  SheetFooter
 } from '@/components/ui/sheet'
 import { Button } from '@/components/ui/button'
 import { Checkbox } from '@/components/ui/checkbox'
@@ -42,6 +42,7 @@ interface FilterState {
 export function MobileFilterSheet({ cities, sports, ageRange, initialFilters }: MobileFilterSheetProps) {
   const router = useRouter()
   const [open, setOpen] = useState(false)
+  const [justApplied, setJustApplied] = useState(false)
 
   const [filters, setFilters] = useState<FilterState>({
     ageMin: initialFilters?.ageMin,
@@ -57,7 +58,7 @@ export function MobileFilterSheet({ cities, sports, ageRange, initialFilters }: 
     if (newFilters.ageMin) {
       params.set('age_min', newFilters.ageMin.toString())
     }
-    
+
     if (newFilters.ageMax) {
       params.set('age_max', newFilters.ageMax.toString())
     }
@@ -90,17 +91,17 @@ export function MobileFilterSheet({ cities, sports, ageRange, initialFilters }: 
 
   const handleCityToggle = (city: string) => {
     const newCities = filters.cities.includes(city)
-      ? filters.cities.filter(c => c !== city)
+      ? filters.cities.filter((c) => c !== city)
       : [...filters.cities, city]
-    
+
     setFilters({ ...filters, cities: newCities })
   }
 
   const handleSportToggle = (sport: string) => {
     const newSports = filters.sports.includes(sport)
-      ? filters.sports.filter(s => s !== sport)
+      ? filters.sports.filter((s) => s !== sport)
       : [...filters.sports, sport]
-    
+
     setFilters({ ...filters, sports: newSports })
   }
 
@@ -109,8 +110,34 @@ export function MobileFilterSheet({ cities, sports, ageRange, initialFilters }: 
   }
 
   const applyFilters = () => {
+    setJustApplied(true)
     updateURL(filters)
-    setOpen(false)
+    handleOpenChange(false)
+  }
+
+  const handleOpenChange = (isOpen: boolean) => {
+    if (!isOpen && open && !justApplied) {
+      // Sheet is closing without explicit apply, check if we should auto-apply filters
+      const hasChanges =
+        filters.ageMin !== initialFilters?.ageMin ||
+        filters.ageMax !== initialFilters?.ageMax ||
+        JSON.stringify(filters.cities.sort()) !== JSON.stringify((initialFilters?.cities || []).sort()) ||
+        JSON.stringify(filters.sports.sort()) !== JSON.stringify((initialFilters?.sports || []).sort()) ||
+        filters.hasActiveCampaign !== initialFilters?.hasActiveCampaign
+
+      if (hasChanges) {
+        updateURL(filters)
+      }
+    }
+
+    // Reset the flag when opening or after handling close
+    if (isOpen) {
+      setJustApplied(false)
+    } else if (justApplied) {
+      setJustApplied(false)
+    }
+
+    setOpen(isOpen)
   }
 
   const clearAllFilters = () => {
@@ -121,13 +148,14 @@ export function MobileFilterSheet({ cities, sports, ageRange, initialFilters }: 
       sports: [],
       hasActiveCampaign: undefined
     }
+    setJustApplied(true)
     setFilters(newFilters)
     router.push('/athletes')
-    setOpen(false)
+    handleOpenChange(false)
   }
 
   // Count active filters
-  const activeFiltersCount = 
+  const activeFiltersCount =
     (filters.ageMin !== undefined ? 1 : 0) +
     (filters.ageMax !== undefined ? 1 : 0) +
     filters.cities.length +
@@ -138,7 +166,7 @@ export function MobileFilterSheet({ cities, sports, ageRange, initialFilters }: 
     <>
       {/* Mobile Filter Button */}
       <div className="m:hidden mb-4">
-        <Sheet open={open} onOpenChange={setOpen}>
+        <Sheet open={open} onOpenChange={handleOpenChange}>
           <SheetTrigger asChild>
             <Button variant="outline" className="w-full flex items-center justify-center gap-2">
               <FilterIcon className="h-4 w-4" />
@@ -151,12 +179,10 @@ export function MobileFilterSheet({ cities, sports, ageRange, initialFilters }: 
             </Button>
           </SheetTrigger>
           <SheetContent side="bottom" className="h-[80vh] flex flex-col">
-            <SheetHeader className="text-left flex-shrink-0">
-              <SheetTitle>Filtrează atleți</SheetTitle>
-              <SheetDescription>
-                Folosește filtrele de mai jos pentru a găsi atleții care te interesează.
-              </SheetDescription>
-            </SheetHeader>
+            <div className="text-left flex-shrink-0">
+              <h3 className="mb-2">Filtrează atleți</h3>
+              <p>Folosește filtrele de mai jos pentru a găsi atleții care te interesează.</p>
+            </div>
 
             <div className="flex-1 overflow-y-auto space-y-6 py-6">
               {/* Active Campaign */}
@@ -176,7 +202,7 @@ export function MobileFilterSheet({ cities, sports, ageRange, initialFilters }: 
                 <Label className="text-base font-medium">Interval vârstă</Label>
                 <div className="grid grid-cols-2 gap-4">
                   <div>
-                    <Label htmlFor="age-min" className="text-sm text-gray-600">
+                    <Label htmlFor="age-min" className="text-sm ">
                       Vârstă minimă
                     </Label>
                     <Input
@@ -190,7 +216,7 @@ export function MobileFilterSheet({ cities, sports, ageRange, initialFilters }: 
                     />
                   </div>
                   <div>
-                    <Label htmlFor="age-max" className="text-sm text-gray-600">
+                    <Label htmlFor="age-max" className="text-sm ">
                       Vârstă maximă
                     </Label>
                     <Input
@@ -208,21 +234,16 @@ export function MobileFilterSheet({ cities, sports, ageRange, initialFilters }: 
 
               {/* Cities */}
               <div className="space-y-3">
-                <Label className="text-base font-medium">
-                  Orașe ({filters.cities.length} selectate)
-                </Label>
+                <Label className="text-base font-medium">Orașe ({filters.cities.length} selectate)</Label>
                 <div className="max-h-40 overflow-y-auto border rounded-md">
-                  {cities.map(city => (
+                  {cities.map((city) => (
                     <div key={city} className="flex items-center space-x-3 p-3 border-b last:border-b-0">
                       <Checkbox
                         id={`mobile-city-${city}`}
                         checked={filters.cities.includes(city)}
                         onCheckedChange={() => handleCityToggle(city)}
                       />
-                      <label 
-                        htmlFor={`mobile-city-${city}`} 
-                        className="flex-1 text-sm cursor-pointer"
-                      >
+                      <label htmlFor={`mobile-city-${city}`} className="flex-1 text-sm cursor-pointer">
                         {city}
                       </label>
                     </div>
@@ -232,21 +253,16 @@ export function MobileFilterSheet({ cities, sports, ageRange, initialFilters }: 
 
               {/* Sports */}
               <div className="space-y-3">
-                <Label className="text-base font-medium">
-                  Sporturi ({filters.sports.length} selectate)
-                </Label>
+                <Label className="text-base font-medium">Sporturi ({filters.sports.length} selectate)</Label>
                 <div className="max-h-40 overflow-y-auto border rounded-md">
-                  {sports.map(sport => (
+                  {sports.map((sport) => (
                     <div key={sport} className="flex items-center space-x-3 p-3 border-b last:border-b-0">
                       <Checkbox
                         id={`mobile-sport-${sport}`}
                         checked={filters.sports.includes(sport)}
                         onCheckedChange={() => handleSportToggle(sport)}
                       />
-                      <label 
-                        htmlFor={`mobile-sport-${sport}`} 
-                        className="flex-1 text-sm cursor-pointer"
-                      >
+                      <label htmlFor={`mobile-sport-${sport}`} className="flex-1 text-sm cursor-pointer">
                         {sport}
                       </label>
                     </div>
@@ -272,7 +288,7 @@ export function MobileFilterSheet({ cities, sports, ageRange, initialFilters }: 
       {/* Active Filters Display for Mobile */}
       {activeFiltersCount > 0 && (
         <div className="m:hidden mb-4 space-y-2">
-          <div className="text-sm text-gray-600">Filtre active:</div>
+          <div className="text-sm ">Filtre active:</div>
           <div className="flex flex-wrap gap-2">
             {filters.ageMin && (
               <Badge variant="secondary" className="flex items-center gap-1">
@@ -304,12 +320,12 @@ export function MobileFilterSheet({ cities, sports, ageRange, initialFilters }: 
               </Badge>
             )}
 
-            {filters.cities.map(city => (
+            {filters.cities.map((city) => (
               <Badge key={city} variant="secondary" className="flex items-center gap-1">
                 {city}
                 <button
                   onClick={() => {
-                    const newCities = filters.cities.filter(c => c !== city)
+                    const newCities = filters.cities.filter((c) => c !== city)
                     const newFilters = { ...filters, cities: newCities }
                     setFilters(newFilters)
                     updateURL(newFilters)
@@ -321,12 +337,12 @@ export function MobileFilterSheet({ cities, sports, ageRange, initialFilters }: 
               </Badge>
             ))}
 
-            {filters.sports.map(sport => (
+            {filters.sports.map((sport) => (
               <Badge key={sport} variant="secondary" className="flex items-center gap-1">
                 {sport}
                 <button
                   onClick={() => {
-                    const newSports = filters.sports.filter(s => s !== sport)
+                    const newSports = filters.sports.filter((s) => s !== sport)
                     const newFilters = { ...filters, sports: newSports }
                     setFilters(newFilters)
                     updateURL(newFilters)
