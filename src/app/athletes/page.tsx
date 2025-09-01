@@ -110,7 +110,7 @@ export default async function AthletesPage({ searchParams }: AthletesPageProps) 
             ) : (
               <>
                 <span className="font-medium">{athletes.length}</span>
-                {athletes.length === 1 ? ' atlet total' : ' atleți totali'}
+                {athletes.length === 1 ? ' atlet în total' : ' atleți în total'}
               </>
             )}
           </div>
