@@ -21,6 +21,7 @@
     "db:studio": "drizzle-kit studio",
     "db:clear": "tsx ./src/db/clear.ts",
     "db:seed": "tsx ./src/db/seed.ts",
+    "db:seed-athletes": "tsx ./src/db/seed-athletes.ts",
     "db:reset": "npm run db:clear && npm run db:migrate && npm run db:seed",
     "db:fresh": "rm -rf drizzle && npm run db:clear && npm run db:generate && npm run db:migrate",
     "format": "prettier --write \"**/*.{js,ts,jsx,tsx}\"",

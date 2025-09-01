@@ -1,17 +1,70 @@
 import { database } from '@/db'
-import { users, athleteAchievements, athleteMedia, athleteStoryAnswers } from '@/db/schema'
-import { eq, and } from 'drizzle-orm'
+import { users, athleteAchievements, athleteMedia, athleteStoryAnswers, campaigns } from '@/db/schema'
+import { eq, and, gte, lte, inArray, sql, exists } from 'drizzle-orm'
 import { UserId } from '@/use-cases/types'
 
+export interface AthleteFilters {
+  ageMin?: number
+  ageMax?: number
+  cities?: string[]
+  sports?: string[]
+  hasActiveCampaign?: boolean
+}
+
 /**
- * Get all approved athletes
+ * Get all approved athletes with optional filters
  */
-export async function getApprovedAthletes() {
+export async function getApprovedAthletes(filters?: AthleteFilters) {
+  const conditions = [
+    eq(users.role, 'athlete'),
+    eq(users.profileStatus, 'approved')
+  ]
+
+  // Add age filters
+  if (filters?.ageMin || filters?.ageMax) {
+    const currentYear = new Date().getFullYear()
+    
+    if (filters.ageMax) {
+      // Max age means minimum birth year
+      const minBirthYear = currentYear - filters.ageMax
+      conditions.push(gte(sql`EXTRACT(YEAR FROM ${users.dateOfBirth})`, minBirthYear))
+    }
+    
+    if (filters.ageMin) {
+      // Min age means maximum birth year
+      const maxBirthYear = currentYear - filters.ageMin
+      conditions.push(lte(sql`EXTRACT(YEAR FROM ${users.dateOfBirth})`, maxBirthYear))
+    }
+  }
+
+  // Add city filter
+  if (filters?.cities && filters.cities.length > 0) {
+    conditions.push(inArray(users.city, filters.cities))
+  }
+
+  // Add sport filter
+  if (filters?.sports && filters.sports.length > 0) {
+    conditions.push(inArray(users.sport, filters.sports))
+  }
+
+  // Add active campaign filter
+  if (filters?.hasActiveCampaign) {
+    conditions.push(
+      exists(
+        database
+          .select({ userId: campaigns.userId })
+          .from(campaigns)
+          .where(and(
+            eq(campaigns.userId, users.id),
+            eq(campaigns.isRunning, true),
+            eq(campaigns.status, 'active')
+          ))
+      )
+    )
+  }
+
   const approvedAthletes = await database.query.users.findMany({
-    where: and(
-      eq(users.role, 'athlete'),
-      eq(users.profileStatus, 'approved')
-    ),
+    where: and(...conditions),
     orderBy: (users, { desc }) => [desc(users.id)]
   })
 
@@ -111,10 +164,10 @@ export async function getAthleteProfileImage(athleteId: UserId) {
 }
 
 /**
- * Get athletes with basic info for listing page
+ * Get athletes with basic info for listing page with optional filters
  */
-export async function getApprovedAthletesWithBasicInfo() {
-  const athletes = await getApprovedAthletes()
+export async function getApprovedAthletesWithBasicInfo(filters?: AthleteFilters) {
+  const athletes = await getApprovedAthletes(filters)
   
   // Get profile images for all athletes in parallel
   const athletesWithImages = await Promise.all(
@@ -133,4 +186,84 @@ export async function getApprovedAthletesWithBasicInfo() {
   )
 
   return athletesWithImages
+}
+
+/**
+ * Get distinct cities for approved athletes
+ */
+export async function getDistinctCities() {
+  const result = await database
+    .selectDistinct({ city: users.city })
+    .from(users)
+    .where(and(
+      eq(users.role, 'athlete'),
+      eq(users.profileStatus, 'approved'),
+      sql`${users.city} IS NOT NULL`
+    ))
+    .orderBy(users.city)
+
+  return result.map(r => r.city!).filter(Boolean)
+}
+
+/**
+ * Get distinct sports for approved athletes
+ */
+export async function getDistinctSports() {
+  const result = await database
+    .selectDistinct({ sport: users.sport })
+    .from(users)
+    .where(and(
+      eq(users.role, 'athlete'),
+      eq(users.profileStatus, 'approved'),
+      sql`${users.sport} IS NOT NULL`
+    ))
+    .orderBy(users.sport)
+
+  return result.map(r => r.sport!).filter(Boolean)
+}
+
+/**
+ * Get age range for approved athletes
+ */
+export async function getAgeRange() {
+  const result = await database
+    .select({
+      minBirthYear: sql<number>`MIN(EXTRACT(YEAR FROM ${users.dateOfBirth}))`,
+      maxBirthYear: sql<number>`MAX(EXTRACT(YEAR FROM ${users.dateOfBirth}))`
+    })
+    .from(users)
+    .where(and(
+      eq(users.role, 'athlete'),
+      eq(users.profileStatus, 'approved'),
+      sql`${users.dateOfBirth} IS NOT NULL`
+    ))
+
+  const currentYear = new Date().getFullYear()
+  const data = result[0]
+  
+  if (!data.minBirthYear || !data.maxBirthYear) {
+    return { min: 14, max: 30 }
+  }
+
+  return {
+    min: currentYear - data.maxBirthYear,
+    max: currentYear - data.minBirthYear
+  }
+}
+
+/**
+ * Get filter options for the athletes page
+ */
+export async function getAthleteFilterOptions() {
+  const [cities, sports, ageRange] = await Promise.all([
+    getDistinctCities(),
+    getDistinctSports(),
+    getAgeRange()
+  ])
+
+  return {
+    cities,
+    sports,
+    ageRange
+  }
 }

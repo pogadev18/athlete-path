@@ -276,7 +276,7 @@ git push origin main
 - Debounce filter changes (300ms) to avoid excessive requests
 - Cache distinct cities/sports (5 minute TTL)
 - Use database indexes for fast filtering
-- Implement pagination for large result sets
+- Implement pagination for large result sets (no more than 10 athletes per page)
 
 ## 🔒 Database Schema Considerations
 
