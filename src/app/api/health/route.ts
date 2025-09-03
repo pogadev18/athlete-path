@@ -82,7 +82,7 @@ async function checkAthletes(): Promise<HealthCheck> {
       
       // Athletes with profile images
       database
-        .select({ count: sql<number>`COUNT(DISTINCT u.id)` })
+        .select({ count: sql<number>`COUNT(DISTINCT ap_user.id)` })
         .from(users)
         .leftJoin(sql`ap_athlete_media am`, sql`am."userId" = ap_user.id AND am.type = 'photo' AND am.upload_status = 'completed'`)
         .where(and(
