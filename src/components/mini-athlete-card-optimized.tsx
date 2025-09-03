@@ -1,3 +1,5 @@
+'use client'
+
 import React, { FC, memo, useCallback } from 'react'
 import Image from 'next/image'
 import { Button } from './ui/button'
@@ -5,8 +7,8 @@ import { cn } from '@/lib/utils'
 import Link from 'next/link'
 import { Star, Heart, Clock } from 'lucide-react'
 import { MiniAthleteCardWrapper } from './mini-athlete-card-wrapper'
-import { useImagePrefetch, getOptimizedImageUrl } from '@/hooks/use-image-prefetch'
-import { useAthleteDataPrefetch } from '@/hooks/use-athlete-data'
+import { useImagePrefetch } from '@/hooks/use-image-prefetch'
+// import useAthleteDataPrefetch from '@/hooks/use-athlete-data'
 
 type AthleteWithCampaignData = {
   id: number
@@ -48,37 +50,40 @@ export const MiniAthleteCardOptimized: FC<OptimizedAthleteCardProps> = memo(({
   const isBrandAmbassador = type === 'brand-ambassador'
   const hasUrgentCampaign = campaigns?.some((campaign) => campaign.isUrgent && campaign.isRunning)
   
-  // Prefetch hooks
-  const { prefetchImages } = useImagePrefetch()
-  const { prefetchAthleteImages, isAthleteDataCached } = useAthleteDataPrefetch()
+  // Prefetch hooks for image optimization
+  const { prefetchImages, cancelPrefetch } = useImagePrefetch()
+  // const { prefetchAthleteImages } = useAthleteDataPrefetch()
 
   // Get first photo for display if available
   const profilePhoto = athlete.media[0]
 
-  // Prefetch on hover/focus
+  // Prefetch functionality for image optimization
   const handlePrefetch = useCallback(() => {
-    // Don't prefetch if data is already cached
-    if (isAthleteDataCached(athlete.id)) {
-      return
+    if (profilePhoto && athlete.media.length > 0) {
+      // Prefetch the current profile image and additional images
+      const imagesToPrefetch = athlete.media.slice(0, 4).map((mediaItem) => {
+        const extension = mediaItem.originalFilename?.split('.').pop()?.toLowerCase() || 'jpg'
+        return `https://assets.athletepath.pro/users/${athlete.id}/media/photos/${mediaItem.mediaId}.${extension}`
+      })
+      
+      // Use a delay to prevent prefetching on quick hovers
+      prefetchImages(imagesToPrefetch, { timeout: 150 })
+      
+      // Also prefetch using the athlete data hook (temporarily disabled)
+      // prefetchAthleteImages(athlete.id, athlete.media)
     }
-
-    // Prefetch athlete detail page images using existing media data
-    prefetchAthleteImages(athlete.id, athlete.media)
-
-    // Also prefetch the current profile image in different sizes
-    if (profilePhoto) {
-      const baseUrl = `https://assets.athletepath.pro/users/${athlete.id}/media/photos/${profilePhoto.mediaId}.${profilePhoto.originalFilename?.split('.').pop()?.toLowerCase() || 'jpg'}`
-      const urlsToPreload = [
-        getOptimizedImageUrl(baseUrl, 400), // Medium size for detail page
-        getOptimizedImageUrl(baseUrl, 800), // Large size for lightbox
-      ]
-      prefetchImages(urlsToPreload)
-    }
-  }, [athlete.id, athlete.media, profilePhoto, prefetchAthleteImages, prefetchImages, isAthleteDataCached])
+  }, [profilePhoto, athlete.media, athlete.id, prefetchImages])
 
   const handleMouseLeave = useCallback(() => {
-    // Could implement cancel logic here if needed
-  }, [])
+    // Cancel any pending prefetch operations to save bandwidth
+    if (profilePhoto && athlete.media.length > 0) {
+      athlete.media.slice(0, 4).forEach((mediaItem) => {
+        const extension = mediaItem.originalFilename?.split('.').pop()?.toLowerCase() || 'jpg'
+        const url = `https://assets.athletepath.pro/users/${athlete.id}/media/photos/${mediaItem.mediaId}.${extension}`
+        cancelPrefetch(url)
+      })
+    }
+  }, [profilePhoto, athlete.media, athlete.id, cancelPrefetch])
 
   return (
     <MiniAthleteCardWrapper athleteId={athlete.id}>

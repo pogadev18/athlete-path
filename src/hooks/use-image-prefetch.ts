@@ -11,7 +11,12 @@ interface PrefetchOptions {
  * Hook for prefetching images to improve loading performance
  * Preloads images when hovering over elements to provide instant loading
  */
-export function useImagePrefetch() {
+const useImagePrefetch = (): {
+  prefetchImage: (url: string, options?: PrefetchOptions) => void
+  prefetchImages: (urls: string[], options?: PrefetchOptions) => void
+  cancelPrefetch: (url: string) => void
+  isPrefetched: (url: string) => boolean
+} => {
   const prefetchedUrls = useRef(new Set<string>())
   const prefetchTimeouts = useRef(new Map<string, NodeJS.Timeout>())
 
@@ -82,7 +87,7 @@ export function useImagePrefetch() {
 /**
  * Generate optimized image URL with size parameters for better caching
  */
-export function getOptimizedImageUrl(baseUrl: string, width?: number, quality = 90) {
+const getOptimizedImageUrl = (baseUrl: string, width?: number, quality = 90): string => {
   const url = new URL(baseUrl)
   
   if (width) {
@@ -93,3 +98,6 @@ export function getOptimizedImageUrl(baseUrl: string, width?: number, quality = 
   
   return url.toString()
 }
+
+export { useImagePrefetch, getOptimizedImageUrl }
+

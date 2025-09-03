@@ -16,7 +16,10 @@ export interface AthleteMediaItem {
  * Hook for prefetching athlete data and images
  * Uses existing athlete data from the page to prefetch images
  */
-export function useAthleteDataPrefetch() {
+const useAthleteDataPrefetch = (): {
+  prefetchAthleteImages: (athleteId: UserId, media?: AthleteMediaItem[]) => Promise<void>
+  isAthleteDataCached: (athleteId: UserId) => boolean
+} => {
   const queryClient = useQueryClient()
 
   const prefetchAthleteImages = async (athleteId: UserId, media?: AthleteMediaItem[]) => {
@@ -58,3 +61,6 @@ export function useAthleteDataPrefetch() {
     isAthleteDataCached
   }
 }
+
+export default useAthleteDataPrefetch
+export { useAthleteDataPrefetch }
