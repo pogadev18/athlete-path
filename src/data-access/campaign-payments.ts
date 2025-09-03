@@ -54,6 +54,7 @@ export async function updateCampaignPayment(
 }
 
 /**
+ * @deprecated Use getCampaignStats from campaign-stats.ts instead for better performance and consistency
  * Get campaign statistics for progress calculation
  */
 export async function getCampaignStats(campaignId: string) {

@@ -2,7 +2,6 @@ import { database } from '@/db'
 import {
   campaigns,
   campaignNeeds,
-  campaignPayments,
   users,
   athleteMedia,
   Campaign,
@@ -12,6 +11,7 @@ import {
 } from '@/db/schema'
 import { eq, desc, sql, and, or, lte } from 'drizzle-orm'
 import { UserId } from '@/use-cases/types'
+import { getCampaignStats, getBulkCampaignStats, calculatePlatformFees } from './campaign-stats'
 
 /**
  * Create a new campaign for an athlete
@@ -114,25 +114,16 @@ export async function getCampaignWithDetails(campaignId: string) {
   const campaign = await getCampaignByCampaignId(campaignId)
   if (!campaign) return null
 
-  const needs = await getCampaignNeeds(campaign.id)
-
-  // Get payment stats for the campaign
-  const stats = await database
-    .select({
-      totalAmountCents: sql`COALESCE(SUM(${campaignPayments.amountCents}), 0)`,
-      supporterCount: sql`COUNT(DISTINCT ${campaignPayments.customerEmail})`,
-      averageAmountCents: sql`COALESCE(ROUND(AVG(${campaignPayments.amountCents})), 0)`
-    })
-    .from(campaignPayments)
-    .where(eq(campaignPayments.campaignId, campaignId))
-    .groupBy(campaignPayments.campaignId)
-
-  const campaignStats = stats[0] || { totalAmountCents: 0, supporterCount: 0, averageAmountCents: 0 }
+  // Get needs and stats in parallel for better performance
+  const [needs, stats] = await Promise.all([
+    getCampaignNeeds(campaign.id),
+    getCampaignStats(campaignId)
+  ])
 
   return {
     ...campaign,
     needs,
-    stats: campaignStats
+    stats
   }
 }
 
@@ -267,43 +258,20 @@ export async function getAllCampaignsAdmin() {
     .innerJoin(users, eq(campaigns.userId, users.id))
     .orderBy(desc(campaigns.createdAt))
 
-  // Get payment statistics for each campaign
   const campaignIds = allCampaigns.map((c) => c.campaignId)
   
   if (campaignIds.length === 0) {
     return []
   }
 
-  // Fetch payment stats for all campaigns
-  const statsPromises = campaignIds.map(async (campaignId) => {
-    const stats = await database
-      .select({
-        campaignId: campaignPayments.campaignId,
-        totalAmountCents: sql`COALESCE(SUM(${campaignPayments.amountCents}), 0)`,
-        supporterCount: sql`COUNT(DISTINCT ${campaignPayments.customerEmail})`
-      })
-      .from(campaignPayments)
-      .where(eq(campaignPayments.campaignId, campaignId))
-      .groupBy(campaignPayments.campaignId)
-
-    return stats[0] || { campaignId, totalAmountCents: 0, supporterCount: 0 }
-  })
-
-  const allStats = await Promise.all(statsPromises)
-  const statsByCampaignId = allStats.reduce(
-    (acc, stat) => {
-      acc[stat.campaignId] = stat
-      return acc
-    },
-    {} as Record<string, (typeof allStats)[0]>
-  )
+  // Get all campaign stats efficiently with a single bulk query
+  const statsByCampaignId = await getBulkCampaignStats(campaignIds)
 
   // Map stats to campaigns and calculate platform fees
   const campaignsWithStats = allCampaigns.map((campaign) => {
-    const stats = statsByCampaignId[campaign.campaignId] || { totalAmountCents: 0, supporterCount: 0 }
-    const totalRaisedCents = Number(stats.totalAmountCents)
-    const platformFeeCents = Math.round(totalRaisedCents * 0.20) // 20% platform fee
-    const athleteReceivesCents = totalRaisedCents - platformFeeCents
+    const stats = statsByCampaignId[campaign.campaignId]
+    const totalRaisedCents = stats.totalAmountCents
+    const { platformFeeCents, athleteReceivesCents } = calculatePlatformFees(totalRaisedCents)
     
     return {
       ...campaign,
@@ -311,7 +279,7 @@ export async function getAllCampaignsAdmin() {
         totalRaisedCents,
         platformFeeCents,
         athleteReceivesCents,
-        supporterCount: Number(stats.supporterCount)
+        supporterCount: stats.supporterCount
       }
     }
   })
@@ -358,7 +326,7 @@ export async function deleteCampaign(campaignId: string) {
  */
 export async function updateCampaign(
   campaignId: string,
-  updates: Partial<Omit<Campaign, 'id' | 'campaignId' | 'createdAt'>>
+  updates: Partial<Pick<Campaign, 'title' | 'objective' | 'targetAmountCents' | 'startDate' | 'endDate' | 'status' | 'rejectionReason' | 'approvedBy' | 'approvedAt' | 'updatedAt'>>
 ) {
   const [updated] = await database
     .update(campaigns)
@@ -428,41 +396,19 @@ export async function getAllPublicCampaignsByAthleteId(athleteId: number) {
     )
     .orderBy(desc(campaigns.createdAt))
 
-  // Get payment stats for each campaign
   const campaignIds = publicCampaigns.map((c) => c.campaignId)
 
   if (campaignIds.length === 0) {
     return []
   }
 
-  // Fetch stats for all campaigns
-  const statsPromises = campaignIds.map(async (campaignId) => {
-    const stats = await database
-      .select({
-        campaignId: campaignPayments.campaignId,
-        totalAmountCents: sql`COALESCE(SUM(${campaignPayments.amountCents}), 0)`,
-        supporterCount: sql`COUNT(DISTINCT ${campaignPayments.customerEmail})`
-      })
-      .from(campaignPayments)
-      .where(eq(campaignPayments.campaignId, campaignId))
-      .groupBy(campaignPayments.campaignId)
-
-    return stats[0] || { campaignId, totalAmountCents: 0, supporterCount: 0 }
-  })
-
-  const allStats = await Promise.all(statsPromises)
-  const statsByCampaignId = allStats.reduce(
-    (acc, stat) => {
-      acc[stat.campaignId] = stat
-      return acc
-    },
-    {} as Record<string, (typeof allStats)[0]>
-  )
+  // Get all campaign stats efficiently with a single bulk query
+  const statsByCampaignId = await getBulkCampaignStats(campaignIds)
 
   // Map stats to campaigns
   const campaignsWithStats = publicCampaigns.map((campaign) => ({
     ...campaign,
-    stats: statsByCampaignId[campaign.campaignId] || { totalAmountCents: 0, supporterCount: 0 }
+    stats: statsByCampaignId[campaign.campaignId]
   }))
 
   return campaignsWithStats
@@ -488,41 +434,19 @@ export async function getPublicCampaignsByAthleteId(athleteId: number) {
     .where(and(eq(campaigns.userId, athleteId), eq(campaigns.status, 'active'), eq(campaigns.isRunning, true)))
     .orderBy(desc(campaigns.createdAt))
 
-  // Get payment stats for each campaign
   const campaignIds = publicCampaigns.map((c) => c.campaignId)
 
   if (campaignIds.length === 0) {
     return []
   }
 
-  // Fetch stats for all campaigns
-  const statsPromises = campaignIds.map(async (campaignId) => {
-    const stats = await database
-      .select({
-        campaignId: campaignPayments.campaignId,
-        totalAmountCents: sql`COALESCE(SUM(${campaignPayments.amountCents}), 0)`,
-        supporterCount: sql`COUNT(DISTINCT ${campaignPayments.customerEmail})`
-      })
-      .from(campaignPayments)
-      .where(eq(campaignPayments.campaignId, campaignId))
-      .groupBy(campaignPayments.campaignId)
-
-    return stats[0] || { campaignId, totalAmountCents: 0, supporterCount: 0 }
-  })
-
-  const allStats = await Promise.all(statsPromises)
-  const statsByCampaignId = allStats.reduce(
-    (acc, stat) => {
-      acc[stat.campaignId] = stat
-      return acc
-    },
-    {} as Record<string, (typeof allStats)[0]>
-  )
+  // Get all campaign stats efficiently with a single bulk query
+  const statsByCampaignId = await getBulkCampaignStats(campaignIds)
 
   // Map stats to campaigns
   const campaignsWithStats = publicCampaigns.map((campaign) => ({
     ...campaign,
-    stats: statsByCampaignId[campaign.campaignId] || { totalAmountCents: 0, supporterCount: 0 }
+    stats: statsByCampaignId[campaign.campaignId]
   }))
 
   return campaignsWithStats
@@ -558,41 +482,19 @@ export async function getUpcomingCampaignsByAthleteId(athleteId: number, daysThr
     )
     .orderBy(desc(campaigns.startDate))
 
-  // Get payment stats for each campaign (should be zero, but maintaining consistency)
   const campaignIds = upcomingCampaigns.map((c) => c.campaignId)
 
   if (campaignIds.length === 0) {
     return []
   }
 
-  // Fetch stats for all campaigns
-  const statsPromises = campaignIds.map(async (campaignId) => {
-    const stats = await database
-      .select({
-        campaignId: campaignPayments.campaignId,
-        totalAmountCents: sql`COALESCE(SUM(${campaignPayments.amountCents}), 0)`,
-        supporterCount: sql`COUNT(DISTINCT ${campaignPayments.customerEmail})`
-      })
-      .from(campaignPayments)
-      .where(eq(campaignPayments.campaignId, campaignId))
-      .groupBy(campaignPayments.campaignId)
-
-    return stats[0] || { campaignId, totalAmountCents: 0, supporterCount: 0 }
-  })
-
-  const allStats = await Promise.all(statsPromises)
-  const statsByCampaignId = allStats.reduce(
-    (acc, stat) => {
-      acc[stat.campaignId] = stat
-      return acc
-    },
-    {} as Record<string, (typeof allStats)[0]>
-  )
+  // Get all campaign stats efficiently with a single bulk query
+  const statsByCampaignId = await getBulkCampaignStats(campaignIds)
 
   // Map stats to campaigns
   const campaignsWithStats = upcomingCampaigns.map((campaign) => ({
     ...campaign,
-    stats: statsByCampaignId[campaign.campaignId] || { totalAmountCents: 0, supporterCount: 0 }
+    stats: statsByCampaignId[campaign.campaignId]
   }))
 
   return campaignsWithStats
@@ -668,25 +570,16 @@ export async function getCampaignForSocialCard(campaignId: string, userId: UserI
     console.log('First photo:', media[0])
   }
 
-  // Get campaign stats (supporters and amount raised)
-  const statsData = await database
-    .select({
-      totalAmountCents: sql`COALESCE(SUM(${campaignPayments.amountCents}), 0)`,
-      supporterCount: sql`COUNT(DISTINCT ${campaignPayments.customerEmail})`
-    })
-    .from(campaignPayments)
-    .where(eq(campaignPayments.campaignId, campaign.campaignId))
-    .groupBy(campaignPayments.campaignId)
-
-  const stats = statsData[0] || { totalAmountCents: 0, supporterCount: 0 }
+  // Get campaign stats efficiently
+  const stats = await getCampaignStats(campaign.campaignId)
 
   return {
     campaign,
     needs,
     firstPhoto: media[0] || null,
     stats: {
-      totalAmountCents: Number(stats.totalAmountCents),
-      supporterCount: Number(stats.supporterCount)
+      totalAmountCents: stats.totalAmountCents,
+      supporterCount: stats.supporterCount
     }
   }
 }
@@ -754,25 +647,16 @@ export async function getCampaignForSocialCardAdmin(campaignId: string) {
     .orderBy(athleteMedia.orderIndex)
     .limit(1)
 
-  // Get campaign stats (supporters and amount raised)
-  const statsData = await database
-    .select({
-      totalAmountCents: sql`COALESCE(SUM(${campaignPayments.amountCents}), 0)`,
-      supporterCount: sql`COUNT(DISTINCT ${campaignPayments.customerEmail})`
-    })
-    .from(campaignPayments)
-    .where(eq(campaignPayments.campaignId, campaign.campaignId))
-    .groupBy(campaignPayments.campaignId)
-
-  const stats = statsData[0] || { totalAmountCents: 0, supporterCount: 0 }
+  // Get campaign stats efficiently
+  const stats = await getCampaignStats(campaign.campaignId)
 
   return {
     campaign,
     needs,
     firstPhoto: media[0] || null,
     stats: {
-      totalAmountCents: Number(stats.totalAmountCents),
-      supporterCount: Number(stats.supporterCount)
+      totalAmountCents: stats.totalAmountCents,
+      supporterCount: stats.supporterCount
     }
   }
 }

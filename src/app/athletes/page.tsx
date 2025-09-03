@@ -1,8 +1,8 @@
 import type { Metadata } from 'next'
 
 import { applicationName } from '@/app-config'
-import { getApprovedAthletesWithBasicInfo, getAthleteFilterOptions, AthleteFilters } from '@/data-access/athletes'
-import { MiniAthleteCard } from '@/components/mini-athlete-card'
+import { getApprovedAthletesWithCampaignData, getAthleteFilterOptions, AthleteFilters } from '@/data-access/athletes'
+import { MiniAthleteCardOptimized } from '@/components/mini-athlete-card-optimized'
 import { AthleteFilters as AthleteFiltersComponent } from './components/athlete-filters'
 import { MobileFilterSheet } from './components/mobile-filter-sheet'
 
@@ -54,9 +54,9 @@ export default async function AthletesPage({ searchParams }: AthletesPageProps) 
     filters.hasActiveCampaign = true
   }
 
-  // Fetch data in parallel
+  // Fetch data in parallel using optimized function that eliminates N+1 queries
   const [athletes, filterOptions] = await Promise.all([
-    getApprovedAthletesWithBasicInfo(filters),
+    getApprovedAthletesWithCampaignData(filters),
     getAthleteFilterOptions()
   ])
 
@@ -131,7 +131,7 @@ export default async function AthletesPage({ searchParams }: AthletesPageProps) 
         ) : (
           <div className="grid grid-cols-1 2s:grid-cols-2 m:grid-cols-3 gap-4">
             {athletes.map((athlete) => (
-              <MiniAthleteCard key={athlete.id} athleteId={athlete.id} buttonText="Vezi detalii" />
+              <MiniAthleteCardOptimized key={athlete.id} athlete={athlete} buttonText="Vezi detalii" />
             ))}
           </div>
         )}

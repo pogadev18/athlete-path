@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useEffect, useRef } from 'react'
+import { useState, useEffect, useRef, useMemo, useCallback, memo } from 'react'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { Button } from '@/components/ui/button'
@@ -29,7 +29,7 @@ interface FilterState {
   hasActiveCampaign?: boolean
 }
 
-export function AthleteFilters({ cities, sports, ageRange, initialFilters }: AthleteFiltersProps) {
+export const AthleteFilters = memo(function AthleteFilters({ cities, sports, ageRange, initialFilters }: AthleteFiltersProps) {
   const router = useRouter()
   const searchParams = useSearchParams()
 
@@ -47,11 +47,14 @@ export function AthleteFilters({ cities, sports, ageRange, initialFilters }: Ath
   const cityDropdownRef = useRef<HTMLDivElement>(null)
   const sportDropdownRef = useRef<HTMLDivElement>(null)
 
-  // Generate age options
-  const ageOptions = []
-  for (let age = ageRange.min; age <= ageRange.max; age++) {
-    ageOptions.push(age)
-  }
+  // Memoize age options to avoid recalculation on every render
+  const ageOptions = useMemo(() => {
+    const options = []
+    for (let age = ageRange.min; age <= ageRange.max; age++) {
+      options.push(age)
+    }
+    return options
+  }, [ageRange.min, ageRange.max])
 
   // Close dropdowns when clicking outside
   useEffect(() => {
@@ -73,7 +76,7 @@ export function AthleteFilters({ cities, sports, ageRange, initialFilters }: Ath
     }
   }, [])
 
-  const updateURL = (newFilters: FilterState) => {
+  const updateURL = useCallback((newFilters: FilterState) => {
     const params = new URLSearchParams()
 
     if (newFilters.ageMin) {
@@ -98,21 +101,21 @@ export function AthleteFilters({ cities, sports, ageRange, initialFilters }: Ath
 
     const newURL = params.toString() ? `/athletes?${params.toString()}` : '/athletes'
     router.push(newURL)
-  }
+  }, [router])
 
-  const handleAgeMinChange = (value: string) => {
+  const handleAgeMinChange = useCallback((value: string) => {
     const newFilters = { ...filters, ageMin: value === 'all' ? undefined : parseInt(value) }
     setFilters(newFilters)
     updateURL(newFilters)
-  }
+  }, [filters, updateURL])
 
-  const handleAgeMaxChange = (value: string) => {
+  const handleAgeMaxChange = useCallback((value: string) => {
     const newFilters = { ...filters, ageMax: value === 'all' ? undefined : parseInt(value) }
     setFilters(newFilters)
     updateURL(newFilters)
-  }
+  }, [filters, updateURL])
 
-  const handleCityToggle = (city: string) => {
+  const handleCityToggle = useCallback((city: string) => {
     const newCities = filters.cities.includes(city)
       ? filters.cities.filter((c) => c !== city)
       : [...filters.cities, city]
@@ -120,9 +123,9 @@ export function AthleteFilters({ cities, sports, ageRange, initialFilters }: Ath
     const newFilters = { ...filters, cities: newCities }
     setFilters(newFilters)
     updateURL(newFilters)
-  }
+  }, [filters, updateURL])
 
-  const handleSportToggle = (sport: string) => {
+  const handleSportToggle = useCallback((sport: string) => {
     const newSports = filters.sports.includes(sport)
       ? filters.sports.filter((s) => s !== sport)
       : [...filters.sports, sport]
@@ -130,7 +133,7 @@ export function AthleteFilters({ cities, sports, ageRange, initialFilters }: Ath
     const newFilters = { ...filters, sports: newSports }
     setFilters(newFilters)
     updateURL(newFilters)
-  }
+  }, [filters, updateURL])
 
   const handleActiveCampaignToggle = (checked: boolean) => {
     const newFilters = { ...filters, hasActiveCampaign: checked || undefined }
@@ -158,13 +161,13 @@ export function AthleteFilters({ cities, sports, ageRange, initialFilters }: Ath
     handleSportToggle(sport)
   }
 
-  // Count active filters
-  const activeFiltersCount =
+  // Memoize active filters count to avoid recalculation
+  const activeFiltersCount = useMemo(() =>
     (filters.ageMin !== undefined ? 1 : 0) +
     (filters.ageMax !== undefined ? 1 : 0) +
     filters.cities.length +
     filters.sports.length +
-    (filters.hasActiveCampaign ? 1 : 0)
+    (filters.hasActiveCampaign ? 1 : 0), [filters])
 
   return (
     <div className="hidden m:flex flex-col space-y-4 mb-6">
@@ -349,4 +352,4 @@ export function AthleteFilters({ cities, sports, ageRange, initialFilters }: Ath
       )}
     </div>
   )
-}
+})
