@@ -130,8 +130,13 @@ export default async function AthletesPage({ searchParams }: AthletesPageProps) 
           </div>
         ) : (
           <div className="grid grid-cols-1 2s:grid-cols-2 m:grid-cols-3 gap-4">
-            {athletes.map((athlete) => (
-              <MiniAthleteCardOptimized key={athlete.id} athlete={athlete} buttonText="Vezi detalii" />
+            {athletes.map((athlete, index) => (
+              <MiniAthleteCardOptimized 
+                key={athlete.id} 
+                athlete={athlete} 
+                buttonText="Vezi detalii"
+                priority={index < 6} // Priority for first 6 athlete cards (above the fold)
+              />
             ))}
           </div>
         )}

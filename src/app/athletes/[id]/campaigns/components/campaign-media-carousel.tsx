@@ -132,6 +132,8 @@ export function CampaignMediaCarousel({ media, athleteId, athleteName }: Campaig
                     fill
                     sizes="(max-width: 360px) 100vw, (max-width: 600px) 50vw, (max-width: 768px) 50vw, (max-width: 1024px) 33vw, 25vw"
                     className="object-cover transition-transform duration-300 group-hover:scale-105"
+                    priority={index < 2} // Priority for first 2 images
+                    loading={index < 2 ? 'eager' : 'lazy'} // Eager for first 2, lazy for rest
                   />
                   {item.type === 'video' && (
                     <div className="absolute inset-0 flex items-center justify-center z-20 pointer-events-none">
@@ -227,9 +229,11 @@ export function CampaignMediaCarousel({ media, athleteId, athleteName }: Campaig
                   src={mediaItems[selectedIndex].src}
                   alt={mediaItems[selectedIndex].alt}
                   fill
-                  priority
+                  priority={true} // Always priority in lightbox for immediate loading
                   sizes="100vw"
                   className="object-contain"
+                  placeholder="blur"
+                  blurDataURL="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBQYFBAYGBQYHBwYIChAKCgkJChQODwwQFxQYGBcUFhYaHSUfGhsjHBYWICwgIyYnKSopGR8tMC0oMCUoKSj/2wBDAQcHBwoIChMKChMoGhYaKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCj/wAARCAABAAEDASIAAhEBAxEB/8QAFQABAQAAAAAAAAAAAAAAAAAAAAv/xAAhEAACAQMDBQAAAAAAAAAAAAABAgMABAUGIWGRkqGx0f/EABUBAQEAAAAAAAAAAAAAAAAAAAMF/8QAGhEAAgIDAAAAAAAAAAAAAAAAAAECEgMRkf/aAAwDAQACEQMRAD8AltJagyeH0AthI5xdrLcNM91BF5pX2HaH9bcfaSXWGaRmknyatRT9RQBQ7cq8hJH0m4n0M3qFZAAD8hPvWybbQDLUBKgmUYxFrxV5vKaJXkBQfAF4LFxN/HMhV0BVFqG3LLzNcm3GhAHpeFb+tPFJlWG4EGAh+UgGm+gw3QCdM76RLRQ0h+OQAAA4BQ5/9k="
                 />
               </div>
             ) : (

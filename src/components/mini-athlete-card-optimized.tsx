@@ -1,10 +1,12 @@
-import React, { FC, memo } from 'react'
+import React, { FC, memo, useCallback } from 'react'
 import Image from 'next/image'
 import { Button } from './ui/button'
 import { cn } from '@/lib/utils'
 import Link from 'next/link'
 import { Star, Heart, Clock } from 'lucide-react'
 import { MiniAthleteCardWrapper } from './mini-athlete-card-wrapper'
+import { useImagePrefetch, getOptimizedImageUrl } from '@/hooks/use-image-prefetch'
+import { useAthleteDataPrefetch } from '@/hooks/use-athlete-data'
 
 type AthleteWithCampaignData = {
   id: number
@@ -29,6 +31,7 @@ type OptimizedAthleteCardProps = {
   className?: string
   athlete: AthleteWithCampaignData
   buttonText?: string
+  priority?: boolean // For above-the-fold image optimization
   // Legacy props for backward compatibility
   type?: string
   campaigns?: any[]
@@ -39,13 +42,43 @@ export const MiniAthleteCardOptimized: FC<OptimizedAthleteCardProps> = memo(({
   athlete,
   type,
   buttonText = 'Vezi detalii',
+  priority = false,
   campaigns
 }) => {
   const isBrandAmbassador = type === 'brand-ambassador'
   const hasUrgentCampaign = campaigns?.some((campaign) => campaign.isUrgent && campaign.isRunning)
+  
+  // Prefetch hooks
+  const { prefetchImages } = useImagePrefetch()
+  const { prefetchAthleteImages, isAthleteDataCached } = useAthleteDataPrefetch()
 
   // Get first photo for display if available
   const profilePhoto = athlete.media[0]
+
+  // Prefetch on hover/focus
+  const handlePrefetch = useCallback(() => {
+    // Don't prefetch if data is already cached
+    if (isAthleteDataCached(athlete.id)) {
+      return
+    }
+
+    // Prefetch athlete detail page images using existing media data
+    prefetchAthleteImages(athlete.id, athlete.media)
+
+    // Also prefetch the current profile image in different sizes
+    if (profilePhoto) {
+      const baseUrl = `https://assets.athletepath.pro/users/${athlete.id}/media/photos/${profilePhoto.mediaId}.${profilePhoto.originalFilename?.split('.').pop()?.toLowerCase() || 'jpg'}`
+      const urlsToPreload = [
+        getOptimizedImageUrl(baseUrl, 400), // Medium size for detail page
+        getOptimizedImageUrl(baseUrl, 800), // Large size for lightbox
+      ]
+      prefetchImages(urlsToPreload)
+    }
+  }, [athlete.id, athlete.media, profilePhoto, prefetchAthleteImages, prefetchImages, isAthleteDataCached])
+
+  const handleMouseLeave = useCallback(() => {
+    // Could implement cancel logic here if needed
+  }, [])
 
   return (
     <MiniAthleteCardWrapper athleteId={athlete.id}>
@@ -54,6 +87,9 @@ export const MiniAthleteCardOptimized: FC<OptimizedAthleteCardProps> = memo(({
           'bg-white rounded-md shadow-md overflow-hidden h-full flex flex-col transition-transform hover:shadow-lg',
           className
         )}
+        onMouseEnter={handlePrefetch}
+        onMouseLeave={handleMouseLeave}
+        onFocus={handlePrefetch}
       >
         {/* Image Container - Full width with aspect ratio */}
         <div className="relative w-full aspect-square">
@@ -64,6 +100,10 @@ export const MiniAthleteCardOptimized: FC<OptimizedAthleteCardProps> = memo(({
               fill
               className="object-cover"
               sizes="(max-width: 640px) 100vw, (max-width: 768px) 50vw, (max-width: 1024px) 33vw, 25vw"
+              priority={priority}
+              loading={priority ? 'eager' : 'lazy'}
+              placeholder="blur"
+              blurDataURL="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBQYFBAYGBQYHBwYIChAKCgkJChQODwwQFxQYGBcUFhYaHSUfGhsjHBYWICwgIyYnKSopGR8tMC0oMCUoKSj/2wBDAQcHBwoIChMKChMoGhYaKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCj/wAARCAABAAEDASIAAhEBAxEB/8QAFQABAQAAAAAAAAAAAAAAAAAAAAv/xAAhEAACAQMDBQAAAAAAAAAAAAABAgMABAUGIWGRkqGx0f/EABUBAQEAAAAAAAAAAAAAAAAAAAMF/8QAGhEAAgIDAAAAAAAAAAAAAAAAAAECEgMRkf/aAAwDAQACEQMRAD8AltJagyeH0AthI5xdrLcNM91BF5pX2HaH9bcfaSXWGaRmknyatRT9RQBQ7cq8hJH0m4n0M3qFZAAD8hPvWybbQDLUBKgmUYxFrxV5vKaJXkBQfAF4LFxN/HMhV0BVFqG3LLzNcm3GhAHpeFb+tPFJlWG4EGAh+UgGm+gw3QCdM76RLRQ0h+OQAAA4BQ5/9k="
             />
           ) : (
             <div className="w-full h-full bg-gray-200 flex items-center justify-center">

@@ -52,7 +52,7 @@ const nextConfig = {
     ]
   },
   
-  // Headers for better caching
+  // Headers for better caching and performance
   async headers() {
     return [
       {
@@ -69,6 +69,11 @@ const nextConfig = {
           {
             key: 'X-XSS-Protection',
             value: '1; mode=block',
+          },
+          // Add preconnect hints for CDN to establish early connections
+          {
+            key: 'Link',
+            value: '<https://assets.athletepath.pro>; rel=preconnect; crossorigin',
           },
         ],
       },
