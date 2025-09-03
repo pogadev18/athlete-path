@@ -152,7 +152,7 @@ export function ConsentDialog({ open, onOpenChange, isMinor, athleteName, parent
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-3xl max-h-[90vh]">
+      <DialogContent className="max-w-3xl max-h-[90vh] overflow-y-auto">
         <DialogHeader>
           <DialogTitle>Formular de consimțământ</DialogTitle>
           <DialogDescription>
