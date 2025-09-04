@@ -170,7 +170,7 @@ export const DonationSidebar: React.FC<DonationSidebarProps> = ({
 
   return (
     <>
-      <Card className="h-fit max-h-[620px] flex flex-col">
+      <Card className="h-fit flex flex-col">
         <CardHeader className="pb-4">
           {/* Only show fundraising stats for active, completed, or expired campaigns */}
           {campaignState.state !== 'upcoming' && (
