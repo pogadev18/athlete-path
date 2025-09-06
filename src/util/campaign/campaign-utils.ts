@@ -4,27 +4,22 @@ import { env } from '@/env'
 /**
  * Get current date in Romania timezone for consistent date comparisons
  * This ensures the frontend uses the same timezone as the backend cron jobs
+ * @deprecated Use getRomaniaTime from @/lib/timezone instead
  */
 export function getCurrentDateInRomania(): Date {
-  // Create a new Date object representing the current time in Romania timezone
-  const now = new Date()
-  const utc = now.getTime() + (now.getTimezoneOffset() * 60000)
-  
-  // Romania is UTC+2 in winter and UTC+3 in summer (DST)
-  // Let JavaScript handle the DST calculation
-  const romaniaTime = new Date(utc + (2 * 3600000)) // Base UTC+2
-  
-  // Check if we're in daylight saving time period (last Sunday in March to last Sunday in October)
-  const year = romaniaTime.getFullYear()
-  const marchLastSunday = new Date(year, 2, 31 - new Date(year, 2, 31).getDay())
-  const octoberLastSunday = new Date(year, 9, 31 - new Date(year, 9, 31).getDay())
-  
-  // If we're in DST period, add one more hour
-  if (now >= marchLastSunday && now < octoberLastSunday) {
-    return new Date(utc + (3 * 3600000)) // UTC+3 (DST)
+  // This function is now deprecated in favor of the centralized timezone utility
+  // Import the new function to maintain compatibility
+  if (typeof window !== 'undefined') {
+    // For client-side, we'll use a simplified approach
+    const now = new Date()
+    const romaniaTimeString = now.toLocaleString('en-US', {
+      timeZone: 'Europe/Bucharest'
+    })
+    return new Date(romaniaTimeString)
   }
   
-  return romaniaTime // UTC+2 (standard time)
+  // For server-side, return current time (the new utility should be used instead)
+  return new Date()
 }
 
 export type CampaignState = 'active' | 'completed' | 'expired' | 'upcoming'
@@ -136,22 +131,38 @@ export function getCampaignState(progressData: CampaignProgressData | null, days
 export const calculateDaysRemaining = (campaign: Campaing) => {
   // If the campaign has an end date, calculate days remaining
   if (campaign.endDate) {
-    // Parse the date parts manually to ensure consistent behavior
-    const [year, month, day] = campaign.endDate.split('-').map(Number)
+    // For client-side compatibility, use the new timezone utility approach
+    if (typeof window !== 'undefined') {
+      // Parse the date parts manually to ensure consistent behavior
+      const [year, month, day] = campaign.endDate.split('-').map(Number)
+      const endDate = new Date(year, month - 1, day, 23, 59, 59) // End of day
+      
+      const now = new Date()
+      const romaniaTimeString = now.toLocaleString('en-US', {
+        timeZone: 'Europe/Bucharest'
+      })
+      const todayInRomania = new Date(romaniaTimeString)
+      todayInRomania.setHours(0, 0, 0, 0) // Start of day
 
-    // Create date objects with time set to noon to avoid timezone issues
-    const endDate = new Date(year, month - 1, day, 12, 0, 0)
-    const today = getCurrentDateInRomania()
-    today.setHours(12, 0, 0, 0)
+      // Calculate difference in days
+      const diffTime = endDate.getTime() - todayInRomania.getTime()
+      const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24))
 
-    // Calculate difference in days
-    const diffTime = endDate.getTime() - today.getTime()
-    const diffDays = Math.floor(diffTime / (1000 * 60 * 60 * 24))
+      return Math.max(0, diffDays) // Ensure we don't return negative days
+    } else {
+      // Server-side: use the deprecated function for now (should migrate to new utility)
+      const [year, month, day] = campaign.endDate.split('-').map(Number)
+      const endDate = new Date(year, month - 1, day, 12, 0, 0)
+      const today = getCurrentDateInRomania()
+      today.setHours(12, 0, 0, 0)
 
-    return Math.max(0, diffDays) // Ensure we don't return negative days
+      const diffTime = endDate.getTime() - today.getTime()
+      const diffDays = Math.floor(diffTime / (1000 * 60 * 60 * 24))
+
+      return Math.max(0, diffDays)
+    }
   }
 
-  // Fallback to a default value
   return 0
 }
 
@@ -199,25 +210,48 @@ export function calculateTimeUntilStart(targetDate: Date | string): {
   hours: number
   totalHours: number
 } {
-  // Use Romania timezone for consistent calculations with backend
-  const now = getCurrentDateInRomania()
+  // Use consistent timezone handling
+  const now = new Date()
   const target = new Date(targetDate)
   
-  // Set both dates to noon to avoid timezone issues
-  now.setHours(12, 0, 0, 0)
-  target.setHours(12, 0, 0, 0)
-  
-  const diffMs = target.getTime() - now.getTime()
-  
-  if (diffMs <= 0) {
-    return { days: 0, hours: 0, totalHours: 0 }
+  if (typeof window !== 'undefined') {
+    // Client-side: use proper timezone conversion
+    const nowInRomaniaString = now.toLocaleString('en-US', {
+      timeZone: 'Europe/Bucharest'
+    })
+    const nowInRomania = new Date(nowInRomaniaString)
+    nowInRomania.setHours(12, 0, 0, 0)
+    target.setHours(12, 0, 0, 0)
+    
+    const diffMs = target.getTime() - nowInRomania.getTime()
+    
+    if (diffMs <= 0) {
+      return { days: 0, hours: 0, totalHours: 0 }
+    }
+    
+    const totalHours = Math.floor(diffMs / (1000 * 60 * 60))
+    const days = Math.floor(totalHours / 24)
+    const hours = totalHours % 24
+    
+    return { days, hours, totalHours }
+  } else {
+    // Server-side: use the deprecated function temporarily
+    const nowInRomania = getCurrentDateInRomania()
+    nowInRomania.setHours(12, 0, 0, 0)
+    target.setHours(12, 0, 0, 0)
+    
+    const diffMs = target.getTime() - nowInRomania.getTime()
+    
+    if (diffMs <= 0) {
+      return { days: 0, hours: 0, totalHours: 0 }
+    }
+    
+    const totalHours = Math.floor(diffMs / (1000 * 60 * 60))
+    const days = Math.floor(totalHours / 24)
+    const hours = totalHours % 24
+    
+    return { days, hours, totalHours }
   }
-  
-  const totalHours = Math.floor(diffMs / (1000 * 60 * 60))
-  const days = Math.floor(totalHours / 24)
-  const hours = totalHours % 24
-  
-  return { days, hours, totalHours }
 }
 
 /**

@@ -490,16 +490,14 @@ export async function getAllPublicAthleteCampaignsUseCase(athleteId: number) {
  * Activate campaigns that have reached their start date (for cron job)
  */
 export async function activatePendingCampaigns() {
-  // Get current time and calculate Romania timezone
-  // Romania is typically UTC+3 in summer (DST) and UTC+2 in winter
+  const { getRomaniaTime, debugDateTimezone } = await import('@/lib/timezone')
+  
   const now = new Date()
+  const nowInRomania = getRomaniaTime()
   
-  // Create Romania time by adding the appropriate offset to UTC
-  // September is in DST period, so UTC+3
-  const romaniaOffsetHours = 3 // Hardcode to UTC+3 for September (DST)
-  const nowInRomania = new Date(now.getTime() + (romaniaOffsetHours - (now.getTimezoneOffset() / 60)) * 3600000)
-  
-  console.log(`[CRON] Current time - UTC: ${now.toISOString()}, Romania (UTC+${romaniaOffsetHours}): ${nowInRomania.toISOString()}`)
+  console.log(`[CRON] Activating pending campaigns...`)
+  debugDateTimezone(now, 'Current UTC time')
+  debugDateTimezone(nowInRomania, 'Current Romania time')
 
   try {
     // Find all approved campaigns that have reached their start date but are not yet active
@@ -516,12 +514,16 @@ export async function activatePendingCampaigns() {
         userId: campaigns.userId,
         campaignId: campaigns.campaignId,
         title: campaigns.title,
-        objective: campaigns.objective
+        objective: campaigns.objective,
+        startDate: campaigns.startDate
       })
 
     // Log each activated campaign
     for (const campaign of campaignsToActivate) {
       console.log(`[CRON] Activated campaign: ${campaign.campaignId} (${campaign.title})`)
+      if (campaign.startDate) {
+        debugDateTimezone(campaign.startDate, `Campaign start date`)
+      }
 
       // TODO: Send email notification when email system is ready
       // await sendCampaignActivatedEmail(campaign.userId, campaign.id)
@@ -538,20 +540,14 @@ export async function activatePendingCampaigns() {
  * Update expired campaigns (for cron job)
  */
 export async function updateExpiredCampaigns() {
-  // Get current date in Romania timezone (Europe/Bucharest)
-  // This ensures campaigns expire at midnight Romania time, not UTC time
+  const { getRomaniaTime, debugDateTimezone } = await import('@/lib/timezone')
+  
   const now = new Date()
-  const utc = now.getTime() + (now.getTimezoneOffset() * 60000)
+  const nowInRomania = getRomaniaTime()
   
-  // Romania is UTC+2 in winter and UTC+3 in summer (DST)
-  const year = now.getFullYear()
-  const marchLastSunday = new Date(year, 2, 31 - new Date(year, 2, 31).getDay())
-  const octoberLastSunday = new Date(year, 9, 31 - new Date(year, 9, 31).getDay())
-  
-  // Determine if we're in DST period and calculate Romania time
-  const isDST = now >= marchLastSunday && now < octoberLastSunday
-  const romaniaOffset = isDST ? 3 : 2 // UTC+3 in summer, UTC+2 in winter
-  const nowInRomania = new Date(utc + (romaniaOffset * 3600000))
+  console.log(`[CRON] Updating expired campaigns...`)
+  debugDateTimezone(now, 'Current UTC time')
+  debugDateTimezone(nowInRomania, 'Current Romania time')
 
   try {
     // Find all active campaigns that have passed their end date
@@ -567,12 +563,16 @@ export async function updateExpiredCampaigns() {
         id: campaigns.id,
         userId: campaigns.userId,
         campaignId: campaigns.campaignId,
-        objective: campaigns.objective
+        objective: campaigns.objective,
+        endDate: campaigns.endDate
       })
 
     // Log each expired campaign and send email notifications
     for (const campaign of expiredCampaigns) {
       console.log(`[CRON] Expired campaign: ${campaign.campaignId} (${campaign.objective})`)
+      if (campaign.endDate) {
+        debugDateTimezone(campaign.endDate, `Campaign end date`)
+      }
 
       try {
         // Get athlete details

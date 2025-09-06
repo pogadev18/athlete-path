@@ -52,25 +52,29 @@ export const approveCampaignAction = adminAction
     }
 
     if (input.approved) {
-      // Approve campaign
-      // Note: We don't set approvedBy since admin IDs are from a different table (candyRockets)
-      // and the foreign key constraint expects a user ID from ap_user table
-      await updateCampaignStatus(input.campaignId, 'approved', {
-        approvedAt: new Date()
-      })
+      // Approve campaign and set start date to 7 days from now at midnight Romania time
+      const { addDaysInRomania, debugDateTimezone } = await import('@/lib/timezone')
+      
+      const approvalTime = new Date()
+      const campaignStartDate = addDaysInRomania(approvalTime, 7, true) // 7 days later at midnight
+      
+      console.log(`[ADMIN] Approving campaign ${input.campaignId}`)
+      debugDateTimezone(approvalTime, 'Approval time (UTC)')
+      debugDateTimezone(campaignStartDate, 'Campaign start date (7 days later at midnight Romania)')
+      
+      // Update the campaign with new start date and approved status
+      await database
+        .update(campaigns)
+        .set({
+          status: 'approved',
+          startDate: campaignStartDate,
+          isRunning: false, // Will be set to true when cron activates it
+          approvedAt: approvalTime,
+          updatedAt: approvalTime
+        })
+        .where(eq(campaigns.campaignId, input.campaignId))
 
-      // Check if campaign start date is in the future
-      const now = new Date()
-      const startDate = new Date(campaign.startDate)
-
-      if (startDate > now) {
-        // Campaign starts in the future, keep it as approved but not active
-        // It will be activated by a scheduled job when the start date arrives
-      } else {
-        // Campaign starts now or in the past, make it active
-        await updateCampaignStatus(input.campaignId, 'active')
-        await updateCampaignRunningStatus(input.campaignId, true)
-      }
+      console.log(`[ADMIN] Campaign ${input.campaignId} approved and scheduled to start on ${campaignStartDate.toISOString()}`)
 
       // Send approval email
       try {
