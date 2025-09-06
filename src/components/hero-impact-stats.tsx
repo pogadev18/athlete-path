@@ -111,7 +111,7 @@ export const HeroImpactStats: React.FC<HeroImpactStatsProps> = ({ initialStats }
           care fac diferența
         </p>
         <Button className="w-full bg-primaryOrange hover:bg-orange-700" size="lg" asChild>
-          <Link href="/athletes">Vezi atleții noștri</Link>
+          <Link href="/athletes?active_campaign=true">Vezi atleții noștri</Link>
         </Button>
       </div>
 

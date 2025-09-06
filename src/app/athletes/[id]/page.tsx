@@ -70,7 +70,7 @@ export default async function AthletePage(props: { params: { id: string } }) {
         variant="link"
         className="p-0 mb-5 text-primaryOrange rounded-lg hover:text-orange-700 transition-colors font-medium hover:no-underline"
       >
-        <Link href="/athletes" className="flex items-center text-[16px]">
+        <Link href="/athletes?active_campaign=true" className="flex items-center text-[16px]">
           <ChevronLeft />
           Înapoi la atleți
         </Link>

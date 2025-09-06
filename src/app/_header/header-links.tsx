@@ -9,7 +9,7 @@ import { usePathname } from 'next/navigation'
 export const MVP_LINKS = [
   {
     title: 'Atleți',
-    href: '/athletes'
+    href: '/athletes?active_campaign=true'
   },
   {
     title: 'Cum funcționează',
