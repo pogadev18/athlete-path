@@ -1,6 +1,32 @@
 import type { CampaignProgressData } from '@/use-cases/campaign-payments'
 import { env } from '@/env'
 
+/**
+ * Get current date in Romania timezone for consistent date comparisons
+ * This ensures the frontend uses the same timezone as the backend cron jobs
+ */
+export function getCurrentDateInRomania(): Date {
+  // Create a new Date object representing the current time in Romania timezone
+  const now = new Date()
+  const utc = now.getTime() + (now.getTimezoneOffset() * 60000)
+  
+  // Romania is UTC+2 in winter and UTC+3 in summer (DST)
+  // Let JavaScript handle the DST calculation
+  const romaniaTime = new Date(utc + (2 * 3600000)) // Base UTC+2
+  
+  // Check if we're in daylight saving time period (last Sunday in March to last Sunday in October)
+  const year = romaniaTime.getFullYear()
+  const marchLastSunday = new Date(year, 2, 31 - new Date(year, 2, 31).getDay())
+  const octoberLastSunday = new Date(year, 9, 31 - new Date(year, 9, 31).getDay())
+  
+  // If we're in DST period, add one more hour
+  if (now >= marchLastSunday && now < octoberLastSunday) {
+    return new Date(utc + (3 * 3600000)) // UTC+3 (DST)
+  }
+  
+  return romaniaTime // UTC+2 (standard time)
+}
+
 export type CampaignState = 'active' | 'completed' | 'expired' | 'upcoming'
 
 export type Need = {
@@ -115,7 +141,7 @@ export const calculateDaysRemaining = (campaign: Campaing) => {
 
     // Create date objects with time set to noon to avoid timezone issues
     const endDate = new Date(year, month - 1, day, 12, 0, 0)
-    const today = new Date()
+    const today = getCurrentDateInRomania()
     today.setHours(12, 0, 0, 0)
 
     // Calculate difference in days
@@ -132,7 +158,7 @@ export const calculateDaysRemaining = (campaign: Campaing) => {
 export const calculateCampaignDateNotExpired = (campaign: Campaing) => {
   if (!campaign) return null
 
-  const today = new Date()
+  const today = getCurrentDateInRomania()
   const endDate = new Date(campaign.endDate)
 
   // Check if the end date is in the future
@@ -143,7 +169,7 @@ export const calculateCampaignDateNotExpired = (campaign: Campaing) => {
  * Calculate days and hours until campaign starts
  */
 export function calculateDaysAndHoursUntilStart(startDate: string | Date) {
-  const now = new Date()
+  const now = getCurrentDateInRomania()
   const start = new Date(startDate)
   const diffMs = start.getTime() - now.getTime()
   
@@ -173,7 +199,8 @@ export function calculateTimeUntilStart(targetDate: Date | string): {
   hours: number
   totalHours: number
 } {
-  const now = new Date()
+  // Use Romania timezone for consistent calculations with backend
+  const now = getCurrentDateInRomania()
   const target = new Date(targetDate)
   
   // Set both dates to noon to avoid timezone issues
@@ -201,7 +228,8 @@ export function calculateTimeRemaining(targetDate: Date | string): {
   hours: number
   totalHours: number
 } {
-  const now = new Date()
+  // Use Romania timezone for consistent calculations with backend
+  const now = getCurrentDateInRomania()
   const target = new Date(targetDate)
   
   // Set both dates to noon to avoid timezone issues

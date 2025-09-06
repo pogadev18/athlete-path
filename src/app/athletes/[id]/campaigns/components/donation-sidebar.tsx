@@ -87,14 +87,30 @@ export const DonationSidebar: React.FC<DonationSidebarProps> = ({
         break
       case 'approved':
         if (!campaign.isRunning && countdownInfo) {
-          campaignState = {
-            state: 'upcoming' as any,
-            isActive: false,
-            isCompleted: false,
-            isExpired: false,
-            buttonDisabled: true,
-            statusMessage: countdownInfo.formattedMessage,
-            statusColor: 'blue-600'
+          // Check if the countdown shows the campaign has already started
+          // This handles cases where the cron job hasn't run yet due to timing issues
+          if (countdownInfo.formattedMessage === 'Campania a început') {
+            // Campaign should be active - allow donations
+            campaignState = {
+              state: 'active',
+              isActive: true,
+              isCompleted: false,
+              isExpired: false,
+              buttonDisabled: false,
+              statusMessage: 'Campania este activă',
+              statusColor: 'green-600'
+            }
+          } else {
+            // Campaign is still upcoming
+            campaignState = {
+              state: 'upcoming' as any,
+              isActive: false,
+              isCompleted: false,
+              isExpired: false,
+              buttonDisabled: true,
+              statusMessage: countdownInfo.formattedMessage,
+              statusColor: 'blue-600'
+            }
           }
         }
         break

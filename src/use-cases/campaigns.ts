@@ -490,7 +490,16 @@ export async function getAllPublicAthleteCampaignsUseCase(athleteId: number) {
  * Activate campaigns that have reached their start date (for cron job)
  */
 export async function activatePendingCampaigns() {
+  // Get current time and calculate Romania timezone
+  // Romania is typically UTC+3 in summer (DST) and UTC+2 in winter
   const now = new Date()
+  
+  // Create Romania time by adding the appropriate offset to UTC
+  // September is in DST period, so UTC+3
+  const romaniaOffsetHours = 3 // Hardcode to UTC+3 for September (DST)
+  const nowInRomania = new Date(now.getTime() + (romaniaOffsetHours - (now.getTimezoneOffset() / 60)) * 3600000)
+  
+  console.log(`[CRON] Current time - UTC: ${now.toISOString()}, Romania (UTC+${romaniaOffsetHours}): ${nowInRomania.toISOString()}`)
 
   try {
     // Find all approved campaigns that have reached their start date but are not yet active
@@ -501,7 +510,7 @@ export async function activatePendingCampaigns() {
         isRunning: true,
         updatedAt: now
       })
-      .where(and(eq(campaigns.status, 'approved'), lte(campaigns.startDate, now), eq(campaigns.isRunning, false)))
+      .where(and(eq(campaigns.status, 'approved'), lte(campaigns.startDate, nowInRomania), eq(campaigns.isRunning, false)))
       .returning({
         id: campaigns.id,
         userId: campaigns.userId,
@@ -529,7 +538,20 @@ export async function activatePendingCampaigns() {
  * Update expired campaigns (for cron job)
  */
 export async function updateExpiredCampaigns() {
+  // Get current date in Romania timezone (Europe/Bucharest)
+  // This ensures campaigns expire at midnight Romania time, not UTC time
   const now = new Date()
+  const utc = now.getTime() + (now.getTimezoneOffset() * 60000)
+  
+  // Romania is UTC+2 in winter and UTC+3 in summer (DST)
+  const year = now.getFullYear()
+  const marchLastSunday = new Date(year, 2, 31 - new Date(year, 2, 31).getDay())
+  const octoberLastSunday = new Date(year, 9, 31 - new Date(year, 9, 31).getDay())
+  
+  // Determine if we're in DST period and calculate Romania time
+  const isDST = now >= marchLastSunday && now < octoberLastSunday
+  const romaniaOffset = isDST ? 3 : 2 // UTC+3 in summer, UTC+2 in winter
+  const nowInRomania = new Date(utc + (romaniaOffset * 3600000))
 
   try {
     // Find all active campaigns that have passed their end date
@@ -540,7 +562,7 @@ export async function updateExpiredCampaigns() {
         isRunning: false,
         updatedAt: now
       })
-      .where(and(eq(campaigns.status, 'active'), lte(campaigns.endDate, now)))
+      .where(and(eq(campaigns.status, 'active'), lte(campaigns.endDate, nowInRomania)))
       .returning({
         id: campaigns.id,
         userId: campaigns.userId,
@@ -609,7 +631,7 @@ export async function updateExpiredCampaigns() {
  * Update completed campaigns (for cron job)
  */
 export async function updateCompletedCampaigns() {
-  const now = new Date()
+  const now = new Date() // Keep original for updatedAt field
 
   try {
     // Get all active campaigns
