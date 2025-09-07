@@ -67,7 +67,19 @@ export async function getApprovedAthletes(filters?: AthleteFilters) {
     .select()
     .from(users)
     .where(and(...conditions))
-    .orderBy(sql`${users.id} DESC`)
+    .orderBy(
+      // First, order by whether athlete has an active campaign (active campaigns first)
+      sql`
+        CASE WHEN EXISTS (
+          SELECT 1 FROM ${campaigns} 
+          WHERE ${campaigns.userId} = ${users.id} 
+          AND ${campaigns.isRunning} = true 
+          AND ${campaigns.status} = 'active'
+        ) THEN 0 ELSE 1 END
+      `,
+      // Then by ID descending as before
+      sql`${users.id} DESC`
+    )
 
   return approvedAthletes
 }

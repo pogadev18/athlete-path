@@ -100,7 +100,7 @@ export const HowItWorksSection = () => {
           buttonText="Descoperă sportivii"
         >
           <Button className="p-0 w-full bg-white transition-colors group hover:no-underline" variant="outline">
-            <Link href="/athletes?active_campaign=true" className="w-full h-full flex items-center justify-center gap-2">
+            <Link href="/athletes" className="w-full h-full flex items-center justify-center gap-2">
               Descoperă sportivii
               <ChevronRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
             </Link>

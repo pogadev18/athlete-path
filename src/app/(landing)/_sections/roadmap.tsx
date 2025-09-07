@@ -138,7 +138,7 @@ export const RoadMap = () => {
           variant="link"
           className="bg-primaryOrange hover:bg-orange-700 text-white rounded-lg transition-colors font-medium hover:no-underline"
         >
-          <Link href="/athletes?active_campaign=true">Susține un sportiv</Link>
+          <Link href="/athletes">Susține un sportiv</Link>
         </Button>
       </div>
     </SectionWrapper>

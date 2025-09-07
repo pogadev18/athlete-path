@@ -29,7 +29,7 @@ function PageContent() {
           variant="link"
           className="p-0 mb-5 text-primaryOrange rounded-lg hover:text-orange-700 transition-colors font-medium hover:no-underline"
         >
-          <Link href="/athletes?active_campaign=true" className="flex items-center text-[16px]">
+          <Link href="/athletes" className="flex items-center text-[16px]">
             <ChevronLeft />
             Înapoi la atleți
           </Link>
@@ -147,7 +147,7 @@ function PageContent() {
           variant="link"
           className="block m-auto bg-primaryOrange text-white rounded-lg hover:bg-orange-700 transition-colors font-medium hover:no-underline"
         >
-          <Link href="/athletes?active_campaign=true">Înapoi la campanii</Link>
+          <Link href="/athletes">Înapoi la campanii</Link>
         </Button>
       </section>
       <Confetti />

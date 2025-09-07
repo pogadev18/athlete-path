@@ -78,7 +78,7 @@ export default function RegisterPage() {
           </p>
           <div className="flex justify-end mt-3">
             <Button variant="default" asChild>
-              <Link href="/athletes?active_campaign=true" className="inline-flex items-center gap-1 w-full">
+              <Link href="/athletes" className="inline-flex items-center gap-1 w-full">
                 Vezi sportivii
                 <ChevronRight className="w-[16px]" />
               </Link>

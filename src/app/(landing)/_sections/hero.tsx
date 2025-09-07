@@ -52,7 +52,7 @@ export const HeroSection = async () => {
               </h2>
               <div className="buttons flex flex-col 2l:flex-row justify-center 2l:justify-start items-center gap-4">
                 <Button className="bg-primaryOrange hover:bg-orange-700 w-[280px]  inline-flex items-center" asChild>
-                  <Link href="/athletes?active_campaign=true">Susține un atlet</Link>
+                  <Link href="/athletes">Susține un atlet</Link>
                 </Button>
                 <IntroVideo />
               </div>
