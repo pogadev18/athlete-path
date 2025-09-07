@@ -539,23 +539,25 @@ export async function activatePendingCampaigns() {
       }
     }
     
-    // Activate the campaigns that should be activated
-    const campaignsToActivate = await database
-      .update(campaigns)
-      .set({
-        status: 'active',
-        isRunning: true,
-        updatedAt: now
-      })
-      .where(inArray(campaigns.id, campaignsToActivateIds))
-      .returning({
-        id: campaigns.id,
-        userId: campaigns.userId,
-        campaignId: campaigns.campaignId,
-        title: campaigns.title,
-        objective: campaigns.objective,
-        startDate: campaigns.startDate
-      })
+    // Activate the campaigns that should be activated (only if there are any)
+    const campaignsToActivate = campaignsToActivateIds.length > 0 
+      ? await database
+          .update(campaigns)
+          .set({
+            status: 'active',
+            isRunning: true,
+            updatedAt: now
+          })
+          .where(inArray(campaigns.id, campaignsToActivateIds))
+          .returning({
+            id: campaigns.id,
+            userId: campaigns.userId,
+            campaignId: campaigns.campaignId,
+            title: campaigns.title,
+            objective: campaigns.objective,
+            startDate: campaigns.startDate
+          })
+      : []
 
     // Log each activated campaign
     for (const campaign of campaignsToActivate) {
@@ -625,22 +627,24 @@ export async function updateExpiredCampaigns() {
       }
     }
     
-    // Expire the campaigns that should be expired
-    const expiredCampaigns = await database
-      .update(campaigns)
-      .set({
-        status: 'expired',
-        isRunning: false,
-        updatedAt: now
-      })
-      .where(inArray(campaigns.id, campaignsToExpireIds))
-      .returning({
-        id: campaigns.id,
-        userId: campaigns.userId,
-        campaignId: campaigns.campaignId,
-        objective: campaigns.objective,
-        endDate: campaigns.endDate
-      })
+    // Expire the campaigns that should be expired (only if there are any)
+    const expiredCampaigns = campaignsToExpireIds.length > 0
+      ? await database
+          .update(campaigns)
+          .set({
+            status: 'expired',
+            isRunning: false,
+            updatedAt: now
+          })
+          .where(inArray(campaigns.id, campaignsToExpireIds))
+          .returning({
+            id: campaigns.id,
+            userId: campaigns.userId,
+            campaignId: campaigns.campaignId,
+            objective: campaigns.objective,
+            endDate: campaigns.endDate
+          })
+      : []
 
     // Log each expired campaign and send email notifications
     for (const campaign of expiredCampaigns) {
