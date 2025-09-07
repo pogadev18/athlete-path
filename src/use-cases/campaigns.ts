@@ -17,7 +17,7 @@ import {
   getAllPublicCampaignsByAthleteId
 } from '@/data-access/campaigns'
 import { assertAuthenticated } from '@/lib/session'
-import { and, eq, lte } from 'drizzle-orm'
+import { and, eq, inArray } from 'drizzle-orm'
 import { database } from '@/db'
 import { campaigns } from '@/db/schema'
 import { getCampaignProgressUseCase } from '@/use-cases/campaign-payments'
@@ -500,7 +500,46 @@ export async function activatePendingCampaigns() {
   debugDateTimezone(nowInRomania, 'Current Romania time')
 
   try {
-    // Find all approved campaigns that have reached their start date but are not yet active
+    // First, find all approved campaigns that are not yet active
+    const pendingCampaigns = await database
+      .select({
+        id: campaigns.id,
+        userId: campaigns.userId,
+        campaignId: campaigns.campaignId,
+        title: campaigns.title,
+        objective: campaigns.objective,
+        startDate: campaigns.startDate,
+        status: campaigns.status,
+        isRunning: campaigns.isRunning
+      })
+      .from(campaigns)
+      .where(and(eq(campaigns.status, 'approved'), eq(campaigns.isRunning, false)))
+
+    console.log(`[CRON] Found ${pendingCampaigns.length} pending campaigns to check`)
+    
+    // Filter campaigns that should be activated using timezone-aware comparison
+    const campaignsToActivateIds: number[] = []
+    
+    for (const campaign of pendingCampaigns) {
+      console.log(`[CRON] Checking campaign ${campaign.campaignId} (${campaign.title})`)
+      debugDateTimezone(campaign.startDate, `Campaign ${campaign.campaignId} start date`)
+      
+      // Use timezone-aware comparison - check if campaign start date has passed in Romania timezone
+      
+      console.log(`[CRON] Campaign start (UTC): ${campaign.startDate.toISOString()}`)
+      console.log(`[CRON] Current time (Romania): ${nowInRomania.toISOString()}`)
+      console.log(`[CRON] Campaign start timestamp: ${campaign.startDate.getTime()}`)
+      console.log(`[CRON] Current Romania timestamp: ${nowInRomania.getTime()}`)
+      
+      if (campaign.startDate <= nowInRomania) {
+        console.log(`[CRON] Campaign ${campaign.campaignId} should be activated`)
+        campaignsToActivateIds.push(campaign.id)
+      } else {
+        console.log(`[CRON] Campaign ${campaign.campaignId} not ready for activation yet`)
+      }
+    }
+    
+    // Activate the campaigns that should be activated
     const campaignsToActivate = await database
       .update(campaigns)
       .set({
@@ -508,7 +547,7 @@ export async function activatePendingCampaigns() {
         isRunning: true,
         updatedAt: now
       })
-      .where(and(eq(campaigns.status, 'approved'), lte(campaigns.startDate, nowInRomania), eq(campaigns.isRunning, false)))
+      .where(inArray(campaigns.id, campaignsToActivateIds))
       .returning({
         id: campaigns.id,
         userId: campaigns.userId,
@@ -550,7 +589,43 @@ export async function updateExpiredCampaigns() {
   debugDateTimezone(nowInRomania, 'Current Romania time')
 
   try {
-    // Find all active campaigns that have passed their end date
+    // First, find all active campaigns
+    const activeCampaigns = await database
+      .select({
+        id: campaigns.id,
+        userId: campaigns.userId,
+        campaignId: campaigns.campaignId,
+        objective: campaigns.objective,
+        endDate: campaigns.endDate,
+        status: campaigns.status
+      })
+      .from(campaigns)
+      .where(eq(campaigns.status, 'active'))
+
+    console.log(`[CRON] Found ${activeCampaigns.length} active campaigns to check for expiration`)
+    
+    // Filter campaigns that should be expired using timezone-aware comparison
+    const campaignsToExpireIds: number[] = []
+    
+    for (const campaign of activeCampaigns) {
+      console.log(`[CRON] Checking campaign ${campaign.campaignId} for expiration`)
+      debugDateTimezone(campaign.endDate, `Campaign ${campaign.campaignId} end date`)
+      
+      // Use timezone-aware comparison - check if campaign end date has passed in Romania timezone
+      console.log(`[CRON] Campaign end (UTC): ${campaign.endDate.toISOString()}`)
+      console.log(`[CRON] Current time (Romania): ${nowInRomania.toISOString()}`)
+      console.log(`[CRON] Campaign end timestamp: ${campaign.endDate.getTime()}`)
+      console.log(`[CRON] Current Romania timestamp: ${nowInRomania.getTime()}`)
+      
+      if (campaign.endDate <= nowInRomania) {
+        console.log(`[CRON] Campaign ${campaign.campaignId} should be expired`)
+        campaignsToExpireIds.push(campaign.id)
+      } else {
+        console.log(`[CRON] Campaign ${campaign.campaignId} not ready for expiration yet`)
+      }
+    }
+    
+    // Expire the campaigns that should be expired
     const expiredCampaigns = await database
       .update(campaigns)
       .set({
@@ -558,7 +633,7 @@ export async function updateExpiredCampaigns() {
         isRunning: false,
         updatedAt: now
       })
-      .where(and(eq(campaigns.status, 'active'), lte(campaigns.endDate, nowInRomania)))
+      .where(inArray(campaigns.id, campaignsToExpireIds))
       .returning({
         id: campaigns.id,
         userId: campaigns.userId,
