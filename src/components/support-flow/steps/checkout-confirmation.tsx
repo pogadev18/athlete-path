@@ -144,10 +144,10 @@ export const CheckoutConfirmation: React.FC<CheckoutConfirmationProps> = ({
               </button>
               {isFundsUsageOpen && (
                 <p className="text-sm mt-3 pl-6">
-                  Fondurile nu intră direct în posesia sportivului; toți banii sunt încasați de către ATHLETE PATH SRL,
-                  iar decontarea se face doar pe baza unor justificări clare (facturi sau documente relevante). Fiecare
-                  susținător va primi un e-mail detaliat cu modul în care au fost folosiți banii, alături de fotografii
-                  și materiale video de mulțumire din partea sportivilor. Vezi mai multe detalii{' '}
+                  Fondurile nu intră direct în posesia sportivului; toți banii sunt încasați de către ASOCIAȚIA ATHLETE
+                  PATH, iar decontarea se face doar pe baza unor justificări clare (facturi sau documente relevante).
+                  Fiecare susținător va primi un e-mail detaliat cu modul în care au fost folosiți banii, alături de
+                  fotografii și materiale video de mulțumire din partea sportivilor. Vezi mai multe detalii{' '}
                   <Link
                     target="_blank"
                     href="/terms-of-service#money-use"

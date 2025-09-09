@@ -41,11 +41,12 @@ function getCustomFieldValue(session: Stripe.Checkout.Session, fieldKey: string)
 }
 
 export async function POST(req: Request) {
+  console.log('🔗 Webhook received!')
   const body = await req.text()
   const signature = headers().get('Stripe-Signature') as string
 
   if (!signature) {
-    console.error('No Stripe signature found in headers')
+    console.error('❌ No Stripe signature found in headers')
     return new Response('Webhook Error: No Stripe signature found in headers', { status: 400 })
   }
 
@@ -54,7 +55,9 @@ export async function POST(req: Request) {
   try {
     // Important: Pass the raw body text exactly as received
     event = stripe.webhooks.constructEvent(body, signature, env.STRIPE_WEBHOOK_SECRET)
+    console.log(`✅ Webhook event verified: ${event.type}`)
   } catch (error) {
+    console.error(`❌ Webhook signature verification failed:`, error)
     return new Response(`Webhook Error: ${error instanceof Error ? error.message : 'Unknown error'}`, { status: 400 })
   }
 
@@ -63,6 +66,9 @@ export async function POST(req: Request) {
       // Handle successful payments for campaign donations
       case 'payment_intent.succeeded': {
         const paymentIntent = event.data.object as Stripe.PaymentIntent
+        console.log(`💳 Payment intent succeeded: ${paymentIntent.id}`)
+        console.log(`📋 Payment metadata:`, paymentIntent.metadata)
+        
         const campaignId = paymentIntent.metadata?.campaignId
         const athleteName = paymentIntent.metadata?.athleteName
 
@@ -71,7 +77,7 @@ export async function POST(req: Request) {
           console.log(`💰 Amount: ${paymentIntent.amount / 100} ${paymentIntent.currency.toUpperCase()}`)
 
           const paymentExists = await checkPaymentExistsUseCase(paymentIntent.id)
-
+          console.log('PAYMENT EXISTS', paymentExists)
           if (!paymentExists) {
             try {
               await createCampaignPaymentUseCase({
@@ -171,6 +177,9 @@ export async function POST(req: Request) {
           }
 
           revalidateTag(`campaign-progress`)
+        } else {
+          console.log(`⚠️ Payment intent succeeded but no campaignId found in metadata`)
+          console.log(`📋 Available metadata keys:`, Object.keys(paymentIntent.metadata || {}))
         }
         break
       }

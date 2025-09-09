@@ -48,14 +48,15 @@ export function ConsentDialog({ open, onOpenChange, isMinor, athleteName, parent
 
       <p>
         Declar pe proprie răspundere și îmi exprim acordul expres, informat și liber cu privire la utilizarea imaginii
-        și datelor personale ale minorului menționat anterior, de către Athlete Path SRL, cu sediul în Cluj-Napoca,
-        Aleea Azuga 3 Et. 3 Ap. 40, înregistrată la Registrul Comerțului sub nr. J20250205190000, cod fiscal 51495966,
-        reprezentată legal prin Bogdan Pogăcean, în următoarele scopuri:
+        și datelor personale ale minorului menționat anterior, de către ASOCIAȚIA ATHLETE PATH, cu sediul în
+        Cluj-Napoca, Aleea Azuga 3 Et. 3 Ap. 40 cod fiscal 52385376, reprezentată legal prin Bogdan Pogăcean, în
+        următoarele scopuri:
       </p>
 
       <ul className="list-disc pl-6 space-y-2">
         <li>
-          comunicarea publică, prin intermediul platformelor online și rețelelor sociale gestionate de Athlete Path SRL;
+          comunicarea publică, prin intermediul platformelor online și rețelelor sociale gestionate de ASOCIAȚIA ATHLETE
+          PATH;
         </li>
         <li>
           activități de marketing și publicitate, inclusiv publicarea fotografiilor și a detaliilor referitoare la
@@ -104,14 +105,14 @@ export function ConsentDialog({ open, onOpenChange, isMinor, athleteName, parent
 
       <p>
         Declar pe proprie răspundere și îmi exprim acordul expres, informat și liber cu privire la utilizarea imaginii
-        și datelor personale, de către Athlete Path SRL, cu sediul în Cluj-Napoca, Aleea Azuga 3 Et. 3 Ap. 40,
-        înregistrată la Registrul Comerțului sub nr. J20250205190000, cod fiscal 51495966, reprezentată legal prin
-        Bogdan Pogăcean, în următoarele scopuri:
+        și datelor personale, de către ASOCIAȚIA ATHLETE PATH, cu sediul în Cluj-Napoca, Aleea Azuga 3 Et. 3 Ap. 40, cod
+        fiscal 52385376, reprezentată legal prin Bogdan Pogăcean, în următoarele scopuri:
       </p>
 
       <ul className="list-disc pl-6 space-y-2">
         <li>
-          comunicarea publică, prin intermediul platformelor online și rețelelor sociale gestionate de Athlete Path SRL;
+          comunicarea publică, prin intermediul platformelor online și rețelelor sociale gestionate de ASOCIAȚIA ATHLETE
+          PATH;
         </li>
         <li>
           activități de marketing și publicitate, inclusiv publicarea fotografiilor și a detaliilor referitoare la

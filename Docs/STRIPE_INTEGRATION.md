@@ -1,7 +1,7 @@
 # Stripe Integration
 
 ## Overview
-The platform uses Stripe for secure payment processing with a 20% platform fee on all donations.
+The platform uses Stripe for secure payment processing with a 20% platform fee on all donations. All payments are processed through the **ASOCIATIA ATHLETE PATH** NGO account.
 
 ## Key Features
 - Secure payment processing
@@ -50,9 +50,14 @@ npm run stripe:listen    # Listen to Stripe webhooks locally (required for payme
 
 ## Environment Variables
 ```
-STRIPE_SECRET_KEY=sk_test_...
+# NGO Account - ASOCIATIA ATHLETE PATH
+STRIPE_API_KEY=sk_test_...
 STRIPE_WEBHOOK_SECRET=whsec_...
-NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY=pk_test_...
+NEXT_PUBLIC_STRIPE_KEY=pk_test_...
+NEXT_PUBLIC_STRIPE_MANAGE_URL=https://billing.stripe.com/p/login/...
+NEXT_PUBLIC_PRICE_ID_SUPORTER=price_...  # €10 donation tier
+NEXT_PUBLIC_PRICE_ID_SUPER_FAN=price_...  # €30 donation tier  
+NEXT_PUBLIC_PRICE_ID_CAMPION=price_...    # €50 donation tier
 ```
 
 ## Testing
