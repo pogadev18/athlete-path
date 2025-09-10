@@ -5,7 +5,7 @@ import type { Metadata } from 'next'
 
 import { applicationName } from '@/app-config'
 
-import { TEAM_MEMBERS, OPEN_ROLES } from '@/util/constants'
+import { TEAM_MEMBERS, ADVISORS, OPEN_ROLES } from '@/util/constants'
 
 export async function generateMetadata(): Promise<Metadata> {
   return {
@@ -69,8 +69,45 @@ export default function TeamPage() {
         ))}
       </section>
 
+      {/* Advisors Section */}
+      <h3 className="mb-10 mt-20 text-center">Consilieri</h3>
+      <section className="grid grid-cols-1 m:grid-cols-2 gap-8 m:gap-12 mb-20">
+        {ADVISORS.map((advisor, index) => (
+          <div key={index} className="bg-white rounded-xl shadow-md p-6 flex flex-col items-center text-center h-full">
+            {/* Profile Image Container */}
+            <div className="mb-4">
+              <div className="w-[160px] h-[180px] relative rounded-lg overflow-hidden mb-4 shadow-lg">
+                <Image src={advisor.image} alt={advisor.name} fill className="object-cover" />
+              </div>
+            </div>
+
+            {/* Content Container */}
+            <div className="flex flex-col flex-grow">
+              {/* Name and Role */}
+              <div className="mb-4">
+                <p className="text-lg">{advisor.name}</p>
+                <h3>{advisor.role}</h3>
+                {advisor.linkedInProfileUrl && (
+                  <a
+                    href={advisor.linkedInProfileUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-primaryOrange block my-2"
+                  >
+                    <LinkedinIcon className="w-6 h-6 inline-block" />
+                  </a>
+                )}
+              </div>
+
+              {/* Description */}
+              <div className="flex-grow">{advisor.description && <p>{advisor.description}</p>}</div>
+            </div>
+          </div>
+        ))}
+      </section>
+
       {/* Open Roles */}
-      <h3 className="mb-10 mt-20 text-center ">Roluri Disponibile</h3>
+      <h3 className="mb-10 text-center">Roluri Disponibile</h3>
       <section className="grid grid-cols-1 m:grid-cols-2 gap-8 m:gap-12">
         {OPEN_ROLES.map((member, index) => (
           <div key={index} className="bg-white rounded-xl shadow-md p-6 flex flex-col items-center text-center h-full">

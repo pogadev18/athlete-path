@@ -57,48 +57,54 @@ export const SUPPORTED_PROJECTS = {
 export const TEAM_MEMBERS = [
   {
     name: 'Bogdan Pogăcean',
-    role: 'Fondator & CEO',
-    image: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/team/bogdan.jpeg`,
+    role: 'Fondator',
+    image: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/team/Bogdan.jpg`,
     description: `După 12 ani de baschet, Bogdan este acum programator și fondatorul Athlete Path, un proiect de suflet prin care ajută sportivii să-și atingă potențialul maxim.`,
     linkedInProfileUrl: 'https://www.linkedin.com/in/pogadev/'
   },
   {
     name: 'Nikolina Ount',
-    role: 'Co-Founder & Product Manager',
-    image: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/team/nikolina.jpeg`,
+    role: 'Product Manager',
+    image: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/team/Nikolina.jpeg`,
     description: `Nikolina aduce o experiență de peste 5 ani în managementul produselor digitale și este pasionată de sport, tehnologie și dezvoltarea personală.`,
     linkedInProfileUrl: 'https://www.linkedin.com/in/nikolina-ount-208737b0/'
   },
   {
+    name: 'Andrea Pintican',
+    role: 'Creator de Conținut & Povești',
+    image: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/team/Andreea.jpg`,
+    description: `Andreea este creatoare de conținut și povești, pasionată de sport și tehnologie. Ea ne ajută să creăm povești autentice și interesante pentru sportivii noștri.`,
+    linkedInProfileUrl: 'https://www.linkedin.com/in/andrea-pintican-b1a33231a/'
+  },
+  {
+    name: 'Răzvan Cian',
+    role: 'Producător Video',
+    image: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/team/Razvan.jpg`,
+    description: `Răzvan este producătorul nostru video la Athlete Path. El surprinde momentele importante din parcursul sportivilor, documentează progresul și realizările lor și transformă totul în conținut video atractiv pentru social media.`,
+    linkedInProfileUrl: 'https://www.linkedin.com/in/cian-razvan-508808377/'
+  }
+  // {
+  //   name: 'Cristian Boiangiu',
+  //   role: 'Advisor - Partnerships',
+  //   image: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/team/cristian.jpeg`,
+  //   description:
+  //     'Cu o vastă experiență în management sportiv național (Divizia A) și turism internațional (job-uri în SUA, Singapore și în prezent Germania), Cristian luptă să obțină cele mai bune parteneriate pentru sportivii Athlete Path, fiind convins că infrastructura și expunerea globală sunt esențiale pentru performanța sportivă românească de top.',
+  //   linkedInProfileUrl: 'https://www.linkedin.com/in/boiangiu/'
+  // }
+]
+
+export const ADVISORS = [
+  {
     name: 'Ioana Stupariu',
-    role: 'Advisor - Legal & Operations',
+    role: 'Legal & Operations',
     image: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/team/ioana_stupariu.jpeg`,
     description:
       'Jurist de profesie, Ioana lucrează îndeaproape cu startup-uri europene de 8 ani, ca advisor, mentor, sau co-fondator. Pentru ea, Athlete Path e îmbinarea perfectă dintre sport, mentorat, performanță și startupuri, arii pentru care a avut mereu un interes aparte.',
     linkedInProfileUrl: 'https://www.linkedin.com/in/ioanastupariu/'
-  },
-  {
-    name: 'Cristian Boiangiu',
-    role: 'Advisor - Partnerships',
-    image: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/team/cristian.jpeg`,
-    description:
-      'Cu o vastă experiență în management sportiv național (Divizia A) și turism internațional (job-uri în SUA, Singapore și în prezent Germania), Cristian luptă să obțină cele mai bune parteneriate pentru sportivii Athlete Path, fiind convins că infrastructura și expunerea globală sunt esențiale pentru performanța sportivă românească de top.',
-    linkedInProfileUrl: 'https://www.linkedin.com/in/boiangiu/'
   }
 ]
 
 export const OPEN_ROLES = [
-  {
-    name: '[Numele Tău]',
-    role: 'Creator de Conținut & Povești',
-    icon: SquarePen,
-    status: 'open',
-    roles: [
-      'Crearea de conținut (blog și social media)',
-      'Interviuri cu sportivii și crearea de povești autentice',
-      'Dezvoltarea strategiei de content și unei voci unice pentru brand'
-    ]
-  },
   {
     name: '[Numele Tău]',
     role: 'UI/UX Designer',
@@ -110,17 +116,7 @@ export const OPEN_ROLES = [
       'Design-ul materialelor de marketing'
     ]
   },
-  {
-    name: '[Numele Tău]',
-    role: 'Producător Video',
-    icon: Video,
-    status: 'soon',
-    roles: [
-      'Crearea materialelor video pentru sportivi',
-      'Documentarea progresului și realizărilor',
-      'Producția video-urilor pentru social media'
-    ]
-  },
+
   {
     name: '[Numele Tău]',
     role: 'Specialist Dezvoltare Sportivi',

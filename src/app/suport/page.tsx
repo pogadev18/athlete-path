@@ -1,30 +1,18 @@
 import type { Metadata } from 'next'
 
 import { applicationName } from '@/app-config'
-import { CustomSupport } from '@/components/custom-support'
-import Link from 'next/link'
-import { ChevronRight } from 'lucide-react'
 
 export async function generateMetadata(): Promise<Metadata> {
   return {
-    title: `${applicationName} | Suport`
+    title: `${applicationName} | Susține Sportul Românesc`,
+    description:
+      'Transformă sportul românesc dintr-un miracol în sistemul care propulsează tinerii talentați spre excelență. Susține direct sportivii din România.'
   }
 }
 
-export default function SupportPage() {
-  return (
-    <div className="container py-10  m:max-w-[700px] m-auto">
-      {/* Hero Section */}
-      <section className="mb-5">
-        <h1 className="mb-6">Susține viitorul sportului românesc</h1>
+// Client component for interactive functionality
+import { SupportPageClient } from './support-page-client'
 
-        <ul className="list-disc pl-7">
-          <li>Suport pentru costuri operaționale și dezvoltare</li>
-          <li>Construirea unei comunități în jurul sportivilor tineri</li>
-          <li>Ecosistem complet de dezvoltare sportivă </li>
-        </ul>
-      </section>
-      <CustomSupport />
-    </div>
-  )
+export default function SupportPage() {
+  return <SupportPageClient />
 }
