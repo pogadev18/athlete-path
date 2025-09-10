@@ -73,7 +73,7 @@ export const TEAM_MEMBERS = [
     name: 'Andrea Pintican',
     role: 'Creator de Conținut & Povești',
     image: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/team/Andreea.jpg`,
-    description: `Andreea este creatoare de conținut și povești, pasionată de sport și tehnologie. Ea ne ajută să creăm povești autentice și interesante pentru sportivii noștri.`,
+    description: `Andrea este creatoare de conținut și povești, pasionată de sport și tehnologie. Ea ne ajută să creăm povești autentice și interesante pentru sportivii noștri.`,
     linkedInProfileUrl: 'https://www.linkedin.com/in/andrea-pintican-b1a33231a/'
   },
   {
