@@ -63,36 +63,42 @@ export function CampaignEditForm({ campaign }: CampaignEditFormProps) {
       amountCents: need.amountCents
     }))
   )
-  const [selectedPartners, setSelectedPartners] = useState<string[]>([])
+  const [partnerQuantities, setPartnerQuantities] = useState<Record<string, number>>({})
 
-  // On component mount, check existing needs for partner titles
+  // On component mount, calculate quantities from existing needs
   useEffect(() => {
-    const partnerIds = needs
-      .map((need) => {
-        const partner = getPartnerByCostTitle(need.title)
-        return partner?.id
-      })
-      .filter(Boolean) as string[]
+    const quantities: Record<string, number> = {}
 
-    setSelectedPartners(partnerIds)
+    needs.forEach((need) => {
+      const partner = getPartnerByCostTitle(need.title.split(' (')[0]) // Remove quantity suffix
+      if (partner) {
+        quantities[partner.id] = (quantities[partner.id] || 0) + 1
+      }
+    })
+
+    setPartnerQuantities(quantities)
   }, [])
 
-  const handleTogglePartner = (partner: PartnerRecommendation, isSelected: boolean) => {
-    if (isSelected) {
-      // Add to needs
-      setNeeds([
-        ...needs,
-        {
-          title: partner.costTitle,
-          amountCents: partner.amountCents
-        }
-      ])
-      setSelectedPartners([...selectedPartners, partner.id])
-    } else {
-      // Remove from needs
-      setNeeds(needs.filter((need) => need.title !== partner.costTitle))
-      setSelectedPartners(selectedPartners.filter((id) => id !== partner.id))
+  const handleQuantityChange = (partner: PartnerRecommendation, newQuantity: number) => {
+    setPartnerQuantities({ ...partnerQuantities, [partner.id]: newQuantity })
+
+    // Remove all existing entries for this partner
+    const filteredNeeds = needs.filter((need) => {
+      const baseCostTitle = need.title.split(' (')[0]
+      return baseCostTitle !== partner.costTitle
+    })
+
+    // Add new entries based on quantity
+    const updatedNeeds = [...filteredNeeds]
+    for (let i = 1; i <= newQuantity; i++) {
+      const title = newQuantity > 1 ? `${partner.costTitle} (${i}/${newQuantity})` : partner.costTitle
+      updatedNeeds.push({
+        title,
+        amountCents: partner.amountCents
+      })
     }
+
+    setNeeds(updatedNeeds)
   }
 
   const { execute: updateCampaign, isPending } = useServerAction(updateCampaignAction, {
@@ -570,8 +576,8 @@ export function CampaignEditForm({ campaign }: CampaignEditFormProps) {
 
           {/* Specialist Recommendations */}
           <SpecialistRecommendations
-            selectedPartners={selectedPartners}
-            onTogglePartner={handleTogglePartner}
+            partnerQuantities={partnerQuantities}
+            onQuantityChange={handleQuantityChange}
             className="mt-6"
           />
 

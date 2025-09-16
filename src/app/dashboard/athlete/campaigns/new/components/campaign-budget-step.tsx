@@ -20,40 +20,42 @@ interface CampaignBudgetStepProps {
 
 export function CampaignBudgetStep({ data, updateData, onNext, onBack }: CampaignBudgetStepProps) {
   const [errors, setErrors] = useState<Record<string, string>>({})
-  const [selectedPartners, setSelectedPartners] = useState<string[]>([])
+  const [partnerQuantities, setPartnerQuantities] = useState<Record<string, number>>({})
 
-  // On component mount, check existing needs for partner titles
+  // On component mount, calculate quantities from existing needs
   useEffect(() => {
-    const partnerIds = data.needs
-      .map((need) => {
-        const partner = getPartnerByCostTitle(need.title)
-        return partner?.id
-      })
-      .filter(Boolean) as string[]
+    const quantities: Record<string, number> = {}
 
-    setSelectedPartners(partnerIds)
+    data.needs.forEach((need) => {
+      const partner = getPartnerByCostTitle(need.title.split(' (')[0]) // Remove quantity suffix
+      if (partner) {
+        quantities[partner.id] = (quantities[partner.id] || 0) + 1
+      }
+    })
+
+    setPartnerQuantities(quantities)
   }, [])
 
-  const handleTogglePartner = (partner: PartnerRecommendation, isSelected: boolean) => {
-    if (isSelected) {
-      // Add to needs
-      updateData({
-        needs: [
-          ...data.needs,
-          {
-            title: partner.costTitle,
-            amountCents: partner.amountCents
-          }
-        ]
+  const handleQuantityChange = (partner: PartnerRecommendation, newQuantity: number) => {
+    setPartnerQuantities({ ...partnerQuantities, [partner.id]: newQuantity })
+
+    // Remove all existing entries for this partner
+    const filteredNeeds = data.needs.filter((need) => {
+      const baseCostTitle = need.title.split(' (')[0]
+      return baseCostTitle !== partner.costTitle
+    })
+
+    // Add new entries based on quantity
+    const newNeeds = [...filteredNeeds]
+    for (let i = 1; i <= newQuantity; i++) {
+      const title = newQuantity > 1 ? `${partner.costTitle} (${i}/${newQuantity})` : partner.costTitle
+      newNeeds.push({
+        title,
+        amountCents: partner.amountCents
       })
-      setSelectedPartners([...selectedPartners, partner.id])
-    } else {
-      // Remove from needs
-      updateData({
-        needs: data.needs.filter((need) => need.title !== partner.costTitle)
-      })
-      setSelectedPartners(selectedPartners.filter((id) => id !== partner.id))
     }
+
+    updateData({ needs: newNeeds })
   }
 
   const addBudgetItem = () => {
@@ -211,8 +213,8 @@ export function CampaignBudgetStep({ data, updateData, onNext, onBack }: Campaig
 
         {/* Specialist Recommendations */}
         <SpecialistRecommendations
-          selectedPartners={selectedPartners}
-          onTogglePartner={handleTogglePartner}
+          partnerQuantities={partnerQuantities}
+          onQuantityChange={handleQuantityChange}
           className="mt-6"
         />
 

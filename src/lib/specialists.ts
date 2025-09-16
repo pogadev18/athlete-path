@@ -29,6 +29,19 @@ export const PARTNER_RECOMMENDATIONS: PartnerRecommendation[] = [
     amountCents: 6000, // 60 EUR
     isActive: true,
     order: 1
+  },
+  {
+    id: 'horatiu-ghejan',
+    name: 'Horațiu Ghejan',
+    displayName: 'Horațiu Ghejan',
+    category: 'specialist',
+    costTitle: 'Ședință kinetoterapie',
+    description:
+      'Sunt Horatiu-Dacian Ghejan, kinetoterapeut și doctorand la Universitatea Babeș-Bolyai din Cluj-Napoca. Am experiență în recuperare medicală, refacere funcțională și pregătire fizică, lucrând atât cu sportivi de performanță, cât și cu persoane care doresc să își îmbunătățească sănătatea.\n\nM-am specializat prin cursuri precum McKenzie, Dry Needling, Yumeiho, Bowen, Posturologie și Taping sportiv, ceea ce îmi permite să ofer intervenții personalizate și eficiente. Îmbin metode validate științific cu experiența practică pentru a sprijini recuperarea, a preveni accidentările și a optimiza performanța.\n\nCred în rolul mișcării și al unei recuperări structurate în menținerea sănătății și atingerea potențialului maxim.',
+    imageUrl: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/team/horatiu_ghejan.jpg`,
+    amountCents: 5000, // 50 EUR
+    isActive: true,
+    order: 2
   }
 ]
 
