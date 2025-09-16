@@ -19,7 +19,7 @@ import { ro } from 'date-fns/locale'
 import Link from 'next/link'
 import { env } from '@/env'
 import { SpecialistRecommendations } from '@/components/campaign/specialist-recommendations'
-import { PartnerRecommendation, getPartnerByCostTitle } from '@/lib/specialists'
+import { PartnerRecommendation, getPartnerByCostTitle, getActivePartners } from '@/lib/specialists'
 
 interface CampaignEditFormProps {
   campaign: {
@@ -283,7 +283,41 @@ export function CampaignEditForm({ campaign }: CampaignEditFormProps) {
   }
 
   const removeNeed = (index: number) => {
-    setNeeds(needs.filter((_, i) => i !== index))
+    const removedNeed = needs[index]
+    const baseTitle = removedNeed.title.split(' (')[0]
+    const partner = getPartnerByCostTitle(baseTitle)
+
+    const updatedNeeds = needs.filter((_, i) => i !== index)
+    setNeeds(updatedNeeds)
+
+    if (partner) {
+      const remainingQuantity = updatedNeeds.filter((need) => {
+        const needBaseTitle = need.title.split(' (')[0]
+        return needBaseTitle === baseTitle
+      }).length
+
+      setPartnerQuantities({
+        ...partnerQuantities,
+        [partner.id]: remainingQuantity
+      })
+    }
+  }
+
+  const removePartnerSessions = (partnerId: string) => {
+    const partner = getActivePartners().find((p) => p.id === partnerId)
+    if (!partner) return
+
+    const filteredNeeds = needs.filter((need) => {
+      const baseTitle = need.title.split(' (')[0]
+      return baseTitle !== partner.costTitle
+    })
+
+    setNeeds(filteredNeeds)
+
+    setPartnerQuantities({
+      ...partnerQuantities,
+      [partnerId]: 0
+    })
   }
 
   const updateNeed = (index: number, field: 'title' | 'amountCents', value: string | number) => {
@@ -520,47 +554,134 @@ export function CampaignEditForm({ campaign }: CampaignEditFormProps) {
             </div>
           )}
 
-          {needs.map((need, index) => {
-            // Check if this is a partner recommendation
-            const isPartnerNeed = getPartnerByCostTitle(need.title) !== undefined
+          {(() => {
+            const groupNeeds = () => {
+              const grouped: Array<{
+                type: 'regular' | 'partner'
+                partner?: PartnerRecommendation
+                need?: { title: string; amountCents: number }
+                index?: number
+                count?: number
+                totalAmount?: number
+                indices?: number[]
+              }> = []
 
-            return (
-              <div
-                key={index}
-                className="flex flex-col 2s:flex-row items-start gap-4 2s:items-end w-full bg-gray-50 p-2 rounded-md 2s:bg-transparent 2s:p-0 2s:rounded-none"
-              >
-                <div className="w-full">
-                  <Label>Costul #{index + 1}</Label>
-                  <Input
-                    value={need.title}
-                    onChange={(e) => updateNeed(index, 'title', e.target.value)}
-                    placeholder="Ex: Bilete avion București-Madrid (dus-întors)"
-                    className="mt-1 w-full 2s:w-full"
-                    required
-                    disabled={isPartnerNeed}
-                  />
-                </div>
-                <div className="w-full 2s:w-32">
-                  <Label>Sumă (EUR)</Label>
-                  <Input
-                    type="number"
-                    value={need.amountCents / 100 || ''}
-                    onChange={(e) => updateNeed(index, 'amountCents', e.target.value)}
-                    placeholder="0"
-                    className="mt-1 w-full 2s:w-auto"
-                    min="0"
-                    max="10000"
-                    required
-                    disabled={isPartnerNeed}
-                  />
-                </div>
-                <Button type="button" variant="ghost" onClick={() => removeNeed(index)} className="mb-1">
-                  <Trash2 className="h-15 w-15 2s:w-4 2s:h-4" />
-                  <span className="2s:hidden inline-block ml-2">Șterge</span>
-                </Button>
-              </div>
-            )
-          })}
+              const processed = new Set<number>()
+
+              needs.forEach((need, index) => {
+                if (processed.has(index)) return
+
+                const baseTitle = need.title.split(' (')[0]
+                const partner = getPartnerByCostTitle(baseTitle)
+
+                if (partner) {
+                  const relatedIndices: number[] = []
+                  let totalAmount = 0
+
+                  needs.forEach((n, i) => {
+                    const nBaseTitle = n.title.split(' (')[0]
+                    if (nBaseTitle === baseTitle) {
+                      relatedIndices.push(i)
+                      totalAmount += n.amountCents
+                      processed.add(i)
+                    }
+                  })
+
+                  grouped.push({
+                    type: 'partner',
+                    partner,
+                    count: relatedIndices.length,
+                    totalAmount,
+                    indices: relatedIndices
+                  })
+                } else {
+                  grouped.push({ type: 'regular', need, index })
+                  processed.add(index)
+                }
+              })
+
+              return grouped
+            }
+
+            return groupNeeds().map((item) => {
+              if (item.type === 'partner' && item.partner && item.count && item.totalAmount) {
+                const sessionPrice = item.totalAmount / item.count / 100
+                const totalPrice = item.totalAmount / 100
+
+                return (
+                  <Card key={`partner-${item.partner.id}`} className="p-4">
+                    <div className="flex flex-col 2s:flex-row items-start gap-4 2s:items-end w-full bg-gray-50 p-2 rounded-md 2s:bg-transparent 2s:p-0 2s:rounded-none">
+                      <div className="w-full">
+                        <Label>Titlu</Label>
+                        <Input value={item.partner.costTitle} disabled className="mt-1 w-full 2s:w-full bg-gray-100" />
+                      </div>
+                      <div className="w-full 2s:w-48">
+                        <Label>Detalii</Label>
+                        <div className="mt-1 p-2 bg-gray-100 rounded-md text-sm">
+                          {item.count} {item.count === 1 ? 'ședință' : 'ședințe'} × {sessionPrice} EUR = {totalPrice}{' '}
+                          EUR
+                        </div>
+                      </div>
+                      <Button
+                        type="button"
+                        variant="ghost"
+                        onClick={() => removePartnerSessions(item.partner!.id)}
+                        className="mb-1"
+                      >
+                        <Trash2 className="h-15 w-15 2s:w-4 2s:h-4" />
+                        <span className="2s:hidden inline-block ml-2">Șterge</span>
+                      </Button>
+                    </div>
+                  </Card>
+                )
+              }
+
+              if (item.type === 'regular' && item.need && item.index !== undefined) {
+                const need = item.need
+                const index = item.index
+                const isPartnerNeed = getPartnerByCostTitle(need.title.split(' (')[0]) !== undefined
+
+                return (
+                  <div
+                    key={index}
+                    className="flex flex-col 2s:flex-row items-start gap-4 2s:items-end w-full bg-gray-50 p-2 rounded-md 2s:bg-transparent 2s:p-0 2s:rounded-none"
+                  >
+                    <div className="w-full">
+                      <Label>Costul #{index + 1}</Label>
+                      <Input
+                        value={need.title}
+                        onChange={(e) => updateNeed(index, 'title', e.target.value)}
+                        placeholder="Ex: Bilete avion București-Madrid (dus-întors)"
+                        className="mt-1 w-full 2s:w-full"
+                        required
+                        disabled={isPartnerNeed}
+                      />
+                    </div>
+                    <div className="w-full 2s:w-32">
+                      <Label>Sumă (EUR)</Label>
+                      <Input
+                        type="number"
+                        value={need.amountCents / 100 || ''}
+                        onChange={(e) => updateNeed(index, 'amountCents', e.target.value)}
+                        placeholder="0"
+                        className="mt-1 w-full 2s:w-auto"
+                        min="0"
+                        max="10000"
+                        required
+                        disabled={isPartnerNeed}
+                      />
+                    </div>
+                    <Button type="button" variant="ghost" onClick={() => removeNeed(index)} className="mb-1">
+                      <Trash2 className="h-15 w-15 2s:w-4 2s:h-4" />
+                      <span className="2s:hidden inline-block ml-2">Șterge</span>
+                    </Button>
+                  </div>
+                )
+              }
+
+              return null
+            })
+          })()}
 
           <Button type="button" variant="outline" onClick={addNeed} className="w-full" disabled={needs.length >= 10}>
             <Plus className="h-4 w-4 mr-2" />

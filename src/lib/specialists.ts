@@ -33,7 +33,7 @@ export const PARTNER_RECOMMENDATIONS: PartnerRecommendation[] = [
   {
     id: 'horatiu-ghejan',
     name: 'Horațiu Ghejan',
-    displayName: 'Horațiu Ghejan',
+    displayName: 'Horațiu Ghejan - Kinetoterapeut',
     category: 'specialist',
     costTitle: 'Ședință kinetoterapie',
     description:

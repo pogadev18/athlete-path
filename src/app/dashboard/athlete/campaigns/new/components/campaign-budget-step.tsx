@@ -9,7 +9,7 @@ import { Trash2, Plus } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { CampaignFormData } from './campaign-creation-form'
 import { SpecialistRecommendations } from '@/components/campaign/specialist-recommendations'
-import { PartnerRecommendation, getPartnerByCostTitle } from '@/lib/specialists'
+import { PartnerRecommendation, getPartnerByCostTitle, getActivePartners } from '@/lib/specialists'
 
 interface CampaignBudgetStepProps {
   data: CampaignFormData
@@ -65,8 +65,44 @@ export function CampaignBudgetStep({ data, updateData, onNext, onBack }: Campaig
   }
 
   const removeBudgetItem = (index: number) => {
-    updateData({
-      needs: data.needs.filter((_, i) => i !== index)
+    const removedNeed = data.needs[index]
+    const baseTitle = removedNeed.title.split(' (')[0]
+    const partner = getPartnerByCostTitle(baseTitle)
+
+    // Update needs
+    const updatedNeeds = data.needs.filter((_, i) => i !== index)
+    updateData({ needs: updatedNeeds })
+
+    // If it's a partner need, recalculate quantities
+    if (partner) {
+      const remainingQuantity = updatedNeeds.filter((need) => {
+        const needBaseTitle = need.title.split(' (')[0]
+        return needBaseTitle === baseTitle
+      }).length
+
+      setPartnerQuantities({
+        ...partnerQuantities,
+        [partner.id]: remainingQuantity
+      })
+    }
+  }
+
+  const removePartnerSessions = (partnerId: string) => {
+    const partner = getActivePartners().find((p) => p.id === partnerId)
+    if (!partner) return
+
+    // Remove all sessions for this partner
+    const filteredNeeds = data.needs.filter((need) => {
+      const baseTitle = need.title.split(' (')[0]
+      return baseTitle !== partner.costTitle
+    })
+
+    updateData({ needs: filteredNeeds })
+
+    // Reset quantity to 0
+    setPartnerQuantities({
+      ...partnerQuantities,
+      [partnerId]: 0
     })
   }
 
@@ -120,6 +156,60 @@ export function CampaignBudgetStep({ data, updateData, onNext, onBack }: Campaig
     }
   }
 
+  // Group needs for display
+  const groupNeeds = () => {
+    const grouped: Array<{
+      type: 'regular' | 'partner'
+      partner?: PartnerRecommendation
+      need?: { title: string; amountCents: number }
+      index?: number
+      count?: number
+      totalAmount?: number
+      indices?: number[]
+    }> = []
+
+    const processed = new Set<number>()
+
+    data.needs.forEach((need, index) => {
+      if (processed.has(index)) return
+
+      const baseTitle = need.title.split(' (')[0]
+      const partner = getPartnerByCostTitle(baseTitle)
+
+      if (partner) {
+        // Find all related sessions
+        const relatedIndices: number[] = []
+        let totalAmount = 0
+
+        data.needs.forEach((n, i) => {
+          const nBaseTitle = n.title.split(' (')[0]
+          if (nBaseTitle === baseTitle) {
+            relatedIndices.push(i)
+            totalAmount += n.amountCents
+            processed.add(i)
+          }
+        })
+
+        grouped.push({
+          type: 'partner',
+          partner,
+          count: relatedIndices.length,
+          totalAmount,
+          indices: relatedIndices
+        })
+      } else {
+        grouped.push({
+          type: 'regular',
+          need,
+          index
+        })
+        processed.add(index)
+      }
+    })
+
+    return grouped
+  }
+
   const totalAmountEUR = data.needs.reduce((sum, need) => sum + need.amountCents, 0) / 100
   const platformFeeEUR = totalAmountEUR * 0.2
   const totalForSupportersEUR = totalAmountEUR + platformFeeEUR
@@ -156,56 +246,91 @@ export function CampaignBudgetStep({ data, updateData, onNext, onBack }: Campaig
             </Card>
           )}
 
-          {data.needs.map((need, index) => {
-            // Check if this is a partner recommendation
-            const isPartnerNeed = getPartnerByCostTitle(need.title) !== undefined
+          {groupNeeds().map((item, groupIndex) => {
+            if (item.type === 'partner' && item.partner && item.count && item.totalAmount) {
+              // Partner sessions - grouped display
+              const sessionPrice = item.totalAmount / item.count / 100
+              const totalPrice = item.totalAmount / 100
 
-            return (
-              <Card key={index} className="p-4">
-                <div className="flex flex-col 2s:flex-row items-start gap-4 2s:items-end w-full bg-gray-50 p-2 rounded-md 2s:bg-transparent 2s:p-0 2s:rounded-none">
-                  <div className="w-full">
-                    <Label htmlFor={`title-${index}`}>Titlu</Label>
-                    <Input
-                      id={`title-${index}`}
-                      placeholder="Exemplu: Bilete avion București-Madrid (dus-întors)"
-                      value={need.title}
-                      onChange={(e) => updateBudgetItem(index, 'title', e.target.value)}
-                      className={cn('mt-1 w-full 2s:w-full', errors[`title-${index}`] && 'border-red-500')}
-                      disabled={isPartnerNeed}
-                    />
-                    {errors[`title-${index}`] && <p className="text-sm text-red-500">{errors[`title-${index}`]}</p>}
+              return (
+                <Card key={`partner-${item.partner.id}`} className="p-4">
+                  <div className="flex flex-col 2s:flex-row items-start gap-4 2s:items-end w-full bg-gray-50 p-2 rounded-md 2s:bg-transparent 2s:p-0 2s:rounded-none">
+                    <div className="w-full">
+                      <Label>Titlu</Label>
+                      <Input value={item.partner.costTitle} disabled className="mt-1 w-full 2s:w-full bg-gray-100" />
+                    </div>
+
+                    <div className="w-full 2s:w-48">
+                      <Label>Detalii</Label>
+                      <div className="mt-1 p-2 bg-gray-100 rounded-md text-sm">
+                        {item.count} {item.count === 1 ? 'ședință' : 'ședințe'} × {sessionPrice} EUR = {totalPrice} EUR
+                      </div>
+                    </div>
+
+                    <Button
+                      type="button"
+                      variant="ghost"
+                      size="sm"
+                      onClick={() => removePartnerSessions(item.partner!.id)}
+                      className="text-red-500 hover:text-red-600 mt-6"
+                    >
+                      <Trash2 className="h-15 w-15 2s:w-4 2s:h-4" />
+                      <span className="2s:hidden inline-block ml-2">Șterge</span>
+                    </Button>
                   </div>
+                </Card>
+              )
+            } else if (item.type === 'regular' && item.need && item.index !== undefined) {
+              // Regular budget item
+              const need = item.need
+              const index = item.index
 
-                  <div className="w-full 2s:w-32">
-                    <Label htmlFor={`amount-${index}`}>Sumă (EUR)</Label>
-                    <Input
-                      id={`amount-${index}`}
-                      type="number"
-                      min="0"
-                      max="10000"
-                      value={need.amountCents > 0 ? (need.amountCents / 100).toString() : ''}
-                      onChange={(e) =>
-                        updateBudgetItem(index, 'amountCents', Math.round(parseFloat(e.target.value || '0') * 100))
-                      }
-                      className={cn('mt-1 w-full 2s:w-auto', errors[`amount-${index}`] && 'border-red-500')}
-                      disabled={isPartnerNeed}
-                    />
-                    {errors[`amount-${index}`] && <p className="text-sm text-red-500">{errors[`amount-${index}`]}</p>}
+              return (
+                <Card key={index} className="p-4">
+                  <div className="flex flex-col 2s:flex-row items-start gap-4 2s:items-end w-full bg-gray-50 p-2 rounded-md 2s:bg-transparent 2s:p-0 2s:rounded-none">
+                    <div className="w-full">
+                      <Label htmlFor={`title-${index}`}>Titlu</Label>
+                      <Input
+                        id={`title-${index}`}
+                        placeholder="Exemplu: Bilete avion București-Madrid (dus-întors)"
+                        value={need.title}
+                        onChange={(e) => updateBudgetItem(index, 'title', e.target.value)}
+                        className={cn('mt-1 w-full 2s:w-full', errors[`title-${index}`] && 'border-red-500')}
+                      />
+                      {errors[`title-${index}`] && <p className="text-sm text-red-500">{errors[`title-${index}`]}</p>}
+                    </div>
+
+                    <div className="w-full 2s:w-32">
+                      <Label htmlFor={`amount-${index}`}>Sumă (EUR)</Label>
+                      <Input
+                        id={`amount-${index}`}
+                        type="number"
+                        min="0"
+                        max="10000"
+                        value={need.amountCents > 0 ? (need.amountCents / 100).toString() : ''}
+                        onChange={(e) =>
+                          updateBudgetItem(index, 'amountCents', Math.round(parseFloat(e.target.value || '0') * 100))
+                        }
+                        className={cn('mt-1 w-full 2s:w-auto', errors[`amount-${index}`] && 'border-red-500')}
+                      />
+                      {errors[`amount-${index}`] && <p className="text-sm text-red-500">{errors[`amount-${index}`]}</p>}
+                    </div>
+
+                    <Button
+                      type="button"
+                      variant="ghost"
+                      size="sm"
+                      onClick={() => removeBudgetItem(index)}
+                      className="text-red-500 hover:text-red-600 mt-6"
+                    >
+                      <Trash2 className="h-15 w-15 2s:w-4 2s:h-4" />
+                      <span className="2s:hidden inline-block ml-2">Șterge</span>
+                    </Button>
                   </div>
-
-                  <Button
-                    type="button"
-                    variant="ghost"
-                    size="sm"
-                    onClick={() => removeBudgetItem(index)}
-                    className="text-red-500 hover:text-red-600 mt-6"
-                  >
-                    <Trash2 className="h-15 w-15 2s:w-4 2s:h-4" />
-                    <span className="2s:hidden inline-block ml-2">Șterge</span>
-                  </Button>
-                </div>
-              </Card>
-            )
+                </Card>
+              )
+            }
+            return null
           })}
 
           {errors.needs && <p className="text-sm text-red-500">{errors.needs}</p>}
