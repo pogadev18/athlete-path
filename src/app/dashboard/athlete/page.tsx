@@ -216,6 +216,14 @@ export default async function AthleteDashboardPage() {
             />
 
             <DashboardSectionCard
+              title="Specialiști"
+              description="Vezi specialiștii parteneri disponibili pentru campaniile tale"
+              href="/dashboard/athlete/specialists"
+              icon={UserCheck}
+              status={{ type: 'empty' }}
+            />
+
+            <DashboardSectionCard
               title="Securitate"
               description="Administrează setările tale de securitate"
               href="/dashboard/athlete/security"
