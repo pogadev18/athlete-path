@@ -260,6 +260,16 @@ export const CampaignDetailsModal: React.FC<CampaignDetailsModalProps> = ({
                               <h4 className="font-semibold text-primaryOrange text-sm 2s:text-base">
                                 {partner.displayName}
                               </h4>
+                              {partner.label && (
+                                <div className="mt-1">
+                                  <Badge
+                                    variant="outline"
+                                    className="text-[10px] border-primaryOrange text-primaryOrange"
+                                  >
+                                    {partner.label}
+                                  </Badge>
+                                </div>
+                              )}
                               <p className="text-xs 2s:text-sm text-gray-600 mt-1">
                                 {count} {count === 1 ? 'ședință' : 'ședințe'} × {formatAmount(perSession)}
                               </p>

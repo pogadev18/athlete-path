@@ -64,6 +64,13 @@ export function SpecialistRecommendations({
 
                     <div className="flex-1">
                       <p className="font-bold">{partner.displayName}</p>
+                      {partner.label && (
+                        <div className="mt-1">
+                          <span className="inline-block text-[10px] px-2 py-0.5 rounded-full border border-primaryOrange text-primaryOrange bg-orange-50">
+                            {partner.label}
+                          </span>
+                        </div>
+                      )}
                       <p className="text-sm line-clamp-2 mt-1">{partner.description}</p>
                     </div>
                   </div>
@@ -109,18 +116,10 @@ export function SpecialistRecommendations({
 
                     <div className="min-w-[60px] text-center">
                       <span className="text-lg font-semibold">{quantity}</span>
-                      <div className="text-xs text-muted-foreground">
-                        {quantity === 1 ? 'ședință' : 'ședințe'}
-                      </div>
+                      <div className="text-xs text-muted-foreground">{quantity === 1 ? 'ședință' : 'ședințe'}</div>
                     </div>
 
-                    <Button
-                      type="button"
-                      variant="outline"
-                      size="sm"
-                      onClick={handleIncrease}
-                      className="h-8 w-8 p-0"
-                    >
+                    <Button type="button" variant="outline" size="sm" onClick={handleIncrease} className="h-8 w-8 p-0">
                       <Plus className="h-4 w-4" />
                     </Button>
                   </div>

@@ -44,6 +44,13 @@ export function SpecialistInfoDialog({ partner, open, onOpenChange }: Specialist
               <Badge variant="secondary" className="mt-1">
                 {categoryLabels[partner.category]}
               </Badge>
+              {partner.label && (
+                <div className="mt-1">
+                  <Badge variant="outline" className="text-[10px] border-primaryOrange text-primaryOrange">
+                    {partner.label}
+                  </Badge>
+                </div>
+              )}
             </div>
           </div>
 

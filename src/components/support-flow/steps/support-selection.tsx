@@ -236,6 +236,9 @@ export const SupportSelection = ({ campaign, onBack, onContinue }: SupportSelect
 
       {/* Fixed Footer */}
       <div className="sticky bottom-0 px-6 py-5 bg-white border-t border-gray-300">
+        <p className="text-xs mb-2">
+          Chiar dacă sumele sunt în EUR, se pot efectua fără nicio problemă plățile de pe orice card în RON.
+        </p>
         <Button
           onClick={handleContinue}
           disabled={isButtonDisabled()}

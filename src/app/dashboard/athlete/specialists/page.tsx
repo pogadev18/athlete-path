@@ -62,6 +62,13 @@ export default async function AthleteSpecialistsPage() {
                   <Image src={p.imageUrl} alt={p.name} fill className="object-cover" />
                 </div>
                 <CardTitle className="text-lg">{p.displayName}</CardTitle>
+                {p.label && (
+                  <div>
+                    <Badge variant="outline" className="text-[10px] border-primaryOrange text-primaryOrange">
+                      {p.label}
+                    </Badge>
+                  </div>
+                )}
                 <div>
                   <Badge variant="outline" className="font-bold text-primaryOrange border-primaryOrange">
                     {priceEUR} EUR / ședință
