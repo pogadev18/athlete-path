@@ -189,6 +189,17 @@ export const HOME_FAQS_SECTIONS = [
   }
 ]
 
+// PARTNERS
+export const PARTNERS = [
+  {
+    name: 'Plus Coaching',
+    logo: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/misc/coaching_plus.png`,
+    website: 'https://pluscoaching.ro/acasa',
+    description:
+      'La PLUS COACHING, te ghidăm către excelență prin strategii personalizate de coaching, fie că vrei să îți depășești limitele în sport, să-ți maximizezi potențialul în afaceri sau vrei să te dezvolți pe plan personal.'
+  }
+]
+
 const FIRST_CAMPAIGN_FAQS = {
   general: [
     {

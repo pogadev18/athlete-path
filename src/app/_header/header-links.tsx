@@ -55,6 +55,10 @@ export const PAGE_LINKS = [
     href: '/contact'
   },
   {
+    title: 'Parteneri',
+    href: '/partners'
+  },
+  {
     title: 'Susține Athlete Path',
     href: '/suport',
     isCTA: true
