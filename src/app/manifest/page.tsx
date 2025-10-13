@@ -32,7 +32,7 @@ export default function ManifestPage() {
         </div>
         <div className=" relative rounded-md overflow-hidden mb-4 shadow-xl">
           <Image
-            src={`${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/team/bogdan.jpeg`}
+            src={`${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/team/Bogdan.jpg`}
             alt="Bogdan Pogacean"
             width={1000}
             height={500}
