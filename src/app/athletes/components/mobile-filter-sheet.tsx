@@ -2,12 +2,7 @@
 
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
-import {
-  Sheet,
-  SheetContent,
-  SheetTrigger,
-  SheetFooter
-} from '@/components/ui/sheet'
+import { Sheet, SheetContent, SheetTrigger, SheetFooter } from '@/components/ui/sheet'
 import { Button } from '@/components/ui/button'
 import { Checkbox } from '@/components/ui/checkbox'
 import { Badge } from '@/components/ui/badge'
@@ -57,7 +52,7 @@ export function MobileFilterSheet({ cities, sports, ageRange, initialFilters }: 
   // Truncation state
   const [showAllCities, setShowAllCities] = useState(false)
   const [showAllSports, setShowAllSports] = useState(false)
-  
+
   const INITIAL_ITEMS_COUNT = 8
 
   const updateURL = (newFilters: FilterState) => {
@@ -201,7 +196,7 @@ export function MobileFilterSheet({ cities, sports, ageRange, initialFilters }: 
                   onCheckedChange={handleActiveCampaignToggle}
                 />
                 <label htmlFor="mobile-active-campaign" className="text-sm cursor-pointer">
-                  Doar atleți cu campanie activă
+                  Campanie în derulare
                 </label>
               </div>
 
@@ -251,11 +246,7 @@ export function MobileFilterSheet({ cities, sports, ageRange, initialFilters }: 
                       <Label className="text-base font-medium cursor-pointer">
                         Orașe ({filters.cities.length} selectate)
                       </Label>
-                      {citiesExpanded ? (
-                        <ChevronUp className="h-4 w-4" />
-                      ) : (
-                        <ChevronDown className="h-4 w-4" />
-                      )}
+                      {citiesExpanded ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
                     </Button>
                   </CollapsibleTrigger>
                   <CollapsibleContent className="space-y-2">
@@ -303,11 +294,7 @@ export function MobileFilterSheet({ cities, sports, ageRange, initialFilters }: 
                       <Label className="text-base font-medium cursor-pointer">
                         Sporturi ({filters.sports.length} selectate)
                       </Label>
-                      {sportsExpanded ? (
-                        <ChevronUp className="h-4 w-4" />
-                      ) : (
-                        <ChevronDown className="h-4 w-4" />
-                      )}
+                      {sportsExpanded ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
                     </Button>
                   </CollapsibleTrigger>
                   <CollapsibleContent className="space-y-2">
@@ -430,7 +417,7 @@ export function MobileFilterSheet({ cities, sports, ageRange, initialFilters }: 
 
             {filters.hasActiveCampaign && (
               <Badge variant="secondary" className="flex items-center gap-1">
-                Cu campanie activă
+                Campanie în derulare
                 <button
                   onClick={() => {
                     const newFilters = { ...filters, hasActiveCampaign: undefined }

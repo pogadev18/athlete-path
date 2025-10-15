@@ -280,7 +280,7 @@ export function AthleteFilters({ cities, sports, ageRange, initialFilters }: Ath
             onCheckedChange={handleActiveCampaignToggle}
           />
           <label htmlFor="active-campaign" className="text-sm cursor-pointer">
-            Cu campanie activă
+            Campanie în derulare
           </label>
         </div>
 
@@ -339,7 +339,7 @@ export function AthleteFilters({ cities, sports, ageRange, initialFilters }: Ath
 
           {filters.hasActiveCampaign && (
             <Badge variant="secondary" className="flex items-center gap-1">
-              Cu campanie activă
+              Campanie în derulare
               <button onClick={() => handleActiveCampaignToggle(false)} className="ml-1 hover:text-red-600">
                 <X className="h-3 w-3" />
               </button>
