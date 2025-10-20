@@ -72,7 +72,8 @@ export function CampaignBudgetStep({ data, updateData, onNext, onBack }: Campaig
 
     // Remove all existing entries for this specific partner-package combination
     const filteredNeeds = data.needs.filter((need) => {
-      const baseCostTitle = need.title.split(' (')[0]
+      // Remove quantity suffix pattern like " (1/2)", " (2/3)", etc. from the end
+      const baseCostTitle = need.title.replace(/ \(\d+\/\d+\)$/, '')
       // Only remove if it exactly matches this costTitle
       return baseCostTitle !== costTitle
     })
@@ -139,7 +140,8 @@ export function CampaignBudgetStep({ data, updateData, onNext, onBack }: Campaig
 
     // Remove all sessions for this specific partner-package combination
     const filteredNeeds = data.needs.filter((need) => {
-      const baseTitle = need.title.split(' (')[0]
+      // Remove quantity suffix pattern like " (1/2)", " (2/3)", etc. from the end
+      const baseTitle = need.title.replace(/ \(\d+\/\d+\)$/, '')
       return baseTitle !== costTitle
     })
 
