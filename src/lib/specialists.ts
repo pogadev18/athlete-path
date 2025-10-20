@@ -147,16 +147,16 @@ export function getPartnerAndPackageByName(
 
 // Composite key helpers for managing partner-package combinations
 export function createCompositeKey(partnerId: string, packageId?: string): string {
-  return packageId ? `${partnerId}-${packageId}` : partnerId
+  return packageId ? `${partnerId}::${packageId}` : partnerId
 }
 
 export function parseCompositeKey(key: string): { partnerId: string; packageId?: string } {
-  const parts = key.split('-')
+  const parts = key.split('::')
   if (parts.length === 1) {
     return { partnerId: parts[0] }
   }
-  // For multi-part keys, the first part is partnerId, rest is packageId
-  const partnerId = parts[0]
-  const packageId = parts.slice(1).join('-')
-  return { partnerId, packageId }
+  return {
+    partnerId: parts[0],
+    packageId: parts[1]
+  }
 }

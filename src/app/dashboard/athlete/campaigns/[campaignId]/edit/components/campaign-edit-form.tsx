@@ -77,7 +77,8 @@ export function CampaignEditForm({ campaign }: CampaignEditFormProps) {
     const quantities: Record<string, number> = {}
 
     needs.forEach((need) => {
-      const baseTitle = need.title.split(' (')[0] // Remove quantity suffix
+      // Remove quantity suffix pattern like " (1/2)", " (2/3)", etc. from the end
+      const baseTitle = need.title.replace(/ \(\d+\/\d+\)$/, '')
       const result = getPartnerAndPackageByName(baseTitle)
 
       if (result) {
@@ -315,7 +316,8 @@ export function CampaignEditForm({ campaign }: CampaignEditFormProps) {
 
   const removeNeed = (index: number) => {
     const removedNeed = needs[index]
-    const baseTitle = removedNeed.title.split(' (')[0]
+    // Remove quantity suffix pattern like " (1/2)", " (2/3)", etc. from the end
+    const baseTitle = removedNeed.title.replace(/ \(\d+\/\d+\)$/, '')
     const result = getPartnerAndPackageByName(baseTitle)
 
     const updatedNeeds = needs.filter((_, i) => i !== index)
@@ -326,7 +328,7 @@ export function CampaignEditForm({ campaign }: CampaignEditFormProps) {
       const compositeKey = createCompositeKey(partner.id, pkg?.id)
 
       const remainingQuantity = updatedNeeds.filter((need) => {
-        const needBaseTitle = need.title.split(' (')[0]
+        const needBaseTitle = need.title.replace(/ \(\d+\/\d+\)$/, '')
         return needBaseTitle === baseTitle
       }).length
 
@@ -617,7 +619,8 @@ export function CampaignEditForm({ campaign }: CampaignEditFormProps) {
               needs.forEach((need, index) => {
                 if (processed.has(index)) return
 
-                const baseTitle = need.title.split(' (')[0]
+                // Remove quantity suffix pattern like " (1/2)", " (2/3)", etc. from the end
+                const baseTitle = need.title.replace(/ \(\d+\/\d+\)$/, '')
                 const result = getPartnerAndPackageByName(baseTitle)
 
                 if (result) {
@@ -628,7 +631,7 @@ export function CampaignEditForm({ campaign }: CampaignEditFormProps) {
                   let totalAmount = 0
 
                   needs.forEach((n, i) => {
-                    const nBaseTitle = n.title.split(' (')[0]
+                    const nBaseTitle = n.title.replace(/ \(\d+\/\d+\)$/, '')
                     if (nBaseTitle === baseTitle) {
                       relatedIndices.push(i)
                       totalAmount += n.amountCents
@@ -658,7 +661,7 @@ export function CampaignEditForm({ campaign }: CampaignEditFormProps) {
                 const sessionPrice = item.totalAmount / item.count / 100
                 const totalPrice = item.totalAmount / 100
                 // Get the actual title from the first need (which could be a package name)
-                const displayTitle = item.indices[0] !== undefined ? needs[item.indices[0]].title.split(' (')[0] : item.partner.costTitle
+                const displayTitle = item.indices[0] !== undefined ? needs[item.indices[0]].title.replace(/ \(\d+\/\d+\)$/, '') : item.partner.costTitle
 
                 // Determine if this is a package or regular partner
                 const result = getPartnerAndPackageByName(displayTitle)

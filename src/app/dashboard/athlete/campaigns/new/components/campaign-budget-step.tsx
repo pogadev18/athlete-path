@@ -34,7 +34,8 @@ export function CampaignBudgetStep({ data, updateData, onNext, onBack }: Campaig
     const quantities: Record<string, number> = {}
 
     data.needs.forEach((need) => {
-      const baseTitle = need.title.split(' (')[0] // Remove quantity suffix
+      // Remove quantity suffix pattern like " (1/2)", " (2/3)", etc. from the end
+      const baseTitle = need.title.replace(/ \(\d+\/\d+\)$/, '')
       const result = getPartnerAndPackageByName(baseTitle)
 
       if (result) {
@@ -97,7 +98,8 @@ export function CampaignBudgetStep({ data, updateData, onNext, onBack }: Campaig
 
   const removeBudgetItem = (index: number) => {
     const removedNeed = data.needs[index]
-    const baseTitle = removedNeed.title.split(' (')[0]
+    // Remove quantity suffix pattern like " (1/2)", " (2/3)", etc. from the end
+    const baseTitle = removedNeed.title.replace(/ \(\d+\/\d+\)$/, '')
     const result = getPartnerAndPackageByName(baseTitle)
 
     // Update needs
@@ -110,7 +112,7 @@ export function CampaignBudgetStep({ data, updateData, onNext, onBack }: Campaig
       const compositeKey = createCompositeKey(partner.id, pkg?.id)
 
       const remainingQuantity = updatedNeeds.filter((need) => {
-        const needBaseTitle = need.title.split(' (')[0]
+        const needBaseTitle = need.title.replace(/ \(\d+\/\d+\)$/, '')
         return needBaseTitle === baseTitle
       }).length
 
@@ -218,7 +220,8 @@ export function CampaignBudgetStep({ data, updateData, onNext, onBack }: Campaig
     data.needs.forEach((need, index) => {
       if (processed.has(index)) return
 
-      const baseTitle = need.title.split(' (')[0]
+      // Remove quantity suffix pattern like " (1/2)", " (2/3)", etc. from the end
+      const baseTitle = need.title.replace(/ \(\d+\/\d+\)$/, '')
       const result = getPartnerAndPackageByName(baseTitle)
 
       if (result) {
@@ -230,7 +233,7 @@ export function CampaignBudgetStep({ data, updateData, onNext, onBack }: Campaig
         let totalAmount = 0
 
         data.needs.forEach((n, i) => {
-          const nBaseTitle = n.title.split(' (')[0]
+          const nBaseTitle = n.title.replace(/ \(\d+\/\d+\)$/, '')
           if (nBaseTitle === baseTitle) {
             relatedIndices.push(i)
             totalAmount += n.amountCents
@@ -301,7 +304,7 @@ export function CampaignBudgetStep({ data, updateData, onNext, onBack }: Campaig
               const sessionPrice = item.totalAmount / item.count / 100
               const totalPrice = item.totalAmount / 100
               // Get the actual title from the first need (which could be a package name)
-              const displayTitle = item.indices[0] !== undefined ? data.needs[item.indices[0]].title.split(' (')[0] : item.partner.costTitle
+              const displayTitle = item.indices[0] !== undefined ? data.needs[item.indices[0]].title.replace(/ \(\d+\/\d+\)$/, '') : item.partner.costTitle
 
               // Determine if this is a package or regular partner
               const result = getPartnerAndPackageByName(displayTitle)
