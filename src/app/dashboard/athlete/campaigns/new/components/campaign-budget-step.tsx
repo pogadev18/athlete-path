@@ -9,7 +9,14 @@ import { Trash2, Plus } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { CampaignFormData } from './campaign-creation-form'
 import { SpecialistRecommendations } from '@/components/campaign/specialist-recommendations'
-import { PartnerRecommendation, getPartnerByCostTitle, getActivePartners } from '@/lib/specialists'
+import {
+  PartnerRecommendation,
+  getPartnerAndPackageByName,
+  getActivePartners,
+  getPackageFromPartner,
+  createCompositeKey,
+  parseCompositeKey
+} from '@/lib/specialists'
 
 interface CampaignBudgetStepProps {
   data: CampaignFormData
@@ -27,31 +34,55 @@ export function CampaignBudgetStep({ data, updateData, onNext, onBack }: Campaig
     const quantities: Record<string, number> = {}
 
     data.needs.forEach((need) => {
-      const partner = getPartnerByCostTitle(need.title.split(' (')[0]) // Remove quantity suffix
-      if (partner) {
-        quantities[partner.id] = (quantities[partner.id] || 0) + 1
+      const baseTitle = need.title.split(' (')[0] // Remove quantity suffix
+      const result = getPartnerAndPackageByName(baseTitle)
+
+      if (result) {
+        const { partner, package: pkg } = result
+        const compositeKey = createCompositeKey(partner.id, pkg?.id)
+        quantities[compositeKey] = (quantities[compositeKey] || 0) + 1
       }
     })
 
     setPartnerQuantities(quantities)
   }, [])
 
-  const handleQuantityChange = (partner: PartnerRecommendation, newQuantity: number) => {
-    setPartnerQuantities({ ...partnerQuantities, [partner.id]: newQuantity })
+  const handleQuantityChange = (partner: PartnerRecommendation, newQuantity: number, packageId?: string) => {
+    const compositeKey = createCompositeKey(partner.id, packageId)
+    setPartnerQuantities({ ...partnerQuantities, [compositeKey]: newQuantity })
 
-    // Remove all existing entries for this partner
+    // Get the appropriate title and amount
+    let costTitle: string
+    let amountCents: number
+
+    if (packageId && partner.packages) {
+      const pkg = getPackageFromPartner(partner, packageId)
+      if (pkg) {
+        costTitle = pkg.name
+        amountCents = pkg.amountCents
+      } else {
+        costTitle = partner.costTitle
+        amountCents = partner.amountCents
+      }
+    } else {
+      costTitle = partner.costTitle
+      amountCents = partner.amountCents
+    }
+
+    // Remove all existing entries for this specific partner-package combination
     const filteredNeeds = data.needs.filter((need) => {
       const baseCostTitle = need.title.split(' (')[0]
-      return baseCostTitle !== partner.costTitle
+      // Only remove if it exactly matches this costTitle
+      return baseCostTitle !== costTitle
     })
 
     // Add new entries based on quantity
     const newNeeds = [...filteredNeeds]
     for (let i = 1; i <= newQuantity; i++) {
-      const title = newQuantity > 1 ? `${partner.costTitle} (${i}/${newQuantity})` : partner.costTitle
+      const title = newQuantity > 1 ? `${costTitle} (${i}/${newQuantity})` : costTitle
       newNeeds.push({
         title,
-        amountCents: partner.amountCents
+        amountCents
       })
     }
 
@@ -67,14 +98,17 @@ export function CampaignBudgetStep({ data, updateData, onNext, onBack }: Campaig
   const removeBudgetItem = (index: number) => {
     const removedNeed = data.needs[index]
     const baseTitle = removedNeed.title.split(' (')[0]
-    const partner = getPartnerByCostTitle(baseTitle)
+    const result = getPartnerAndPackageByName(baseTitle)
 
     // Update needs
     const updatedNeeds = data.needs.filter((_, i) => i !== index)
     updateData({ needs: updatedNeeds })
 
     // If it's a partner need, recalculate quantities
-    if (partner) {
+    if (result) {
+      const { partner, package: pkg } = result
+      const compositeKey = createCompositeKey(partner.id, pkg?.id)
+
       const remainingQuantity = updatedNeeds.filter((need) => {
         const needBaseTitle = need.title.split(' (')[0]
         return needBaseTitle === baseTitle
@@ -82,27 +116,37 @@ export function CampaignBudgetStep({ data, updateData, onNext, onBack }: Campaig
 
       setPartnerQuantities({
         ...partnerQuantities,
-        [partner.id]: remainingQuantity
+        [compositeKey]: remainingQuantity
       })
     }
   }
 
-  const removePartnerSessions = (partnerId: string) => {
+  const removePartnerSessions = (compositeKey: string) => {
+    const { partnerId, packageId } = parseCompositeKey(compositeKey)
     const partner = getActivePartners().find((p) => p.id === partnerId)
     if (!partner) return
 
-    // Remove all sessions for this partner
+    // Get the cost title for this specific partner-package combination
+    let costTitle: string
+    if (packageId && partner.packages) {
+      const pkg = getPackageFromPartner(partner, packageId)
+      costTitle = pkg?.name || partner.costTitle
+    } else {
+      costTitle = partner.costTitle
+    }
+
+    // Remove all sessions for this specific partner-package combination
     const filteredNeeds = data.needs.filter((need) => {
       const baseTitle = need.title.split(' (')[0]
-      return baseTitle !== partner.costTitle
+      return baseTitle !== costTitle
     })
 
     updateData({ needs: filteredNeeds })
 
-    // Reset quantity to 0
+    // Reset quantity to 0 for this composite key
     setPartnerQuantities({
       ...partnerQuantities,
-      [partnerId]: 0
+      [compositeKey]: 0
     })
   }
 
@@ -166,6 +210,7 @@ export function CampaignBudgetStep({ data, updateData, onNext, onBack }: Campaig
       count?: number
       totalAmount?: number
       indices?: number[]
+      compositeKey?: string
     }> = []
 
     const processed = new Set<number>()
@@ -174,10 +219,13 @@ export function CampaignBudgetStep({ data, updateData, onNext, onBack }: Campaig
       if (processed.has(index)) return
 
       const baseTitle = need.title.split(' (')[0]
-      const partner = getPartnerByCostTitle(baseTitle)
+      const result = getPartnerAndPackageByName(baseTitle)
 
-      if (partner) {
-        // Find all related sessions
+      if (result) {
+        const { partner, package: pkg } = result
+        const compositeKey = createCompositeKey(partner.id, pkg?.id)
+
+        // Find all related sessions for this specific partner-package combination
         const relatedIndices: number[] = []
         let totalAmount = 0
 
@@ -195,7 +243,8 @@ export function CampaignBudgetStep({ data, updateData, onNext, onBack }: Campaig
           partner,
           count: relatedIndices.length,
           totalAmount,
-          indices: relatedIndices
+          indices: relatedIndices,
+          compositeKey
         })
       } else {
         grouped.push({
@@ -247,23 +296,31 @@ export function CampaignBudgetStep({ data, updateData, onNext, onBack }: Campaig
           )}
 
           {groupNeeds().map((item, groupIndex) => {
-            if (item.type === 'partner' && item.partner && item.count && item.totalAmount) {
+            if (item.type === 'partner' && item.partner && item.count && item.totalAmount && item.indices && item.compositeKey) {
               // Partner sessions - grouped display
               const sessionPrice = item.totalAmount / item.count / 100
               const totalPrice = item.totalAmount / 100
+              // Get the actual title from the first need (which could be a package name)
+              const displayTitle = item.indices[0] !== undefined ? data.needs[item.indices[0]].title.split(' (')[0] : item.partner.costTitle
+
+              // Determine if this is a package or regular partner
+              const result = getPartnerAndPackageByName(displayTitle)
+              const isPackage = result?.package !== undefined
+              const unitLabel = isPackage ? 'pachet' : 'ședință'
+              const pluralUnitLabel = isPackage ? 'pachete' : 'ședințe'
 
               return (
-                <Card key={`partner-${item.partner.id}`} className="p-4">
+                <Card key={item.compositeKey} className="p-4">
                   <div className="flex flex-col 2s:flex-row items-start gap-4 2s:items-end w-full bg-gray-50 p-2 rounded-md 2s:bg-transparent 2s:p-0 2s:rounded-none">
                     <div className="w-full">
                       <Label>Titlu</Label>
-                      <Input value={item.partner.costTitle} disabled className="mt-1 w-full 2s:w-full bg-gray-100" />
+                      <Input value={displayTitle} disabled className="mt-1 w-full 2s:w-full bg-gray-100" />
                     </div>
 
                     <div className="w-full 2s:w-48">
                       <Label>Detalii</Label>
                       <div className="mt-1 p-2 bg-gray-100 rounded-md text-sm">
-                        {item.count} {item.count === 1 ? 'ședință' : 'ședințe'} × {sessionPrice} EUR = {totalPrice} EUR
+                        {item.count} {item.count === 1 ? unitLabel : pluralUnitLabel} × {sessionPrice} EUR = {totalPrice} EUR
                       </div>
                     </div>
 
@@ -271,7 +328,7 @@ export function CampaignBudgetStep({ data, updateData, onNext, onBack }: Campaig
                       type="button"
                       variant="ghost"
                       size="sm"
-                      onClick={() => removePartnerSessions(item.partner!.id)}
+                      onClick={() => removePartnerSessions(item.compositeKey!)}
                       className="text-red-500 hover:text-red-600 mt-6"
                     >
                       <Trash2 className="h-15 w-15 2s:w-4 2s:h-4" />

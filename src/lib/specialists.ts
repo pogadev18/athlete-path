@@ -1,5 +1,12 @@
 import { env } from '@/env'
 
+export interface Package {
+  id: string
+  name: string
+  description: string
+  amountCents: number
+}
+
 export interface PartnerRecommendation {
   id: string
   name: string
@@ -10,6 +17,7 @@ export interface PartnerRecommendation {
   label?: string
   imageUrl: string
   amountCents: number
+  packages?: Package[]
   isActive: boolean
   order: number
 }
@@ -45,6 +53,50 @@ export const PARTNER_RECOMMENDATIONS: PartnerRecommendation[] = [
     amountCents: 5000, // 50 EUR
     isActive: true,
     order: 2
+  },
+  {
+    id: 'plus-coaching',
+    name: 'Plus Coaching',
+    displayName: 'Plus Coaching - Servicii pentru sportivi',
+    category: 'specialist',
+    costTitle: 'Plus Coaching', // Not used when packages exist
+    description:
+      'La PLUS COACHING, te ghidăm către excelență prin strategii personalizate de coaching, fie că vrei să îți depășești limitele în sport, să-ți maximizezi potențialul în afaceri sau vrei să te dezvolți pe plan personal.',
+    label: 'Sesiuni online și în București',
+    imageUrl: `${env.NEXT_PUBLIC_R2_ASSETS_BASE_URL}/images/misc/coaching_plus.png`,
+    amountCents: 20000, // Default to first package (200 EUR)
+    packages: [
+      {
+        id: 'mental-coaching',
+        name: 'Coaching Mental Pentru Sportivi',
+        description:
+          'Dezvoltă-ți reziliența mentală și performanța psihologică în competiție. Învață tehnici avansate de concentrare, gestionare a stresului și menținere a motivației la nivel înalt.',
+        amountCents: 20000 // 200 EUR
+      },
+      {
+        id: 'tennis-training',
+        name: 'Antrenament tenis de înaltă performanță',
+        description:
+          'Program intensiv de antrenament pentru jucători de tenis care doresc să-și îmbunătățească tehnica, tactica și condiția fizică. Personalizat pentru nivelul tău de joc.',
+        amountCents: 17000 // 170 EUR
+      },
+      {
+        id: 'personal-branding',
+        name: 'Branding personal sportiv',
+        description:
+          'Construiește-ți imaginea publică și prezența în mediul sportiv. Învață să comunici eficient cu sponsorii, fanii și mass-media pentru a-ți maximiza oportunitățile de carieră.',
+        amountCents: 28300 // 283 EUR
+      },
+      {
+        id: 'premium-package',
+        name: 'Premium "Performanța completă" (3 în 1)',
+        description:
+          'Pachetul complet care combină coaching mental, antrenament specializat și branding personal. Abordare holistică pentru dezvoltarea ta ca sportiv de elită.',
+        amountCents: 58000 // 580 EUR
+      }
+    ],
+    isActive: true,
+    order: 3
   }
 ]
 
@@ -58,4 +110,53 @@ export function getPartnerById(id: string): PartnerRecommendation | undefined {
 
 export function getPartnerByCostTitle(title: string): PartnerRecommendation | undefined {
   return PARTNER_RECOMMENDATIONS.find((partner) => partner.costTitle === title)
+}
+
+export function getPartnerByPackageName(packageName: string): PartnerRecommendation | undefined {
+  return PARTNER_RECOMMENDATIONS.find((partner) => {
+    if (partner.packages) {
+      return partner.packages.some((pkg) => pkg.name === packageName)
+    }
+    return false
+  })
+}
+
+export function getPackageFromPartner(partner: PartnerRecommendation, packageId: string): Package | undefined {
+  if (!partner.packages) return undefined
+  return partner.packages.find((pkg) => pkg.id === packageId)
+}
+
+export function getPartnerAndPackageByName(
+  name: string
+): { partner: PartnerRecommendation; package?: Package } | undefined {
+  // First, try to find by costTitle (for backward compatibility)
+  const partnerByCostTitle = getPartnerByCostTitle(name)
+  if (partnerByCostTitle) {
+    return { partner: partnerByCostTitle }
+  }
+
+  // Then, try to find by package name
+  const partnerByPackage = getPartnerByPackageName(name)
+  if (partnerByPackage && partnerByPackage.packages) {
+    const pkg = partnerByPackage.packages.find((p) => p.name === name)
+    return { partner: partnerByPackage, package: pkg }
+  }
+
+  return undefined
+}
+
+// Composite key helpers for managing partner-package combinations
+export function createCompositeKey(partnerId: string, packageId?: string): string {
+  return packageId ? `${partnerId}-${packageId}` : partnerId
+}
+
+export function parseCompositeKey(key: string): { partnerId: string; packageId?: string } {
+  const parts = key.split('-')
+  if (parts.length === 1) {
+    return { partnerId: parts[0] }
+  }
+  // For multi-part keys, the first part is partnerId, rest is packageId
+  const partnerId = parts[0]
+  const packageId = parts.slice(1).join('-')
+  return { partnerId, packageId }
 }

@@ -5,13 +5,13 @@ import Image from 'next/image'
 import { Card, CardContent } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
 import { Info, Minus, Plus } from 'lucide-react'
-import { PartnerRecommendation, getActivePartners } from '@/lib/specialists'
+import { PartnerRecommendation, Package, getActivePartners, createCompositeKey } from '@/lib/specialists'
 import { cn } from '@/lib/utils'
 import { SpecialistInfoDialog } from './specialist-info-dialog'
 
 interface SpecialistRecommendationsProps {
   partnerQuantities: Record<string, number>
-  onQuantityChange: (partner: PartnerRecommendation, quantity: number) => void
+  onQuantityChange: (partner: PartnerRecommendation, quantity: number, packageId?: string) => void
   className?: string
 }
 
@@ -27,6 +27,35 @@ export function SpecialistRecommendations({
     return null
   }
 
+  // Create a flat list of items to render (partners without packages + individual packages)
+  const renderItems: Array<{
+    type: 'partner' | 'package'
+    partner: PartnerRecommendation
+    package?: Package
+    compositeKey: string
+  }> = []
+
+  partners.forEach((partner) => {
+    if (partner.packages && partner.packages.length > 0) {
+      // If partner has packages, add each package as a separate item
+      partner.packages.forEach((pkg) => {
+        renderItems.push({
+          type: 'package',
+          partner,
+          package: pkg,
+          compositeKey: createCompositeKey(partner.id, pkg.id)
+        })
+      })
+    } else {
+      // If partner has no packages, add the partner itself
+      renderItems.push({
+        type: 'partner',
+        partner,
+        compositeKey: createCompositeKey(partner.id)
+      })
+    }
+  })
+
   return (
     <div className={cn('space-y-4', className)}>
       <div>
@@ -35,24 +64,32 @@ export function SpecialistRecommendations({
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2">
-        {partners.map((partner) => {
-          const quantity = partnerQuantities[partner.id] || 0
-          const amountEUR = partner.amountCents / 100
+        {renderItems.map((item) => {
+          const { type, partner, package: pkg, compositeKey } = item
+          const quantity = partnerQuantities[compositeKey] || 0
+
+          // Determine display values based on type
+          const displayName = type === 'package' && pkg ? pkg.name : partner.displayName
+          const description = type === 'package' && pkg ? pkg.description : partner.description
+          const amountCents = type === 'package' && pkg ? pkg.amountCents : partner.amountCents
+          const amountEUR = amountCents / 100
           const totalAmount = amountEUR * quantity
+          const unitLabel = type === 'package' ? 'pachet' : 'ședință'
+          const pluralUnitLabel = type === 'package' ? 'pachete' : 'ședințe'
 
           const handleDecrease = () => {
             const newQuantity = Math.max(0, quantity - 1)
-            onQuantityChange(partner, newQuantity)
+            onQuantityChange(partner, newQuantity, pkg?.id)
           }
 
           const handleIncrease = () => {
             const newQuantity = quantity + 1
-            onQuantityChange(partner, newQuantity)
+            onQuantityChange(partner, newQuantity, pkg?.id)
           }
 
           return (
             <Card
-              key={partner.id}
+              key={compositeKey}
               className={cn('relative transition-all duration-200', quantity > 0 && 'ring-2 ring-primaryOrange')}
             >
               <CardContent className="p-4">
@@ -63,7 +100,7 @@ export function SpecialistRecommendations({
                     </div>
 
                     <div className="flex-1">
-                      <p className="font-bold">{partner.displayName}</p>
+                      <p className="font-bold">{displayName}</p>
                       {partner.label && (
                         <div className="mt-1">
                           <span className="inline-block text-[10px] px-2 py-0.5 rounded-full border border-primaryOrange text-primaryOrange bg-orange-50">
@@ -71,7 +108,7 @@ export function SpecialistRecommendations({
                           </span>
                         </div>
                       )}
-                      <p className="text-sm line-clamp-2 mt-1">{partner.description}</p>
+                      <p className="text-sm line-clamp-2 mt-1">{description}</p>
                     </div>
                   </div>
 
@@ -79,7 +116,7 @@ export function SpecialistRecommendations({
                     <div className="flex flex-col">
                       <div className="flex items-baseline gap-1">
                         <span className="text-lg font-bold text-primaryOrange">{amountEUR}</span>
-                        <span className="text-xs">EUR / ședință</span>
+                        <span className="text-xs">EUR / {unitLabel}</span>
                       </div>
                       {quantity > 0 && (
                         <div className="flex items-baseline gap-1 mt-1">
@@ -116,7 +153,9 @@ export function SpecialistRecommendations({
 
                     <div className="min-w-[60px] text-center">
                       <span className="text-lg font-semibold">{quantity}</span>
-                      <div className="text-xs text-muted-foreground">{quantity === 1 ? 'ședință' : 'ședințe'}</div>
+                      <div className="text-xs text-muted-foreground">
+                        {quantity === 1 ? unitLabel : pluralUnitLabel}
+                      </div>
                     </div>
 
                     <Button type="button" variant="outline" size="sm" onClick={handleIncrease} className="h-8 w-8 p-0">

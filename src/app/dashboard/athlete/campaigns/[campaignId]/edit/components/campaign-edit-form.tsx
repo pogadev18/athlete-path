@@ -19,7 +19,14 @@ import { ro } from 'date-fns/locale'
 import Link from 'next/link'
 import { env } from '@/env'
 import { SpecialistRecommendations } from '@/components/campaign/specialist-recommendations'
-import { PartnerRecommendation, getPartnerByCostTitle, getActivePartners } from '@/lib/specialists'
+import {
+  PartnerRecommendation,
+  getPartnerAndPackageByName,
+  getActivePartners,
+  getPackageFromPartner,
+  createCompositeKey,
+  parseCompositeKey
+} from '@/lib/specialists'
 
 interface CampaignEditFormProps {
   campaign: {
@@ -70,31 +77,55 @@ export function CampaignEditForm({ campaign }: CampaignEditFormProps) {
     const quantities: Record<string, number> = {}
 
     needs.forEach((need) => {
-      const partner = getPartnerByCostTitle(need.title.split(' (')[0]) // Remove quantity suffix
-      if (partner) {
-        quantities[partner.id] = (quantities[partner.id] || 0) + 1
+      const baseTitle = need.title.split(' (')[0] // Remove quantity suffix
+      const result = getPartnerAndPackageByName(baseTitle)
+
+      if (result) {
+        const { partner, package: pkg } = result
+        const compositeKey = createCompositeKey(partner.id, pkg?.id)
+        quantities[compositeKey] = (quantities[compositeKey] || 0) + 1
       }
     })
 
     setPartnerQuantities(quantities)
   }, [])
 
-  const handleQuantityChange = (partner: PartnerRecommendation, newQuantity: number) => {
-    setPartnerQuantities({ ...partnerQuantities, [partner.id]: newQuantity })
+  const handleQuantityChange = (partner: PartnerRecommendation, newQuantity: number, packageId?: string) => {
+    const compositeKey = createCompositeKey(partner.id, packageId)
+    setPartnerQuantities({ ...partnerQuantities, [compositeKey]: newQuantity })
 
-    // Remove all existing entries for this partner
+    // Get the appropriate title and amount
+    let costTitle: string
+    let amountCents: number
+
+    if (packageId && partner.packages) {
+      const pkg = getPackageFromPartner(partner, packageId)
+      if (pkg) {
+        costTitle = pkg.name
+        amountCents = pkg.amountCents
+      } else {
+        costTitle = partner.costTitle
+        amountCents = partner.amountCents
+      }
+    } else {
+      costTitle = partner.costTitle
+      amountCents = partner.amountCents
+    }
+
+    // Remove all existing entries for this specific partner-package combination
     const filteredNeeds = needs.filter((need) => {
       const baseCostTitle = need.title.split(' (')[0]
-      return baseCostTitle !== partner.costTitle
+      // Only remove if it exactly matches this costTitle
+      return baseCostTitle !== costTitle
     })
 
     // Add new entries based on quantity
     const updatedNeeds = [...filteredNeeds]
     for (let i = 1; i <= newQuantity; i++) {
-      const title = newQuantity > 1 ? `${partner.costTitle} (${i}/${newQuantity})` : partner.costTitle
+      const title = newQuantity > 1 ? `${costTitle} (${i}/${newQuantity})` : costTitle
       updatedNeeds.push({
         title,
-        amountCents: partner.amountCents
+        amountCents
       })
     }
 
@@ -285,12 +316,15 @@ export function CampaignEditForm({ campaign }: CampaignEditFormProps) {
   const removeNeed = (index: number) => {
     const removedNeed = needs[index]
     const baseTitle = removedNeed.title.split(' (')[0]
-    const partner = getPartnerByCostTitle(baseTitle)
+    const result = getPartnerAndPackageByName(baseTitle)
 
     const updatedNeeds = needs.filter((_, i) => i !== index)
     setNeeds(updatedNeeds)
 
-    if (partner) {
+    if (result) {
+      const { partner, package: pkg } = result
+      const compositeKey = createCompositeKey(partner.id, pkg?.id)
+
       const remainingQuantity = updatedNeeds.filter((need) => {
         const needBaseTitle = need.title.split(' (')[0]
         return needBaseTitle === baseTitle
@@ -298,25 +332,36 @@ export function CampaignEditForm({ campaign }: CampaignEditFormProps) {
 
       setPartnerQuantities({
         ...partnerQuantities,
-        [partner.id]: remainingQuantity
+        [compositeKey]: remainingQuantity
       })
     }
   }
 
-  const removePartnerSessions = (partnerId: string) => {
+  const removePartnerSessions = (compositeKey: string) => {
+    const { partnerId, packageId } = parseCompositeKey(compositeKey)
     const partner = getActivePartners().find((p) => p.id === partnerId)
     if (!partner) return
 
+    // Get the cost title for this specific partner-package combination
+    let costTitle: string
+    if (packageId && partner.packages) {
+      const pkg = getPackageFromPartner(partner, packageId)
+      costTitle = pkg?.name || partner.costTitle
+    } else {
+      costTitle = partner.costTitle
+    }
+
+    // Remove all sessions for this specific partner-package combination
     const filteredNeeds = needs.filter((need) => {
       const baseTitle = need.title.split(' (')[0]
-      return baseTitle !== partner.costTitle
+      return baseTitle !== costTitle
     })
 
     setNeeds(filteredNeeds)
 
     setPartnerQuantities({
       ...partnerQuantities,
-      [partnerId]: 0
+      [compositeKey]: 0
     })
   }
 
@@ -564,6 +609,7 @@ export function CampaignEditForm({ campaign }: CampaignEditFormProps) {
                 count?: number
                 totalAmount?: number
                 indices?: number[]
+                compositeKey?: string
               }> = []
 
               const processed = new Set<number>()
@@ -572,9 +618,12 @@ export function CampaignEditForm({ campaign }: CampaignEditFormProps) {
                 if (processed.has(index)) return
 
                 const baseTitle = need.title.split(' (')[0]
-                const partner = getPartnerByCostTitle(baseTitle)
+                const result = getPartnerAndPackageByName(baseTitle)
 
-                if (partner) {
+                if (result) {
+                  const { partner, package: pkg } = result
+                  const compositeKey = createCompositeKey(partner.id, pkg?.id)
+
                   const relatedIndices: number[] = []
                   let totalAmount = 0
 
@@ -592,7 +641,8 @@ export function CampaignEditForm({ campaign }: CampaignEditFormProps) {
                     partner,
                     count: relatedIndices.length,
                     totalAmount,
-                    indices: relatedIndices
+                    indices: relatedIndices,
+                    compositeKey
                   })
                 } else {
                   grouped.push({ type: 'regular', need, index })
@@ -604,28 +654,36 @@ export function CampaignEditForm({ campaign }: CampaignEditFormProps) {
             }
 
             return groupNeeds().map((item) => {
-              if (item.type === 'partner' && item.partner && item.count && item.totalAmount) {
+              if (item.type === 'partner' && item.partner && item.count && item.totalAmount && item.indices && item.compositeKey) {
                 const sessionPrice = item.totalAmount / item.count / 100
                 const totalPrice = item.totalAmount / 100
+                // Get the actual title from the first need (which could be a package name)
+                const displayTitle = item.indices[0] !== undefined ? needs[item.indices[0]].title.split(' (')[0] : item.partner.costTitle
+
+                // Determine if this is a package or regular partner
+                const result = getPartnerAndPackageByName(displayTitle)
+                const isPackage = result?.package !== undefined
+                const unitLabel = isPackage ? 'pachet' : 'ședință'
+                const pluralUnitLabel = isPackage ? 'pachete' : 'ședințe'
 
                 return (
-                  <Card key={`partner-${item.partner.id}`} className="p-4">
+                  <Card key={item.compositeKey} className="p-4">
                     <div className="flex flex-col 2s:flex-row items-start gap-4 2s:items-end w-full bg-gray-50 p-2 rounded-md 2s:bg-transparent 2s:p-0 2s:rounded-none">
                       <div className="w-full">
                         <Label>Titlu</Label>
-                        <Input value={item.partner.costTitle} disabled className="mt-1 w-full 2s:w-full bg-gray-100" />
+                        <Input value={displayTitle} disabled className="mt-1 w-full 2s:w-full bg-gray-100" />
                       </div>
                       <div className="w-full 2s:w-48">
                         <Label>Detalii</Label>
                         <div className="mt-1 p-2 bg-gray-100 rounded-md text-sm">
-                          {item.count} {item.count === 1 ? 'ședință' : 'ședințe'} × {sessionPrice} EUR = {totalPrice}{' '}
+                          {item.count} {item.count === 1 ? unitLabel : pluralUnitLabel} × {sessionPrice} EUR = {totalPrice}{' '}
                           EUR
                         </div>
                       </div>
                       <Button
                         type="button"
                         variant="ghost"
-                        onClick={() => removePartnerSessions(item.partner!.id)}
+                        onClick={() => removePartnerSessions(item.compositeKey!)}
                         className="mb-1"
                       >
                         <Trash2 className="h-15 w-15 2s:w-4 2s:h-4" />
@@ -639,7 +697,7 @@ export function CampaignEditForm({ campaign }: CampaignEditFormProps) {
               if (item.type === 'regular' && item.need && item.index !== undefined) {
                 const need = item.need
                 const index = item.index
-                const isPartnerNeed = getPartnerByCostTitle(need.title.split(' (')[0]) !== undefined
+                const isPartnerNeed = getPartnerAndPackageByName(need.title.split(' (')[0]) !== undefined
 
                 return (
                   <div
