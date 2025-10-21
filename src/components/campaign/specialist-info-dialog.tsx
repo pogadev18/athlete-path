@@ -2,11 +2,12 @@
 
 import Image from 'next/image'
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog'
-import { PartnerRecommendation } from '@/lib/specialists'
+import { PartnerRecommendation, Package } from '@/lib/specialists'
 import { Badge } from '@/components/ui/badge'
 
 interface SpecialistInfoDialogProps {
   partner: PartnerRecommendation | null
+  package?: Package | null
   open: boolean
   onOpenChange: (open: boolean) => void
 }
@@ -20,14 +21,19 @@ const categoryLabels: Record<string, string> = {
   other: 'Altele'
 }
 
-export function SpecialistInfoDialog({ partner, open, onOpenChange }: SpecialistInfoDialogProps) {
+export function SpecialistInfoDialog({ partner, package: pkg, open, onOpenChange }: SpecialistInfoDialogProps) {
   if (!partner) return null
 
-  const amountEUR = partner.amountCents / 100
+  // Use package information if provided, otherwise use partner information
+  const displayName = pkg ? pkg.name : partner.displayName
+  const description = pkg ? (pkg.fullDescription || pkg.description) : partner.description
+  const serviceName = pkg ? pkg.name : partner.costTitle
+  const amountCents = pkg ? pkg.amountCents : partner.amountCents
+  const amountEUR = amountCents / 100
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-md">
+      <DialogContent className="sm:max-w-md max-h-[80vh] overflow-y-auto">
         <DialogHeader>
           <h3>Informații despre partener</h3>
           <p>Detalii despre serviciile oferite și experiența profesională</p>
@@ -57,12 +63,12 @@ export function SpecialistInfoDialog({ partner, open, onOpenChange }: Specialist
           <div className="space-y-3">
             <div>
               <p className="font-bold text-sm mb-1">Despre</p>
-              <p className="text-sm">{partner.description}</p>
+              <p className="text-sm whitespace-pre-line">{description}</p>
             </div>
 
             <div>
               <p className="font-bold text-sm mb-1">Serviciu oferit</p>
-              <p className="text-sm">{partner.costTitle}</p>
+              <p className="text-sm">{serviceName}</p>
             </div>
 
             <div>

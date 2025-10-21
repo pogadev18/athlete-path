@@ -20,7 +20,7 @@ export function SpecialistRecommendations({
   onQuantityChange,
   className
 }: SpecialistRecommendationsProps) {
-  const [selectedPartnerForInfo, setSelectedPartnerForInfo] = useState<PartnerRecommendation | null>(null)
+  const [selectedInfo, setSelectedInfo] = useState<{ partner: PartnerRecommendation; package?: Package } | null>(null)
   const partners = getActivePartners()
 
   if (partners.length === 0) {
@@ -131,7 +131,7 @@ export function SpecialistRecommendations({
                         type="button"
                         variant="ghost"
                         size="sm"
-                        onClick={() => setSelectedPartnerForInfo(partner)}
+                        onClick={() => setSelectedInfo({ partner, package: pkg })}
                       >
                         <Info className="h-4 w-4 mr-1" />
                         Detalii
@@ -170,11 +170,12 @@ export function SpecialistRecommendations({
       </div>
 
       <SpecialistInfoDialog
-        partner={selectedPartnerForInfo}
-        open={!!selectedPartnerForInfo}
+        partner={selectedInfo?.partner || null}
+        package={selectedInfo?.package}
+        open={!!selectedInfo}
         onOpenChange={(open) => {
           if (!open) {
-            setSelectedPartnerForInfo(null)
+            setSelectedInfo(null)
           }
         }}
       />
