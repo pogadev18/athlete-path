@@ -76,19 +76,18 @@ export const RoadMap = () => {
       icon: Rocket,
       status: 'done',
       features: [
-        'Platformă de finanțare care conectează sportivii cu susținătorii ✅',
-        'Crearea unei comunități puternice pentru primii utilizatori ✅'
+        'Platformă de finanțare care conectează sportivii cu susținătorii',
+        'Crearea unei comunități puternice pentru primii utilizatori'
       ]
     },
     {
       period: '2025 Q3',
       title: 'Evoluție și performanță (Iulie - Septembrie)',
       icon: Brain,
-      status: 'current',
+      status: 'done',
       features: [
-        'Posibilitatea ca sportivul sau familia să își creeze un cont și să își gestioneze profilul ✅',
-        'Posibilitatea ca susținătorii să se aboneze la sportivi și să primească actualizări și beneficii ⚙️',
-        'Coaching mental și suport psihologic sportiv ⚙️'
+        'Posibilitatea ca sportivul sau familia să își creeze un cont și să își gestioneze profilul',
+        'Coaching mental și suport psihologic sportiv'
         // 'Parteneriate cu nutriționiști pentru îndrumare personalizată',
       ]
     },
@@ -96,10 +95,10 @@ export const RoadMap = () => {
       period: '2025 Q4',
       title: 'Creștere și promovare (Octombrie - Decembrie)',
       icon: Megaphone,
-      status: 'upcoming',
+      status: 'current',
       features: [
         'Parteneriate media strategice pentru vizibilitatea sportivilor',
-        'Protocoale de prevenție și recuperare'
+        // 'Protocoale de prevenție și recuperare'
         // 'Marketplace exclusiv pentru sponsorizări',
         // 'Sistem de asistență pentru burse sportive',
       ]

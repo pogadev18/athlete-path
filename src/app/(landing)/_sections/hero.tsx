@@ -21,38 +21,22 @@ export const HeroSection = async () => {
           <div className="content relative flex flex-col gap-10 2l:gap-0 2l:flex-row items-center justify-center">
             {/* Texts (title, USP, CTAs) */}
             <div className="hero-text text-center 2l:text-left max-w-2xl">
-              <h1 className="text-4xl m:text-5xl">
-                De la pasiune la glorie: construim următoarea generație de campioni
-              </h1>
+              <h1 className="text-4xl m:text-5xl">Sponsorizează un sportiv. Creează un campion.</h1>
 
               {/* USP */}
               <div className="my-6">
-                <p className="leading-relaxed 2l:max-w-xl 2l:text-left font-medium">
-                  Transformăm modul în care
-                  <span className="inline-block m:inline relative px-1 mx-1">
-                    <span className="relative z-10">sportivii</span>
-                    <span className="absolute bottom-[-2px] left-0 w-full h-[4px] bg-primaryOrange"></span>
-                  </span>
-                  își ating potențialul maxim, prin crearea primului
-                  <span className="inline-block m:inline relative px-1 mx-1">
-                    <span className="relative z-10">ecosistem,</span>
-                    <span className="absolute bottom-[-2px] left-0 w-full h-[4px] bg-primaryOrange"></span>
-                  </span>
-                  de tip crowdfunding, care unește suportul financiar cu
-                  <span className="inline-block m:inline relative px-1 mx-1">
-                    <span className="relative z-10">dezvoltarea completă</span>
-                    <span className="absolute bottom-[-2px] left-0 w-full h-[4px] bg-primaryOrange"></span>
-                  </span>
-                  a carierei lor.
+                <p className="text-[25px] font-light mb-10">
+                  Sprijină direct drumul sportivilor români către performanță: alege suma, lasă un mesaj de încurajare
+                  și impactul tău ajunge imediat la atlet.
                 </p>
               </div>
 
-              <h2 className="font-light mb-10 leading-[40px]">
+              {/* <h2 className="font-light mb-10 leading-[40px]">
                 Transformă viitorii campioni <br /> prin susținerea ta.
-              </h2>
+              </h2> */}
               <div className="buttons flex flex-col 2l:flex-row justify-center 2l:justify-start items-center gap-4">
                 <Button className="bg-primaryOrange hover:bg-orange-700 w-[280px]  inline-flex items-center" asChild>
-                  <Link href="/athletes">Susține un atlet</Link>
+                  <Link href="/athletes">Fii parte din poveste</Link>
                 </Button>
                 <IntroVideo />
               </div>
