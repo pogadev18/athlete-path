@@ -69,7 +69,7 @@ export const PARTNER_RECOMMENDATIONS: PartnerRecommendation[] = [
     packages: [
       {
         id: 'mental-coaching',
-        name: 'Coaching Mental Pentru Sportivi',
+        name: 'Coaching mental pentru sportivii de performanță',
         description:
           'La Plus Coaching, nu credem în soluții „mărime unică". Fiecare sportiv primește propriul său caiet de lucru, creat special pentru obiectivele și provocările lui. Include lucru personalizat pe: obiective și direcții, mindset de performanță, rutine mentale, gestionarea presiunii, emoții, energie, disciplină, adaptabilitate și comunicare.',
         fullDescription:
