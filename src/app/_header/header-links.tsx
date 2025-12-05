@@ -31,10 +31,6 @@ export const MVP_LINKS = [
 
 export const PAGE_LINKS = [
   {
-    title: 'Evaluări psihologice',
-    href: '/vts'
-  },
-  {
     title: 'Despre noi',
     href: '/about'
   },
@@ -45,10 +41,6 @@ export const PAGE_LINKS = [
   {
     title: 'Manifest',
     href: '/manifest'
-  },
-  {
-    title: 'Inițiative susținute',
-    href: '/initiative-sustinute'
   },
   {
     title: 'Contact',
